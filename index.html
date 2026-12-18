@@ -17,8 +17,32 @@
 <article class="card"><div class="ico">◇</div><h3>RegiSCAR</h3><p>ประเมินความเป็นไปได้ของ DRESS จากข้อมูลทางคลินิกและผลตรวจ</p><div class="cardfoot"><span>DRESS score</span><button class="link" onclick="openTool('regiscar')">เปิด →</button></div></article>
 <article class="card"><div class="ico">◈</div><h3>EuroSCAR</h3><p>ประเมิน Acute Generalized Exanthematous Pustulosis (AGEP)</p><div class="cardfoot"><span>AGEP score</span><button class="link" onclick="openTool('euroscar')">เปิด →</button></div></article></div>
 <div class="notice">ข้อจำกัดของต้นแบบ: ข้อมูลยาเป็นเพียงโครงสร้าง ยังไม่มีเนื้อหาทางคลินิกที่ผ่านการทบทวน และแบบประเมินต้องได้รับการตรวจสอบโดยผู้เชี่ยวชาญก่อนใช้งานจริง</div></section>
-<section id="drug" class="page"><div class="eyebrow">KNOWLEDGE BASE</div><h1 class="heading">ข้อมูลยาและแนวทางการใช้ยา</h1><p class="sub">โครงสร้างคลังความรู้ทางเภสัชกรรม ค้นหาตามหมวดหมู่และหัวข้อ</p><div class="toolbar"><input placeholder="ค้นหาชื่อยา เช่น vancomycin, meropenem"><select><option>ทุกหมวดหมู่</option><option>Drug monograph</option><option>Dose adjustment</option><option>Drug interaction</option><option>Antimicrobial</option><option>Drug allergy</option><option>Clinical guidelines</option></select><button class="btn primary">ค้นหา</button></div><div class="grid">
-<div class="card"><div class="ico">Rx</div><h3>Drug monograph</h3><p>ข้อบ่งใช้ ขนาดยา วิธีบริหารยา การติดตามประสิทธิภาพและความปลอดภัย</p></div><div class="card"><div class="ico">±</div><h3>Dose adjustment</h3><p>การปรับขนาดยาตามการทำงานของไตและตับ</p></div><div class="card"><div class="ico">↔</div><h3>Drug interactions</h3><p>ปฏิกิริยาระหว่างยา กลไก ความรุนแรง และแนวทางจัดการ</p></div><div class="card"><div class="ico">ABX</div><h3>Antimicrobial</h3><p>แนวทางเลือกใช้ยาต้านจุลชีพ ขนาดยา และการปรับตามเชื้อ</p></div><div class="card"><div class="ico">!</div><h3>Drug allergy</h3><p>การประเมินการแพ้ยา cross-reactivity และ hypersensitivity</p></div><div class="card"><div class="ico">PDF</div><h3>Clinical guidelines</h3><p>แนวทางการรักษาและเอกสารอ้างอิงแยกตามโรคหรือกลุ่มยา</p></div></div><div class="notice">หน้านี้เป็นโครงสร้างสำหรับเพิ่มเนื้อหาในระยะถัดไป ก่อนเผยแพร่ต้องระบุแหล่งอ้างอิง วันที่ทบทวน และผู้รับผิดชอบเนื้อหา</div></section>
+<section id="drug" class="page">
+<div class="eyebrow">KNOWLEDGE BASE / DRUG ALLERGY</div>
+<h1 class="heading">ข้อมูลยาและแนวทางการใช้ยา</h1>
+<p class="sub">คลังความรู้ด้านการแพ้ยาและการจัดการผู้ป่วย เลือกหัวข้อเพื่อดูขอบเขตเนื้อหา</p>
+<div class="toolbar"><input id="allergyTopicSearch" placeholder="ค้นหาหัวข้อ เช่น NSAIDs, Beta-lactam, Anaphylaxis" oninput="filterAllergyTopics()"><select id="allergyTopicCategory" onchange="filterAllergyTopics()"><option value="all">ทุกหมวดหมู่</option><option value="cross">Cross-reactivity</option><option value="emergency">ภาวะฉุกเฉิน</option><option value="management">การจัดการผู้ป่วย</option><option value="card">การออกบัตรแพ้ยา</option></select></div>
+<div class="grid" id="allergyTopicGrid">
+<div class="card allergy-topic" data-category="cross" data-search="beta-lactam cross allergy penicillin cephalosporin carbapenem monobactam" onclick="showAllergyTopic('beta-cross')"><div class="ico">β</div><h3>1. Beta-lactam cross allergy</h3><p>การแพ้ข้ามระหว่าง Penicillins, Cephalosporins, Carbapenems และ Monobactams</p><span class="tag">Cross-reactivity</span></div>
+<div class="card allergy-topic" data-category="emergency" data-search="anaphylaxis epinephrine adrenaline emergency" onclick="showAllergyTopic('anaphylaxis')"><div class="ico">!</div><h3>2. แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น</h3><p>การประเมินและการจัดการภาวะ Anaphylaxis ในระยะแรก</p><span class="tag">Emergency</span></div>
+<div class="card allergy-topic" data-category="card" data-search="nsaid analgesic painkiller drug allergy card" onclick="showAllergyTopic('nsaid')"><div class="ico">Rx</div><h3>3. แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs</h3><p>การประเมินประวัติแพ้ยาและการระบุยาที่ควรหลีกเลี่ยง</p><span class="tag">Drug allergy card</span></div>
+<div class="card allergy-topic" data-category="management" data-search="anticonvulsant antiepileptic seizure drug allergy" onclick="showAllergyTopic('anticonvulsant')"><div class="ico">Rx</div><h3>4. การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก</h3><p>การประเมินปฏิกิริยาและพิจารณาความเสี่ยงการแพ้ข้าม</p><span class="tag">Patient management</span></div>
+<div class="card allergy-topic" data-category="management" data-search="sulfonamide sulfonamides antibiotic non antibiotic allergy" onclick="showAllergyTopic('sulfonamide')"><div class="ico">Rx</div><h3>5. การจัดการผู้ป่วยที่มีประวัติแพ้ยา Sulfonamide</h3><p>การจำแนกกลุ่มยาและประเมินประวัติแพ้ยา</p><span class="tag">Patient management</span></div>
+<div class="card allergy-topic" data-category="card" data-search="beta-lactam allergy card no previous history naive" onclick="showAllergyTopic('beta-no-history')"><div class="ico">β</div><h3>6. แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam</h3><p>กรณีไม่เคยแพ้ยากลุ่ม Beta-lactam มาก่อน</p><span class="tag">No prior beta-lactam allergy</span></div>
+<div class="card allergy-topic" data-category="card" data-search="beta-lactam allergy card previous history" onclick="showAllergyTopic('beta-history')"><div class="ico">β</div><h3>7. แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam</h3><p>กรณีเคยแพ้ยากลุ่ม Beta-lactam มาก่อน</p><span class="tag">Prior beta-lactam allergy</span></div>
+</div>
+<div class="notice">เนื้อหาทางคลินิกอยู่ระหว่างจัดทำและตรวจสอบกับเอกสารอ้างอิง ก่อนเผยแพร่เพื่อใช้ประกอบการดูแลผู้ป่วย</div>
+</section>
+<section id="allergyTopicDetail" class="page">
+<div class="eyebrow">DRUG INFORMATION / ALLERGY GUIDANCE</div>
+<button class="btn" onclick="go('drug')">← กลับไปหน้าข้อมูลยา</button>
+<h1 class="heading" id="allergyDetailTitle" style="margin-top:18px">หัวข้อ</h1>
+<p class="sub" id="allergyDetailSubtitle"></p>
+<div class="card" style="margin-top:18px">
+<h3>ขอบเขตเนื้อหา</h3><p id="allergyDetailScope"></p>
+<div class="notice" style="margin-top:14px">สถานะ: กำลังจัดทำเนื้อหาและตรวจสอบความถูกต้องทางคลินิก หน้านี้ยังไม่ใช่แนวทางสำหรับใช้ตัดสินใจรักษาผู้ป่วยจนกว่าจะมีเนื้อหา แหล่งอ้างอิง และวันที่ทบทวน</div>
+</div>
+</section>
 <section id="assess" class="page"><div class="eyebrow">CLINICAL ASSESSMENT</div><h1 class="heading">แบบประเมินทางคลินิก</h1><p class="sub">เลือกเครื่องมือเพื่อประเมิน คำนวณคะแนน และสร้างข้อความสรุปสำหรับ HIS</p><div class="assessment-list">
 <div class="assessment-row"><div><h3>Naranjo ADR Probability Scale</h3><p>ประเมินความสัมพันธ์ระหว่างยากับอาการไม่พึงประสงค์ · 10 ข้อ</p></div><button class="btn primary" onclick="openTool('naranjo')">เริ่มประเมิน</button></div>
 <div class="assessment-row"><div><h3>RegiSCAR Score</h3><p>ประเมิน DRESS (Drug Reaction with Eosinophilia and Systemic Symptoms)</p></div><button class="btn primary" onclick="openTool('regiscar')">เริ่มประเมิน</button></div>
@@ -98,4 +122,17 @@ if(current==='euroscar'){let add=(id,points,desc)=>{let v=val(id);if(v){score+=p
 return {score,details,interpret,label}}
 function recalc(){if(!$('formQuestions')||!$('formQuestions').children.length)return;let r=calc(),selects=[...document.querySelectorAll('#formQuestions select')],n=selects.filter(s=>s.value).length,complete=selects.length>0&&n===selects.length;$('total').textContent=n?r.score:'—';$('interpret').textContent=complete?r.label:(n?`กรอกให้ครบ (${n}/${selects.length})`:'ยังไม่ได้ประเมิน');let date=val('assessDate');let title={naranjo:'Naranjo ADR Probability Scale',regiscar:'RegiSCAR DRESS Score',euroscar:'EuroSCAR AGEP Score'}[current];let text=`ผลการประเมิน: ${title}\nยาที่สงสัย: ${val('drug')||'ไม่ระบุ'}\nอาการไม่พึงประสงค์: ${val('reaction')||'ไม่ระบุ'}\nคะแนนรวม: ${complete?r.score:'ยังไม่สรุป (ตอบ '+n+'/'+selects.length+' ข้อ)'}\nผลการแปล: ${complete?r.label:'ยังไม่สามารถแปลผลจนกว่าจะตอบครบทุกข้อ'}\n\nรายละเอียดการประเมิน:\n${r.details.join('\n')}\n\nวันที่ประเมิน: ${date||'ไม่ระบุ'}\nหมายเหตุ: ผลประเมินเป็นเครื่องมือสนับสนุนการตัดสินใจ ต้องพิจารณาร่วมกับข้อมูลทางคลินิก`;if(n===0)text='กรอกข้อมูลและตอบคำถามเพื่อสร้างข้อความสรุป';$('output').textContent=text}
 async function copyOutput(){try{await navigator.clipboard.writeText($('output').textContent);$('copyMsg').textContent='คัดลอกข้อความแล้ว'}catch(e){$('copyMsg').textContent='ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาเลือกข้อความแล้วคัดลอกด้วยตนเอง'}}
+
+const allergyTopicInfo={
+'beta-cross':['Beta-lactam cross allergy','การแพ้ข้ามระหว่างยากลุ่ม Beta-lactam','การประเมินประวัติแพ้ยา ความสำคัญของโครงสร้าง side chain และการพิจารณาความเสี่ยงระหว่าง Penicillins, Cephalosporins, Carbapenems และ Monobactams'],
+'anaphylaxis':['แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น','Initial management of anaphylaxis','การประเมินอาการ การรักษาเบื้องต้นด้วย Epinephrine การดูแลทางเดินหายใจและระบบไหลเวียนโลหิต การเฝ้าระวัง และเกณฑ์ส่งต่อ'],
+'nsaid':['แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs','NSAIDs hypersensitivity and allergy card','การจำแนกลักษณะปฏิกิริยาต่อ NSAIDs การบันทึกยาที่สงสัย ยาที่ควรหลีกเลี่ยง และการพิจารณาทางเลือก'],
+'anticonvulsant':['การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก','Anticonvulsant allergy history management','การประเมินชนิดและความรุนแรงของปฏิกิริยา การแยกประวัติ SCARs และการพิจารณาความเสี่ยงการแพ้ข้ามตามกลุ่มยา'],
+'sulfonamide':['การจัดการผู้ป่วยที่มีประวัติแพ้ยา Sulfonamide','Sulfonamide allergy history management','การแยก Antibiotic sulfonamides และ Non-antibiotic sulfonamides รวมถึงการประเมินลักษณะปฏิกิริยาและทางเลือกในการใช้ยา'],
+'beta-no-history':['แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam: ไม่เคยแพ้มาก่อน','No prior beta-lactam allergy history','การประเมินประวัติแพ้ยาเดิมและข้อมูลที่จำเป็นก่อนพิจารณาระบุการแพ้หรือออกบัตรแพ้ยาในผู้ที่ไม่เคยมีประวัติแพ้ Beta-lactam'],
+'beta-history':['แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam: เคยแพ้มาก่อน','Prior beta-lactam allergy history','การประเมินยาที่เคยแพ้ ลักษณะและความรุนแรงของปฏิกิริยา ความสัมพันธ์ของ side chain และการพิจารณายาทางเลือกหรือส่งประเมินเพิ่มเติม']
+};
+function showAllergyTopic(k){const t=allergyTopicInfo[k];if(!t)return;document.getElementById('allergyDetailTitle').textContent=t[0];document.getElementById('allergyDetailSubtitle').textContent=t[1];document.getElementById('allergyDetailScope').textContent=t[2];go('allergyTopicDetail')}
+function filterAllergyTopics(){const q=(document.getElementById('allergyTopicSearch').value||'').toLowerCase(),c=document.getElementById('allergyTopicCategory').value;document.querySelectorAll('.allergy-topic').forEach(x=>{x.style.display=(c==='all'||x.dataset.category===c)&&((x.dataset.search+' '+x.innerText).toLowerCase().includes(q))?'':'none'})}
+
 </script></body></html>
