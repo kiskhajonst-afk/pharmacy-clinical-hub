@@ -281,4 +281,9 @@ B(N('มี hypotension หลังสัมผัส allergen ที่ทร�
 
 
 allergyArticleContent['anaphylaxis-mechanism'] += '<h3>การตรวจสอบ Anaphylaxis (Check lists)</h3>'+"<div class=\"source-flow\"><div class=\"source-flow-inner\"><div class=\"cols three\"><div class=\"branch\"><div class=\"node\">มีอาการทางผิวหนัง/เยื่อบุอย่างเฉียบพลัน</div><div class=\"down\"></div><div class=\"node\">ร่วมกับ respiratory compromise หรือ BP drop / end-organ dysfunction</div></div><div class=\"branch\"><div class=\"node\">มีอาการเฉียบพลันหลังสัมผัส allergen ที่น่าจะใช่</div><div class=\"down\"></div><div class=\"node\">มีอาการอย่างน้อย 2 ระบบ เช่น ผิวหนัง/เยื่อบุ ระบบหายใจ ความดันโลหิต หรืออาการทาง GI</div></div><div class=\"branch\"><div class=\"node\">มี hypotension หลังสัมผัส allergen ที่ทราบว่าแพ้</div><div class=\"down\"></div><div class=\"node\">พิจารณา Anaphylaxis แม้ไม่มีอาการทางผิวหนัง</div></div></div></div></div>";
+
+/* Layout correction: keep complex decision trees readable without overlapping */
+const sourceFlowResponsiveFix='.source-flow{overflow-x:visible;width:100%;max-width:100%;padding:8px 0 18px}.source-flow-inner{min-width:0;width:100%;max-width:100%;gap:0;align-items:stretch}.source-flow .cols,.source-flow .cols.three{display:flex;flex-direction:column;align-items:stretch;gap:18px;width:100%;max-width:100%}.source-flow .branch{width:100%;min-width:0;align-items:stretch}.source-flow .branch .node,.source-flow .node{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere;box-sizing:border-box}.source-flow .down{align-self:center;flex:none}.source-flow h3{width:100%;line-height:1.5;overflow-wrap:anywhere}.source-flow .node.note{text-align:left}.source-flow .foot{width:100%;max-width:100%;overflow-wrap:anywhere}.source-flow .branch>.cols{margin-top:0}.source-flow .branch>.node{margin-inline:auto}';
+document.head.insertAdjacentHTML('beforeend','<style>'+sourceFlowResponsiveFix+'</style>');
+
 </script></body></html>
