@@ -18,7 +18,18 @@
 .allergy-article th{background:#f3f6f8}
 .allergy-article .refs{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 .allergy-article a{color:#28658b}
-</style></head><body>
+</style><style>
+/* Responsive layout safety: prevent allergy flowchart cards from overlapping */
+.flowchart-wrap{width:100%;max-width:100%;overflow-x:auto;padding:8px 0 18px;box-sizing:border-box}
+.flowchart{min-width:0!important;width:100%;max-width:100%;display:flex;flex-direction:column;align-items:stretch;gap:12px;box-sizing:border-box}
+.flowchart .flow-title{line-height:1.5;overflow-wrap:anywhere}
+.flowchart .flow-branches,.flowchart .flow-branches.two,.flowchart .flow-branches.three{display:flex;flex-direction:column;align-items:stretch;gap:16px;width:100%;box-sizing:border-box}
+.flowchart .flow-branch,.flowchart .flow-subbranches,.flowchart .flow-subbranches>.flow-branch{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%;min-width:0;box-sizing:border-box}
+.flowchart .flow-node,.flowchart .flow-branch>.flow-node{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+.flowchart .flow-arrow{align-self:center;flex:none}
+.flowchart .flow-footnote{width:100%;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+</style>
+</head><body>
 <div class="layout"><aside class="side"><div class="brand"><div class="logo">Rx</div><div class="brandtext"><b>PHARMACY<br>CLINICAL HUB</b><small>Clinical knowledge & tools</small></div></div><div><div class="navlabel">เมนูหลัก</div><nav class="nav"><button class="active" data-page="home">⌂ <span class="navtext"> ภาพรวม</span></button><button data-page="drug">▤ <span class="navtext"> ข้อมูลยา</span></button><button data-page="assess">☑ <span class="navtext"> แบบประเมิน</span></button></nav></div><div class="sideinfo">ศูนย์รวมความรู้และเครื่องมือสนับสนุนงานเภสัชกรรม<br>โปรดตรวจสอบผลประเมินก่อนบันทึกเวชระเบียน</div></aside>
 <main class="main"><header class="top"><span>Pharmacy Clinical Hub / <span id="crumb">ภาพรวม</span></span><span class="pill">Public access · Integrated prototype v0.3</span></header><div class="content">
 <section id="home" class="page active"><div class="eyebrow">PHARMACY KNOWLEDGE & CLINICAL TOOLS</div><h1 class="heading">Pharmacy Clinical Hub</h1><p class="sub">ศูนย์รวมข้อมูลยา แนวทางการใช้ยา และเครื่องมือประเมินทางคลินิกสำหรับบุคลากรสุขภาพ</p><div class="search"><span>⌕</span><input id="homeSearch" placeholder="ค้นหาข้อมูลยา แบบประเมิน หรือแนวทาง..."><button class="btn primary" onclick="go('drug')">ค้นหา</button></div><h2 class="section">บริการหลัก</h2><div class="grid">
@@ -43,7 +54,6 @@
 <div class="card allergy-topic" data-category="management" data-search="sulfonamide sulfonamides antibiotic non antibiotic allergy" onclick="showAllergyTopic('sulfonamide')"><div class="ico">Rx</div><h3>5. การจัดการผู้ป่วยที่มีประวัติแพ้ยา Sulfonamide</h3><p>การจำแนกกลุ่มยาและประเมินประวัติแพ้ยา</p><span class="tag">Patient management</span></div>
 <div class="card allergy-topic" data-category="card" data-search="beta-lactam allergy card no previous history naive" onclick="showAllergyTopic('beta-no-history')"><div class="ico">β</div><h3>6. แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam</h3><p>กรณีไม่เคยแพ้ยากลุ่ม Beta-lactam มาก่อน</p><span class="tag">No prior beta-lactam allergy</span></div>
 <div class="card allergy-topic" data-category="card" data-search="beta-lactam allergy card previous history" onclick="showAllergyTopic('beta-history')"><div class="ico">β</div><h3>7. แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam</h3><p>กรณีเคยแพ้ยากลุ่ม Beta-lactam มาก่อน</p><span class="tag">Prior beta-lactam allergy</span></div>
-<div class="card allergy-topic" data-category="emergency" data-search="anaphylaxis mechanism IgE mediated non IgE checklist" onclick="showAllergyTopic('anaphylaxis-mechanism')"><div class="ico">IgE</div><h3>8. สาเหตุ กลไก และการตรวจสอบ Anaphylaxis</h3><p>กลไกการเกิด Anaphylaxis และ Check lists ตามเอกสาร</p><span class="tag">Mechanism / Checklist</span></div>
 </div>
 <div class="notice">เนื้อหาทางคลินิกอยู่ระหว่างจัดทำและตรวจสอบกับเอกสารอ้างอิง ก่อนเผยแพร่เพื่อใช้ประกอบการดูแลผู้ป่วย</div>
 </section>
@@ -189,101 +199,5 @@ branch(reaction('แพ้แบบ MP rash<br>หรือแบบอื่น
 )+foot+'</div></div>';
 allergyArticleContent['beta-no-history']=noHistory;
 allergyArticleContent['beta-history']=history;
-
-
-const sourceFlowCss='.source-flow{overflow-x:auto;padding:8px 0}.source-flow-inner{min-width:880px;display:flex;flex-direction:column;align-items:center;gap:0;font-size:13px;color:#243342}.source-flow .node{border:1px solid #667785;background:#fff;padding:9px 12px;text-align:center;line-height:1.55;min-width:160px;max-width:280px}.source-flow .node.note{text-align:left}.source-flow .down{height:22px;border-left:1.5px solid #667785;position:relative}.source-flow .down:after{content:"";position:absolute;bottom:0;left:-4px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #667785}.source-flow .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;width:100%;align-items:start}.source-flow .cols.three{grid-template-columns:repeat(3,1fr);gap:10px}.source-flow .branch{display:flex;flex-direction:column;align-items:center}.source-flow .branch .node{width:min(100%,280px)}.source-flow .foot{border:1px solid #667785;padding:10px;margin-top:20px;width:96%;line-height:1.6}.source-flow h3{text-align:center;color:var(--navy);font-size:15px;margin:8px 0 16px}';
-document.head.insertAdjacentHTML('beforeend','<style>'+sourceFlowCss+'</style>');
-const N=(t,c='')=>'<div class="node '+c+'">'+t+'</div>',D='<div class="down"></div>',B=x=>'<div class="branch">'+x+'</div>',C=(a,b)=>'<div class="cols">'+a+b+'</div>',C3=(a,b,c)=>'<div class="cols three">'+a+b+c+'</div>',F=(title,body)=>'<div class="source-flow"><div class="source-flow-inner"><h3>'+title+'</h3>'+body+'</div></div>';
-allergyArticleContent.nsaid=F('แนวทางการออกบัตรแพ้ยากลุ่ม NSAIDs',
-C(B(N('เคยแพ้ NSAIDs มาก่อน')+D+N('ประเมินประวัติการใช้ NSAIDs และลักษณะอาการแพ้')+D+C(B(N('เคยแพ้ยาที่มีโครงสร้างเหมือนกัน')+D+N('หลีกเลี่ยงยากลุ่มที่มีโครงสร้างเหมือนกัน')) ,B(N('เคยแพ้ยาที่มีโครงสร้างต่างกัน')+D+N('ประเมินว่าเป็น cross-reactive หรือ selective reaction')))),
-B(N('ไม่เคยแพ้ NSAIDs มาก่อน')+D+N('ประเมินลักษณะอาการหลังได้รับ NSAIDs')+D+C3(
-B(N('แพ้แบบ urticaria, angioedema, asthma, anaphylaxis')+D+N('สงสัย cross-reactive phenotype; พิจารณาประวัติ asthma/urticaria และการใช้ NSAIDs')),
-B(N('แพ้แบบ urticaria, angioedema, asthma หรือ pseudoallergy')+D+N('พิจารณาความสัมพันธ์กับการยับยั้ง COX-1 และประวัติการใช้ NSAIDs')),
-B(N('แพ้แบบ MP rash, fixed drug eruption, other')+D+N('สงสัย selective drug allergy; ระบุยาต้นเหตุและประเมินยาที่เกี่ยวข้อง'))
-))
-));
-allergyArticleContent.anticonvulsant=F('การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก',
-N('มีประวัติแพ้ยากันชัก')+D+C(
-B(N('แพ้ยากลุ่ม Aromatic ring')+D+N('Phenytoin (Dilantin) • Phenobarbital (Gardenal) • Lamotrigine (Lamictal) • Carbamazepine (Tegretol)')+D+C(
-B(N('อาการแพ้รุนแรง เช่น MP rash, Pruritus, fixed drug eruption, other')+D+N('หากมีประวัติใช้ยากลุ่ม Aromatic ring ที่เคยใช้ได้ ให้ consult แพทย์ผู้เชี่ยวชาญก่อนพิจารณายากลุ่ม Non-Aromatic ring')),
-B(N('อาการแพ้รุนแรง เช่น SJS, TEN, DRESS, Anaphylaxis')+D+N('หลีกเลี่ยงยากลุ่ม Aromatic ring และปรึกษาแพทย์ผู้เชี่ยวชาญ'))
-)),
-B(N('แพ้ยากลุ่ม Non-Aromatic ring')+D+N('Valproic acid (Depakine) • Gabapentin (Neurontin) • Benzodiazepines เช่น Diazepam, Midazolam, Clonazepam, Lorazepam • Topiramate (Topamax) • Levetiracetam (Keppra)')+D+C(
-B(N('อาการแพ้รุนแรง เช่น MP rash, Pruritus, fixed drug eruption, other')+D+N('หากมีประวัติใช้ยากลุ่ม Non-Aromatic ring ที่เคยใช้ได้ ให้ consult แพทย์ผู้เชี่ยวชาญก่อนพิจารณายากลุ่ม Aromatic ring')),
-B(N('อาการแพ้รุนแรง เช่น SJS, TEN, DRESS, Anaphylaxis')+D+N('หลีกเลี่ยงยากลุ่ม Non-Aromatic ring และปรึกษาแพทย์ผู้เชี่ยวชาญ'))
-))
-));
-allergyArticleContent.sulfonamide=F('การจัดการผู้ป่วยที่มีประวัติแพ้ยา Antibiotic-Sulfonamides',
-N('มีประวัติแพ้ยา Antibiotic-Sulfonamides')+D+C3(
-B(N('อาการแพ้แบบรุนแรง เช่น SJS, TEN, Anaphylaxis')+D+N('Absolute contraindication ห้ามใช้ยากลุ่ม Antibiotic-Sulfonamides ทุกชนิด')+D+N('หากมีความจำเป็นต้องใช้ยาในกลุ่ม Antibiotic-Sulfonamides ให้ consult แพทย์ผู้เชี่ยวชาญ')),
-B(N('แพ้แบบ urticaria, angioedema, bronchospasm, BP drop')+D+N('หลีกเลี่ยงการใช้ยาตัวอื่นในกลุ่ม Antibiotic-Sulfonamides หากมีความจำเป็นต้องใช้ยา ควรทำ desensitization')),
-B(N('แพ้แบบอื่น ๆ เช่น MP rash, Fixed drug eruption หรือไม่ทราบอาการ')+D+N('หลีกเลี่ยงการใช้ยาตัวอื่นในกลุ่ม Antibiotic-Sulfonamides หากจำเป็นต้องใช้ยา ให้ consult แพทย์ผู้เชี่ยวชาญ'))
-))+N('หมายเหตุ: การใช้ Non-antibiotic Sulfonamides ไม่จำเป็นต้องหลีกเลี่ยงโดยอัตโนมัติจากประวัติแพ้ Antibiotic-Sulfonamides; หากมีประวัติรุนแรงให้ประเมินเป็นรายกรณี','foot'));
-allergyArticleContent['beta-no-history']=F('แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam [กรณีไม่เคยแพ้ยากลุ่ม beta-lactam มาก่อน]',
-C(B(N('เคยใช้ยากลุ่ม Beta-lactam มาก่อน')+D+C(
-B(N('เป็นยาที่มี R-chain เหมือนกัน')+D+N('หมายเหตุในบัตรแพ้ยาว่า: เคยใช้ยา X ได้ น่าจะแพ้แบบ hole molecule อาจพิจารณาใช้ยา beta-lactam ชนิดอื่นได้','note')),
-B(N('เป็นยาที่มี R-chain ต่างกัน')+D+N('หมายเหตุในบัตรแพ้ยาว่า: เคยใช้ยา X ได้ น่าจะแพ้แบบ hole molecule และ R-chain ควรหลีกเลี่ยงยาที่มี R-chain เหมือนกัน (ระบุ)','note'))
-)),
-B(N('ไม่เคยใช้ยากลุ่ม Beta-lactam มาก่อน')+D+N('อาจแพ้แบบ hole molecule, R-chain หรือ Beta-lactam ring')+D+C3(
-B(N('แพ้แบบ SJS, TEN, Anaphylaxis')+D+N('หมายเหตุในบัตรแพ้ยาว่า: ไม่ทราบประวัติการใช้ยา Beta-lactam มาก่อน ห้ามใช้ยาในกลุ่มนี้','note')),
-B(N('แพ้แบบ angioedema, urticaria, BP drop, bronchospasm')+D+N('หมายเหตุในบัตรแพ้ยาว่า: ไม่ทราบประวัติการใช้ยา Beta-lactam มาก่อน ควรหลีกเลี่ยงยาในกลุ่มนี้ หากจำเป็นต้องใช้ควรทำ desensitization','note')),
-B(N('แพ้แบบ MP rash หรือแบบอื่น ๆ')+D+N('หมายเหตุในบัตรแพ้ยาว่า: ไม่ทราบประวัติการใช้ยา Beta-lactam มาก่อน ควรหลีกเลี่ยงยาที่มี R-chain เหมือนกัน (ระบุ)','note'))
-))
-))+N('หมายเหตุ: ประวัติการใช้ยากลุ่ม Beta-lactam ควรพิจารณาระยะเวลาการใช้ยาร่วมด้วย เนื่องจากการได้รับยาในระยะเวลาสั้น ๆ อาจยังไม่สามารถกระตุ้นระบบภูมิคุ้มกันของร่างกายให้ทำงานอย่างเต็มที่ ทำให้ผู้ป่วยยังไม่แสดงอาการแพ้ยาชนิดนั้น จึงอาจนำไปสู่การประเมินที่ผิดพลาดได้','foot'));
-allergyArticleContent['beta-history']=F('แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam [กรณีเคยแพ้ยากลุ่ม Beta-lactam มาก่อน]',
-C(B(N('เคยแพ้ยาที่มี R-chain เหมือนกัน')+D+C(
-B(N('เคยใช้ยาที่มี R-chain ต่างกันได้')+D+N('หมายเหตุในบัตรแพ้ยาว่า: เคยใช้ยา X ได้ น่าจะแพ้แบบ R-chain ควรหลีกเลี่ยงยาที่มี R-chain เหมือนกัน (ระบุ)','note')),
-B(N('ไม่เคยใช้ยาที่มี R-chain ต่างกัน')+D+N('อาจแพ้แบบ hole molecule, R-chain หรือ Beta-lactam ring')+D+C3(
-B(N('แพ้แบบ SJS, TEN, Anaphylaxis')+D+N('หมายเหตุ: ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ห้ามใช้ยาในกลุ่มนี้','note')),
-B(N('แพ้แบบ Angioedema, urticaria, BP drop, bronchospasm')+D+N('หมายเหตุ: ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ควรหลีกเลี่ยงยาในกลุ่มนี้ หากจำเป็นต้องใช้ควรทำ Desensitization','note')),
-B(N('แพ้แบบ MP rash หรือแบบอื่น ๆ')+D+N('หมายเหตุ: ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ควรหลีกเลี่ยงยาที่มี R-chain เหมือนกัน (ระบุ)','note'))
-)))
-)),
-B(N('เคยแพ้ยาที่มี R-chain ต่างกัน')+D+C(
-B(N('ไม่ทราบประวัติการใช้ยา Beta-lactam อื่น')+D+N('อาจแพ้แบบ hole molecule, R-chain หรือ Beta-lactam ring')+D+C3(
-B(N('แพ้แบบ SJS, TEN, Anaphylaxis')+D+N('หมายเหตุ: ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ห้ามใช้ยาในกลุ่มนี้','note')),
-B(N('แพ้แบบ Angioedema, urticaria, BP drop, bronchospasm')+D+N('หมายเหตุ: ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ควรหลีกเลี่ยงยาในกลุ่มนี้ หากจำเป็นต้องใช้ควรทำ Desensitization','note')),
-B(N('แพ้แบบ MP rash หรือแบบอื่น ๆ')+D+N('หมายเหตุ: ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ควรหลีกเลี่ยงยาที่มี R-chain เหมือนกัน (ระบุ)','note'))
-))),
-B(N('เคยใช้ Beta-lactam บางชนิดได้')+D+N('หมายเหตุ: เคยใช้ยา X ได้ อาจแพ้แบบ hole molecule หรือ R-chain ควรหลีกเลี่ยงยาที่มี R-chain เหมือนกัน (ระบุ)','note'))
-))
-));
-allergyArticleContent['beta-cross']=F('ตารางยาที่มีโอกาสแพ้ข้ามกันได้',
-'<p>ยาที่อยู่ในกลุ่มเดียวกันหรือมีโครงสร้างใกล้เคียงกัน ควรพิจารณาความเสี่ยงการแพ้ข้ามตามข้อมูลในเอกสารต้นฉบับ</p><table><thead><tr><th>กลุ่มยา</th><th>กลุ่มย่อย/โครงสร้าง</th><th>รายการยา</th></tr></thead><tbody>'+
-'<tr><td rowspan="10">β-lactam</td><td rowspan="8">Penicillin &amp; Cephalosporin — R1 เหมือนกัน ตรงตำแหน่งที่ 7</td><td>Penicillin G, Cefoxitin, Cephalothin, Cephaloridine</td></tr>'+
-'<tr><td>Ampicillin, Ampicillin+Sulbactam (Unasyn, Sulbacin), Cefaclor</td></tr><tr><td>Amoxycillin, Amoxycillin+clavulanic acid (Augmentin), Cephalexin (Tofex), Cephradine, Cefprozil, Cefatrizine, Cefadroxil</td></tr><tr><td>Cefotaxime (Claforan), Ceftriaxone, Cefepime, Cefpirome, Ceftizoxime, Cefpodoxime, Cefetamet, Cefteram</td></tr><tr><td>Ceftazidime (Fortum), Aztreonam</td></tr><tr><td>Cephalexin (Tofex), Cefadroxil, Cephradine</td></tr><tr><td>Cefoperazone+Sulbactam (Salbactam), Cefamandole, Cefotetan, Cefamazole</td></tr><tr><td>Cefotaxime (Claforan), Cephalothin, Cephapirin; Ceftazidime (Fortum), Cefsulodin; Cefuroxime, Cefoxitin; Cefixime (Cefspan), Cefdinir (Omnicef); Ceftibuten, Ceftizoxime</td></tr>'+
-'<tr><td>Carbapenems</td><td>Imipenem+Cilastatin (Tienam), Meropenem, Ertapenem (Inven), Doripenem</td></tr><tr><td>Monobactams</td><td>Aztreonam</td></tr>'+
-'<tr><td>NSAIDs</td><td>Salicylic acids</td><td>Aspirin, Salicylate, 5-Aminosalicylate (5-ASA)</td></tr><tr><td>NSAIDs</td><td>Acetic acids</td><td>Indomethacin, Sulindac (Clinoril), Ketorolac (Ketolac), Diclofenac</td></tr><tr><td>NSAIDs</td><td>Propionic acids</td><td>Ibuprofen, Naproxen, Ketoprofen, Nabumetone</td></tr><tr><td>NSAIDs</td><td>Oxicams</td><td>Piroxicam, Meloxicam (Mobic), Tenoxicam</td></tr><tr><td>NSAIDs</td><td>Fenamates</td><td>Mefenamic acid (Ponstan), Flufenamic acid (Idarac)</td></tr><tr><td>NSAIDs</td><td>Coxib</td><td>Celecoxib (Celebrex), Etoricoxib (Arcoxia), Parecoxib (Dynastat), Nimesulide, Rofecoxib, Valdecoxib, Lumiracoxib</td></tr>'+
-'<tr><td>Anticonvulsant</td><td>Aromatic ring</td><td>Phenytoin (Dilantin), Phenobarbital, Carbamazepine, Lamotrigine (Lamictal)</td></tr><tr><td>Anticonvulsant</td><td>Non-Aromatic ring</td><td>Valproic acid (Depakine), Gabapentin (Neurontin), Topiramate (Topamax), Levetiracetam (Keppra)</td></tr><tr><td>Anticonvulsant</td><td>Benzodiazepines</td><td>Diazepam (Valium), Midazolam (Dormicum), Clonazepam, Lorazepam, Clorazepate (Tranxene)</td></tr>'+
-'<tr><td>Sulfonamides</td><td>Antibiotic Sulfonamides</td><td>Sulfamethoxazole+Trimethoprim (Bactrim), Dapsone, Sulfadiazine</td></tr><tr><td>Sulfonamides</td><td>Non-Antibiotic Sulfonamides</td><td>Acetazolamide (Diamox), Indapamide (Natrilix), Furosemide (Lasix), Probenecid, Hydrochlorothiazide (HCTZ), Glimepiride (Amaryl), Gliclazide (Diamicron), Glibenclamide (Daonil), Glipizide (Minidiab), Sulfapyridine (Salazopyrin EN), Sumatriptan, Celecoxib (Celebrex), Parecoxib (Dynastat), Topiramate (Topamax), Sulfasalazine (Salazine), Tamsulosin (Harnal Ocas)</td></tr><tr><td>Sulfonamides</td><td>Antiretroviral Sulfonamides</td><td>Amprenavir, Darunavir</td></tr>'+
-'<tr><td>Fluoroquinolones</td><td></td><td>Norfloxacin, Ciprofloxacin, Levofloxacin (Cravit), Moxifloxacin (Avelox), Ofloxacin, Gatifloxacin, Gemifloxacin, Sitafloxacin (Gracevit)</td></tr>'+
-'<tr><td>Corticosteroids</td><td>Group A, B, C, D1, D2</td><td>Fluorometholone, Methylprednisolone acetate, Prednisolone, Hydrocortisone acetate; Budesonide, Triamcinolone acetonide; Betamethasone, Dexamethasone; Beclomethasone dipropionate, Mometasone furoate, Fluticasone propionate; Hydrocortisone aceponate, Hydrocortisone 17-butyrate, Methylprednisolone aceponate</td></tr>'+
-'</tbody></table><p>ยาในกลุ่มต่าง ๆ ต่อไปนี้มีโอกาสแพ้ข้ามกันได้ ควรหลีกเลี่ยงการใช้ยาที่มีสูตรโครงสร้างในกลุ่มเดียวกันหรือใกล้เคียงกัน</p>');
-allergyArticleContent.anaphylaxis=F('แนวทางการดูแลผู้ป่วยที่มีภาวะแพ้รุนแรง (Clinical Practice Guidelines for Anaphylaxis 2017)',
-N('ผู้ป่วยมีอาการสงสัย Anaphylaxis')+D+C(
-B(N('ประเมินอาการและความรุนแรง')+D+N('ประเมิน Airway, Breathing, Circulation และอาการทางผิวหนัง/เยื่อบุ')+D+N('ให้ Epinephrine (1:1000) IM ตามน้ำหนักและอาการ พร้อมประเมินซ้ำ')),
-B(N('ประเมินความเสี่ยงและการตอบสนอง')+D+N('ติดตาม vital signs, อาการทางระบบหายใจและระบบไหลเวียนโลหิต')+D+N('ให้การรักษาประคับประคองตามแนวทางในเอกสาร'))
-)+D+C(
-B(N('อาการดีขึ้น')+D+N('เฝ้าระวังอาการซ้ำ และให้คำแนะนำ/ป้องกันการเกิดซ้ำ')),
-B(N('อาการไม่ดีขึ้นหรือมีอาการรุนแรง')+D+N('ให้การช่วยเหลือฉุกเฉินและส่งต่อ/ดูแลในพื้นที่ที่พร้อม'))
-));
-allergyArticleContent['anaphylaxis-mechanism']=F('สาเหตุและกลไกการเกิด Anaphylaxis',
-C(
-B(N('1. Immunologic mechanisms with IgE-mediated')+D+N('สารก่อภูมิแพ้กระตุ้นการสร้าง IgE และ IgE จับกับ mast cells / basophils')+D+N('เมื่อสัมผัสซ้ำ เกิดการหลั่ง mediators เช่น histamine, leukotrienes, prostaglandins และ platelet-activating factor')),
-B(N('2. Immunologic mechanisms without IgE-mediated')+D+N('กลไกผ่าน immune pathways อื่น เช่น immune complex หรือ complement activation')),
-)+D+N('3. Non-immunologic mechanisms: การกระตุ้น mast cells โดยตรงหรือกลไกอื่นที่ไม่ผ่าน IgE'));
-allergyArticleContent['anaphylaxis-checklist']=F('การตรวจสอบ Anaphylaxis (Check lists)',
-C3(
-B(N('มีอาการทางผิวหนัง/เยื่อบุอย่างเฉียบพลัน')+D+N('ร่วมกับ respiratory compromise หรือ BP drop / end-organ dysfunction')),
-B(N('มีอาการเฉียบพลันหลังสัมผัส allergen ที่น่าจะใช่')+D+N('มีอาการอย่างน้อย 2 ระบบ เช่น ผิวหนัง/เยื่อบุ ระบบหายใจ ความดันโลหิต หรืออาการทาง GI')),
-B(N('มี hypotension หลังสัมผัส allergen ที่ทราบว่าแพ้')+D+N('พิจารณา Anaphylaxis แม้ไม่มีอาการทางผิวหนัง'))
-));
-
-
-allergyArticleContent['anaphylaxis-mechanism'] += '<h3>การตรวจสอบ Anaphylaxis (Check lists)</h3>'+"<div class=\"source-flow\"><div class=\"source-flow-inner\"><div class=\"cols three\"><div class=\"branch\"><div class=\"node\">มีอาการทางผิวหนัง/เยื่อบุอย่างเฉียบพลัน</div><div class=\"down\"></div><div class=\"node\">ร่วมกับ respiratory compromise หรือ BP drop / end-organ dysfunction</div></div><div class=\"branch\"><div class=\"node\">มีอาการเฉียบพลันหลังสัมผัส allergen ที่น่าจะใช่</div><div class=\"down\"></div><div class=\"node\">มีอาการอย่างน้อย 2 ระบบ เช่น ผิวหนัง/เยื่อบุ ระบบหายใจ ความดันโลหิต หรืออาการทาง GI</div></div><div class=\"branch\"><div class=\"node\">มี hypotension หลังสัมผัส allergen ที่ทราบว่าแพ้</div><div class=\"down\"></div><div class=\"node\">พิจารณา Anaphylaxis แม้ไม่มีอาการทางผิวหนัง</div></div></div></div></div>";
-
-/* Layout correction: keep complex decision trees readable without overlapping */
-const sourceFlowResponsiveFix='.source-flow{overflow-x:visible;width:100%;max-width:100%;padding:8px 0 18px}.source-flow-inner{min-width:0;width:100%;max-width:100%;gap:0;align-items:stretch}.source-flow .cols,.source-flow .cols.three{display:flex;flex-direction:column;align-items:stretch;gap:18px;width:100%;max-width:100%}.source-flow .branch{width:100%;min-width:0;align-items:stretch}.source-flow .branch .node,.source-flow .node{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere;box-sizing:border-box}.source-flow .down{align-self:center;flex:none}.source-flow h3{width:100%;line-height:1.5;overflow-wrap:anywhere}.source-flow .node.note{text-align:left}.source-flow .foot{width:100%;max-width:100%;overflow-wrap:anywhere}.source-flow .branch>.cols{margin-top:0}.source-flow .branch>.node{margin-inline:auto}';
-document.head.insertAdjacentHTML('beforeend','<style>'+sourceFlowResponsiveFix+'</style>');
 
 </script></body></html>
