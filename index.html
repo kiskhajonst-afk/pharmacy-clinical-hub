@@ -281,4 +281,31 @@ branch(reaction('แพ้แบบ MP rash<br>หรือแบบอื่น
 allergyArticleContent['beta-no-history']=noHistory;
 allergyArticleContent['beta-history']=history;
 
+</script>
+<script>
+(function removeVisibleNewlineMarkers(){
+  function clean(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node=>{
+      if(node.nodeValue) node.nodeValue=node.nodeValue.replace(/\\n/g,'');
+    });
+  }
+  function start(){
+    clean(document.body);
+    const observer=new MutationObserver(records=>{
+      records.forEach(record=>record.addedNodes.forEach(node=>{
+        if(node.nodeType===Node.TEXT_NODE){
+          if(node.nodeValue) node.nodeValue=node.nodeValue.replace(/\\n/g,'');
+        } else if(node.nodeType===Node.ELEMENT_NODE && node.tagName!=='SCRIPT' && node.tagName!=='STYLE'){
+          clean(node);
+        }
+      }));
+    });
+    observer.observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
 </script></body></html>
