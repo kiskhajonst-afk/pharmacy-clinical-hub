@@ -324,6 +324,47 @@ body :is(svg){font-size:initial!important}
  body :is(h2,.section,.panel h2,.allergy-article h2,.adr-panel h2,.mala-panel h2){font-size:27px!important}
  body :is(h3,.card h3,.assessment-row h3,.allergy-article h3,.adr-panel h3,.mala-panel h3){font-size:24px!important}
 }
+</style><style id="mala-management-layout">
+/* Keep each radio option together; prevent Thai labels from breaking vertically */
+.mala-management .mala-management-options{
+  display:grid;
+  gap:12px 20px;
+  align-items:stretch;
+  margin-top:8px;
+}
+.mala-management .mala-management-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mala-management .mala-management-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mala-management .mala-management-options label{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start;
+  gap:10px!important;
+  min-width:0;
+  width:100%;
+  white-space:nowrap;
+  line-height:1.45!important;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#f8fafc;
+  box-sizing:border-box;
+}
+.mala-management .mala-management-options input[type="radio"]{
+  flex:0 0 auto;
+  width:22px;
+  height:22px;
+  margin:0;
+}
+.mala-management .mala-management-options label span{white-space:nowrap}
+.mala-management #malaHM{min-height:90px;width:100%;box-sizing:border-box}
+@media(max-width:700px){
+  .mala-management .mala-management-three{grid-template-columns:1fr}
+  .mala-management .mala-management-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:390px){
+  .mala-management .mala-management-two{grid-template-columns:1fr}
+}
 </style></head><body>
 <div class="layout"><aside class="side"><div class="brand"><div class="logo">Rx</div><div class="brandtext"><b>PHARMACY<br>CLINICAL HUB</b><small>Clinical knowledge & tools</small></div></div><div><div class="navlabel">เมนูหลัก</div><nav class="nav"><button class="active" data-page="home">⌂ <span class="navtext"> ภาพรวม</span></button><button data-page="drug">▤ <span class="navtext"> ข้อมูลยา</span></button><button data-page="assess">☑ <span class="navtext"> แบบประเมิน</span></button></nav></div><div class="sideinfo">ศูนย์รวมความรู้และเครื่องมือสนับสนุนงานเภสัชกรรม<br>โปรดตรวจสอบผลประเมินก่อนบันทึกเวชระเบียน</div></aside>
 <main class="main"><header class="top"><span>Pharmacy Clinical Hub / <span id="crumb">ภาพรวม</span></span><span class="pill">Public access · Integrated prototype v0.3</span></header><div class="content">
@@ -592,22 +633,27 @@ body :is(svg){font-size:initial!important}
       </div>
     </section>
 
-    <section class="mala-panel">
+    <section class="mala-panel mala-management">
       <h2>แนวทางการจัดการหลังเกิด MALA</h2>
-      <div class="mala-field"><label>มีการ off Metformin หรือไม่</label>
-        <div class="mala-inline">
-          <label><input type="radio" name="malaOff" value="off" onchange="updateMALA()"> off</label>
-          <label><input type="radio" name="malaOff" value="not-off" onchange="updateMALA()"> ไม่ off</label>
+      <div class="mala-field">
+        <label>มีการ off Metformin หรือไม่</label>
+        <div class="mala-management-options mala-management-two">
+          <label><input type="radio" name="malaOff" value="off" onchange="updateMALA()"> <span>off</span></label>
+          <label><input type="radio" name="malaOff" value="not-off" onchange="updateMALA()"> <span>ไม่ off</span></label>
         </div>
       </div>
-      <div class="mala-field" style="margin-top:12px"><label>แผนการใช้ Metformin</label>
-        <div class="mala-inline">
-          <label><input type="radio" name="malaPlan" value="ให้ยาต่อ" onchange="updateMALA()"> ให้ยาต่อ</label>
-          <label><input type="radio" name="malaPlan" value="ลด dose" onchange="updateMALA()"> ลด dose</label>
-          <label><input type="radio" name="malaPlan" value="ให้ในขนาดเดิม" onchange="updateMALA()"> ให้ในขนาดเดิม</label>
+      <div class="mala-field" style="margin-top:16px">
+        <label>แผนการใช้ Metformin</label>
+        <div class="mala-management-options mala-management-three">
+          <label><input type="radio" name="malaPlan" value="ให้ยาต่อ" onchange="updateMALA()"> <span>ให้ยาต่อ</span></label>
+          <label><input type="radio" name="malaPlan" value="ลด dose" onchange="updateMALA()"> <span>ลด dose</span></label>
+          <label><input type="radio" name="malaPlan" value="ให้ในขนาดเดิม" onchange="updateMALA()"> <span>ให้ในขนาดเดิม</span></label>
         </div>
       </div>
-      <div class="mala-field" style="margin-top:12px"><label for="malaHM">ยา HM</label><textarea id="malaHM" oninput="updateMALA()"></textarea></div>
+      <div class="mala-field" style="margin-top:16px">
+        <label for="malaHM">ยา HM</label>
+        <textarea id="malaHM" oninput="updateMALA()" placeholder="ระบุรายการยา HM หรือรายละเอียดเพิ่มเติม"></textarea>
+      </div>
     </section>
 
     <section class="mala-panel">
