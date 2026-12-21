@@ -109,6 +109,52 @@
 .canva-embed-wrap iframe{display:block;position:absolute;inset:0;width:100%;height:100%;min-height:360px;border:0;margin:0;padding:0;background:#fff}
 
 </style>
+<style>
+/* ADR assessment form */
+.adr-page{display:grid;gap:14px}
+.adr-panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 5px 18px #193b5508}
+.adr-panel h2{font-size:16px;color:var(--navy);margin:0 0 6px}
+.adr-panel .adr-hint{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 12px}
+.adr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.adr-field label{display:block;font-size:12px;font-weight:700;margin:0 0 6px}
+.adr-field input,.adr-field select,.adr-field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 11px;font:inherit;font-size:13px;background:#fff;min-width:0}
+.adr-field textarea{min-height:76px;resize:vertical}
+.adr-drugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.adr-qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #edf1f4}
+.adr-qrow:first-child{border-top:0}
+.adr-qtext{font-size:13px;line-height:1.6}
+.adr-options{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.adr-options label{display:inline-flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap}
+.adr-options input{accent-color:var(--navy);margin:0}
+.adr-status{display:inline-block;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:750;background:#eef3f7;color:var(--navy)}
+.adr-status.good{background:#edf5f3;color:#267367}
+.adr-status.warn{background:#fff6e7;color:#80611f}
+.adr-table-wrap{width:100%;overflow-x:auto}
+.adr-naranjo-table{border-collapse:collapse;width:100%;min-width:760px;font-size:12px}
+.adr-naranjo-table th,.adr-naranjo-table td{border:1px solid var(--line);padding:8px;text-align:center;vertical-align:middle}
+.adr-naranjo-table th{background:#edf3f7;color:var(--navy)}
+.adr-naranjo-table th:first-child,.adr-naranjo-table td:first-child{text-align:left;min-width:330px}
+.adr-naranjo-table select{width:100%;min-width:105px;border:1px solid var(--line);border-radius:7px;padding:7px;font:inherit;background:white}
+.adr-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.adr-summary-chip{border:1px solid var(--line);background:#f7f9fb;border-radius:9px;padding:10px;font-size:12px;line-height:1.5}
+.adr-summary-chip strong{display:block;color:var(--navy);font-size:17px}
+.adr-two-col{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:14px}
+.adr-choice-list{display:grid;gap:3px}
+.adr-choice{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-top:1px solid #edf1f4;font-size:12px;line-height:1.55}
+.adr-choice:first-child{border-top:0}
+.adr-choice input{margin-top:3px;accent-color:var(--navy);flex:none}
+.adr-inline{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.adr-inline label{display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.adr-inline input{accent-color:var(--navy)}
+.adr-bottom-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.adr-subcard{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.adr-subcard h3{font-size:14px;color:var(--navy);margin:0 0 10px}
+.adr-subcard .adr-field{margin-bottom:10px}
+.adr-note-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fb;border:1px solid var(--line);border-radius:9px;padding:13px;font:12px/1.65 ui-monospace,monospace;min-height:240px}
+.adr-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.adr-required{color:#a64b36}
+@media(max-width:760px){.adr-grid,.adr-two-col{grid-template-columns:1fr}.adr-bottom-grid{grid-template-columns:1fr}.adr-summary-grid{grid-template-columns:1fr}.adr-drugs{grid-template-columns:1fr}.adr-qrow{grid-template-columns:1fr}.adr-options{gap:14px}}
+</style>
 </head><body>
 <div class="layout"><aside class="side"><div class="brand"><div class="logo">Rx</div><div class="brandtext"><b>PHARMACY<br>CLINICAL HUB</b><small>Clinical knowledge & tools</small></div></div><div><div class="navlabel">เมนูหลัก</div><nav class="nav"><button class="active" data-page="home">⌂ <span class="navtext"> ภาพรวม</span></button><button data-page="drug">▤ <span class="navtext"> ข้อมูลยา</span></button><button data-page="assess">☑ <span class="navtext"> แบบประเมิน</span></button></nav></div><div class="sideinfo">ศูนย์รวมความรู้และเครื่องมือสนับสนุนงานเภสัชกรรม<br>โปรดตรวจสอบผลประเมินก่อนบันทึกเวชระเบียน</div></aside>
 <main class="main"><header class="top"><span>Pharmacy Clinical Hub / <span id="crumb">ภาพรวม</span></span><span class="pill">Public access · Integrated prototype v0.3</span></header><div class="content">
@@ -150,7 +196,7 @@
 <section id="assess" class="page"><div class="eyebrow">CLINICAL ASSESSMENT</div><h1 class="heading">แบบประเมินทางคลินิก</h1><p class="sub">เลือกเครื่องมือเพื่อประเมิน คำนวณคะแนน และสร้างข้อความสรุปสำหรับ HIS</p><div class="assessment-list">
 <div class="assessment-row"><div><h3>Naranjo ADR Probability Scale</h3><p>ประเมินความสัมพันธ์ระหว่างยากับอาการไม่พึงประสงค์ · 10 ข้อ</p></div><button class="btn primary" onclick="openTool('naranjo')">เริ่มประเมิน</button></div>
 <div class="assessment-row"><div><h3>RegiSCAR Score</h3><p>ประเมิน DRESS (Drug Reaction with Eosinophilia and Systemic Symptoms)</p></div><button class="btn primary" onclick="openTool('regiscar')">เริ่มประเมิน</button></div>
-<div class="assessment-row"><div><h3>EuroSCAR Score</h3><p>ประเมิน AGEP (Acute Generalized Exanthematous Pustulosis)</p></div><button class="btn primary" onclick="openTool('euroscar')">เริ่มประเมิน</button></div></div></section>
+<div class="assessment-row"><div><h3>EuroSCAR Score</h3><p>ประเมิน AGEP (Acute Generalized Exanthematous Pustulosis)</p></div><button class="btn primary" onclick="openTool('euroscar')">เริ่มประเมิน</button></div><div class="assessment-row"><div><h3>แบบประเมิน Adverse Drug Reaction (ADR)</h3><p>จำแนก Type A/B, Naranjo, Preventability และ NCC MERP</p></div><button class="btn primary" onclick="openADRAssessment()">เริ่มประเมิน</button></div></div></section>
 
 <section id="naranjoPage" class="page">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
@@ -162,11 +208,151 @@
 </section>
 <section id="tool" class="page"><button class="btn" onclick="go('assess')">← กลับไปแบบประเมิน</button><div class="eyebrow" style="margin-top:18px">ASSESSMENT WORKSPACE</div><h1 class="heading" id="toolTitle">Naranjo</h1><p class="sub" id="toolDesc"></p><div class="workgrid"><div class="panel"><h2>ข้อมูลประกอบการประเมิน</h2><p class="sub">กรอกข้อมูลและเลือกคำตอบตามข้อมูลผู้ป่วย</p><div class="field"><label>ยาที่สงสัย (Suspected drug)</label><input id="drug" placeholder="ระบุชื่อยา"></div><div class="field"><label>อาการไม่พึงประสงค์ (Adverse reaction)</label><input id="reaction" placeholder="ระบุอาการหรือปฏิกิริยาที่เกิดขึ้น"></div><div class="field"><label>วันที่ประเมิน</label><input id="assessDate" type="date"></div><div id="formQuestions"></div><div class="notice" id="toolNotice"></div><div class="ref" id="toolRef"></div></div>
 <aside class="panel"><h2>ผลการประเมิน</h2><p class="sub">คะแนนและข้อความสรุปจะอัปเดตตามคำตอบ</p><div class="scoreline"><div><div style="font-size:11px;color:#687887">คะแนนรวม</div><div class="score" id="total">—</div></div><div class="result" id="interpret">ยังไม่ได้ประเมิน</div></div><div class="preview" id="output">กรอกข้อมูลและตอบคำถามเพื่อสร้างข้อความสรุป</div><button class="btn primary" style="width:100%;margin-top:12px" onclick="copyOutput()">คัดลอกข้อความสำหรับ HIS</button><div id="copyMsg" style="font-size:11px;color:var(--teal);margin-top:8px"></div><div class="notice">ตรวจสอบความถูกต้องของคำตอบ คะแนน และผลแปลก่อนคัดลอกลงเวชระเบียนทุกครั้ง ห้ามใช้คะแนนแทนดุลยพินิจทางคลินิก</div></aside></div></section>
+
+<section id="adrAssessment" class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+    <div><div class="eyebrow">CLINICAL ASSESSMENT / ADR</div><h1 class="heading">แบบประเมิน Adverse Drug Reaction (ADR)</h1><p class="sub" style="margin-bottom:0">จำแนก Type A/B, ประเมิน Naranjo, Preventability และความรุนแรง เพื่อสร้างข้อความสำหรับ HIS</p></div>
+    <button class="btn" onclick="go('assess')">← กลับไปเมนูแบบประเมิน</button>
+  </div>
+  <div class="adr-page">
+    <section class="adr-panel">
+      <h2>ข้อมูลทั่วไป</h2>
+      <p class="adr-hint">กรอกข้อมูลเหตุการณ์ไม่พึงประสงค์และยาที่สงสัย (รองรับการประเมิน Naranjo ได้สูงสุด 3 รายการ)</p>
+      <div class="adr-grid">
+        <div class="adr-field"><label for="adrDate">วันที่ประเมิน</label><input id="adrDate" type="date"></div>
+        <div class="adr-field"><label for="adrReaction">อาการไม่พึงประสงค์ (Adverse reaction)</label><input id="adrReaction" placeholder="ระบุอาการหรือปฏิกิริยาที่เกิดขึ้น"></div>
+      </div>
+      <div class="adr-drugs" style="margin-top:10px">
+        <div class="adr-field"><label for="adrDrug1">ยาที่สงสัย 1</label><input id="adrDrug1" placeholder="ชื่อยา"></div>
+        <div class="adr-field"><label for="adrDrug2">ยาที่สงสัย 2</label><input id="adrDrug2" placeholder="ชื่อยา (ถ้ามี)"></div>
+        <div class="adr-field"><label for="adrDrug3">ยาที่สงสัย 3</label><input id="adrDrug3" placeholder="ชื่อยา (ถ้ามี)"></div>
+      </div>
+    </section>
+
+    <section class="adr-panel">
+      <h2>1. ประเมิน Type ADR</h2>
+      <p class="adr-hint">เลือกคำตอบตามข้อมูลทางคลินิกให้ครบทั้ง 3 ข้อ ตามเกณฑ์ในแบบฟอร์มต้นฉบับ</p>
+      <div id="adrTypeQuestions" class="adr-choice-list"></div>
+      <div class="scoreline" style="margin-bottom:0">
+        <div><div style="font-size:11px;color:#687887">สรุป Adverse drug reaction type</div><div id="adrTypeResult" style="font-size:18px;font-weight:800;color:var(--navy)">รอประเมิน</div></div>
+        <span id="adrTypeStatus" class="adr-status">ตอบ 0/3 ข้อ</span>
+      </div>
+      <div class="notice">ตามแบบฟอร์มนี้: หากตอบ “ใช่” อย่างน้อย 1 ข้อ จัดเป็น Type A ADR; หากไม่มีข้อใดตอบ “ใช่” จัดเป็น Type B ADR เมื่อกรอกครบทั้ง 3 ข้อ</div>
+    </section>
+
+    <section id="adrNaranjoSection" class="adr-panel" style="display:none">
+      <h2>2. ประเมิน Type B ADR ด้วย Naranjo’s ADR Probability Scale</h2>
+      <p class="adr-hint">ประเมินเฉพาะกรณี Type B ADR เลือกคำตอบแยกตามยาที่สงสัยแต่ละรายการ คะแนนจะคำนวณอัตโนมัติ</p>
+      <div class="adr-table-wrap"><table class="adr-naranjo-table">
+        <thead><tr><th rowspan="2">Naranjo’s ADR probability scale</th><th colspan="3">ยาที่สงสัย</th></tr>
+        <tr><th id="adrDrugHead1">ยา 1</th><th id="adrDrugHead2">ยา 2</th><th id="adrDrugHead3">ยา 3</th></tr></thead>
+        <tbody id="adrNaranjoRows"></tbody>
+      </table></div>
+      <div id="adrNaranjoScores" class="adr-summary-grid"></div>
+      <div class="notice">การคำนวณคะแนนใช้เกณฑ์ Naranjo ตามตารางในแบบฟอร์ม: Definite ≥9, Probable 5–8, Possible 1–4 และ Unlikely ≤0</div>
+    </section>
+
+    <section class="adr-panel">
+      <h2>3. ประเมิน Preventability (Schumock &amp; Thornton)</h2>
+      <p class="adr-hint">ประเมินให้ครบทั้ง 7 ข้อ เลือก Yes หรือ No ในแต่ละข้อ</p>
+      <div id="adrPreventQuestions" class="adr-choice-list"></div>
+      <div class="scoreline" style="margin-bottom:0">
+        <div><div style="font-size:11px;color:#687887">สรุปผล Preventability</div><div id="adrPreventResult" style="font-size:17px;font-weight:800;color:var(--navy)">รอประเมิน</div></div>
+        <span id="adrPreventStatus" class="adr-status">ตอบ 0/7 ข้อ</span>
+      </div>
+    </section>
+
+    <section class="adr-two-col">
+      <div class="adr-panel">
+        <h2>4. ประเมิน Medication Error</h2>
+        <p class="adr-hint">เหตุการณ์ไม่พึงประสงค์นี้เกิดจากความคลาดเคลื่อนทางยา (Medication Error) หรือไม่</p>
+        <div class="adr-inline">
+          <label><input type="radio" name="adrMedicationError" value="no"> No</label>
+          <label><input type="radio" name="adrMedicationError" value="yes"> Yes</label>
+        </div>
+        <div class="adr-field" style="margin-top:12px"><label for="adrMedicationErrorDetail">รายละเอียด Medication Error</label><textarea id="adrMedicationErrorDetail" placeholder="ระบุรายละเอียดเหตุการณ์ (ถ้ามี)"></textarea></div>
+        <div class="adr-field"><label>ประเภทความคลาดเคลื่อนทางยา</label>
+          <div class="adr-inline">
+            <label><input type="checkbox" name="adrMEType" value="PE"> PE (Prescribing error)</label>
+            <label><input type="checkbox" name="adrMEType" value="DE"> DE (Dispensing error)</label>
+            <label><input type="checkbox" name="adrMEType" value="AE"> AE (Administration error)</label>
+          </div>
+        </div>
+      </div>
+      <div class="adr-panel">
+        <h2>5. ระดับความรุนแรง</h2>
+        <p class="adr-hint">NCC MERP Severity Category</p>
+        <div class="adr-field"><label for="adrSeverity">เลือก Category</label>
+          <select id="adrSeverity">
+            <option value="">-- เลือกระดับ --</option>
+            <option value="A">A – มีโอกาสเกิดความคลาดเคลื่อน</option>
+            <option value="B">B – เกิดความคลาดเคลื่อน แต่ไม่ถึงผู้ป่วย</option>
+            <option value="C">C – ถึงผู้ป่วย แต่ไม่เกิดอันตราย</option>
+            <option value="D">D – ถึงผู้ป่วย ต้องติดตาม/ป้องกันอันตราย</option>
+            <option value="E">E – เกิดอันตรายชั่วคราว ต้องให้การรักษา</option>
+            <option value="F">F – เกิดอันตรายชั่วคราว ต้องนอนโรงพยาบาล/นอนนานขึ้น</option>
+            <option value="G">G – เกิดอันตรายถาวร</option>
+            <option value="H">H – ต้องทำการช่วยเหลือเพื่อคงชีพ</option>
+            <option value="I">I – มีส่วนทำให้เสียชีวิต</option>
+          </select>
+        </div>
+        <div class="scoreline" style="margin-bottom:0"><div><div style="font-size:11px;color:#687887">Harm level</div><div id="adrHarmLevel" style="font-size:17px;font-weight:800;color:var(--navy)">ยังไม่ระบุ</div></div><span id="adrSeverityStatus" class="adr-status">รอเลือก Category</span></div>
+      </div>
+    </section>
+
+    <section class="adr-panel">
+      <h2>6. ประวัติการแพ้ยาซ้ำและการเฝ้าระวัง</h2>
+      <div class="adr-bottom-grid">
+        <div class="adr-subcard">
+          <h3>การแพ้ยาซ้ำ</h3>
+          <div class="adr-field"><label for="adrRepeatDrug">ยา</label><input id="adrRepeatDrug" placeholder="ชื่อยาที่แพ้ซ้ำ"></div>
+          <div class="adr-choice-list">
+            <label class="adr-choice"><input type="radio" name="adrRepeatReason" value="การแพ้ยาซ้ำเนื่องจากระบบโรงพยาบาล">1. การแพ้ยาซ้ำเนื่องจากระบบโรงพยาบาล</label>
+            <label class="adr-choice"><input type="radio" name="adrRepeatReason" value="การแพ้ยาซ้ำที่ไม่ใช่สาเหตุจากโรงพยาบาล">2. การแพ้ยาซ้ำที่ไม่ใช่สาเหตุจากโรงพยาบาล</label>
+            <label class="adr-choice"><input type="radio" name="adrRepeatReason" value="การแพ้ยาซ้ำจากความตั้งใจเพื่อประโยชน์ในการรักษา">3. การแพ้ยาซ้ำจากความตั้งใจเพื่อประโยชน์ในการรักษา</label>
+          </div>
+        </div>
+        <div class="adr-subcard">
+          <h3>การแพ้ยาในกลุ่มเดียวกัน</h3>
+          <div class="adr-field"><label for="adrCrossPrevious">ยาเดิมที่แพ้</label><input id="adrCrossPrevious" placeholder="ชื่อยาเดิม"></div>
+          <div class="adr-field"><label for="adrCrossCurrent">ยาที่แพ้ครั้งนี้</label><input id="adrCrossCurrent" placeholder="ชื่อยาที่แพ้ครั้งนี้"></div>
+          <div class="adr-choice-list">
+            <label class="adr-choice"><input type="radio" name="adrCrossReason" value="การแพ้ยาในกลุ่มเดียวกันเนื่องจากระบบโรงพยาบาล">1. การแพ้ยาในกลุ่มเดียวกันเนื่องจากระบบโรงพยาบาล</label>
+            <label class="adr-choice"><input type="radio" name="adrCrossReason" value="การแพ้ยาในกลุ่มเดียวกันที่ไม่ใช่จากระบบโรงพยาบาล">2. การแพ้ยาในกลุ่มเดียวกันที่ไม่ใช่จากระบบโรงพยาบาล</label>
+            <label class="adr-choice"><input type="radio" name="adrCrossReason" value="การแพ้ยาในกลุ่มเดียวกันเพื่อประโยชน์ในการรักษา">3. การแพ้ยาในกลุ่มเดียวกันเพื่อประโยชน์ในการรักษา</label>
+          </div>
+        </div>
+        <div class="adr-subcard">
+          <h3>การแพ้ยาในกลุ่มที่เฝ้าระวัง SJS/TEN</h3>
+          <div class="adr-field"><label for="adrScareDrug">ยา</label><input id="adrScareDrug" placeholder="ชื่อยาที่ต้องเฝ้าระวัง"></div>
+          <div class="adr-choice-list">
+            <label class="adr-choice"><input type="radio" name="adrScareAlert" value="ได้รับสติกเกอร์เฝ้าระวัง/ข้อมูลการเฝ้าระวัง">1. ผู้ป่วยได้รับสติกเกอร์เฝ้าระวัง/ข้อมูลการเฝ้าระวัง</label>
+            <label class="adr-choice"><input type="radio" name="adrScareAlert" value="ไม่ได้รับสติกเกอร์เฝ้าระวัง/ข้อมูลการเฝ้าระวัง">2. ผู้ป่วยไม่ได้รับสติกเกอร์เฝ้าระวัง/ข้อมูลการเฝ้าระวัง</label>
+          </div>
+          <div class="adr-field" style="margin-top:10px"><label for="adrDI">ADR จาก DI</label><textarea id="adrDI" placeholder="ระบุข้อมูลจาก Drug Information (ถ้ามี)"></textarea></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="adr-panel">
+      <h2>7. ข้อความสรุปสำหรับ HIS</h2>
+      <p class="adr-hint">ข้อความจะปรับตามข้อมูลและคำตอบที่กรอกในแบบประเมินนี้</p>
+      <div id="adrReport" class="adr-note-preview">กรอกข้อมูลเพื่อสร้างข้อความสรุป</div>
+      <div class="adr-toolbar">
+        <button class="btn primary" type="button" onclick="copyADRReport()">คัดลอกข้อความสำหรับ HIS</button>
+        <button class="btn" type="button" onclick="resetADRForm()">ล้างแบบประเมิน</button>
+        <span id="adrCopyStatus" style="font-size:12px;color:var(--teal);align-self:center"></span>
+      </div>
+      <div class="notice">แบบประเมินนี้ใช้บันทึกและสนับสนุนการทบทวนเหตุการณ์ ไม่ใช้แทนการประเมินทางคลินิกหรือระบบรายงานอุบัติการณ์ของโรงพยาบาล ข้อมูลที่กรอกประมวลผลภายใน Browser และไม่ถูกส่งไปยังฐานข้อมูลของเว็บไซต์</div>
+    </section>
+  </div>
+</section>
+
 <div class="footer"><span>Pharmacy Clinical Hub · Integrated prototype v0.3</span><span>เพื่อการศึกษาและพัฒนาต้นแบบ · ยังไม่ผ่านการรับรองเป็นเครื่องมือทางคลินิก</span></div>
 </div></main></div>
 <script>
 const $=id=>document.getElementById(id);let current='naranjo',defs={};
-function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('crumb').textContent=({home:'ภาพรวม',drug:'ข้อมูลยา',assess:'แบบประเมิน',tool:'กำลังประเมิน',naranjoPage:'Naranjo assessment'})[id];window.scrollTo(0,0)}
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('crumb').textContent=({home:'ภาพรวม',drug:'ข้อมูลยา',assess:'แบบประเมิน',tool:'กำลังประเมิน',naranjoPage:'Naranjo assessment',adrAssessment:'ADR assessment'})[id];window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 window.addEventListener('message',e=>{if(e.data&&e.data.type==='returnToAssessmentMenu')go('assess')});
 window.addEventListener('message',e=>{if(e.data&&e.data.type==='naranjoHeight'){const f=$('naranjoFrame');if(f)f.style.height=(e.data.height+24)+'px'}});
@@ -227,6 +413,199 @@ if(current==='euroscar'){let add=(id,points,desc)=>{let v=val(id);if(v){score+=p
 return {score,details,interpret,label}}
 function recalc(){if(!$('formQuestions')||!$('formQuestions').children.length)return;let r=calc(),selects=[...document.querySelectorAll('#formQuestions select')],n=selects.filter(s=>s.value).length,complete=selects.length>0&&n===selects.length;$('total').textContent=n?r.score:'—';$('interpret').textContent=complete?r.label:(n?`กรอกให้ครบ (${n}/${selects.length})`:'ยังไม่ได้ประเมิน');let date=val('assessDate');let title={naranjo:'Naranjo ADR Probability Scale',regiscar:'RegiSCAR DRESS Score',euroscar:'EuroSCAR AGEP Score'}[current];let text=`ผลการประเมิน: ${title}\nยาที่สงสัย: ${val('drug')||'ไม่ระบุ'}\nอาการไม่พึงประสงค์: ${val('reaction')||'ไม่ระบุ'}\nคะแนนรวม: ${complete?r.score:'ยังไม่สรุป (ตอบ '+n+'/'+selects.length+' ข้อ)'}\nผลการแปล: ${complete?r.label:'ยังไม่สามารถแปลผลจนกว่าจะตอบครบทุกข้อ'}\n\nรายละเอียดการประเมิน:\n${r.details.join('\n')}\n\nวันที่ประเมิน: ${date||'ไม่ระบุ'}\nหมายเหตุ: ผลประเมินเป็นเครื่องมือสนับสนุนการตัดสินใจ ต้องพิจารณาร่วมกับข้อมูลทางคลินิก`;if(n===0)text='กรอกข้อมูลและตอบคำถามเพื่อสร้างข้อความสรุป';$('output').textContent=text}
 async function copyOutput(){try{await navigator.clipboard.writeText($('output').textContent);$('copyMsg').textContent='คัดลอกข้อความแล้ว'}catch(e){$('copyMsg').textContent='ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาเลือกข้อความแล้วคัดลอกด้วยตนเอง'}}
+
+
+const adrTypeItems=[
+'ADR ที่เกิดขึ้นสามารถอธิบายได้ด้วยฤทธิ์ทางเภสัชวิทยาใช่หรือไม่',
+'ADR ที่เกิดขึ้นมีความสัมพันธ์กับขนาดยาใช่หรือไม่',
+'ADR ที่เกิดขึ้นจัดการได้โดยการปรับลดขนาดยาใช่หรือไม่'
+];
+const adrNaranjoItems=[
+['เคยมีสรุปหรือรายงานปฏิกิริยานี้มาก่อนหรือไม่',{yes:1,no:0,unknown:0}],
+['อาการไม่พึงประสงค์นี้เกิดขึ้นภายหลังการได้รับยาที่คาดว่าเป็นสาเหตุหรือไม่',{yes:2,no:-1,unknown:0}],
+['อาการไม่พึงประสงค์นี้ดีขึ้นเมื่อหยุดยาดังกล่าว หรือเมื่อให้ยาต้านที่จำเพาะเจาะจง (specific antagonist) หรือไม่',{yes:1,no:0,unknown:0}],
+['ปฏิกิริยาดังกล่าวเกิดขึ้นเมื่อเริ่มให้ยาใหม่หรือไม่',{yes:2,no:-1,unknown:0}],
+['ปฏิกิริยาที่เกิดขึ้นสามารถเกิดจากสาเหตุอื่น (นอกเหนือจากยา) ของผู้ป่วยได้หรือไม่',{yes:-1,no:2,unknown:0}],
+['ปฏิกิริยาดังกล่าวเกิดขึ้นอีก เมื่อให้ยาหลอกหรือไม่',{yes:-1,no:1,unknown:0}],
+['สามารถตรวจวัดปริมาณยาได้ในเลือด (หรือของเหลวอื่น) ในปริมาณความเข้มข้นที่เป็นพิษหรือไม่',{yes:1,no:0,unknown:0}],
+['ปฏิกิริยารุนแรงเกิดขึ้นเมื่อเพิ่มขนาดยา หรือลดความรุนแรงลงเมื่อลดขนาดยาหรือไม่',{yes:1,no:0,unknown:0}],
+['ผู้ป่วยเคยมีปฏิกิริยาเหมือนหรือคล้ายคลึงกันนี้มาก่อนในการได้รับยาครั้งก่อน ๆ หรือไม่',{yes:1,no:0,unknown:0}],
+['อาการไม่พึงประสงค์นี้ได้รับการยืนยันโดยหลักฐานที่เป็นรูปธรรม (objective evidence) หรือไม่',{yes:1,no:0,unknown:0}]
+];
+const adrPreventItems=[
+'I. ยาที่สงสัยไม่เหมาะสมต่อโรค/เงื่อนไขของผู้ป่วย (ME)',
+'II. ขนาดใช้ วิธีการให้ยา หรือความถี่ไม่เหมาะสมกับอายุ น้ำหนัก หรือภาวะโรค (ME)',
+'III. ไม่มีการติดตามและการตรวจทางห้องปฏิบัติการที่เหมาะสม',
+'IV. ผู้ป่วยไม่ได้ให้ความร่วมมือกับแผนการรักษาด้วยยา',
+'V. ผู้ป่วยมีประวัติแพ้ยาหรือเคยเกิดปฏิกิริยาต่อยามาก่อน (ME)',
+'VI. ปฏิกิริยานี้มีส่วนเกี่ยวข้องกับอันตรกิริยาของยา (ME)',
+'VII. มีการบันทึกการตรวจระดับยาหรือผลตรวจทางห้องปฏิบัติการที่บ่งบอกความเป็นพิษ'
+];
+function adrRadioGroup(name,idx,labelText){
+ return '<div class="adr-choice"><span style="min-width:24px">'+(idx+1)+'.</span><span style="flex:1">'+labelText+'</span><span class="adr-options"><label><input type="radio" name="'+name+'" value="yes">ใช่</label><label><input type="radio" name="'+name+'" value="no">ไม่ใช่</label></span></div>';
+}
+function buildADRForm(){
+ const typeHTML=adrTypeItems.map((q,i)=>adrRadioGroup('adrTypeQ'+i,i,q)).join('');
+ document.getElementById('adrTypeQuestions').innerHTML=typeHTML;
+ let naranjoHTML='';
+ adrNaranjoItems.forEach((item,i)=>{
+   naranjoHTML+='<tr><td>'+(i+1)+'. '+item[0]+'</td>';
+   for(let d=1;d<=3;d++){
+     naranjoHTML+='<td><select class="adr-naranjo-answer" id="adrN'+i+'D'+d+'" data-q="'+i+'" data-drug="'+d+'"><option value="">-- เลือก --</option><option value="yes">ใช่</option><option value="no">ไม่ใช่</option><option value="unknown">ไม่ทราบ</option></select></td>';
+   }
+   naranjoHTML+='</tr>';
+ });
+ document.getElementById('adrNaranjoRows').innerHTML=naranjoHTML;
+ document.getElementById('adrPreventQuestions').innerHTML=adrPreventItems.map((q,i)=>'<div class="adr-choice"><span style="min-width:24px">'+(i+1)+'.</span><span style="flex:1">'+q+'</span><span class="adr-options"><label><input type="radio" name="adrPrevent'+i+'" value="yes">YES</label><label><input type="radio" name="adrPrevent'+i+'" value="no">NO</label></span></div>').join('');
+ document.querySelectorAll('#adrAssessment input,#adrAssessment select,#adrAssessment textarea').forEach(el=>{
+  el.addEventListener('input',updateADRForm);
+  el.addEventListener('change',updateADRForm);
+ });
+ const today=new Date();
+ document.getElementById('adrDate').value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+ updateADRForm();
+}
+function adrVal(id){const el=document.getElementById(id);return el?el.value.trim():''}
+function adrRadioVal(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:''}
+function adrRadioText(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:'ไม่ระบุ'}
+function adrDateThai(value){
+ if(!value)return 'ไม่ระบุ';
+ const p=value.split('-').map(Number);
+ if(p.length!==3)return value;
+ return new Intl.DateTimeFormat('th-TH-u-ca-buddhist',{day:'numeric',month:'long',year:'numeric'}).format(new Date(p[0],p[1]-1,p[2]));
+}
+function adrNaranjoLabel(score){
+ if(score>=9)return 'Definite';
+ if(score>=5)return 'Probable';
+ if(score>=1)return 'Possible';
+ return 'Unlikely';
+}
+function updateADRForm(){
+ if(!document.getElementById('adrAssessment'))return;
+ const typeValues=adrTypeItems.map((q,i)=>adrRadioVal('adrTypeQ'+i));
+ const answeredType=typeValues.filter(Boolean).length;
+ const typeComplete=answeredType===3;
+ const typeYes=typeValues.filter(v=>v==='yes').length;
+ let adrType='';
+ if(typeComplete)adrType=typeYes>0?'Type A ADR':'Type B ADR';
+ document.getElementById('adrTypeResult').textContent=adrType||'รอประเมินให้ครบ';
+ document.getElementById('adrTypeStatus').textContent='ตอบ '+answeredType+'/3 ข้อ';
+ document.getElementById('adrTypeStatus').className='adr-status '+(typeComplete?'good':'warn');
+ const nSection=document.getElementById('adrNaranjoSection');
+ nSection.style.display=adrType==='Type B ADR'?'block':'none';
+ for(let d=1;d<=3;d++){
+   const drug=adrVal('adrDrug'+d);
+   document.getElementById('adrDrugHead'+d).textContent=drug||('ยา '+d);
+ }
+ let scoresHtml='';
+ for(let d=1;d<=3;d++){
+   let score=0,answered=0,detail=[];
+   adrNaranjoItems.forEach((item,i)=>{
+     const answer=document.getElementById('adrN'+i+'D'+d).value;
+     if(answer){answered++;const points=item[1][answer]||0;score+=points;detail.push((i+1)+': '+(points>0?'+':'')+points);}
+   });
+   const drug=adrVal('adrDrug'+d)||('ยา '+d);
+   const finished=answered===10;
+   scoresHtml+='<div class="adr-summary-chip">'+drug+'<strong>'+(answered?score:'—')+'</strong>'+(finished?'ผล: '+adrNaranjoLabel(score):'ตอบ '+answered+'/10 ข้อ')+'</div>';
+ }
+ document.getElementById('adrNaranjoScores').innerHTML=scoresHtml;
+ const prevValues=adrPreventItems.map((q,i)=>adrRadioVal('adrPrevent'+i));
+ const prevAnswered=prevValues.filter(Boolean).length;
+ const anyYes=prevValues.includes('yes');
+ const allNo=prevAnswered===7&&prevValues.every(v=>v==='no');
+ let preventResult=anyYes?'Preventable ADR':(allNo?'Non-preventable ADR':'รอประเมินให้ครบ');
+ document.getElementById('adrPreventResult').textContent=preventResult;
+ document.getElementById('adrPreventStatus').textContent='ตอบ '+prevAnswered+'/7 ข้อ';
+ document.getElementById('adrPreventStatus').className='adr-status '+(anyYes||allNo?'good':'warn');
+ const severity=adrVal('adrSeverity');
+ const sevText={A:'มีโอกาสเกิดความคลาดเคลื่อน',B:'เกิดความคลาดเคลื่อนแต่ไม่ถึงผู้ป่วย',C:'ถึงผู้ป่วยแต่ไม่เกิดอันตราย',D:'ถึงผู้ป่วย ต้องติดตาม/ป้องกันอันตราย',E:'เกิดอันตรายชั่วคราว ต้องให้การรักษา',F:'เกิดอันตรายชั่วคราว ต้องนอนโรงพยาบาล/นอนนานขึ้น',G:'เกิดอันตรายถาวร',H:'ต้องทำการช่วยเหลือเพื่อคงชีพ',I:'มีส่วนทำให้เสียชีวิต'};
+ document.getElementById('adrHarmLevel').textContent=severity?(['E','F','G','H','I'].includes(severity)?severity+' – มี Harm':'A–D – No harm'):'ยังไม่ระบุ';
+ document.getElementById('adrSeverityStatus').textContent=severity?(severity+' – '+sevText[severity]):'รอเลือก Category';
+ document.getElementById('adrSeverityStatus').className='adr-status '+(severity?'good':'warn');
+ document.getElementById('adrReport').textContent=generateADRReport();
+}
+function generateADRReport(){
+ const lines=[];
+ const typeValues=adrTypeItems.map((q,i)=>adrRadioVal('adrTypeQ'+i));
+ const typeComplete=typeValues.every(Boolean);
+ const typeYes=typeValues.filter(v=>v==='yes').length;
+ const adrType=typeComplete?(typeYes>0?'Type A ADR':'Type B ADR'):'ยังสรุป Type ADR ไม่ได้ (ตอบ '+typeValues.filter(Boolean).length+'/3 ข้อ)';
+ lines.push('แบบประเมิน Adverse Drug Reaction (ADR)');
+ lines.push('วันที่ประเมิน: '+adrDateThai(adrVal('adrDate')));
+ lines.push('ยาที่สงสัย: '+[1,2,3].map(d=>adrVal('adrDrug'+d)).filter(Boolean).join(', '));
+ lines.push('อาการไม่พึงประสงค์: '+(adrVal('adrReaction')||'ไม่ระบุ'));
+ lines.push('');
+ lines.push('1. การจำแนก Type ADR: '+adrType);
+ adrTypeItems.forEach((q,i)=>lines.push((i+1)+'. '+q+' — '+(typeValues[i]==='yes'?'ใช่':typeValues[i]==='no'?'ไม่ใช่':'ยังไม่ตอบ')));
+ if(adrType==='Type B ADR'){
+   lines.push('');
+   lines.push('2. Naranjo’s ADR Probability Scale (Type B ADR)');
+   for(let d=1;d<=3;d++){
+     const drug=adrVal('adrDrug'+d);
+     const answers=adrNaranjoItems.map((item,i)=>document.getElementById('adrN'+i+'D'+d).value);
+     if(drug||answers.some(Boolean)){
+       let score=0;
+       lines.push('ยา '+d+': '+(drug||'ไม่ระบุ'));
+       adrNaranjoItems.forEach((item,i)=>{
+         const a=answers[i],points=a?(item[1][a]||0):0;score+=points;
+         lines.push('  '+(i+1)+'. '+item[0]+' — '+(a==='yes'?'ใช่':a==='no'?'ไม่ใช่':a==='unknown'?'ไม่ทราบ':'ยังไม่ตอบ')+' ('+(points>0?'+':'')+points+')');
+       });
+       lines.push('  คะแนนรวม: '+score+' — '+adrNaranjoLabel(score)+(answers.every(Boolean)?'':' (ยังตอบไม่ครบ)'));
+     }
+   }
+ }
+ const prevValues=adrPreventItems.map((q,i)=>adrRadioVal('adrPrevent'+i));
+ const prevAnswered=prevValues.filter(Boolean).length;
+ const prevResult=prevValues.includes('yes')?'Preventable ADR':(prevAnswered===7?'Non-preventable ADR':'ยังสรุปไม่ได้');
+ lines.push('');
+ lines.push('3. Preventability (Schumock & Thornton)');
+ adrPreventItems.forEach((q,i)=>lines.push((i+1)+'. '+q+' — '+(prevValues[i]==='yes'?'YES':prevValues[i]==='no'?'NO':'ยังไม่ตอบ')));
+ lines.push('สรุปผล: '+prevResult);
+ const me=adrRadioVal('adrMedicationError');
+ lines.push('');
+ lines.push('4. Medication Error: '+(me==='yes'?'YES':me==='no'?'NO':'ยังไม่ระบุ'));
+ if(adrVal('adrMedicationErrorDetail'))lines.push('รายละเอียด: '+adrVal('adrMedicationErrorDetail'));
+ const meTypes=[...document.querySelectorAll('input[name="adrMEType"]:checked')].map(el=>el.value);
+ lines.push('ประเภทความคลาดเคลื่อน: '+(meTypes.length?meTypes.join(', '):'ไม่ระบุ'));
+ const severity=adrVal('adrSeverity');
+ const sevText={A:'มีโอกาสเกิดความคลาดเคลื่อน',B:'เกิดความคลาดเคลื่อนแต่ไม่ถึงผู้ป่วย',C:'ถึงผู้ป่วยแต่ไม่เกิดอันตราย',D:'ถึงผู้ป่วย ต้องติดตาม/ป้องกันอันตราย',E:'เกิดอันตรายชั่วคราว ต้องให้การรักษา',F:'เกิดอันตรายชั่วคราว ต้องนอนโรงพยาบาล/นอนนานขึ้น',G:'เกิดอันตรายถาวร',H:'ต้องทำการช่วยเหลือเพื่อคงชีพ',I:'มีส่วนทำให้เสียชีวิต'};
+ lines.push('');
+ lines.push('5. NCC MERP Severity Category: '+(severity?(severity+' — '+sevText[severity]):'ยังไม่ระบุ'));
+ lines.push('Harm level: '+(severity?(['E','F','G','H','I'].includes(severity)?severity+' (มี Harm)':'A–D (No harm)'):'ยังไม่ระบุ'));
+ lines.push('');
+ lines.push('6. ประวัติการแพ้ยาซ้ำและการเฝ้าระวัง');
+ lines.push('การแพ้ยาซ้ำ — ยา: '+(adrVal('adrRepeatDrug')||'ไม่ระบุ')+'; '+adrRadioText('adrRepeatReason'));
+ lines.push('การแพ้ยาในกลุ่มเดียวกัน — ยาเดิมที่แพ้: '+(adrVal('adrCrossPrevious')||'ไม่ระบุ')+'; ยาที่แพ้ครั้งนี้: '+(adrVal('adrCrossCurrent')||'ไม่ระบุ')+'; '+adrRadioText('adrCrossReason'));
+ lines.push('การแพ้ยาในกลุ่มที่เฝ้าระวัง SJS/TEN — ยา: '+(adrVal('adrScareDrug')||'ไม่ระบุ')+'; '+adrRadioText('adrScareAlert'));
+ if(adrVal('adrDI'))lines.push('ADR จาก DI: '+adrVal('adrDI'));
+ lines.push('');
+ lines.push('หมายเหตุ: ผลการประเมินเป็นข้อมูลสนับสนุนการทบทวนเหตุการณ์ ควรตรวจสอบกับข้อมูลทางคลินิกและแนวทางของโรงพยาบาลก่อนบันทึกในเวชระเบียน');
+ return lines.join('\n');
+}
+async function copyADRReport(){
+ const text=generateADRReport();
+ try{
+   if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);}
+   else throw new Error('clipboard unavailable');
+   document.getElementById('adrCopyStatus').textContent='คัดลอกข้อความแล้ว';
+ }catch(e){
+   const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.focus();area.select();
+   let ok=false;try{ok=document.execCommand('copy');}catch(err){}
+   area.remove();document.getElementById('adrCopyStatus').textContent=ok?'คัดลอกข้อความแล้ว':'คัดลอกไม่สำเร็จ กรุณาเลือกข้อความในกรอบสรุปเพื่อคัดลอก';
+ }
+}
+function resetADRForm(){
+ document.querySelectorAll('#adrAssessment input').forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=false;else el.value='';});
+ document.querySelectorAll('#adrAssessment select').forEach(el=>el.value='');
+ document.querySelectorAll('#adrAssessment textarea').forEach(el=>el.value='');
+ document.getElementById('adrDate').value='';
+ document.getElementById('adrCopyStatus').textContent='';
+ updateADRForm();
+}
+function openADRAssessment(){
+ buildADRForm();
+ go('adrAssessment');
+}
 
 const allergyTopicInfo={
 'beta-cross':['Beta-lactam cross allergy','การแพ้ข้ามระหว่างยากลุ่ม Beta-lactam','การประเมินประวัติแพ้ยา ความสำคัญของโครงสร้าง side chain และการพิจารณาความเสี่ยงระหว่าง Penicillins, Cephalosporins, Carbapenems และ Monobactams'],
