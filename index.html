@@ -460,7 +460,8 @@ function buildADRForm(){
  document.getElementById('adrTypeQuestions').innerHTML=typeHTML;
  let naranjoHTML='';
  adrNaranjoItems.forEach((item,i)=>{
-   naranjoHTML+='<tr><td>'+(i+1)+'. '+item[0]+'</td><td>+'+item[1].yes+'</td><td>'+item[1].no+'</td><td>'+item[1].unknown+'</td><td><div class="adr-answer-options"><label><input type="radio" name="adrNaranjoQ'+i+'" value="yes">ใช่</label><label><input type="radio" name="adrNaranjoQ'+i+'" value="no">ไม่ใช่</label><label><input type="radio" name="adrNaranjoQ'+i+'" value="unknown">ไม่ทราบ</label></div></td></tr>';
+   const fmtPoints=value=>value>0?'+'+value:String(value);
+   naranjoHTML+='<tr><td>'+(i+1)+'. '+item[0]+'</td><td>'+fmtPoints(item[1].yes)+'</td><td>'+fmtPoints(item[1].no)+'</td><td>'+fmtPoints(item[1].unknown)+'</td><td><div class="adr-answer-options"><label><input type="radio" name="adrNaranjoQ'+i+'" value="yes">ใช่</label><label><input type="radio" name="adrNaranjoQ'+i+'" value="no">ไม่ใช่</label><label><input type="radio" name="adrNaranjoQ'+i+'" value="unknown">ไม่ทราบ</label></div></td></tr>';
  });
  document.getElementById('adrNaranjoRows').innerHTML=naranjoHTML;
  document.getElementById('adrPreventQuestions').innerHTML=adrPreventItems.map((q,i)=>'<div class="adr-choice"><span style="min-width:24px">'+(i+1)+'.</span><span style="flex:1">'+q+'</span><span class="adr-options"><label><input type="radio" name="adrPrevent'+i+'" value="yes">YES</label><label><input type="radio" name="adrPrevent'+i+'" value="no">NO</label></span></div>').join('');
