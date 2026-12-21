@@ -191,6 +191,40 @@
   box-sizing:border-box;
 }
 </style>
+
+<style>
+/* MALA assessment form */
+.mala-page{display:grid;gap:14px}
+.mala-panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 5px 18px #193b5508;min-width:0}
+.mala-panel h2{font-size:16px;color:var(--navy);margin:0 0 7px}
+.mala-panel h3{font-size:14px;color:var(--navy);margin:13px 0 8px}
+.mala-hint{font-size:12px;line-height:1.65;color:var(--muted);margin:0 0 13px}
+.mala-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.mala-field{min-width:0}
+.mala-field label{display:block;font-size:12px;font-weight:700;margin:0 0 5px}
+.mala-field input,.mala-field textarea,.mala-field select{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:13px;background:#fff}
+.mala-field textarea{min-height:64px;resize:vertical}
+.mala-span-2{grid-column:span 2}.mala-span-3{grid-column:span 3}
+.mala-check{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.6;margin:8px 0;min-width:0}
+.mala-check input{flex:none;margin:3px 0 0;accent-color:var(--navy)}
+.mala-inline{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.mala-inline label{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.mala-inline input{accent-color:var(--navy)}
+.mala-rule{border:0;border-top:1px solid #edf1f4;margin:13px 0}
+.mala-labs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mala-result{border:1px solid var(--line);border-radius:10px;background:#f6f9fb;padding:13px;margin-top:12px}
+.mala-result strong{display:block;color:var(--navy);font-size:15px;margin-bottom:4px}
+.mala-result p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+.mala-table-wrap{width:100%;overflow-x:auto}
+.mala-table{width:100%;border-collapse:collapse;min-width:620px;font-size:12px}
+.mala-table th,.mala-table td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;line-height:1.55}
+.mala-table th{background:#edf2f6;color:var(--navy)}
+.mala-cause{padding:10px 12px;background:#f8fafc;border:1px solid #e7edf2;border-radius:9px;margin:9px 0}
+.mala-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fb;border:1px solid var(--line);border-radius:9px;padding:13px;font:12px/1.65 ui-monospace,monospace;min-height:180px}
+.mala-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:760px){.mala-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mala-labs{grid-template-columns:repeat(2,minmax(0,1fr))}.mala-span-3{grid-column:span 2}}
+@media(max-width:480px){.mala-grid,.mala-labs{grid-template-columns:minmax(0,1fr)}.mala-span-2,.mala-span-3{grid-column:span 1}.mala-panel{padding:13px}}
+</style>
 </head><body>
 <div class="layout"><aside class="side"><div class="brand"><div class="logo">Rx</div><div class="brandtext"><b>PHARMACY<br>CLINICAL HUB</b><small>Clinical knowledge & tools</small></div></div><div><div class="navlabel">เมนูหลัก</div><nav class="nav"><button class="active" data-page="home">⌂ <span class="navtext"> ภาพรวม</span></button><button data-page="drug">▤ <span class="navtext"> ข้อมูลยา</span></button><button data-page="assess">☑ <span class="navtext"> แบบประเมิน</span></button></nav></div><div class="sideinfo">ศูนย์รวมความรู้และเครื่องมือสนับสนุนงานเภสัชกรรม<br>โปรดตรวจสอบผลประเมินก่อนบันทึกเวชระเบียน</div></aside>
 <main class="main"><header class="top"><span>Pharmacy Clinical Hub / <span id="crumb">ภาพรวม</span></span><span class="pill">Public access · Integrated prototype v0.3</span></header><div class="content">
@@ -232,7 +266,8 @@
 <section id="assess" class="page"><div class="eyebrow">CLINICAL ASSESSMENT</div><h1 class="heading">แบบประเมินทางคลินิก</h1><p class="sub">เลือกเครื่องมือเพื่อประเมิน คำนวณคะแนน และสร้างข้อความสรุปสำหรับ HIS</p><div class="assessment-list">
 <div class="assessment-row"><div><h3>Naranjo ADR Probability Scale</h3><p>ประเมินความสัมพันธ์ระหว่างยากับอาการไม่พึงประสงค์ · 10 ข้อ</p></div><button class="btn primary" onclick="openTool('naranjo')">เริ่มประเมิน</button></div>
 <div class="assessment-row"><div><h3>RegiSCAR Score</h3><p>ประเมิน DRESS (Drug Reaction with Eosinophilia and Systemic Symptoms)</p></div><button class="btn primary" onclick="openTool('regiscar')">เริ่มประเมิน</button></div>
-<div class="assessment-row"><div><h3>EuroSCAR Score</h3><p>ประเมิน AGEP (Acute Generalized Exanthematous Pustulosis)</p></div><button class="btn primary" onclick="openTool('euroscar')">เริ่มประเมิน</button></div><div class="assessment-row"><div><h3>แบบประเมิน Adverse Drug Reaction (ADR)</h3><p>จำแนก Type A/B, Naranjo, Preventability และ NCC MERP</p></div><button class="btn primary" onclick="openADRAssessment()">เริ่มประเมิน</button></div></div></section>
+<div class="assessment-row"><div><h3>EuroSCAR Score</h3><p>ประเมิน AGEP (Acute Generalized Exanthematous Pustulosis)</p></div><button class="btn primary" onclick="openTool('euroscar')">เริ่มประเมิน</button></div><div class="assessment-row"><div><h3>แบบประเมิน Adverse Drug Reaction (ADR)</h3><p>จำแนก Type A/B, Naranjo, Preventability และ NCC MERP</p></div><button class="btn primary" onclick="openADRAssessment()">เริ่มประเมิน</button></div>
+<div class="assessment-row"><div><h3>แนวทางการประเมิน Metformin Associated Lactic Acidosis (MALA)</h3><p>ประเมินผู้ป่วยสงสัย MALA, ทบทวนสาเหตุ และแนวทางการปรับขนาด Metformin ตาม eGFR</p></div><button class="btn primary" onclick="openMALAAssessment()">เริ่มประเมิน</button></div></div></section>
 
 <section id="naranjoPage" class="page">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
@@ -384,11 +419,166 @@
   </div>
 </section>
 
+
+<section id="malaAssessment" class="page">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+    <div><div class="eyebrow">CLINICAL ASSESSMENT / MALA</div><h1 class="heading">แนวทางการประเมิน Metformin Associated Lactic Acidosis (MALA)</h1><p class="sub" style="margin-bottom:0">แบบประเมินผู้ป่วยสงสัย MALA และทบทวนการใช้ยา Metformin</p></div>
+    <button class="btn" onclick="go('assess')">← กลับไปเมนูแบบประเมิน</button>
+  </div>
+  <div class="mala-page">
+    <section class="mala-panel">
+      <h2>ข้อมูลทั่วไป</h2>
+      <div class="mala-grid">
+        <div class="mala-field mala-span-2"><label for="malaName">ชื่อ</label><input id="malaName"></div>
+        <div class="mala-field"><label for="malaHN">HN</label><input id="malaHN"></div>
+        <div class="mala-field"><label for="malaAN">AN</label><input id="malaAN"></div>
+        <div class="mala-field"><label for="malaAge">อายุ</label><input id="malaAge" inputmode="numeric"></div>
+        <div class="mala-field"><label for="malaWeight">น้ำหนัก</label><input id="malaWeight" placeholder="kg"></div>
+        <div class="mala-field"><label for="malaHeight">ส่วนสูง</label><input id="malaHeight" placeholder="cm"></div>
+        <div class="mala-field"><label for="malaBed">เตียง</label><input id="malaBed"></div>
+        <div class="mala-field mala-span-3"><label for="malaComorbidity">โรคประจำตัว</label><input id="malaComorbidity"></div>
+        <div class="mala-field mala-span-2"><label for="malaHomeMeds">ยาเดิม</label><textarea id="malaHomeMeds"></textarea></div>
+        <div class="mala-field"><label for="malaAdmitDate">วันที่ admit</label><input id="malaAdmitDate" type="date"></div>
+      </div>
+    </section>
+
+    <section class="mala-panel">
+      <h2>ประเมินผู้ป่วยสงสัย MALA</h2>
+      <p class="mala-hint">Checklist ตามแบบฟอร์มที่ได้รับ: ให้พิจารณาองค์ประกอบทั้ง 4 ข้อ หากครบทุกข้อจะแสดงผล Suspected MALA และ Activate MALA Fast Track ตามแบบฟอร์ม</p>
+      <div class="mala-cause">
+        <label class="mala-check"><input type="checkbox" id="malaC1" onchange="updateMALA()"> <span><strong>1. มีประวัติใช้ยา Metformin</strong></span></label>
+        <div class="mala-grid">
+          <div class="mala-field"><label for="malaSource">รับยาจาก รพ./รพ.สต.</label><input id="malaSource"></div>
+          <div class="mala-field mala-span-2"><label for="malaLastDose">ขนาดยาล่าสุดที่ได้รับ</label><input id="malaLastDose"></div>
+          <div class="mala-field"><label for="malaPrevScr">Scr ล่าสุดก่อนเกิด MALA</label><input id="malaPrevScr"></div>
+          <div class="mala-field"><label for="malaPrevCrcl">CrCl ล่าสุดก่อนเกิด MALA</label><input id="malaPrevCrcl"></div>
+        </div>
+      </div>
+      <div class="mala-cause">
+        <label class="mala-check"><input type="checkbox" id="malaC2" onchange="updateMALA()"> <span><strong>2. หอบเหนื่อยหรือท้องเสียหรืออาเจียนหรือซึม</strong></span></label>
+        <div class="mala-field"><label for="malaCC">อาการที่มาโรงพยาบาล (Chief complaint)</label><textarea id="malaCC"></textarea></div>
+      </div>
+      <div class="mala-cause">
+        <label class="mala-check"><input type="checkbox" id="malaC3" onchange="updateMALA()"> <span><strong>3. ไม่มีลักษณะของการติดเชื้อที่ชัดเจน</strong></span></label>
+        <div class="mala-grid">
+          <div class="mala-field"><label for="malaWBC">CBC: WBC</label><input id="malaWBC"></div>
+          <div class="mala-field"><label for="malaNeut">Neutrophil</label><input id="malaNeut"></div>
+          <div class="mala-field"><label for="malaLymph">Lymphocyte</label><input id="malaLymph"></div>
+          <div class="mala-field"><label for="malaEos">Eosinophil</label><input id="malaEos"></div>
+          <div class="mala-field mala-span-3"><label for="malaAntibiotic">Antibiotic ที่ได้รับในโรงพยาบาล</label><input id="malaAntibiotic"></div>
+        </div>
+      </div>
+      <div class="mala-cause">
+        <div class="mala-check"><input type="checkbox" id="malaC4" disabled> <span><strong>4. มีค่า HCO3 &lt;15 mmol/L หรือ pH &lt;7.2</strong> <small style="display:block;color:var(--muted)">ระบบจะตรวจจากค่า HCO3 หรือ pH ที่กรอกด้านล่าง</small></span></div>
+        <div class="mala-labs">
+          <div class="mala-field"><label for="malaHCO3">HCO3 (mmol/L)</label><input id="malaHCO3" inputmode="decimal" oninput="updateMALA()"></div>
+          <div class="mala-field"><label for="malaPH">pH</label><input id="malaPH" inputmode="decimal" oninput="updateMALA()"></div>
+          <div class="mala-field"><label for="malaBUN">BUN</label><input id="malaBUN"></div>
+          <div class="mala-field"><label for="malaScr">Scr</label><input id="malaScr"></div>
+          <div class="mala-field"><label for="malaLactate">Lactate</label><input id="malaLactate"></div>
+          <div class="mala-field"><label for="malaKetone">Ketone</label><input id="malaKetone"></div>
+          <div class="mala-field"><label for="malaLFT">LFT (AST/ALT)</label><input id="malaLFT"></div>
+          <div class="mala-field"><label for="malaCa">Ca</label><input id="malaCa"></div>
+          <div class="mala-field"><label for="malaMg">Mg</label><input id="malaMg"></div>
+          <div class="mala-field"><label for="malaPO4">PO4</label><input id="malaPO4"></div>
+          <div class="mala-field"><label for="malaNa">Na</label><input id="malaNa"></div>
+        </div>
+      </div>
+      <div class="mala-result" aria-live="polite">
+        <strong id="malaAssessmentResult">รอประเมิน Checklist</strong>
+        <p id="malaAssessmentDetail">ต้องยืนยันองค์ประกอบทั้ง 4 ข้อตามแบบฟอร์มก่อนสรุปผล</p>
+      </div>
+      <div class="mala-field" style="margin-top:13px"><label>5. ผู้ป่วยได้ทำ Hemodialysis หรือไม่</label>
+        <div class="mala-inline"><label><input type="radio" name="malaHD" value="มี" onchange="updateMALA()"> มี</label><label><input type="radio" name="malaHD" value="ไม่มี" onchange="updateMALA()"> ไม่มี</label></div>
+      </div>
+    </section>
+
+    <section class="mala-panel">
+      <h2>แนวทางการจัดการหลังเกิด MALA</h2>
+      <div class="mala-field"><label>มีการ off Metformin หรือไม่</label>
+        <div class="mala-inline">
+          <label><input type="radio" name="malaOff" value="off" onchange="updateMALA()"> off</label>
+          <label><input type="radio" name="malaOff" value="not-off" onchange="updateMALA()"> ไม่ off</label>
+        </div>
+      </div>
+      <div class="mala-field" style="margin-top:12px"><label>แผนการใช้ Metformin</label>
+        <div class="mala-inline">
+          <label><input type="radio" name="malaPlan" value="ให้ยาต่อ" onchange="updateMALA()"> ให้ยาต่อ</label>
+          <label><input type="radio" name="malaPlan" value="ลด dose" onchange="updateMALA()"> ลด dose</label>
+          <label><input type="radio" name="malaPlan" value="ให้ในขนาดเดิม" onchange="updateMALA()"> ให้ในขนาดเดิม</label>
+        </div>
+      </div>
+      <div class="mala-field" style="margin-top:12px"><label for="malaHM">ยา HM</label><textarea id="malaHM" oninput="updateMALA()"></textarea></div>
+    </section>
+
+    <section class="mala-panel">
+      <h2>ประเมินสาเหตุการเกิด MALA</h2>
+      <label class="mala-check"><input type="checkbox" id="malaWrongUse" onchange="updateMALA()"> <span>ผู้ป่วยรับประทานยาไม่ถูกต้องตามแพทย์สั่ง</span></label>
+      <div class="mala-field"><label for="malaWrongDose">ขนาดที่ผู้ป่วยรับประทาน</label><input id="malaWrongDose" oninput="updateMALA()"></div>
+      <div class="mala-cause">
+        <label class="mala-check"><input type="checkbox" id="malaOtherAcidosis" onchange="updateMALA()"> <span>ผู้ป่วยมีปัจจัยส่งเสริมการเกิด Metabolic acidosis จากปัจจัยอื่น ๆ (ระบุเครื่องหมาย ✓ หน้าปัจจัยเสี่ยง)</span></label>
+        <label class="mala-check"><input type="checkbox" id="malaDKA" onchange="updateMALA()"> <span>Diabetic ketoacidosis จากการที่ร่างกายขาดฮอร์โมนอินซูลิน ทำให้เกิดกรดคีโตนในอัตราที่มากเกิน</span></label>
+        <label class="mala-check"><input type="checkbox" id="malaShock" onchange="updateMALA()"> <span>ภาวะช็อก / ภาวะชัก ทำให้ร่างกายขาดออกซิเจน กรดแลคติกสูง</span></label>
+        <label class="mala-check"><input type="checkbox" id="malaStarvation" onchange="updateMALA()"> <span>ภาวะอดอาหารหรือขาดอาหาร หรือภาวะติดเชื้อ มีไข้สูง ภาวะต่อมไทรอยด์เป็นพิษ ทำให้ร่างกายมี metabolism สูงและเกิดกรดอินทรีย์มากขึ้น</span></label>
+        <label class="mala-check"><input type="checkbox" id="malaAcidIntake" onchange="updateMALA()"> <span>ได้รับกรดจากอาหารหรือยา เช่น อาหารที่มีกรดบอริก เครื่องดื่ม alcohol และยา salicylate</span></label>
+        <div class="mala-field"><label for="malaAcidDetail">ระบุรายละเอียดเพิ่มเติม</label><input id="malaAcidDetail" oninput="updateMALA()"></div>
+      </div>
+      <label class="mala-check"><input type="checkbox" id="malaMedError" onchange="updateMALA()"> <span>Medication error</span></label>
+      <div class="mala-field"><label for="malaMedErrorDetail">รายละเอียด Medication error</label><textarea id="malaMedErrorDetail" oninput="updateMALA()"></textarea></div>
+      <label class="mala-check"><input type="checkbox" id="malaUnknownCause" onchange="updateMALA()"> <span>หาสาเหตุไม่ได้</span></label>
+    </section>
+
+    <section class="mala-panel">
+      <h2>แนวทางการปรับขนาดยา Metformin ตาม eGFR</h2>
+      <div class="mala-grid">
+        <div class="mala-cause mala-span-3">
+          <strong>Maximum dose ตามแบบฟอร์ม</strong>
+          <div>รูปแบบเม็ด 500 mg: 2,500 mg/day</div>
+          <div>รูปแบบเม็ด 850 mg: 2,550 mg/day</div>
+        </div>
+      </div>
+      <div class="mala-table-wrap">
+        <table class="mala-table">
+          <thead><tr><th>eGFR (mL/min/1.73m²)</th><th>ขนาด Metformin</th><th>การติดตามการทำงานของไต</th></tr></thead>
+          <tbody>
+            <tr><td>≥60</td><td>ไม่มีข้อห้ามใช้</td><td>ทุก 1 ปี</td></tr>
+            <tr><td>45–60</td><td>ใช้ยาต่อในขนาดเท่าเดิม</td><td>ทุก 3–6 เดือน</td></tr>
+            <tr><td>30–44</td><td>ลดขนาดยาครึ่งหนึ่ง ไม่เริ่มยาในผู้ป่วยรายใหม่</td><td>ทุก 3 เดือน</td></tr>
+            <tr><td>&lt;30</td><td>หยุดการใช้ยา</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mala-hint" style="margin:10px 0 0">ตารางนี้ถอดตามแบบฟอร์มภาพที่ได้รับ ควรตรวจสอบความสอดคล้องกับแนวทางและนโยบายการใช้ยา Metformin ของโรงพยาบาลก่อนนำไปใช้ตัดสินใจรักษา</p>
+    </section>
+
+    <section class="mala-panel">
+      <h2>แนวทางการจัดการของเภสัชกรหลังการประเมิน</h2>
+      <div class="mala-inline">
+        <label><input type="checkbox" id="malaPharmNote" onchange="updateMALA()"> 1. ลง pharmacist Note</label>
+        <label><input type="checkbox" id="malaAdvice" onchange="updateMALA()"> 2. Advice ผู้ป่วย / ออกบัตรเตือนเรื่องยา</label>
+        <label><input type="checkbox" id="malaComputer" onchange="updateMALA()"> 3. ลงประวัติในคอมพิวเตอร์</label>
+      </div>
+      <div class="mala-field" style="margin-top:12px"><label for="malaPharmacist">เภสัชกร</label><input id="malaPharmacist" oninput="updateMALA()"></div>
+    </section>
+
+    <section class="mala-panel">
+      <h2>สรุปข้อความสำหรับ HIS</h2>
+      <div id="malaReport" class="mala-preview">กรอกข้อมูลเพื่อสร้างสรุปการประเมิน MALA</div>
+      <div class="mala-actions">
+        <button class="btn primary" type="button" onclick="copyMALAReport()">คัดลอกข้อความสำหรับ HIS</button>
+        <button class="btn" type="button" onclick="resetMALAForm()">ล้างแบบประเมิน</button>
+        <span id="malaCopyStatus" style="font-size:12px;color:var(--teal);align-self:center"></span>
+      </div>
+      <div class="notice">แบบประเมินนี้ถอดเนื้อหาจากแบบฟอร์มที่ได้รับ ใช้ช่วยรวบรวมข้อมูลและทบทวนผู้ป่วย ไม่ใช้ยืนยันการวินิจฉัย MALA หรือแทนดุลยพินิจของแพทย์/เภสัชกรและแนวทางของโรงพยาบาล ข้อมูลถูกประมวลผลใน Browser ของผู้ใช้</div>
+    </section>
+  </div>
+</section>
+
 <div class="footer"><span>Pharmacy Clinical Hub · Integrated prototype v0.3</span><span>เพื่อการศึกษาและพัฒนาต้นแบบ · ยังไม่ผ่านการรับรองเป็นเครื่องมือทางคลินิก</span></div>
 </div></main></div>
 <script>
 const $=id=>document.getElementById(id);let current='naranjo',defs={};
-function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('crumb').textContent=({home:'ภาพรวม',drug:'ข้อมูลยา',assess:'แบบประเมิน',tool:'กำลังประเมิน',naranjoPage:'Naranjo assessment',adrAssessment:'ADR assessment'})[id];window.scrollTo(0,0)}
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('crumb').textContent=({home:'ภาพรวม',drug:'ข้อมูลยา',assess:'แบบประเมิน',tool:'กำลังประเมิน',naranjoPage:'Naranjo assessment',adrAssessment:'ADR assessment',malaAssessment:'MALA assessment'})[id];window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 window.addEventListener('message',e=>{if(e.data&&e.data.type==='returnToAssessmentMenu')go('assess')});
 window.addEventListener('message',e=>{if(e.data&&e.data.type==='naranjoHeight'){const f=$('naranjoFrame');if(f)f.style.height=(e.data.height+24)+'px'}});
@@ -658,6 +848,61 @@ function openADRAssessment(){
  buildADRForm();
  go('adrAssessment');
 }
+
+
+function openMALAAssessment(){updateMALA();go('malaAssessment')}
+function malaVal(id){const el=document.getElementById(id);return el?el.value.trim():''}
+function malaChecked(id){const el=document.getElementById(id);return !!(el&&el.checked)}
+function malaRadio(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:''}
+function malaSetLine(lines,label,value){if(value)lines.push(label+': '+value)}
+function updateMALA(){
+ const hco3=parseFloat(malaVal('malaHCO3'));
+ const ph=parseFloat(malaVal('malaPH'));
+ const lowHco3=malaVal('malaHCO3')!==''&&Number.isFinite(hco3)&&hco3<15;
+ const lowPh=malaVal('malaPH')!==''&&Number.isFinite(ph)&&ph<7.2;
+ const c4=lowHco3||lowPh;
+ const c4box=document.getElementById('malaC4');
+ if(c4box)c4box.checked=c4;
+ const criteria=[malaChecked('malaC1'),malaChecked('malaC2'),malaChecked('malaC3'),c4];
+ const all=criteria.every(Boolean);
+ const count=criteria.filter(Boolean).length;
+ const result=document.getElementById('malaAssessmentResult');
+ const detail=document.getElementById('malaAssessmentDetail');
+ if(result)result.textContent=all?'Suspected MALA — Activate MALA Fast Track':(count===0?'ยังไม่พบองค์ประกอบตาม Checklist': 'ยังไม่ครบทุกข้อของ Suspected MALA ('+count+'/4 ข้อ)');
+ if(detail)detail.textContent='องค์ประกอบที่ยืนยันได้ '+count+'/4 ข้อ'+(lowHco3?' · HCO3 <15 mmol/L':'')+(lowPh?' · pH <7.2':'')+'. ผลนี้เป็นการคัดกรองตามแบบฟอร์ม ไม่ได้ใช้ตัด MALA ออกทางคลินิก';
+ const fields=['malaName','malaHN','malaAN','malaAge','malaWeight','malaHeight','malaBed','malaComorbidity','malaHomeMeds','malaAdmitDate','malaSource','malaLastDose','malaPrevScr','malaPrevCrcl','malaCC','malaWBC','malaNeut','malaLymph','malaEos','malaAntibiotic','malaHCO3','malaPH','malaBUN','malaScr','malaLactate','malaKetone','malaLFT','malaCa','malaMg','malaPO4','malaNa','malaHM','malaWrongDose','malaAcidDetail','malaMedErrorDetail','malaPharmacist'];
+ const labels={malaName:'ชื่อ',malaHN:'HN',malaAN:'AN',malaAge:'อายุ',malaWeight:'น้ำหนัก',malaHeight:'ส่วนสูง',malaBed:'เตียง',malaComorbidity:'โรคประจำตัว',malaHomeMeds:'ยาเดิม',malaAdmitDate:'วันที่ admit',malaSource:'รับยาจาก รพ./รพ.สต.',malaLastDose:'ขนาดยาล่าสุดที่ได้รับ',malaPrevScr:'Scr ล่าสุดก่อนเกิด MALA',malaPrevCrcl:'CrCl ล่าสุดก่อนเกิด MALA',malaCC:'อาการที่มาโรงพยาบาล (CC)',malaWBC:'WBC',malaNeut:'Neutrophil',malaLymph:'Lymphocyte',malaEos:'Eosinophil',malaAntibiotic:'Antibiotic ที่ได้รับในโรงพยาบาล',malaHCO3:'HCO3 (mmol/L)',malaPH:'pH',malaBUN:'BUN',malaScr:'Scr',malaLactate:'Lactate',malaKetone:'Ketone',malaLFT:'LFT (AST/ALT)',malaCa:'Ca',malaMg:'Mg',malaPO4:'PO4',malaNa:'Na',malaHM:'ยา HM',malaWrongDose:'ขนาดที่ผู้ป่วยรับประทาน',malaAcidDetail:'รายละเอียดปัจจัยกรดจากอาหาร/ยา',malaMedErrorDetail:'รายละเอียด Medication error',malaPharmacist:'เภสัชกร'};
+ const lines=['แนวทางการประเมิน Metformin Associated Lactic Acidosis (MALA)','ข้อมูลทั่วไป'];
+ fields.forEach(id=>malaSetLine(lines,labels[id],malaVal(id)));
+ lines.push('','ประเมินผู้ป่วยสงสัย MALA');
+ ['1. มีประวัติใช้ยา Metformin','2. หอบเหนื่อยหรือท้องเสียหรืออาเจียนหรือซึม','3. ไม่มีลักษณะของการติดเชื้อที่ชัดเจน','4. มีค่า HCO3 <15 mmol/L หรือ pH <7.2'].forEach((label,i)=>lines.push(label+': '+(criteria[i]?'พบ':'ไม่พบ/ไม่เข้าเกณฑ์')));
+ lines.push('ผล Checklist: '+(all?'Suspected MALA — Activate MALA Fast Track':'ยังไม่ครบทุกข้อของ Suspected MALA ('+count+'/4 ข้อ)'));
+ lines.push('Hemodialysis: '+(malaRadio('malaHD')||'ไม่ได้ระบุ'));
+ lines.push('','แนวทางการจัดการหลังเกิด MALA');
+ lines.push('Off Metformin: '+(malaRadio('malaOff')||'ไม่ได้ระบุ'));
+ lines.push('แผนการใช้ Metformin: '+(malaRadio('malaPlan')||'ไม่ได้ระบุ'));
+ lines.push('','ประเมินสาเหตุการเกิด MALA');
+ [['malaWrongUse','รับประทานยาไม่ถูกต้องตามแพทย์สั่ง'],['malaOtherAcidosis','มีปัจจัยส่งเสริม Metabolic acidosis จากปัจจัยอื่น'],['malaDKA','Diabetic ketoacidosis'],['malaShock','ภาวะช็อก/ภาวะชัก'],['malaStarvation','อดอาหาร/ขาดอาหาร/ติดเชื้อ/ไข้สูง/ไทรอยด์เป็นพิษ'],['malaAcidIntake','ได้รับกรดจากอาหารหรือยา'],['malaMedError','Medication error'],['malaUnknownCause','หาสาเหตุไม่ได้'],['malaPharmNote','ลง pharmacist Note'],['malaAdvice','Advice ผู้ป่วย/ออกบัตรเตือนเรื่องยา'],['malaComputer','ลงประวัติในคอมพิวเตอร์']].forEach(([id,label])=>lines.push(label+': '+(malaChecked(id)?'ใช่':'ไม่ใช่')));
+ const hd=malaRadio('malaHD');const off=malaRadio('malaOff');
+ lines.push('','หมายเหตุ: เกณฑ์ Checklist และตารางปรับยาอ้างอิงตามแบบฟอร์มต้นฉบับ ต้องพิจารณาร่วมกับข้อมูลทางคลินิกและแนวทางของโรงพยาบาล');
+ const report=document.getElementById('malaReport');if(report)report.textContent=lines.join('\n');
+}
+function copyMALAReport(){
+ const text=document.getElementById('malaReport').textContent;
+ const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.focus();area.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch(err){}
+ area.remove();document.getElementById('malaCopyStatus').textContent=ok?'คัดลอกข้อความแล้ว':'คัดลอกไม่สำเร็จ กรุณาเลือกข้อความในกรอบสรุปเพื่อคัดลอก';
+}
+function resetMALAForm(){
+ const root=document.getElementById('malaAssessment');
+ root.querySelectorAll('input').forEach(el=>{if(el.type==='checkbox'||el.type==='radio')el.checked=false;else el.value=''});
+ root.querySelectorAll('textarea').forEach(el=>el.value='');
+ document.getElementById('malaCopyStatus').textContent='';
+ updateMALA();
+}
+document.addEventListener('input',e=>{if(e.target&&e.target.closest&&e.target.closest('#malaAssessment'))updateMALA()});
+document.addEventListener('change',e=>{if(e.target&&e.target.closest&&e.target.closest('#malaAssessment'))updateMALA()});
+
 
 const allergyTopicInfo={
 'beta-cross':['Beta-lactam cross allergy','การแพ้ข้ามระหว่างยากลุ่ม Beta-lactam','การประเมินประวัติแพ้ยา ความสำคัญของโครงสร้าง side chain และการพิจารณาความเสี่ยงระหว่าง Penicillins, Cephalosporins, Carbapenems และ Monobactams'],
