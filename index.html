@@ -445,6 +445,8 @@ function adrRadioGroup(name,idx,labelText){
  return '<div class="adr-choice"><span style="min-width:24px">'+(idx+1)+'.</span><span style="flex:1">'+labelText+'</span><span class="adr-options"><label><input type="radio" name="'+name+'" value="yes">ใช่</label><label><input type="radio" name="'+name+'" value="no">ไม่ใช่</label></span></div>';
 }
 function buildADRForm(){
+ const typeRoot=document.getElementById('adrTypeQuestions');
+ if(typeRoot.dataset.ready==='1'){updateADRForm();return;}
  const typeHTML=adrTypeItems.map((q,i)=>adrRadioGroup('adrTypeQ'+i,i,q)).join('');
  document.getElementById('adrTypeQuestions').innerHTML=typeHTML;
  let naranjoHTML='';
@@ -457,6 +459,7 @@ function buildADRForm(){
  });
  document.getElementById('adrNaranjoRows').innerHTML=naranjoHTML;
  document.getElementById('adrPreventQuestions').innerHTML=adrPreventItems.map((q,i)=>'<div class="adr-choice"><span style="min-width:24px">'+(i+1)+'.</span><span style="flex:1">'+q+'</span><span class="adr-options"><label><input type="radio" name="adrPrevent'+i+'" value="yes">YES</label><label><input type="radio" name="adrPrevent'+i+'" value="no">NO</label></span></div>').join('');
+ typeRoot.dataset.ready='1';
  document.querySelectorAll('#adrAssessment input,#adrAssessment select,#adrAssessment textarea').forEach(el=>{
   el.addEventListener('input',updateADRForm);
   el.addEventListener('change',updateADRForm);
