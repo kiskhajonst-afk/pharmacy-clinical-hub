@@ -513,9 +513,8 @@ function updateADRForm(){
  const prevValues=adrPreventItems.map((q,i)=>adrRadioVal('adrPrevent'+i));
  const prevAnswered=prevValues.filter(Boolean).length;
  const anyYes=prevValues.includes('yes');
- const meAnswer=adrRadioVal('adrMedicationError');
- const preventable=anyYes||meAnswer==='yes';
- const allNo=prevAnswered===7&&prevValues.every(v=>v==='no')&&meAnswer==='no';
+ const preventable=anyYes;
+ const allNo=prevAnswered===7&&prevValues.every(v=>v==='no');
  let preventResult=preventable?'Preventable ADR':(allNo?'Non-Preventable ADR':'รอประเมินให้ครบ');
  document.getElementById('adrPreventResult').textContent=preventResult;
  document.getElementById('adrPreventStatus').textContent='ตอบ '+prevAnswered+'/7 ข้อ';
@@ -532,53 +531,79 @@ function generateADRReport(){
  const typeValues=adrTypeItems.map((q,i)=>adrRadioVal('adrTypeQ'+i));
  const typeComplete=typeValues.every(Boolean);
  const typeYes=typeValues.filter(v=>v==='yes').length;
- const adrType=typeComplete?(typeYes>0?'Type A ADR':'Type B ADR'):'ยังสรุป Type ADR ไม่ได้ (ตอบ '+typeValues.filter(Boolean).length+'/3 ข้อ)';
+ const adrType=typeComplete?(typeYes>0?'Type A ADR':'Type B ADR'):'ยังสรุปไม่ได้ (ตอบ '+typeValues.filter(Boolean).length+'/3 ข้อ)';
+
  lines.push('แบบประเมิน Adverse Drug Reaction (ADR)');
+ lines.push('ข้อมูลเหตุการณ์');
  lines.push('วันที่ประเมิน: '+adrDateThai(adrVal('adrDate')));
  lines.push('ยาที่สงสัย: '+(adrVal('adrDrug1')||'ไม่ระบุ'));
  lines.push('อาการไม่พึงประสงค์: '+(adrVal('adrReaction')||'ไม่ระบุ'));
+
  lines.push('');
- lines.push('1. การจำแนก Type ADR: '+adrType);
- adrTypeItems.forEach((q,i)=>lines.push((i+1)+'. '+q+' — '+(typeValues[i]==='yes'?'ใช่':typeValues[i]==='no'?'ไม่ใช่':'ยังไม่ตอบ')));
+ lines.push('1. การจำแนกประเภท Adverse Drug Reaction (Type ADR)');
+ lines.push('ผลการประเมิน: '+adrType);
+ adrTypeItems.forEach((q,i)=>lines.push('  '+(i+1)+'. '+q+' — '+(typeValues[i]==='yes'?'ใช่':typeValues[i]==='no'?'ไม่ใช่':'ยังไม่ตอบ')));
+
  if(adrType==='Type B ADR'){
    lines.push('');
-   lines.push('2. Naranjo’s ADR Probability Scale (Type B ADR)');
-   const drug=adrVal('adrDrug1')||'ไม่ระบุ';
-   const answers=adrNaranjoItems.map((item,i)=>adrRadioVal('adrNaranjoQ'+i));
+   lines.push('2. การประเมินความสัมพันธ์ระหว่างยากับอาการไม่พึงประสงค์ (Naranjo’s ADR Probability Scale)');
+   lines.push('ยาที่ประเมิน: '+(adrVal('adrDrug1')||'ไม่ระบุ'));
    let score=0;
-   lines.push('ยาที่ประเมิน: '+drug);
+   const answers=adrNaranjoItems.map((item,i)=>adrRadioVal('adrNaranjoQ'+i));
    adrNaranjoItems.forEach((item,i)=>{
-     const a=answers[i],points=a?(item[1][a]||0):0;score+=points;
-     lines.push('  '+(i+1)+'. '+item[0]+' — '+(a==='yes'?'ใช่':a==='no'?'ไม่ใช่':a==='unknown'?'ไม่ทราบ':'ยังไม่ตอบ')+' ('+(points>0?'+':'')+points+')');
+     const answer=answers[i];
+     const points=answer?(item[1][answer]||0):0;
+     score+=points;
+     lines.push('  '+(i+1)+'. '+item[0]+' — '+(answer==='yes'?'ใช่':answer==='no'?'ไม่ใช่':answer==='unknown'?'ไม่ทราบ':'ยังไม่ตอบ')+' ('+(points>0?'+':'')+points+' คะแนน)');
    });
-   lines.push('  คะแนนรวม: '+score+' — '+adrNaranjoLabel(score)+(answers.every(Boolean)?'':' (ยังตอบไม่ครบ)'));
+   lines.push('คะแนนรวม Naranjo: '+score+' คะแนน');
+   lines.push('ผลการประเมิน: '+adrNaranjoLabel(score)+(answers.every(Boolean)?'':' (ยังตอบไม่ครบ 10 ข้อ)'));
  }
+
  const prevValues=adrPreventItems.map((q,i)=>adrRadioVal('adrPrevent'+i));
  const prevAnswered=prevValues.filter(Boolean).length;
+ const preventable=prevValues.includes('yes');
+ const allNo=prevAnswered===7&&prevValues.every(v=>v==='no');
+ const prevResult=preventable?'Preventable ADR':(allNo?'Non-Preventable ADR':'ยังสรุปไม่ได้ (ตอบ '+prevAnswered+'/7 ข้อ)');
+
+ lines.push('');
+ lines.push('3. การประเมิน Preventability (Schumock & Thornton)');
+ adrPreventItems.forEach((q,i)=>lines.push('  '+(i+1)+'. '+q+' — '+(prevValues[i]==='yes'?'YES':prevValues[i]==='no'?'NO':'ยังไม่ตอบ')));
+ lines.push('ผลการประเมิน Preventability: '+prevResult);
+ lines.push('เกณฑ์สรุป: หากมีคำตอบ YES อย่างน้อย 1 ข้อ จัดเป็น Preventable ADR');
+
  const me=adrRadioVal('adrMedicationError');
- const prevResult=(prevValues.includes('yes')||me==='yes')?'Preventable ADR':(prevAnswered===7&&me==='no'?'Non-Preventable ADR':'ยังสรุปไม่ได้');
- lines.push('');
- lines.push('1. Preventability (Schumock & Thornton)');
- adrPreventItems.forEach((q,i)=>lines.push((i+1)+'. '+q+' — '+(prevValues[i]==='yes'?'YES':prevValues[i]==='no'?'NO':'ยังไม่ตอบ')));
- lines.push('สรุปผล: '+prevResult);
- lines.push('');
- lines.push('2. Medication Error: '+(me==='yes'?'YES':me==='no'?'NO':'ยังไม่ระบุ'));
- if(adrVal('adrMedicationErrorDetail'))lines.push('รายละเอียด: '+adrVal('adrMedicationErrorDetail'));
  const meTypes=[...document.querySelectorAll('input[name="adrMEType"]:checked')].map(el=>el.value);
- lines.push('ประเภทความคลาดเคลื่อน: '+(meTypes.length?meTypes.join(', '):'ไม่ระบุ'));
+ lines.push('');
+ lines.push('4. การประเมิน Medication Error');
+ lines.push('เป็นเหตุการณ์จากความคลาดเคลื่อนทางยา: '+(me==='yes'?'YES':me==='no'?'NO':'ยังไม่ระบุ'));
+ if(adrVal('adrMedicationErrorDetail'))lines.push('รายละเอียด Medication Error: '+adrVal('adrMedicationErrorDetail'));
+ lines.push('ประเภทความคลาดเคลื่อน (ME): '+(meTypes.length?meTypes.join(', '):'ไม่ระบุ'));
+
  const severity=adrRadioVal('adrSeverity');
  const sevText={A:'มีโอกาสเกิดความคลาดเคลื่อน',B:'เกิดความคลาดเคลื่อนแต่ไม่ถึงผู้ป่วย',C:'ถึงผู้ป่วยแต่ไม่เกิดอันตราย',D:'ถึงผู้ป่วย ต้องติดตาม/ป้องกันอันตราย',E:'เกิดอันตรายชั่วคราว ต้องให้การรักษา',F:'เกิดอันตรายชั่วคราว ต้องนอนโรงพยาบาล/นอนนานขึ้น',G:'เกิดอันตรายถาวร',H:'ต้องทำการช่วยเหลือเพื่อคงชีพ',I:'มีส่วนทำให้เสียชีวิต'};
  lines.push('');
- lines.push('4. NCC MERP Severity Category: '+(severity?(severity+' — '+sevText[severity]):'ยังไม่ระบุ'));
- lines.push('Harm level: '+(severity?(['E','F','G','H','I'].includes(severity)?severity+' (มี Harm)':'A–D (No harm)'):'ยังไม่ระบุ'));
+ lines.push('5. การประเมินระดับความรุนแรง (NCC MERP Severity Category)');
+ lines.push('Severity Category: '+(severity||'ยังไม่ระบุ'));
+ lines.push('รายละเอียดระดับความรุนแรง: '+(severity?sevText[severity]:'ยังไม่ระบุ'));
+ lines.push('Harm level: '+(severity?(['E','F','G','H','I'].includes(severity)?'มี Harm':'No Harm'):'ยังไม่ระบุ'));
+
  lines.push('');
- lines.push('ประวัติการแพ้ยาซ้ำและการเฝ้าระวัง');
- lines.push('การแพ้ยาซ้ำ — ยา: '+(adrVal('adrRepeatDrug')||'ไม่ระบุ')+'; '+adrRadioText('adrRepeatReason'));
- lines.push('การแพ้ยาในกลุ่มเดียวกัน — ยาเดิมที่แพ้: '+(adrVal('adrCrossPrevious')||'ไม่ระบุ')+'; ยาที่แพ้ครั้งนี้: '+(adrVal('adrCrossCurrent')||'ไม่ระบุ')+'; '+adrRadioText('adrCrossReason'));
- lines.push('การแพ้ยาในกลุ่มที่เฝ้าระวัง SJS/TEN — ยา: '+(adrVal('adrScareDrug')||'ไม่ระบุ')+'; '+adrRadioText('adrScareAlert'));
- if(adrVal('adrDI'))lines.push('ADR จาก DI: '+adrVal('adrDI'));
+ lines.push('6. ประวัติการแพ้ยาและการเฝ้าระวัง');
+ lines.push('6.1 การแพ้ยาซ้ำ');
+ lines.push('ยา: '+(adrVal('adrRepeatDrug')||'ไม่ระบุ'));
+ lines.push('สาเหตุ/ลักษณะการแพ้ยาซ้ำ: '+adrRadioText('adrRepeatReason'));
+ lines.push('6.2 การแพ้ยาในกลุ่มเดียวกัน');
+ lines.push('ยาเดิมที่แพ้: '+(adrVal('adrCrossPrevious')||'ไม่ระบุ'));
+ lines.push('ยาที่แพ้ครั้งนี้: '+(adrVal('adrCrossCurrent')||'ไม่ระบุ'));
+ lines.push('สาเหตุ/ลักษณะการแพ้ยาในกลุ่มเดียวกัน: '+adrRadioText('adrCrossReason'));
+ lines.push('6.3 การแพ้ยาในกลุ่มที่เฝ้าระวังการเกิด SJS/TEN');
+ lines.push('ยา: '+(adrVal('adrScareDrug')||'ไม่ระบุ'));
+ lines.push('สถานะการได้รับสติกเกอร์/ข้อมูลเฝ้าระวัง: '+adrRadioText('adrScareAlert'));
+ if(adrVal('adrDI'))lines.push('6.4 ข้อมูล ADR จาก Drug Information (DI): '+adrVal('adrDI'));
+
  lines.push('');
- lines.push('หมายเหตุ: ผลการประเมินเป็นข้อมูลสนับสนุนการทบทวนเหตุการณ์ ควรตรวจสอบกับข้อมูลทางคลินิกและแนวทางของโรงพยาบาลก่อนบันทึกในเวชระเบียน');
+ lines.push('หมายเหตุ: ผลการประเมินเป็นข้อมูลสนับสนุนการทบทวนเหตุการณ์ ควรพิจารณาร่วมกับข้อมูลทางคลินิกและแนวทางของโรงพยาบาลก่อนบันทึกในเวชระเบียน');
  return lines.join('\n');
 }
 async function copyADRReport(){
