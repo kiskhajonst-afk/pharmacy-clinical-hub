@@ -165,13 +165,31 @@
 @media(max-width:760px){.adr-grid,.adr-two-col,.adr-prevent-layout,.adr-severity-layout{grid-template-columns:1fr}.adr-bottom-grid{grid-template-columns:1fr}.adr-summary-grid{grid-template-columns:1fr}.adr-drugs{grid-template-columns:1fr}.adr-qrow{grid-template-columns:1fr}.adr-options{gap:14px}}
 </style>
 <style>
-/* ADR general information fields: prevent date/input intrinsic width from overlapping adjacent field */
-.adr-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
-.adr-grid>.adr-field{min-width:0;width:100%;}
-.adr-grid>.adr-field input,
-.adr-grid>.adr-field select,
-.adr-grid>.adr-field textarea{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;}
-@media(max-width:760px){.adr-grid{grid-template-columns:minmax(0,1fr);}}
+/* ADR general information: use separate full-width rows to prevent field overlap */
+#adrAssessment .adr-grid{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:14px;
+  width:100%;
+  min-width:0;
+}
+#adrAssessment .adr-grid > .adr-field{
+  display:block;
+  flex:0 0 auto;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+#adrAssessment .adr-grid > .adr-field input,
+#adrAssessment .adr-grid > .adr-field select,
+#adrAssessment .adr-grid > .adr-field textarea{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
 </style>
 </head><body>
 <div class="layout"><aside class="side"><div class="brand"><div class="logo">Rx</div><div class="brandtext"><b>PHARMACY<br>CLINICAL HUB</b><small>Clinical knowledge & tools</small></div></div><div><div class="navlabel">เมนูหลัก</div><nav class="nav"><button class="active" data-page="home">⌂ <span class="navtext"> ภาพรวม</span></button><button data-page="drug">▤ <span class="navtext"> ข้อมูลยา</span></button><button data-page="assess">☑ <span class="navtext"> แบบประเมิน</span></button></nav></div><div class="sideinfo">ศูนย์รวมความรู้และเครื่องมือสนับสนุนงานเภสัชกรรม<br>โปรดตรวจสอบผลประเมินก่อนบันทึกเวชระเบียน</div></aside>
