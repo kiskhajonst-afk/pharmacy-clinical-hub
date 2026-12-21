@@ -365,6 +365,103 @@ body :is(svg){font-size:initial!important}
 @media(max-width:390px){
   .mala-management .mala-management-two{grid-template-columns:1fr}
 }
+</style><style id="device-responsive-layout">
+/* Device-adaptive layout: desktop, tablet and mobile */
+html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;max-width:100%;min-width:320px;overflow-x:hidden}
+.layout{width:100%;max-width:100%;min-width:0;grid-template-columns:clamp(220px,19vw,280px) minmax(0,1fr)}
+.side,.main,.content,.page,.panel,.card,.mala-panel,.adr-panel,.allergy-article{min-width:0;max-width:100%}
+.main{width:100%;overflow-x:hidden}
+.content{width:100%;max-width:1500px}
+.top{min-width:0;gap:12px;flex-wrap:wrap}
+.top>*{min-width:0}
+img,video,iframe,canvas,svg{max-width:100%}
+input,select,textarea,button{max-width:100%;min-width:0}
+textarea{resize:vertical}
+table{max-width:100%}
+.mala-table-wrap,.allergy-article,.table-wrap,.table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mala-grid,.mala-labs,.grid,.workgrid{min-width:0}
+.mala-grid>* , .mala-labs>*{min-width:0}
+.mala-inline{min-width:0;flex-wrap:wrap}
+.mala-inline label,.mala-check{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.flowchart-wrap,.sulfa-flow{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(min-width:1200px){
+ .content{padding:clamp(26px,2.4vw,42px)}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .workgrid{grid-template-columns:minmax(0,1.35fr) minmax(320px,.8fr)}
+}
+@media(min-width:701px) and (max-width:1100px){
+ .layout{grid-template-columns:76px minmax(0,1fr)}
+ .side{padding:18px 9px}
+ .brand{justify-content:center}
+ .brandtext,.navlabel,.navtext,.sideinfo{display:none}
+ .nav button{text-align:center;padding:13px 5px}
+ .content{padding:24px 20px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+ html,body{width:100%;overflow-x:hidden}
+ .layout{display:flex;flex-direction:column;min-height:100vh}
+ .side{position:relative;top:auto;width:100%;height:auto;min-height:0;padding:10px 12px;display:flex;flex-direction:column;align-items:stretch;gap:8px;z-index:5}
+ .brand{justify-content:flex-start;padding:0 2px}
+ .brandtext{display:block;min-width:0}
+ .brand b{font-size:19px!important}
+ .brand small{font-size:15px!important}
+ .logo{width:38px;height:38px;flex:0 0 38px}
+ .side>div:nth-child(2){width:100%;min-width:0}
+ .navlabel,.sideinfo{display:none}
+ .nav{display:flex;width:100%;gap:6px;overflow-x:auto;padding:2px 0 4px;-webkit-overflow-scrolling:touch}
+ .nav button{flex:1 0 auto;white-space:nowrap;text-align:center;padding:9px 12px;min-height:42px}
+ .main{width:100%;min-width:0}
+ .top{height:auto;min-height:48px;padding:9px 14px;align-items:flex-start;justify-content:space-between;font-size:17px!important}
+ .top .pill{white-space:normal;text-align:center;font-size:15px!important}
+ .content{width:100%;padding:18px 13px;margin:0}
+ .heading{font-size:32px!important;overflow-wrap:anywhere}
+ .sub{font-size:20px!important}
+ .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .workgrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .assessment-row{flex-direction:column;align-items:stretch;gap:10px}
+ .assessment-row .btn{width:100%}
+ .search{width:100%;max-width:100%;flex-wrap:wrap}
+ .search input{width:100%;min-width:0;flex:1 1 180px}
+ .toolbar{width:100%;flex-direction:column;align-items:stretch}
+ .toolbar input,.toolbar select,.toolbar button{width:100%;min-width:0}
+ .field input,.field select,.field textarea,.mala-field input,.mala-field select,.mala-field textarea{width:100%;max-width:100%}
+ .mala-grid{grid-template-columns:minmax(0,1fr)!important}
+ .mala-labs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mala-span-2,.mala-span-3{grid-column:1/-1}
+ .mala-inline{display:flex;flex-wrap:wrap;gap:10px 12px}
+ .mala-inline label{flex:0 1 auto}
+ .mala-table{min-width:620px}
+ .footer{display:flex;flex-direction:column;gap:8px}
+ .footer span{display:block}
+ .scoreline{gap:10px;flex-wrap:wrap}
+ .preview{width:100%;overflow-wrap:anywhere;word-break:break-word}
+ .allergy-article table{display:block;width:100%;overflow-x:auto}
+ .flowchart{min-width:760px!important}
+ .nsaid-columns{grid-template-columns:minmax(0,1fr)}
+ .seizure-columns{grid-template-columns:minmax(0,1fr)}
+ .sulfa-branches{min-width:760px}
+}
+@media(max-width:420px){
+ .content{padding:15px 10px}
+ .top{padding:8px 10px}
+ .top .pill{max-width:46%}
+ .brand b{font-size:18px!important}
+ .nav button{padding:8px 10px}
+ .mala-labs{grid-template-columns:minmax(0,1fr)}
+ .mala-management .mala-management-three{grid-template-columns:minmax(0,1fr)}
+ .mala-management .mala-management-two{grid-template-columns:minmax(0,1fr)}
+ .mala-management .mala-management-options label{white-space:normal}
+ .mala-management .mala-management-options label span{white-space:normal}
+ .btn,button{max-width:100%;white-space:normal}
+}
+@media print{
+ .side,.top{display:none!important}
+ .layout{display:block}
+ .content{max-width:none;padding:0}
+}
 </style></head><body>
 <div class="layout"><aside class="side"><div class="brand"><div class="logo">Rx</div><div class="brandtext"><b>PHARMACY<br>CLINICAL HUB</b><small>Clinical knowledge & tools</small></div></div><div><div class="navlabel">เมนูหลัก</div><nav class="nav"><button class="active" data-page="home">⌂ <span class="navtext"> ภาพรวม</span></button><button data-page="drug">▤ <span class="navtext"> ข้อมูลยา</span></button><button data-page="assess">☑ <span class="navtext"> แบบประเมิน</span></button></nav></div><div class="sideinfo">ศูนย์รวมความรู้และเครื่องมือสนับสนุนงานเภสัชกรรม<br>โปรดตรวจสอบผลประเมินก่อนบันทึกเวชระเบียน</div></aside>
 <main class="main"><header class="top"><span>Pharmacy Clinical Hub / <span id="crumb">ภาพรวม</span></span><span class="pill">Public access · Integrated prototype v0.3</span></header><div class="content">
