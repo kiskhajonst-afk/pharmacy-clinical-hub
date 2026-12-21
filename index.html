@@ -1275,12 +1275,11 @@ document.addEventListener('change',e=>{if(e.target&&e.target.closest&&e.target.c
   if(!radio)return;
   const wasChecked=previousState.has(radio)?previousState.get(radio):false;
   previousState.delete(radio);
-  if(wasChecked&&radio.checked){
+  if(wasChecked){
    event.preventDefault();
-   queueMicrotask(()=>{
-    radio.checked=false;
-    radio.dispatchEvent(new Event('change',{bubbles:true}));
-   });
+   radio.checked=false;
+   radio.dispatchEvent(new Event('input',{bubbles:true}));
+   radio.dispatchEvent(new Event('change',{bubbles:true}));
   }
  },true);
 })();
