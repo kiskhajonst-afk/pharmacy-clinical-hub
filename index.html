@@ -647,7 +647,7 @@ table{max-width:100%}
       <p class="adr-hint">ข้อความจะปรับตามข้อมูลและคำตอบที่กรอกในแบบประเมินนี้</p>
       <div id="adrReport" class="adr-note-preview">กรอกข้อมูลเพื่อสร้างข้อความสรุป</div>
       <div class="adr-toolbar">
-        <button class="btn primary" type="button" onclick="copyADRReport()">คัดลอกข้อความสำหรับ HIS (รายละเอียดครบ)</button>
+        <button class="btn primary" type="button" onclick="copyADRReport()">คัดลอกข้อความสำหรับ HIS</button>
         <button class="btn teal" type="button" onclick="copyADRSummary()">คัดลอกผลสรุปการประเมิน</button>
         <button class="btn" type="button" onclick="resetADRForm()">ล้างแบบประเมิน</button>
         <span id="adrCopyStatus" style="font-size:12px;color:var(--teal);align-self:center"></span>
@@ -1144,7 +1144,7 @@ function generateADRSummary(){
  if(crossPrevious||crossCurrent||crossReason!=='ไม่ระบุ')allergyLines.push('แพ้ยากลุ่มเดียวกัน: ยาเดิม '+(crossPrevious||'ไม่ระบุ')+'; ยาครั้งนี้ '+(crossCurrent||'ไม่ระบุ')+'; '+crossReason);
  if(scareDrug||scareAlert!=='ไม่ระบุ')allergyLines.push('การเฝ้าระวัง SJS/TEN: '+(scareDrug||'ไม่ระบุยา')+'; '+scareAlert);
  if(di)allergyLines.push('ADR จาก DI: '+di);
- lines.push('6. ประวัติการแพ้ยาและการเฝ้าระวัง: '+(allergyLines.length?'':'ไม่มีข้อมูลเพิ่มเติม'));
+ lines.push('6. ประวัติการแพ้ยาและการเฝ้าระวัง: '+(allergyLines.length?'มีข้อมูลเพิ่มเติม':'ไม่มีข้อมูลเพิ่มเติม'));
  allergyLines.forEach(line=>lines.push('   '+line));
 
  lines.push('');
