@@ -246,7 +246,7 @@
     </section>
 
     <section id="adrNaranjoSection" class="adr-panel" style="display:none">
-      <h2>2. ประเมิน Type B ADR ด้วย Naranjo’s ADR Probability Scale</h2>
+      <h2>2. ประเมิน Type B ADR ต่อด้วย Naranjo’s</h2>
       <p class="adr-hint">ประเมินเฉพาะกรณี Type B ADR โดยประเมินยาที่สงสัยครั้งละ 1 รายการ คะแนนจะคำนวณอัตโนมัติ</p>
       <div class="adr-table-wrap"><table class="adr-naranjo-table">
         <thead><tr><th>Naranjo’s ADR probability scale (ประเมินเฉพาะ Type B ADR)**</th><th>ใช่</th><th>ไม่ใช่</th><th>ไม่ทราบ</th><th id="adrDrugHead1">คำตอบของยาที่สงสัย</th></tr></thead>
@@ -519,7 +519,7 @@ function updateADRForm(){
  let preventResult=preventable?'Preventable ADR':(allNo?'Non-Preventable ADR':'รอประเมินให้ครบ');
  document.getElementById('adrPreventResult').textContent=preventResult;
  document.getElementById('adrPreventStatus').textContent='ตอบ '+prevAnswered+'/7 ข้อ';
- document.getElementById('adrPreventStatus').className='adr-status '+(anyYes||allNo?'good':'warn');
+ document.getElementById('adrPreventStatus').className='adr-status '+(preventable||allNo?'good':'warn');
  const severity=adrRadioVal('adrSeverity');
  const sevText={A:'มีโอกาสเกิดความคลาดเคลื่อน',B:'เกิดความคลาดเคลื่อนแต่ไม่ถึงผู้ป่วย',C:'ถึงผู้ป่วยแต่ไม่เกิดอันตราย',D:'ถึงผู้ป่วย ต้องติดตาม/ป้องกันอันตราย',E:'เกิดอันตรายชั่วคราว ต้องให้การรักษา',F:'เกิดอันตรายชั่วคราว ต้องนอนโรงพยาบาล/นอนนานขึ้น',G:'เกิดอันตรายถาวร',H:'ต้องทำการช่วยเหลือเพื่อคงชีพ',I:'มีส่วนทำให้เสียชีวิต'};
  document.getElementById('adrHarmLevel').textContent=severity?(['E','F','G','H','I'].includes(severity)?severity+' – มี Harm':'A–D – No harm'):'ยังไม่ระบุ';
