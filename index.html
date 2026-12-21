@@ -1246,6 +1246,46 @@ document.addEventListener('input',e=>{if(e.target&&e.target.closest&&e.target.cl
 document.addEventListener('change',e=>{if(e.target&&e.target.closest&&e.target.closest('#malaAssessment'))updateMALA()});
 
 
+/* Allow users to tap the selected radio option again to clear it (ADR page only). */
+(function enableADRRadioToggleOff(){
+ const previousState=new WeakMap();
+ function radioFromTarget(target){
+  if(!target||!target.closest)return null;
+  let radio=null;
+  if(target.matches&&target.matches('input[type="radio"]'))radio=target;
+  else{
+   const label=target.closest('label');
+   if(label){
+    radio=label.control&&label.control.matches('input[type="radio"]')?label.control:label.querySelector('input[type="radio"]');
+   }
+  }
+  return radio&&radio.closest('#adrAssessment')?radio:null;
+ }
+ document.addEventListener('pointerdown',event=>{
+  const radio=radioFromTarget(event.target);
+  if(radio)previousState.set(radio,radio.checked);
+ },true);
+ document.addEventListener('keydown',event=>{
+  if(event.key!==' '&&event.code!=='Space')return;
+  const radio=radioFromTarget(event.target);
+  if(radio)previousState.set(radio,radio.checked);
+ },true);
+ document.addEventListener('click',event=>{
+  const radio=radioFromTarget(event.target);
+  if(!radio)return;
+  const wasChecked=previousState.has(radio)?previousState.get(radio):false;
+  previousState.delete(radio);
+  if(wasChecked&&radio.checked){
+   event.preventDefault();
+   queueMicrotask(()=>{
+    radio.checked=false;
+    radio.dispatchEvent(new Event('change',{bubbles:true}));
+   });
+  }
+ },true);
+})();
+
+
 const allergyTopicInfo={
 'beta-cross':['Beta-lactam cross allergy','การแพ้ข้ามระหว่างยากลุ่ม Beta-lactam','การประเมินประวัติแพ้ยา ความสำคัญของโครงสร้าง side chain และการพิจารณาความเสี่ยงระหว่าง Penicillins, Cephalosporins, Carbapenems และ Monobactams'],
 'anaphylaxis':['แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น','Initial management of anaphylaxis','การประเมินอาการ การรักษาเบื้องต้นด้วย Epinephrine การดูแลทางเดินหายใจและระบบไหลเวียนโลหิต การเฝ้าระวัง และเกณฑ์ส่งต่อ'],
