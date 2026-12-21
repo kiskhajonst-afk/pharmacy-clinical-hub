@@ -1246,20 +1246,15 @@ document.addEventListener('input',e=>{if(e.target&&e.target.closest&&e.target.cl
 document.addEventListener('change',e=>{if(e.target&&e.target.closest&&e.target.closest('#malaAssessment'))updateMALA()});
 
 
-/* Allow users to tap the selected radio option again to clear it (ADR page only). */
+/* Allow tapping a selected radio option again to clear it across the site. */
 (function enableADRRadioToggleOff(){
  const previousState=new WeakMap();
  function radioFromTarget(target){
   if(!target||!target.closest)return null;
-  let radio=null;
-  if(target.matches&&target.matches('input[type="radio"]'))radio=target;
-  else{
-   const label=target.closest('label');
-   if(label){
-    radio=label.control&&label.control.matches('input[type="radio"]')?label.control:label.querySelector('input[type="radio"]');
-   }
-  }
-  return radio;
+  if(target.matches&&target.matches('input[type="radio"]'))return target;
+  const label=target.closest('label');
+  if(!label)return null;
+  return label.control&&label.control.matches('input[type="radio"]')?label.control:label.querySelector('input[type="radio"]');
  }
  document.addEventListener('pointerdown',event=>{
   const radio=radioFromTarget(event.target);
@@ -1275,12 +1270,16 @@ document.addEventListener('change',e=>{if(e.target&&e.target.closest&&e.target.c
   if(!radio)return;
   const wasChecked=previousState.has(radio)?previousState.get(radio):false;
   previousState.delete(radio);
-  if(wasChecked){
-   event.preventDefault();
-   radio.checked=false;
-   radio.dispatchEvent(new Event('input',{bubbles:true}));
-   radio.dispatchEvent(new Event('change',{bubbles:true}));
-  }
+  if(!wasChecked)return;
+  event.preventDefault();
+  /* Wait until the browser completes/cancels label and radio activation. */
+  setTimeout(()=>{
+   if(radio.checked){
+    radio.checked=false;
+    radio.dispatchEvent(new Event('input',{bubbles:true}));
+    radio.dispatchEvent(new Event('change',{bubbles:true}));
+   }
+  },0);
  },true);
 })();
 
