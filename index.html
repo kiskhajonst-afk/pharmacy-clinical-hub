@@ -647,9 +647,11 @@ table{max-width:100%}
       <p class="adr-hint">ข้อความจะปรับตามข้อมูลและคำตอบที่กรอกในแบบประเมินนี้</p>
       <div id="adrReport" class="adr-note-preview">กรอกข้อมูลเพื่อสร้างข้อความสรุป</div>
       <div class="adr-toolbar">
-        <button class="btn primary" type="button" onclick="copyADRReport()">คัดลอกข้อความสำหรับ HIS</button>
+        <button class="btn primary" type="button" onclick="copyADRReport()">คัดลอกข้อความสำหรับ HIS (รายละเอียดครบ)</button>
+        <button class="btn teal" type="button" onclick="copyADRSummary()">คัดลอกผลสรุปการประเมิน</button>
         <button class="btn" type="button" onclick="resetADRForm()">ล้างแบบประเมิน</button>
         <span id="adrCopyStatus" style="font-size:12px;color:var(--teal);align-self:center"></span>
+        <span id="adrSummaryCopyStatus" style="font-size:12px;color:var(--teal);align-self:center"></span>
       </div>
       <div class="notice">แบบประเมินนี้ใช้บันทึกและสนับสนุนการทบทวนเหตุการณ์ ไม่ใช้แทนการประเมินทางคลินิกหรือระบบรายงานอุบัติการณ์ของโรงพยาบาล ข้อมูลที่กรอกประมวลผลภายใน Browser และไม่ถูกส่งไปยังฐานข้อมูลของเว็บไซต์</div>
     </section>
@@ -1083,6 +1085,86 @@ function generateADRReport(){
  lines.push('หมายเหตุ: ผลการประเมินเป็นข้อมูลสนับสนุนการทบทวนเหตุการณ์ ควรพิจารณาร่วมกับข้อมูลทางคลินิกและแนวทางของโรงพยาบาลก่อนบันทึกในเวชระเบียน');
  return lines.join('\n');
 }
+
+function generateADRSummary(){
+ const lines=[];
+ const typeValues=adrTypeItems.map((q,i)=>adrRadioVal('adrTypeQ'+i));
+ const typeAnswered=typeValues.filter(Boolean).length;
+ const typeComplete=typeAnswered===3;
+ const typeYes=typeValues.filter(v=>v==='yes').length;
+ const adrType=typeComplete?(typeYes>0?'Type A ADR':'Type B ADR'):'ยังสรุปไม่ได้ ('+typeAnswered+'/3 ข้อ)';
+
+ lines.push('ผลสรุปการประเมิน Adverse Drug Reaction (ADR)');
+ lines.push('วันที่ประเมิน: '+(adrVal('adrDate')?adrDateThai(adrVal('adrDate')):'ไม่ระบุ'));
+ lines.push('ยาที่สงสัย: '+(adrVal('adrDrug1')||'ไม่ระบุ'));
+ lines.push('อาการไม่พึงประสงค์: '+(adrVal('adrReaction')||'ไม่ระบุ'));
+
+ lines.push('');
+ lines.push('1. การจำแนกประเภท ADR: '+adrType);
+
+ if(typeComplete&&adrType==='Type B ADR'){
+   const answers=adrNaranjoItems.map((item,i)=>adrRadioVal('adrNaranjoQ'+i));
+   const answered=answers.filter(Boolean).length;
+   const score=answers.reduce((sum,answer,i)=>sum+(answer?(adrNaranjoItems[i][1][answer]||0):0),0);
+   lines.push('2. Naranjo ADR Probability Scale: '+(answered===10?adrNaranjoLabel(score)+' ('+score+' คะแนน)':'ยังตอบไม่ครบ ('+answered+'/10 ข้อ; คะแนนปัจจุบัน '+score+')'));
+ }else if(typeComplete&&adrType==='Type A ADR'){
+   lines.push('2. Naranjo ADR Probability Scale: ไม่ได้ประเมิน (จำแนกเป็น Type A ADR)');
+ }else{
+   lines.push('2. Naranjo ADR Probability Scale: ยังไม่สรุป เนื่องจากยังจำแนก Type ADR ไม่ครบ');
+ }
+
+ const prevValues=adrPreventItems.map((q,i)=>adrRadioVal('adrPrevent'+i));
+ const prevAnswered=prevValues.filter(Boolean).length;
+ const preventable=prevValues.includes('yes');
+ const allNo=prevAnswered===7&&prevValues.every(v=>v==='no');
+ const prevResult=preventable?'Preventable ADR':(allNo?'Non-Preventable ADR':'ยังสรุปไม่ได้ ('+prevAnswered+'/7 ข้อ)');
+ lines.push('3. Preventability (Schumock & Thornton): '+prevResult);
+
+ const medicationError=adrRadioVal('adrMedicationError');
+ const meTypes=[...document.querySelectorAll('input[name="adrMEType"]:checked')].map(el=>el.value);
+ lines.push('4. Medication Error: '+(medicationError==='yes'?'พบ':medicationError==='no'?'ไม่พบ':'ยังไม่ระบุ'));
+ if(meTypes.length)lines.push('ประเภท Medication Error: '+meTypes.join(', '));
+ if(adrVal('adrMedicationErrorDetail'))lines.push('รายละเอียด Medication Error: '+adrVal('adrMedicationErrorDetail'));
+
+ const severity=adrRadioVal('adrSeverity');
+ const sevText={A:'มีโอกาสเกิดความคลาดเคลื่อน',B:'เกิดความคลาดเคลื่อนแต่ไม่ถึงผู้ป่วย',C:'ถึงผู้ป่วยแต่ไม่เกิดอันตราย',D:'ถึงผู้ป่วย ต้องติดตาม/ป้องกันอันตราย',E:'เกิดอันตรายชั่วคราว ต้องให้การรักษา',F:'เกิดอันตรายชั่วคราว ต้องนอนโรงพยาบาล/นอนนานขึ้น',G:'เกิดอันตรายถาวร',H:'ต้องทำการช่วยเหลือเพื่อคงชีพ',I:'มีส่วนทำให้เสียชีวิต'};
+ lines.push('5. NCC MERP Severity Category: '+(severity?severity+' — '+sevText[severity]:'ยังไม่ระบุ'));
+ lines.push('Harm level: '+(severity?(['E','F','G','H','I'].includes(severity)?'มี Harm':'No Harm'):'ยังไม่ระบุ'));
+
+ const allergyLines=[];
+ const repeatDrug=adrVal('adrRepeatDrug');
+ const repeatReason=adrRadioText('adrRepeatReason');
+ const crossPrevious=adrVal('adrCrossPrevious');
+ const crossCurrent=adrVal('adrCrossCurrent');
+ const crossReason=adrRadioText('adrCrossReason');
+ const scareDrug=adrVal('adrScareDrug');
+ const scareAlert=adrRadioText('adrScareAlert');
+ const di=adrVal('adrDI');
+ if(repeatDrug||repeatReason!=='ไม่ระบุ')allergyLines.push('แพ้ยาซ้ำ: '+(repeatDrug||'ไม่ระบุยา')+'; '+repeatReason);
+ if(crossPrevious||crossCurrent||crossReason!=='ไม่ระบุ')allergyLines.push('แพ้ยากลุ่มเดียวกัน: ยาเดิม '+(crossPrevious||'ไม่ระบุ')+'; ยาครั้งนี้ '+(crossCurrent||'ไม่ระบุ')+'; '+crossReason);
+ if(scareDrug||scareAlert!=='ไม่ระบุ')allergyLines.push('การเฝ้าระวัง SJS/TEN: '+(scareDrug||'ไม่ระบุยา')+'; '+scareAlert);
+ if(di)allergyLines.push('ADR จาก DI: '+di);
+ lines.push('6. ประวัติการแพ้ยาและการเฝ้าระวัง: '+(allergyLines.length?'':'ไม่มีข้อมูลเพิ่มเติม'));
+ allergyLines.forEach(line=>lines.push('   '+line));
+
+ lines.push('');
+ lines.push('หมายเหตุ: เป็นผลสรุปจากข้อมูลที่กรอกในแบบประเมิน ไม่แสดงคำถามหรือคำตอบรายข้อ ควรตรวจสอบร่วมกับข้อมูลทางคลินิกก่อนบันทึกในเวชระเบียน');
+ return lines.join('\n');
+}
+async function copyADRSummary(){
+ const text=generateADRSummary();
+ const status=document.getElementById('adrSummaryCopyStatus');
+ try{
+   if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);}
+   else throw new Error('clipboard unavailable');
+   status.textContent='คัดลอกผลสรุปการประเมินแล้ว';
+ }catch(e){
+   const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.focus();area.select();
+   let ok=false;try{ok=document.execCommand('copy');}catch(err){}
+   area.remove();
+   status.textContent=ok?'คัดลอกผลสรุปการประเมินแล้ว':'คัดลอกไม่สำเร็จ กรุณาลองใหม่';
+ }
+}
 async function copyADRReport(){
  const text=generateADRReport();
  try{
@@ -1101,6 +1183,7 @@ function resetADRForm(){
  document.querySelectorAll('#adrAssessment textarea').forEach(el=>el.value='');
  document.getElementById('adrDate').value='';
  document.getElementById('adrCopyStatus').textContent='';
+ document.getElementById('adrSummaryCopyStatus').textContent='';
  updateADRForm();
 }
 function openADRAssessment(){
