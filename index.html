@@ -514,7 +514,10 @@ table{max-width:100%}
 <div class="eyebrow">DRUG INFORMATION / ALLERGY GUIDANCE</div>
 <button class="btn" onclick="go('drug')">← กลับไปหน้าข้อมูลยา</button>
 <h1 class="heading" id="allergyDetailTitle" style="margin-top:18px">หัวข้อ</h1>
-
+<p class="sub" id="allergyDetailSubtitle"></p>
+<div class="card allergy-article" style="margin-top:18px">
+<div id="allergyDetailContent"></div>
+</div>
 </section>
 <section id="assess" class="page"><div class="eyebrow">CLINICAL ASSESSMENT</div><h1 class="heading">แบบประเมินทางคลินิก</h1><p class="sub">เลือกเครื่องมือเพื่อประเมิน คำนวณคะแนน และสร้างข้อความสรุปสำหรับ HIS</p><div class="assessment-list">
 <div class="assessment-row"><div><h3>Naranjo ADR Probability Scale</h3><p>ประเมินความสัมพันธ์ระหว่างยากับอาการไม่พึงประสงค์ · 10 ข้อ</p></div><button class="btn primary" onclick="openTool('naranjo')">เริ่มประเมิน</button></div>
@@ -1417,7 +1420,7 @@ function showAllergyTopic(k){
 const t=allergyTopicInfo[k];if(!t)return;
 document.getElementById('allergyDetailTitle').textContent=t[0];
 document.getElementById('allergyDetailSubtitle').textContent=t[1];
-document.getElementById('allergyDetailContent').innerHTML=allergyArticleContent[k]||'<p>ยังไม่มีเนื้อหา</p>';
+document.getElementById('allergyDetailContent').innerHTML=allergyArticleContent[k]||'';
 if(k==='beta-cross') renderBetaLactamPdf();
 go('allergyTopicDetail');
 }
