@@ -1438,7 +1438,7 @@ function renderAnaphylaxisPdf(){
     const page=await pdf.getPage(pageNo);
     const base=page.getViewport({scale:1});
     const availableWidth=Math.max(280,Math.min(wrap.clientWidth||700,1000)-20);
-    const scale=Math.min(1.25,availableWidth/base.width);
+    const scale=Math.min(2.5,availableWidth/base.width);
     const viewport=page.getViewport({scale});
     const holder=document.createElement('section');
     holder.style.cssText='width:100%;margin:0 0 16px;padding:8px;background:#fff;border:1px solid #dce4eb;border-radius:8px;box-sizing:border-box';
@@ -1500,7 +1500,7 @@ function renderNsaidPdf(){
     const page=await pdf.getPage(pageNo);
     const base=page.getViewport({scale:1});
     const availableWidth=Math.max(280,Math.min(wrap.clientWidth||700,1000)-20);
-    const scale=Math.min(1.25,availableWidth/base.width);
+    const scale=Math.min(2.5,availableWidth/base.width);
     const viewport=page.getViewport({scale});
     const holder=document.createElement('section');
     holder.style.cssText='width:100%;margin:0 0 16px;padding:8px;background:#fff;border:1px solid #dce4eb;border-radius:8px;box-sizing:border-box';
