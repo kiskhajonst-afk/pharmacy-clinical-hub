@@ -526,7 +526,7 @@ table{max-width:100%}
 
 
 <section id="tool" class="page"><button class="btn" onclick="go('assess')">← กลับไปแบบประเมิน</button><div class="eyebrow" style="margin-top:18px">ASSESSMENT WORKSPACE</div><h1 class="heading" id="toolTitle">Naranjo</h1><p class="sub" id="toolDesc"></p><div class="workgrid"><div class="panel"><h2>ข้อมูลประกอบการประเมิน</h2><p class="sub">กรอกข้อมูลและเลือกคำตอบตามข้อมูลผู้ป่วย</p><div class="field"><label>ยาที่สงสัย (Suspected drug)</label><input id="drug" placeholder="ระบุชื่อยา"></div><div class="field"><label>อาการไม่พึงประสงค์ (Adverse reaction)</label><input id="reaction" placeholder="ระบุอาการหรือปฏิกิริยาที่เกิดขึ้น"></div><div class="field"><label>วันที่ประเมิน</label><input id="assessDate" type="text" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)"></div><div id="formQuestions"></div><div class="notice" id="toolNotice"></div><div class="ref" id="toolRef"></div></div>
-<aside class="panel"><h2>ผลการประเมิน</h2><p class="sub">คะแนนและข้อความสรุปจะอัปเดตตามคำตอบ</p><div class="scoreline"><div><div style="font-size:11px;color:#687887">คะแนนรวม</div><div class="score" id="total">—</div></div><div class="result" id="interpret">ยังไม่ได้ประเมิน</div></div><div class="preview" id="output">กรอกข้อมูลและตอบคำถามเพื่อสร้างข้อความสรุป</div><button class="btn primary" style="width:100%;margin-top:12px" onclick="copyOutput()">คัดลอกข้อความสำหรับ HIS</button><div id="copyMsg" style="font-size:11px;color:var(--teal);margin-top:8px"></div><div class="notice">ตรวจสอบความถูกต้องของคำตอบ คะแนน และผลแปลก่อนคัดลอกลงเวชระเบียนทุกครั้ง ห้ามใช้คะแนนแทนดุลยพินิจทางคลินิก</div></aside></div></section>
+<aside class="panel"><h2>ผลการประเมิน</h2><p class="sub">คะแนนและข้อความสรุปจะอัปเดตตามคำตอบ</p><div class="scoreline"><div><div style="font-size:11px;color:#687887">คะแนนรวม</div><div class="score" id="total">—</div></div><div class="result" id="interpret">ยังไม่ได้ประเมิน</div></div><div class="preview" id="output">กรอกข้อมูลและตอบคำถามเพื่อสร้างข้อความสรุป</div><div class="assessment-copy-actions"><button class="btn primary" style="width:100%;margin-top:12px" onclick="copyOutput()">คัดลอกข้อความสำหรับ HIS (รายละเอียด)</button><button class="btn teal" style="width:100%;margin-top:8px" onclick="copyToolSummary()">คัดลอกผลสรุปการประเมิน</button></div><div id="copySummaryMsg" style="font-size:11px;color:var(--teal);margin-top:8px"></div><div id="copyMsg" style="font-size:11px;color:var(--teal);margin-top:8px"></div><div class="notice">ตรวจสอบความถูกต้องของคำตอบ คะแนน และผลแปลก่อนคัดลอกลงเวชระเบียนทุกครั้ง ห้ามใช้คะแนนแทนดุลยพินิจทางคลินิก</div></aside></div></section>
 
 <section id="adrAssessment" class="page">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
@@ -820,9 +820,11 @@ table{max-width:100%}
       <h2>สรุปข้อความสำหรับ HIS</h2>
       <div id="malaReport" class="mala-preview">กรอกข้อมูลเพื่อสร้างสรุปการประเมิน MALA</div>
       <div class="mala-actions">
-        <button class="btn primary" type="button" onclick="copyMALAReport()">คัดลอกข้อความสำหรับ HIS</button>
+        <button class="btn primary" type="button" onclick="copyMALAReport()">คัดลอกข้อความสำหรับ HIS (รายละเอียด)</button>
+        <button class="btn teal" type="button" onclick="copyMALASummary()">คัดลอกผลสรุปการประเมิน</button>
         <button class="btn" type="button" onclick="resetMALAForm()">ล้างแบบประเมิน</button>
         <span id="malaCopyStatus" style="font-size:12px;color:var(--teal);align-self:center"></span>
+        <span id="malaSummaryCopyStatus" style="font-size:12px;color:var(--teal);align-self:center"></span>
       </div>
       <div class="notice">แบบประเมินนี้ถอดเนื้อหาจากแบบฟอร์มที่ได้รับ ใช้ช่วยรวบรวมข้อมูลและทบทวนผู้ป่วย ไม่ใช้ยืนยันการวินิจฉัย MALA หรือแทนดุลยพินิจของแพทย์/เภสัชกรและแนวทางของโรงพยาบาล ข้อมูลถูกประมวลผลใน Browser ของผู้ใช้</div>
     </section>
@@ -935,6 +937,37 @@ function recalc(){
  let text=`ผลการประเมิน: ${title}\nยาที่สงสัย: ${val('drug')||'ไม่ระบุ'}\nอาการไม่พึงประสงค์: ${val('reaction')||'ไม่ระบุ'}\nคะแนนรวม: ${complete?r.score:'ยังไม่สรุป (ตอบ '+n+'/'+totalQuestions+' ข้อ)'}\nผลการแปล: ${complete?r.label:'ยังไม่สามารถแปลผลจนกว่าจะตอบครบทุกข้อ'}\n\nรายละเอียดการประเมิน:\n${r.details.join('\n')}\n\nวันที่ประเมิน: ${date||'ไม่ระบุ'}\nหมายเหตุ: ผลประเมินเป็นเครื่องมือสนับสนุนการตัดสินใจ ต้องพิจารณาร่วมกับข้อมูลทางคลินิก`;
  if(n===0)text='กรอกข้อมูลและตอบคำถามเพื่อสร้างข้อความสรุป';
  $('output').textContent=text;
+}
+function generateToolSummary(){
+ const r=calc();
+ const selects=[...document.querySelectorAll('#formQuestions select')];
+ const totalQuestions=current==='naranjo'?naranjo.length:selects.length;
+ const answered=current==='naranjo'
+  ?naranjo.filter((q,i)=>!!document.querySelector('input[name="q'+i+'"]:checked')).length
+  :selects.filter(el=>!!el.value).length;
+ const complete=totalQuestions>0&&answered===totalQuestions;
+ const title={naranjo:'Naranjo ADR Probability Scale',regiscar:'RegiSCAR Score for DRESS',euroscar:'EuroSCAR Score for AGEP'}[current]||'ผลการประเมิน';
+ const lines=['ผลสรุปการประเมิน '+title];
+ lines.push('ยาที่สงสัย: '+(val('drug')||'ไม่ระบุ'));
+ lines.push('อาการไม่พึงประสงค์: '+(val('reaction')||'ไม่ระบุ'));
+ lines.push('วันที่ประเมิน: '+(formatBEDate(val('assessDate'))||'ไม่ระบุ'));
+ lines.push('ความครบถ้วน: ตอบแล้ว '+answered+'/'+totalQuestions+' ข้อ');
+ lines.push('คะแนนรวม: '+(answered?r.score+' คะแนน':'ยังไม่มีคำตอบ'));
+ lines.push('ผลการประเมิน: '+(complete?r.label:'ยังไม่สามารถสรุปผล เนื่องจากตอบไม่ครบ'));
+ lines.push('หมายเหตุ: ข้อความนี้เป็นผลสรุป ไม่แสดงคำถามหรือคำตอบรายข้อ ควรพิจารณาร่วมกับข้อมูลทางคลินิก');
+ return lines.join('\\n');
+}
+async function copyToolSummary(){
+ const text=generateToolSummary(),status=document.getElementById('copySummaryMsg');
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(text);
+  else throw new Error('clipboard unavailable');
+  status.textContent='คัดลอกผลสรุปการประเมินแล้ว';
+ }catch(e){
+  const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.focus();area.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(err){}
+  area.remove();status.textContent=ok?'คัดลอกผลสรุปการประเมินแล้ว':'คัดลอกไม่สำเร็จ กรุณาลองใหม่';
+ }
 }
 async function copyOutput(){try{await navigator.clipboard.writeText($('output').textContent);$('copyMsg').textContent='คัดลอกข้อความแล้ว'}catch(e){$('copyMsg').textContent='ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาเลือกข้อความแล้วคัดลอกด้วยตนเอง'}}
 
@@ -1261,6 +1294,48 @@ function updateMALA(){
  lines.push('','หมายเหตุ: เกณฑ์ Checklist และตารางปรับยาอ้างอิงตามแบบฟอร์มต้นฉบับ ต้องพิจารณาร่วมกับข้อมูลทางคลินิกและแนวทางของโรงพยาบาล');
  const report=document.getElementById('malaReport');if(report)report.textContent=lines.join('\n');
 }
+function generateMALASummary(){
+ updateMALA();
+ const lines=['ผลสรุปการประเมิน Metformin Associated Lactic Acidosis (MALA)'];
+ const basic=[['malaName','ชื่อ'],['malaHN','HN'],['malaAN','AN'],['malaAge','อายุ'],['malaBed','เตียง'],['malaComorbidity','โรคประจำตัว'],['malaAdmitDate','วันที่ admit']];
+ basic.forEach(([id,label])=>{const value=malaVal(id);if(value)lines.push(label+': '+(id==='malaAdmitDate'?formatBEDate(value):value));});
+ const criteria=[malaChecked('malaC1'),malaChecked('malaC2'),malaChecked('malaC3'),malaChecked('malaC4')];
+ const count=criteria.filter(Boolean).length;
+ const suspected=criteria.every(Boolean);
+ lines.push('ผลการคัดกรอง: '+(suspected?'Suspected MALA — Activate MALA Fast Track':'ยังไม่ครบองค์ประกอบ Suspected MALA'));
+ lines.push('องค์ประกอบตาม Checklist: '+count+'/4 ข้อ');
+ const labs=[['malaHCO3','HCO3 (mmol/L)'],['malaPH','pH'],['malaLactate','Lactate'],['malaBUN','BUN'],['malaScr','Scr'],['malaKetone','Ketone'],['malaLFT','LFT (AST/ALT)']];
+ const labText=labs.filter(([id])=>malaVal(id)).map(([id,label])=>label+' '+malaVal(id));
+ if(labText.length)lines.push('ผลตรวจสำคัญ: '+labText.join('; '));
+ lines.push('Hemodialysis: '+(malaRadio('malaHD')||'ไม่ได้ระบุ'));
+ lines.push('การจัดการ Metformin: '+(malaRadio('malaOff')==='off'?'off':malaRadio('malaOff')==='not-off'?'ไม่ off':'ไม่ได้ระบุ'));
+ lines.push('แผนการใช้ Metformin: '+(malaRadio('malaPlan')||'ไม่ได้ระบุ'));
+ if(malaVal('malaHM'))lines.push('ยา HM: '+malaVal('malaHM'));
+ const causes=[
+  ['malaWrongUse','รับประทานยาไม่ถูกต้องตามแพทย์สั่ง'],
+  ['malaDKA','Diabetic ketoacidosis'],
+  ['malaShock','ภาวะช็อก/ภาวะชัก'],
+  ['malaStarvation','อดอาหาร/ขาดอาหาร/ติดเชื้อ/ไข้สูง/ไทรอยด์เป็นพิษ'],
+  ['malaAcidIntake','ได้รับกรดจากอาหารหรือยา'],
+  ['malaMedError','Medication error'],
+  ['malaUnknownCause','หาสาเหตุไม่ได้']
+ ].filter(([id])=>malaChecked(id)).map(([,label])=>label);
+ if(causes.length)lines.push('ปัจจัยที่ประเมินว่ามีส่วนเกี่ยวข้อง: '+causes.join(', '));
+ if(malaVal('malaWrongDose'))lines.push('ขนาดยาที่ผู้ป่วยรับประทาน: '+malaVal('malaWrongDose'));
+ if(malaVal('malaAcidDetail'))lines.push('รายละเอียดปัจจัยกรด: '+malaVal('malaAcidDetail'));
+ if(malaChecked('malaMedError')&&malaVal('malaMedErrorDetail'))lines.push('รายละเอียด Medication error: '+malaVal('malaMedErrorDetail'));
+ const actions=[['malaPharmNote','ลง Pharmacist Note'],['malaAdvice','Advice ผู้ป่วย/ออกบัตรเตือนเรื่องยา'],['malaComputer','ลงประวัติในคอมพิวเตอร์']].filter(([id])=>malaChecked(id)).map(([,label])=>label);
+ if(actions.length)lines.push('การดำเนินการของเภสัชกร: '+actions.join(', '));
+ if(malaVal('malaPharmacist'))lines.push('เภสัชกร: '+malaVal('malaPharmacist'));
+ lines.push('หมายเหตุ: เป็นผลสรุปตามข้อมูลที่กรอกในแบบประเมิน ไม่แสดงคำถามหรือคำตอบรายข้อ และไม่ใช้แทนการวินิจฉัยหรือดุลยพินิจทางคลินิก');
+ return lines.join('\\n');
+}
+function copyMALASummary(){
+ const text=generateMALASummary(),status=document.getElementById('malaSummaryCopyStatus');
+ const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.focus();area.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch(err){}
+ area.remove();status.textContent=ok?'คัดลอกผลสรุปการประเมินแล้ว':'คัดลอกไม่สำเร็จ กรุณาลองใหม่';
+}
 function copyMALAReport(){
  const text=document.getElementById('malaReport').textContent;
  const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.focus();area.select();
@@ -1272,6 +1347,7 @@ function resetMALAForm(){
  root.querySelectorAll('input').forEach(el=>{if(el.type==='checkbox'||el.type==='radio')el.checked=false;else el.value=''});
  root.querySelectorAll('textarea').forEach(el=>el.value='');
  document.getElementById('malaCopyStatus').textContent='';
+ const summaryStatus=document.getElementById('malaSummaryCopyStatus');if(summaryStatus)summaryStatus.textContent='';
  updateMALA();
 }
 document.addEventListener('input',e=>{if(e.target&&e.target.closest&&e.target.closest('#malaAssessment'))updateMALA()});
