@@ -955,7 +955,7 @@ function generateToolSummary(){
  lines.push('คะแนนรวม: '+(answered?r.score+' คะแนน':'ยังไม่มีคำตอบ'));
  lines.push('ผลการประเมิน: '+(complete?r.label:'ยังไม่สามารถสรุปผล เนื่องจากตอบไม่ครบ'));
  lines.push('หมายเหตุ: ข้อความนี้เป็นผลสรุป ไม่แสดงคำถามหรือคำตอบรายข้อ ควรพิจารณาร่วมกับข้อมูลทางคลินิก');
- return lines.join('\\n');
+ return lines.join('\n');
 }
 async function copyToolSummary(){
  const text=generateToolSummary(),status=document.getElementById('copySummaryMsg');
@@ -1328,13 +1328,19 @@ function generateMALASummary(){
  if(actions.length)lines.push('การดำเนินการของเภสัชกร: '+actions.join(', '));
  if(malaVal('malaPharmacist'))lines.push('เภสัชกร: '+malaVal('malaPharmacist'));
  lines.push('หมายเหตุ: เป็นผลสรุปตามข้อมูลที่กรอกในแบบประเมิน ไม่แสดงคำถามหรือคำตอบรายข้อ และไม่ใช้แทนการวินิจฉัยหรือดุลยพินิจทางคลินิก');
- return lines.join('\\n');
+ return lines.join('\n');
 }
-function copyMALASummary(){
+async function copyMALASummary(){
  const text=generateMALASummary(),status=document.getElementById('malaSummaryCopyStatus');
- const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.focus();area.select();
- let ok=false;try{ok=document.execCommand('copy')}catch(err){}
- area.remove();status.textContent=ok?'คัดลอกผลสรุปการประเมินแล้ว':'คัดลอกไม่สำเร็จ กรุณาลองใหม่';
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(text);
+  else throw new Error('clipboard unavailable');
+  status.textContent='คัดลอกผลสรุปการประเมินแล้ว';
+ }catch(e){
+  const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.focus();area.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(err){}
+  area.remove();status.textContent=ok?'คัดลอกผลสรุปการประเมินแล้ว':'คัดลอกไม่สำเร็จ กรุณาลองใหม่';
+ }
 }
 function copyMALAReport(){
  const text=document.getElementById('malaReport').textContent;
