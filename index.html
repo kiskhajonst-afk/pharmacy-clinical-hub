@@ -1432,41 +1432,31 @@ function renderNSAIDPdf(){
  const host=document.getElementById('nsaidPdfPages');
  const status=document.getElementById('nsaidPdfStatus');
  if(!host||!status||host.dataset.rendered==='1')return;
- status.textContent='กำลังโหลดเอกสาร NSAIDs...';
- function render(){
-  if(!window.pdfjsLib){status.textContent='ไม่สามารถโหลดตัวแสดงเอกสาร PDF ได้';return;}
-  window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-  window.pdfjsLib.getDocument('./NSAIDs.pdf').promise.then(async pdf=>{
-   host.innerHTML='';
-   for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
-    const page=await pdf.getPage(pageNo);
-    const base=page.getViewport({scale:1});
-    const scale=Math.min(2,Math.max(1,(host.clientWidth-20)/base.width));
-    const viewport=page.getViewport({scale});
-    const canvas=document.createElement('canvas');
-    canvas.className='nsaid-pdf-page';
-    const context=canvas.getContext('2d');
-    const dpr=Math.min(window.devicePixelRatio||1,2);
-    canvas.width=Math.floor(viewport.width*dpr);
-    canvas.height=Math.floor(viewport.height*dpr);
-    canvas.style.width=viewport.width+'px';
-    canvas.style.height=viewport.height+'px';
-    host.appendChild(canvas);
-    await page.render({canvasContext:context,viewport,transform:dpr===1?null:[dpr,0,0,dpr,0,0]}).promise;
-   }
-   host.dataset.rendered='1';
-   status.textContent='แสดงเอกสาร NSAIDs ครบ '+pdf.numPages+' หน้า';
-  }).catch(()=>{status.textContent='ไม่สามารถแสดงไฟล์ NSAIDs.pdf ได้ กรุณาลองรีเฟรชหน้าเว็บ';});
- }
- if(window.pdfjsLib){render();return;}
- const existing=document.querySelector('script[data-pdfjs-loader]');
- if(existing){existing.addEventListener('load',render,{once:true});existing.addEventListener('error',()=>status.textContent='ไม่สามารถโหลดตัวแสดงเอกสาร PDF ได้',{once:true});return;}
- const script=document.createElement('script');
- script.dataset.pdfjsLoader='1';
- script.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
- script.onload=render;
- script.onerror=()=>{status.textContent='ไม่สามารถโหลดตัวแสดงเอกสาร PDF ได้';};
- document.head.appendChild(script);
+ const pdfUrl=new URL('./NSAIDs.pdf',window.location.href).href;
+ status.textContent='กำลังเปิดเอกสาร NSAIDs...';
+ const frame=document.createElement('iframe');
+ frame.className='nsaid-pdf-frame';
+ frame.title='เอกสาร NSAIDs';
+ frame.src=pdfUrl;
+ frame.setAttribute('width','100%');
+ frame.setAttribute('height','850');
+ frame.setAttribute('loading','eager');
+ frame.style.cssText='display:block;width:100%;height:min(85vh,1000px);min-height:600px;border:0;background:#fff;';
+ frame.addEventListener('load',()=>{status.textContent='เอกสาร NSAIDs';});
+ frame.addEventListener('error',()=>{status.textContent='ไม่สามารถเปิดเอกสารในหน้านี้ได้ กรุณาเปิดไฟล์จากลิงก์ด้านล่าง';});
+ host.innerHTML='';
+ host.appendChild(frame);
+ const link=document.createElement('p');
+ link.style.cssText='text-align:center;margin:12px 0;';
+ const anchor=document.createElement('a');
+ anchor.href=pdfUrl;
+ anchor.target='_blank';
+ anchor.rel='noopener';
+ anchor.textContent='เปิดไฟล์ NSAIDs.pdf';
+ anchor.style.cssText='color:#245b91;text-decoration:underline;font-weight:600;';
+ link.appendChild(anchor);
+ host.appendChild(link);
+ host.dataset.rendered='1';
 }
 function showAllergyTopic(k){
 const t=allergyTopicInfo[k];if(!t)return;
