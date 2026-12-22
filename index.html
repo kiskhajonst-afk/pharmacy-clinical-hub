@@ -498,18 +498,16 @@ table{max-width:100%}
 <article class="card"><div class="ico">◈</div><h3>EuroSCAR</h3><p>ประเมิน Acute Generalized Exanthematous Pustulosis (AGEP)</p><div class="cardfoot"><span>AGEP score</span><button class="link" onclick="openTool('euroscar')">เปิด →</button></div></article></div>
 <div class="notice">ข้อจำกัดของต้นแบบ: ข้อมูลยาเป็นเพียงโครงสร้าง ยังไม่มีเนื้อหาทางคลินิกที่ผ่านการทบทวน และแบบประเมินต้องได้รับการตรวจสอบโดยผู้เชี่ยวชาญก่อนใช้งานจริง</div></section>
 <section id="drug" class="page">
-<div class="eyebrow">KNOWLEDGE BASE / DRUG ALLERGY</div>
 <h1 class="heading">ข้อมูลยาและแนวทางการใช้ยา</h1>
 
-<div class="toolbar"><input id="allergyTopicSearch" placeholder="ค้นหาหัวข้อ เช่น NSAIDs, Beta-lactam, Anaphylaxis" oninput="filterAllergyTopics()"><select id="allergyTopicCategory" onchange="filterAllergyTopics()"><option value="all">ทุกหมวดหมู่</option><option value="cross">Cross-reactivity</option><option value="emergency">ภาวะฉุกเฉิน</option><option value="management">การจัดการผู้ป่วย</option><option value="card">การออกบัตรแพ้ยา</option></select></div>
 <div class="grid" id="allergyTopicGrid">
-<div class="card allergy-topic" data-category="cross" data-search="beta-lactam cross allergy penicillin cephalosporin carbapenem monobactam" onclick="showAllergyTopic('beta-cross')"><div class="ico">β</div><h3>1. Beta-lactam cross allergy</h3></div>
-<div class="card allergy-topic" data-category="emergency" data-search="anaphylaxis epinephrine adrenaline emergency" onclick="showAllergyTopic('anaphylaxis')"><div class="ico">!</div><h3>2. แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น</h3></div>
-<div class="card allergy-topic" data-category="card" data-search="nsaid analgesic painkiller drug allergy card" onclick="showAllergyTopic('nsaid')"><div class="ico">Rx</div><h3>3. แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs</h3></div>
-<div class="card allergy-topic" data-category="management" data-search="anticonvulsant antiepileptic seizure drug allergy" onclick="showAllergyTopic('anticonvulsant')"><div class="ico">Rx</div><h3>4. การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก</h3></div>
-<div class="card allergy-topic" data-category="management" data-search="sulfonamide sulfonamides antibiotic non antibiotic allergy" onclick="showAllergyTopic('sulfonamide')"><div class="ico">Rx</div><h3>5. การจัดการผู้ป่วยที่มีประวัติแพ้ยา Sulfonamide</h3></div>
-<div class="card allergy-topic" data-category="card" data-search="beta-lactam allergy card no previous history naive" onclick="showAllergyTopic('beta-no-history')"><div class="ico">β</div><h3>6. แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam</h3></div>
-<div class="card allergy-topic" data-category="card" data-search="beta-lactam allergy card previous history" onclick="showAllergyTopic('beta-history')"><div class="ico">β</div><h3>7. แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam</h3></div>
+<div class="card allergy-topic" data-category="cross" data-search="beta-lactam cross allergy penicillin cephalosporin carbapenem monobactam" onclick="showAllergyTopic('beta-cross')"><h3>1. Beta-lactam cross allergy</h3></div>
+<div class="card allergy-topic" data-category="emergency" data-search="anaphylaxis epinephrine adrenaline emergency" onclick="showAllergyTopic('anaphylaxis')"><h3>2. แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น</h3></div>
+<div class="card allergy-topic" data-category="card" data-search="nsaid analgesic painkiller drug allergy card" onclick="showAllergyTopic('nsaid')"><h3>3. แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs</h3></div>
+<div class="card allergy-topic" data-category="management" data-search="anticonvulsant antiepileptic seizure drug allergy" onclick="showAllergyTopic('anticonvulsant')"><h3>4. การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก</h3></div>
+<div class="card allergy-topic" data-category="management" data-search="sulfonamide sulfonamides antibiotic non antibiotic allergy" onclick="showAllergyTopic('sulfonamide')"><h3>5. การจัดการผู้ป่วยที่มีประวัติแพ้ยา Sulfonamide</h3></div>
+<div class="card allergy-topic" data-category="card" data-search="beta-lactam allergy card no previous history naive" onclick="showAllergyTopic('beta-no-history')"><h3>6. แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam</h3></div>
+<div class="card allergy-topic" data-category="card" data-search="beta-lactam allergy card previous history" onclick="showAllergyTopic('beta-history')"><h3>7. แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam</h3></div>
 </div>
 <div class="notice">เนื้อหาทางคลินิกอยู่ระหว่างจัดทำและตรวจสอบกับเอกสารอ้างอิง ก่อนเผยแพร่เพื่อใช้ประกอบการดูแลผู้ป่วย</div>
 </section>
