@@ -462,7 +462,25 @@ table{max-width:100%}
  .layout{display:block}
  .content{max-width:none;padding:0}
 }
-</style></head><body>
+</style><style id="naranjo-adr-layout">
+#tool.naranjo-layout .workgrid{grid-template-columns:minmax(0,1fr)}
+#tool .naranjo-table-wrap{width:100%;overflow-x:auto;margin-top:8px}
+#tool .naranjo-table{width:100%;min-width:850px;border-collapse:collapse;font-size:19px}
+#tool .naranjo-table th,#tool .naranjo-table td{border:1px solid var(--line);padding:9px 8px;text-align:center;vertical-align:middle}
+#tool .naranjo-table th{background:#edf3f7;color:var(--navy);font-weight:750}
+#tool .naranjo-table th:first-child,#tool .naranjo-table td:first-child{text-align:left;min-width:320px}
+#tool .naranjo-table th:last-child,#tool .naranjo-table td:last-child{min-width:245px}
+#tool .naranjo-answer-options{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+#tool .naranjo-answer-options label{display:inline-flex;gap:5px;align-items:center;white-space:nowrap;cursor:pointer}
+#tool .naranjo-answer-options input{accent-color:var(--navy);margin:0}
+#tool .naranjo-progress{margin-top:10px;padding:9px 12px;border-radius:8px;background:#f3f6f8;color:var(--muted);font-size:19px;font-weight:700}
+#tool.naranjo-layout .workgrid>.panel{min-width:0}
+@media(max-width:600px){
+ #tool .naranjo-table{min-width:800px}
+ #tool .naranjo-table th,#tool .naranjo-table td{padding:8px 6px}
+}
+</style>
+</head><body>
 <div class="layout"><aside class="side"><div class="brand"><div class="logo">Rx</div><div class="brandtext"><b>PHARMACY<br>CLINICAL HUB</b><small>Clinical knowledge & tools</small></div></div><div><div class="navlabel">เมนูหลัก</div><nav class="nav"><button class="active" data-page="home">⌂ <span class="navtext"> ภาพรวม</span></button><button data-page="drug">▤ <span class="navtext"> ข้อมูลยา</span></button><button data-page="assess">☑ <span class="navtext"> แบบประเมิน</span></button></nav></div><div class="sideinfo">ศูนย์รวมความรู้และเครื่องมือสนับสนุนงานเภสัชกรรม<br>โปรดตรวจสอบผลประเมินก่อนบันทึกเวชระเบียน</div></aside>
 <main class="main"><header class="top"><span>Pharmacy Clinical Hub / <span id="crumb">ภาพรวม</span></span><span class="pill">Public access · Integrated prototype v0.3</span></header><div class="content">
 <section id="home" class="page active"><div class="eyebrow">PHARMACY KNOWLEDGE & CLINICAL TOOLS</div><h1 class="heading">Pharmacy Clinical Hub</h1><p class="sub">ศูนย์รวมข้อมูลยา แนวทางการใช้ยา และเครื่องมือประเมินทางคลินิกสำหรับบุคลากรสุขภาพ</p><div class="search"><span>⌕</span><input id="homeSearch" placeholder="ค้นหาข้อมูลยา แบบประเมิน หรือแนวทาง..."><button class="btn primary" onclick="go('drug')">ค้นหา</button></div><h2 class="section">บริการหลัก</h2><div class="grid">
@@ -855,11 +873,18 @@ const naranjo=[
 ];
 function selectField(id,label,opts){return `<div class="q"><div class="qtitle">${label}</div><select id="${id}" onchange="recalc()"><option value="">-- เลือกคำตอบ --</option>${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`}
 function openTool(type){
-current=type;$('copyMsg').textContent='';$('toolTitle').textContent={naranjo:'Naranjo ADR Probability Scale',regiscar:'RegiSCAR Score for DRESS',euroscar:'EuroSCAR Score for AGEP'}[type];$('toolDesc').textContent={naranjo:'ประเมินความสัมพันธ์ระหว่างยาที่สงสัยกับอาการไม่พึงประสงค์',regiscar:'ประเมินความเป็นไปได้ของ DRESS จากลักษณะทางคลินิก ผลตรวจ และการตัดสาเหตุอื่นออก',euroscar:'ประเมินความเป็นไปได้ของ AGEP จากลักษณะผื่น การดำเนินโรค และผลพยาธิวิทยา'}[type];
+current=type;$('tool').classList.toggle('naranjo-layout',type==='naranjo');$('copyMsg').textContent='';$('toolTitle').textContent={naranjo:'Naranjo ADR Probability Scale',regiscar:'RegiSCAR Score for DRESS',euroscar:'EuroSCAR Score for AGEP'}[type];$('toolDesc').textContent={naranjo:'ประเมินความสัมพันธ์ระหว่างยาที่สงสัยกับอาการไม่พึงประสงค์',regiscar:'ประเมินความเป็นไปได้ของ DRESS จากลักษณะทางคลินิก ผลตรวจ และการตัดสาเหตุอื่นออก',euroscar:'ประเมินความเป็นไปได้ของ AGEP จากลักษณะผื่น การดำเนินโรค และผลพยาธิวิทยา'}[type];
 $('toolNotice').textContent=type==='naranjo'?'ตอบ Yes / No / ไม่ทราบ ตามเกณฑ์ Naranjo ต้นฉบับ การตอบไม่ทราบให้ 0 คะแนน':type==='regiscar'?'แบบฟอร์มนี้ใช้รายการคะแนน RegiSCAR แบบย่อเพื่อช่วยประเมิน DRESS ต้องพิจารณาเกณฑ์ฉบับเต็มและข้อมูลทางคลินิกร่วมด้วย':'EuroSCAR ต้องอาศัยการประเมิน morphology และผล histopathology โดยผู้มีความเชี่ยวชาญ หากไม่มีผลชิ้นเนื้อให้เลือกไม่มี/ไม่สามารถประเมินได้';
 $('toolRef').textContent=type==='naranjo'?'อ้างอิง: Naranjo CA et al. Clin Pharmacol Ther. 1981;30:239–245.':type==='regiscar'?'อ้างอิง: Kardaun SH et al. Br J Dermatol. 2007;156:609–611; RegiSCAR validation criteria.':'อ้างอิง: Sidoroff A et al. J Cutan Pathol. 2001;28:113–119; EuroSCAR validation score.';
 let h='';
-if(type==='naranjo'){naranjo.forEach((q,i)=>h+=selectField('q'+i,(i+1)+'. '+q[0],[['yes','Yes'],['no','No'],['unknown','ไม่ทราบ / ข้อมูลไม่เพียงพอ']]));}
+if(type==='naranjo'){
+ const fmtPoints=value=>value>0?'+'+value:String(value);
+ h+='<div class="naranjo-table-wrap"><table class="naranjo-table"><thead><tr><th>Naranjo ADR Probability Scale</th><th>ใช่</th><th>ไม่ใช่</th><th>ไม่ทราบ</th><th>คำตอบ</th></tr></thead><tbody>';
+ naranjo.forEach((q,i)=>{
+  h+='<tr><td>'+(i+1)+'. '+q[0]+'</td><td>'+fmtPoints(q[1].yes)+'</td><td>'+fmtPoints(q[1].no)+'</td><td>'+fmtPoints(q[1].unknown)+'</td><td><div class="naranjo-answer-options"><label><input type="radio" name="q'+i+'" value="yes" onchange="recalc()">ใช่</label><label><input type="radio" name="q'+i+'" value="no" onchange="recalc()">ไม่ใช่</label><label><input type="radio" name="q'+i+'" value="unknown" onchange="recalc()">ไม่ทราบ</label></div></td></tr>';
+ });
+ h+='</tbody></table></div><div class="naranjo-progress" id="naranjoProgress">ตอบแล้ว 0/10 ข้อ</div>';
+}
 if(type==='regiscar'){
 h+=selectField('fever','1. ไข้ ≥38.5°C',[['yes','มีไข้ ≥38.5°C (0)'],['no','ไม่มีไข้ / <38.5°C (-1)'],['unknown','ไม่ทราบ (-1)']]);
 h+=selectField('nodes','2. ต่อมน้ำเหลืองโต ≥2 ตำแหน่ง (แต่ละตำแหน่ง ≥1 cm)',[['yes','พบ (+1)'],['no','ไม่พบ (0)'],['unknown','ไม่ทราบ (0)']]);
@@ -884,13 +909,33 @@ h+=selectField('neut','9. Neutrophils ≥7,000/mm³',[['yes','ใช่ (+1)'],[
 h+=selectField('hist','10. Histopathology',[['other','เข้าได้กับโรคอื่น (-10)'],['none','ไม่มีผล / ไม่สามารถประเมิน (0)'],['exo','Neutrophil exocytosis (+1)'],['two','Non-spongiform pustules with papillary edema หรือ spongiform pustules without papillary edema (+2)'],['three','Spongiform pustules with papillary edema (+3)']]);
 }
 $('formQuestions').innerHTML=h;['drug','reaction','assessDate'].forEach(id=>$(id).oninput=recalc);recalc();go('tool')}
-function val(id){return $(id)?.value||''}
+function val(id){const selected=document.querySelector('input[type="radio"][name="'+id+'"]:checked');return selected?selected.value:($(id)?.value||'')}
 function calc(){let score=0,details=[],interpret='',label='';
 if(current==='naranjo'){naranjo.forEach((q,i)=>{let a=val('q'+i),p=a?q[1][a]:0;score+=p;details.push(`${i+1}. ${q[0]} — ${a?({yes:'Yes',no:'No',unknown:'ไม่ทราบ'}[a]):'ยังไม่ตอบ'} (${p>0?'+':''}${p})`)});interpret=score>=9?'Definite':score>=5?'Probable':score>=1?'Possible':'Doubtful';label=score>=9?'แน่นอน (Definite)':score>=5?'น่าจะใช่ (Probable)':score>=1?'อาจเป็นไปได้ (Possible)':'ไม่น่าใช่ (Doubtful)';}
 if(current==='regiscar'){let add=(id,points,desc)=>{let v=val(id);if(v){score+=points[v]||0;details.push(`${desc}: ${v} (${(points[v]||0)>0?'+':''}${points[v]||0})`) }else details.push(`${desc}: ยังไม่ตอบ`)};add('fever',{yes:0,no:-1,unknown:-1},'ไข้');add('nodes',{yes:1,no:0,unknown:0},'ต่อมน้ำเหลือง');add('eos',{none:0,mid:1,high:2,unknown:0},'Eosinophilia');add('atyp',{yes:1,no:0,unknown:0},'Atypical lymphocytes');add('bsa',{yes:1,no:0,unknown:0},'ผื่น >50% BSA');add('rash',{yes:1,no:-1,unknown:0},'ลักษณะผื่น DRESS');add('biopsy',{yes:0,no:-1,unknown:0},'Skin biopsy');add('organ',{none:0,one:1,two:2,unknown:0},'อวัยวะภายใน');add('course',{yes:0,no:-1,unknown:-1},'ระยะเวลาการดำเนินโรค');add('exclude',{yes:1,no:0,unknown:0},'การตัดสาเหตุอื่นออก');interpret=score>=6?'Definite':score>=4?'Probable':score>=2?'Possible':'Excluded';label=score>=6?'Definite DRESS':score>=4?'Probable DRESS':score>=2?'Possible DRESS':'DRESS unlikely / excluded';}
 if(current==='euroscar'){let add=(id,points,desc)=>{let v=val(id);if(v){score+=points[v]||0;details.push(`${desc}: ${v} (${(points[v]||0)>0?'+':''}${points[v]||0})`)}else details.push(`${desc}: ยังไม่ตอบ`)};let m={typ:2,comp:1,ins:0};add('pust',m,'Pustules');add('ery',m,'Erythema');add('dist',m,'Distribution');add('desq',{yes:1,no:0},'Post-pustular desquamation');add('muc',{yes:-2,no:0},'Mucosal involvement');add('onset',{yes:0,no:-2},'Acute onset ≤10 days');add('resolve',{yes:0,no:-4},'Resolution ≤15 days');add('temp',{yes:1,no:0},'Fever ≥38°C');add('neut',{yes:1,no:0},'Neutrophils ≥7,000/mm³');add('hist',{other:-10,none:0,exo:1,two:2,three:3},'Histopathology');interpret=score>=8?'Definite':score>=5?'Probable':score>=1?'Possible':'No AGEP';label=score>=8?'Definite AGEP':score>=5?'Probable AGEP':score>=1?'Possible AGEP':'No AGEP / excluded';}
 return {score,details,interpret,label}}
-function recalc(){if(!$('formQuestions')||!$('formQuestions').children.length)return;let r=calc(),selects=[...document.querySelectorAll('#formQuestions select')],n=selects.filter(s=>s.value).length,complete=selects.length>0&&n===selects.length;$('total').textContent=n?r.score:'—';$('interpret').textContent=complete?r.label:(n?`กรอกให้ครบ (${n}/${selects.length})`:'ยังไม่ได้ประเมิน');let date=formatBEDate(val('assessDate'));let title={naranjo:'Naranjo ADR Probability Scale',regiscar:'RegiSCAR DRESS Score',euroscar:'EuroSCAR AGEP Score'}[current];let text=`ผลการประเมิน: ${title}\nยาที่สงสัย: ${val('drug')||'ไม่ระบุ'}\nอาการไม่พึงประสงค์: ${val('reaction')||'ไม่ระบุ'}\nคะแนนรวม: ${complete?r.score:'ยังไม่สรุป (ตอบ '+n+'/'+selects.length+' ข้อ)'}\nผลการแปล: ${complete?r.label:'ยังไม่สามารถแปลผลจนกว่าจะตอบครบทุกข้อ'}\n\nรายละเอียดการประเมิน:\n${r.details.join('\n')}\n\nวันที่ประเมิน: ${date||'ไม่ระบุ'}\nหมายเหตุ: ผลประเมินเป็นเครื่องมือสนับสนุนการตัดสินใจ ต้องพิจารณาร่วมกับข้อมูลทางคลินิก`;if(n===0)text='กรอกข้อมูลและตอบคำถามเพื่อสร้างข้อความสรุป';$('output').textContent=text}
+function recalc(){
+ if(!$('formQuestions')||!$('formQuestions').children.length)return;
+ const r=calc(),selects=[...document.querySelectorAll('#formQuestions select')];
+ let n=0,totalQuestions=selects.length;
+ if(current==='naranjo'){
+  totalQuestions=naranjo.length;
+  n=naranjo.filter((q,i)=>!!document.querySelector('input[name="q'+i+'"]:checked')).length;
+  const progress=$('naranjoProgress');
+  if(progress)progress.textContent='ตอบแล้ว '+n+'/'+totalQuestions+' ข้อ';
+ }else{
+  n=selects.filter(s=>s.value).length;
+ }
+ const complete=totalQuestions>0&&n===totalQuestions;
+ $('total').textContent=n?r.score:'—';
+ $('interpret').textContent=complete?r.label:(n?`กรอกให้ครบ (${n}/${totalQuestions} ข้อ)`:'ยังไม่ได้ประเมิน');
+ const date=formatBEDate(val('assessDate'));
+ const title={naranjo:'Naranjo ADR Probability Scale',regiscar:'RegiSCAR DRESS Score',euroscar:'EuroSCAR AGEP Score'}[current];
+ let text=`ผลการประเมิน: ${title}\nยาที่สงสัย: ${val('drug')||'ไม่ระบุ'}\nอาการไม่พึงประสงค์: ${val('reaction')||'ไม่ระบุ'}\nคะแนนรวม: ${complete?r.score:'ยังไม่สรุป (ตอบ '+n+'/'+totalQuestions+' ข้อ)'}\nผลการแปล: ${complete?r.label:'ยังไม่สามารถแปลผลจนกว่าจะตอบครบทุกข้อ'}\n\nรายละเอียดการประเมิน:\n${r.details.join('\n')}\n\nวันที่ประเมิน: ${date||'ไม่ระบุ'}\nหมายเหตุ: ผลประเมินเป็นเครื่องมือสนับสนุนการตัดสินใจ ต้องพิจารณาร่วมกับข้อมูลทางคลินิก`;
+ if(n===0)text='กรอกข้อมูลและตอบคำถามเพื่อสร้างข้อความสรุป';
+ $('output').textContent=text;
+}
 async function copyOutput(){try{await navigator.clipboard.writeText($('output').textContent);$('copyMsg').textContent='คัดลอกข้อความแล้ว'}catch(e){$('copyMsg').textContent='ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาเลือกข้อความแล้วคัดลอกด้วยตนเอง'}}
 
 
