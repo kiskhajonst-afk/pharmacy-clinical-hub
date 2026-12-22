@@ -1416,15 +1416,56 @@ function renderBetaLactamPdf(){
 }
 
 
+let anaphylaxisPdfLoading=false;
+function renderAnaphylaxisPdf(){
+ const wrap=document.getElementById('anaphylaxisPdfPages');
+ const status=document.getElementById('anaphylaxisPdfStatus');
+ if(!wrap||!status)return;
+ function draw(){
+  if(!window.pdfjsLib){status.textContent='ไม่สามารถโหลดตัวแสดงเอกสารได้';return;}
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  window.pdfjsLib.getDocument('./%E0%B9%81%E0%B8%99%E0%B8%A7%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B8%A0%E0%B8%B2%E0%B8%A7%E0%B8%B0%20anaphylaxis%20%E0%B9%80%E0%B8%9A%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%95%E0%B9%89%E0%B8%99%20(1).pdf?v=c08de22a').promise.then(async pdf=>{
+   status.textContent='กำลังแสดงเอกสาร '+pdf.numPages+' หน้า';
+   wrap.innerHTML='';
+   for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
+    const page=await pdf.getPage(pageNo);
+    const base=page.getViewport({scale:1});
+    const scale=Math.min(2.2,Math.max(1,(wrap.clientWidth-16)/base.width));
+    const viewport=page.getViewport({scale});
+    const holder=document.createElement('div');
+    holder.style.cssText='width:100%;margin:0 0 18px;padding:10px;background:#fff;border:1px solid #dce4eb;border-radius:10px;box-sizing:border-box';
+    const label=document.createElement('div');
+    label.textContent='หน้า '+pageNo+' / '+pdf.numPages;
+    label.style.cssText='font-weight:600;font-size:14px;margin:0 0 8px;color:#334155';
+    const canvas=document.createElement('canvas');
+    canvas.width=viewport.width;canvas.height=viewport.height;
+    canvas.style.cssText='display:block;width:100%;height:auto';
+    holder.appendChild(label);holder.appendChild(canvas);wrap.appendChild(holder);
+    await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+   }
+   status.textContent='';
+  }).catch(()=>{status.textContent='ไม่สามารถแสดงเอกสารได้ กรุณาลองรีเฟรชหน้าเว็บ';});
+ }
+ if(window.pdfjsLib){draw();return;}
+ if(anaphylaxisPdfLoading){const timer=setInterval(()=>{if(window.pdfjsLib){clearInterval(timer);draw();}},100);return;}
+ anaphylaxisPdfLoading=true;
+ const script=document.createElement('script');
+ script.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+ script.onload=draw;
+ script.onerror=()=>{status.textContent='ไม่สามารถโหลดตัวแสดงเอกสารได้';};
+ document.head.appendChild(script);
+}
+
 function showAllergyTopic(k){
 const t=allergyTopicInfo[k];if(!t)return;
 document.getElementById('allergyDetailTitle').textContent=t[0];
 document.getElementById('allergyDetailSubtitle').textContent=t[1];
 document.getElementById('allergyDetailContent').innerHTML=allergyArticleContent[k]||'';
 if(k==='beta-cross') renderBetaLactamPdf();
+if(k==='anaphylaxis') renderAnaphylaxisPdf();
 go('allergyTopicDetail');
 }
-const allergyArticleContent={"beta-cross":"","anaphylaxis":"<div class=\"nsaid-pdf-wrap\" style=\"width:100%;margin-top:14px\">\n <div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px\">\n  <strong>แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น</strong>\n  <a href=\"./%E0%B9%81%E0%B8%99%E0%B8%A7%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B8%A0%E0%B8%B2%E0%B8%A7%E0%B8%B0%20anaphylaxis%20%E0%B9%80%E0%B8%9A%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%95%E0%B9%89%E0%B8%99%20(1).pdf?v=c08de22a\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:inline-block;padding:9px 14px;border-radius:8px;background:#245b91;color:#fff;text-decoration:none;font-weight:600\">เปิดไฟล์ PDF แยก</a>\n </div>\n <iframe src=\"./%E0%B9%81%E0%B8%99%E0%B8%A7%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B8%A0%E0%B8%B2%E0%B8%A7%E0%B8%B0%20anaphylaxis%20%E0%B9%80%E0%B8%9A%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%95%E0%B9%89%E0%B8%99%20(1).pdf?v=c08de22a#view=FitH\" title=\"แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น\" loading=\"eager\" style=\"display:block;width:100%;height:2200px;min-height:1400px;max-height:none;border:1px solid #dce4eb;border-radius:10px;background:#fff\"></iframe>\n <p style=\"margin:10px 0 0;color:#687887;font-size:13px\">หากเอกสารไม่แสดงในกรอบด้านบน ให้กด “เปิดไฟล์ PDF แยก” เพื่ออ่านหรือดาวน์โหลดโดยตรง</p>\n</div>","nsaid":"<div class=\"nsaid-pdf-wrap\" style=\"width:100%;margin-top:14px\">\n <div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px\">\n  <strong>เอกสาร NSAIDs</strong>\n  <a href=\"./NSAIDs.pdf?v=5770a083\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:inline-block;padding:9px 14px;border-radius:8px;background:#245b91;color:#fff;text-decoration:none;font-weight:600\">เปิดไฟล์ PDF แยก</a>\n </div>\n <iframe src=\"./NSAIDs.pdf?v=5770a083#view=FitH\" title=\"เอกสาร NSAIDs\" loading=\"eager\" style=\"display:block;width:100%;height:82vh;min-height:620px;max-height:1100px;border:1px solid #dce4eb;border-radius:10px;background:#fff\"></iframe>\n <p style=\"margin:10px 0 0;color:#687887;font-size:13px\">หากเอกสารไม่แสดงในกรอบด้านบน ให้กด “เปิดไฟล์ PDF แยก” เพื่ออ่านหรือดาวน์โหลดโดยตรง</p>\n</div>","anticonvulsant":"","sulfonamide":"","beta-no-history":"","beta-history":""};
+const allergyArticleContent={"beta-cross":"","anaphylaxis":"<div style=\\"width:100%;margin-top:14px\\">\\n <div style=\\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px\\">\\n  <strong>แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น</strong>\\n  <a href=\\"./%E0%B9%81%E0%B8%99%E0%B8%A7%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B8%A0%E0%B8%B2%E0%B8%A7%E0%B8%B0%20anaphylaxis%20%E0%B9%80%E0%B8%9A%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%95%E0%B9%89%E0%B8%99%20(1).pdf?v=c08de22a\\" target=\\"_blank\\" rel=\\"noopener noreferrer\\" style=\\"display:inline-block;padding:9px 14px;border-radius:8px;background:#245b91;color:#fff;text-decoration:none;font-weight:600\\">เปิดไฟล์ PDF แยก</a>\\n </div>\\n <div id=\\"anaphylaxisPdfStatus\\" style=\\"padding:12px;color:#687887;font-size:14px\\">กำลังโหลดเอกสาร...</div>\\n <div id=\\"anaphylaxisPdfPages\\" style=\\"width:100%\\"></div>\\n</div>","nsaid":"<div class=\"nsaid-pdf-wrap\" style=\"width:100%;margin-top:14px\">\n <div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px\">\n  <strong>เอกสาร NSAIDs</strong>\n  <a href=\"./NSAIDs.pdf?v=5770a083\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:inline-block;padding:9px 14px;border-radius:8px;background:#245b91;color:#fff;text-decoration:none;font-weight:600\">เปิดไฟล์ PDF แยก</a>\n </div>\n <iframe src=\"./NSAIDs.pdf?v=5770a083#view=FitH\" title=\"เอกสาร NSAIDs\" loading=\"eager\" style=\"display:block;width:100%;height:82vh;min-height:620px;max-height:1100px;border:1px solid #dce4eb;border-radius:10px;background:#fff\"></iframe>\n <p style=\"margin:10px 0 0;color:#687887;font-size:13px\">หากเอกสารไม่แสดงในกรอบด้านบน ให้กด “เปิดไฟล์ PDF แยก” เพื่ออ่านหรือดาวน์โหลดโดยตรง</p>\n</div>","anticonvulsant":"","sulfonamide":"","beta-no-history":"","beta-history":""};
 function filterAllergyTopics(){const q=(document.getElementById('allergyTopicSearch').value||'').toLowerCase(),c=document.getElementById('allergyTopicCategory').value;document.querySelectorAll('.allergy-topic').forEach(x=>{x.style.display=(c==='all'||x.dataset.category===c)&&((x.dataset.search+' '+x.innerText).toLowerCase().includes(q))?'':'none'})}
 
 
