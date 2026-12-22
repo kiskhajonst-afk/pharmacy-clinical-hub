@@ -501,7 +501,7 @@ table{max-width:100%}
 <h1 class="heading">ข้อมูลยาและแนวทางการใช้ยา</h1>
 
 <div class="grid" id="allergyTopicGrid">
-<div class="card allergy-topic" data-category="cross" data-search="beta-lactam cross allergy penicillin cephalosporin carbapenem monobactam" onclick="showAllergyTopic('beta-cross')"><h3>1. Beta-lactam cross allergy</h3></div>
+<div class="card allergy-topic" data-category="cross" data-search="cross allergy ยาในกลุ่มต่าง ๆ แพ้ข้ามกลุ่ม" onclick="showAllergyTopic('beta-cross')"><h3>1. ยาในกลุ่มต่าง ๆ ที่มีโอกาสแพ้ข้ามกัน</h3></div>
 <div class="card allergy-topic" data-category="emergency" data-search="anaphylaxis epinephrine adrenaline emergency" onclick="showAllergyTopic('anaphylaxis')"><h3>2. แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น</h3></div>
 <div class="card allergy-topic" data-category="card" data-search="nsaid analgesic painkiller drug allergy card" onclick="showAllergyTopic('nsaid')"><h3>3. แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs</h3></div>
 <div class="card allergy-topic" data-category="management" data-search="anticonvulsant antiepileptic seizure drug allergy" onclick="showAllergyTopic('anticonvulsant')"><h3>4. การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก</h3></div>
@@ -1399,24 +1399,62 @@ document.addEventListener('change',e=>{if(e.target&&e.target.closest&&e.target.c
 })();
 
 
-const allergyTopicInfo={'beta-cross':["Beta-lactam cross allergy",'',''],'anaphylaxis':["แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น",'',''],'nsaid':["แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs",'',''],'anticonvulsant':["การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก",'',''],'sulfonamide':["การจัดการผู้ป่วยที่มีประวัติแพ้ยา Sulfonamide",'',''],'beta-no-history':["แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam: ไม่เคยแพ้มาก่อน",'',''],'beta-history':["แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam: เคยแพ้มาก่อน",'','']};
-let betaPdfLoading=false;
-function renderBetaLactamPdf(){
- const canvas=document.getElementById('betaLactamPdfPage');
- const status=document.getElementById('betaLactamPdfStatus');
- if(!canvas||!status)return;
- function draw(){
+const allergyTopicInfo={'beta-cross':["ยาในกลุ่มต่าง ๆ ที่มีโอกาสแพ้ข้ามกัน",'',''],'anaphylaxis':["แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น",'',''],'nsaid':["แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs",'',''],'anticonvulsant':["การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก",'',''],'sulfonamide':["การจัดการผู้ป่วยที่มีประวัติแพ้ยา Sulfonamide",'',''],'beta-no-history':["แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam: ไม่เคยแพ้มาก่อน",'',''],'beta-history':["แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam: เคยแพ้มาก่อน",'','']};
+let anaphylaxisPdfPromise=null;
+function renderCrossGroupAllergyPdf(){
+ const wrap=document.getElementById('crossGroupPdfPages');
+ const status=document.getElementById('crossGroupPdfStatus');
+ if(!wrap||!status)return;
+ status.textContent='กำลังโหลดเอกสารต้นฉบับ...';
+ wrap.innerHTML='';
+ async function draw(){
   if(!window.pdfjsLib){status.textContent='ไม่สามารถโหลดตัวแสดงเอกสารได้';return;}
   window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-  window.pdfjsLib.getDocument('./%E0%B9%81%E0%B8%99%E0%B8%A7%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A5%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%A2%E0%B8%B2%E0%B8%97%E0%B8%94%E0%B9%81%E0%B8%97%E0%B8%99%E0%B8%81%E0%B8%A3%E0%B8%93%E0%B8%B5%E0%B9%81%E0%B8%9E%E0%B9%89%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A5%E0%B8%B8%E0%B9%88%E0%B8%A1-betalactam.pdf').promise.then(pdf=>pdf.getPage(1)).then(page=>{const vp=page.getViewport({scale:2});canvas.width=vp.width;canvas.height=vp.height;return page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;}).then(()=>{status.textContent='';}).catch(()=>{status.textContent='ไม่สามารถแสดงเอกสารได้ กรุณาลองรีเฟรชหน้าเว็บ';});
+  try{
+   const pdf=await window.pdfjsLib.getDocument({url:'./%E0%B9%81%E0%B8%9E%E0%B9%89%E0%B8%A2%E0%B8%B2%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A1%E0%B8%81%E0%B8%A5%E0%B8%B8%E0%B9%88%E0%B8%A1.pdf?v=1a695ed1'}).promise;
+   wrap.innerHTML='';
+   status.textContent='กำลังแสดงเอกสาร '+pdf.numPages+' หน้า';
+   for(let pageNo=1;pageNo<=pdf.numPages;pageNo++){
+    const page=await pdf.getPage(pageNo);
+    const base=page.getViewport({scale:1});
+    const cssWidth=Math.max(300,Math.min(wrap.clientWidth||1000,1120));
+    const viewport=page.getViewport({scale:cssWidth/base.width});
+    const outputScale=Math.min(window.devicePixelRatio||2,2.5);
+    const holder=document.createElement('div');
+    holder.style.cssText='width:100%;margin:0 0 14px;background:#fff';
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.ceil(viewport.width*outputScale);
+    canvas.height=Math.ceil(viewport.height*outputScale);
+    canvas.style.cssText='display:block;width:100%;height:auto;max-width:100%;background:#fff';
+    holder.appendChild(canvas);
+    wrap.appendChild(holder);
+    await page.render({
+     canvasContext:canvas.getContext('2d',{alpha:false}),
+     viewport,
+     transform:outputScale===1?null:[outputScale,0,0,outputScale,0,0]
+    }).promise;
+   }
+   status.textContent='';
+  }catch(error){
+   status.textContent='โหลดเอกสารไม่สำเร็จ กรุณากดเปิดไฟล์ PDF ต้นฉบับ';
+  }
  }
- if(window.pdfjsLib){draw();return;}
- if(betaPdfLoading){const timer=setInterval(()=>{if(window.pdfjsLib){clearInterval(timer);draw();}},100);return;}
- betaPdfLoading=true;const script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';script.onload=draw;script.onerror=()=>{status.textContent='ไม่สามารถโหลดตัวแสดงเอกสารได้';};document.head.appendChild(script);
+ if(window.pdfjsLib){requestAnimationFrame(draw);return;}
+ if(!anaphylaxisPdfPromise){
+  anaphylaxisPdfPromise=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   script.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+   script.onload=resolve;
+   script.onerror=()=>reject(new Error('PDF.js load failed'));
+   document.head.appendChild(script);
+  });
+ }
+ anaphylaxisPdfPromise.then(()=>requestAnimationFrame(draw)).catch(()=>{
+  status.textContent='ไม่สามารถโหลดตัวแสดงเอกสารได้ กรุณากดเปิด PDF ต้นฉบับ';
+ });
 }
 
 
-let anaphylaxisPdfPromise=null;
 let anaphylaxisRenderRun=0;
 function renderAnaphylaxisPdf(){
  const wrap=document.getElementById('anaphylaxisPdfPages');
@@ -1743,8 +1781,9 @@ const t=allergyTopicInfo[k];if(!t)return;
 document.getElementById('allergyDetailTitle').textContent=t[0];
 document.getElementById('allergyDetailSubtitle').textContent=t[1];
 document.getElementById('allergyDetailContent').innerHTML=allergyArticleContent[k]||'';
-if(k==='beta-cross') renderBetaLactamPdf();
+
 go('allergyTopicDetail');
+if(k==='beta-cross') setTimeout(renderCrossGroupAllergyPdf,250);
 if(k==='anaphylaxis') setTimeout(renderAnaphylaxisPdf,250);
 if(k==='nsaid') setTimeout(renderNsaidPdf,250);
 if(k==='anticonvulsant') setTimeout(renderAnticonvulsantPdf,250);
@@ -1752,7 +1791,7 @@ if(k==='sulfonamide') setTimeout(renderSulfonamidePdf,250);
 if(k==='beta-no-history') setTimeout(renderBetaNoHistoryPdf,250);
 if(k==='beta-history') setTimeout(renderBetaHistoryPdf,250);
 }
-const allergyArticleContent={"beta-cross":"","anaphylaxis":"<div style=\"width:100%;margin-top:14px\">\n <div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px\">\n  <strong>แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น</strong>\n  <a href=\"./%E0%B9%81%E0%B8%99%E0%B8%A7%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B8%A0%E0%B8%B2%E0%B8%A7%E0%B8%B0%20anaphylaxis%20%E0%B9%80%E0%B8%9A%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%95%E0%B9%89%E0%B8%99%20(1).pdf?v=c08de22a\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:inline-block;padding:9px 14px;border-radius:8px;background:#245b91;color:#fff;text-decoration:none;font-weight:600\">เปิดไฟล์ PDF แยก</a>\n </div>\n <div id=\"anaphylaxisPdfStatus\" style=\"padding:12px;color:#687887;font-size:14px\">กำลังโหลดเอกสาร...</div>\n <div id=\"anaphylaxisPdfPages\" style=\"width:100%\"></div>\n</div>","nsaid":"<div style=\"width:100%;margin-top:14px\">\n <div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px\">\n  <strong>เอกสาร NSAIDs</strong>\n  <a href=\"./NSAIDs.pdf?v=5770a083\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:inline-block;padding:9px 14px;border-radius:8px;background:#245b91;color:#fff;text-decoration:none;font-weight:600\">เปิดไฟล์ PDF แยก</a>\n </div>\n <div id=\"nsaidPdfStatus\" style=\"padding:12px;color:#687887;font-size:14px\">กำลังโหลดเอกสาร...</div>\n <div id=\"nsaidPdfPages\" style=\"width:100%\"></div>\n</div>","anticonvulsant":"<div style=\"width:100%;max-width:1120px;margin:14px auto\">\n <div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px\">\n  <strong>การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก</strong>\n  <a href=\"./%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%8A%E0%B8%B1%E0%B8%81.pdf?v=04976cdb\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:inline-block;padding:9px 14px;border-radius:8px;background:#245b91;color:#fff;text-decoration:none;font-weight:600\">เปิด PDF ต้นฉบับ</a>\n </div>\n <div id=\"anticonvulsantPdfStatus\" style=\"padding:10px 0;color:#687887;font-size:13px\">กำลังโหลดเอกสารต้นฉบับ...</div>\n <div id=\"anticonvulsantPdfPage\" style=\"width:100%;background:#fff\"></div>\n</div>","sulfonamide":"<div style=\"width:100%;max-width:1120px;margin:14px auto\">\n <div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px\">\n  <strong>แนวทางการแพ้ยากลุ่ม Sulfonamide</strong>\n  <a href=\"./Sulfa.pdf?v=5c59e10d\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:inline-block;padding:9px 14px;border-radius:8px;background:#245b91;color:#fff;text-decoration:none;font-weight:600\">เปิด PDF ต้นฉบับ</a>\n </div>\n <div id=\"sulfonamidePdfStatus\" style=\"padding:10px 0;color:#687887;font-size:13px\">กำลังโหลดเอกสารต้นฉบับ...</div>\n <div id=\"sulfonamidePdfPages\" style=\"width:100%;background:#fff\"></div>\n</div>","beta-no-history":"","beta-history":""};
+const allergyArticleContent={"beta-cross":"<div style=\"width:100%;max-width:1120px;margin:14px auto\">\n <div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px\">\n  <strong>ยาในกลุ่มต่าง ๆ ที่มีโอกาสแพ้ข้ามกัน</strong>\n  <a href=\"./%E0%B9%81%E0%B8%9E%E0%B9%89%E0%B8%A2%E0%B8%B2%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A1%E0%B8%81%E0%B8%A5%E0%B8%B8%E0%B9%88%E0%B8%A1.pdf?v=1a695ed1\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:inline-block;padding:9px 14px;border-radius:8px;background:#245b91;color:#fff;text-decoration:none;font-weight:600\">เปิด PDF ต้นฉบับ</a>\n </div>\n <div id=\"crossGroupPdfStatus\" style=\"padding:10px 0;color:#687887;font-size:13px\">กำลังโหลดเอกสารต้นฉบับ...</div>\n <div id=\"crossGroupPdfPages\" style=\"width:100%;background:#fff\"></div>\n</div>","anaphylaxis":"<div style=\"width:100%;margin-top:14px\">\n <div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px\">\n  <strong>แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น</strong>\n  <a href=\"./%E0%B9%81%E0%B8%99%E0%B8%A7%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B8%A0%E0%B8%B2%E0%B8%A7%E0%B8%B0%20anaphylaxis%20%E0%B9%80%E0%B8%9A%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%95%E0%B9%89%E0%B8%99%20(1).pdf?v=c08de22a\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:inline-block;padding:9px 14px;border-radius:8px;background:#245b91;color:#fff;text-decoration:none;font-weight:600\">เปิดไฟล์ PDF แยก</a>\n </div>\n <div id=\"anaphylaxisPdfStatus\" style=\"padding:12px;color:#687887;font-size:14px\">กำลังโหลดเอกสาร...</div>\n <div id=\"anaphylaxisPdfPages\" style=\"width:100%\"></div>\n</div>","nsaid":"<div style=\"width:100%;margin-top:14px\">\n <div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px\">\n  <strong>เอกสาร NSAIDs</strong>\n  <a href=\"./NSAIDs.pdf?v=5770a083\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:inline-block;padding:9px 14px;border-radius:8px;background:#245b91;color:#fff;text-decoration:none;font-weight:600\">เปิดไฟล์ PDF แยก</a>\n </div>\n <div id=\"nsaidPdfStatus\" style=\"padding:12px;color:#687887;font-size:14px\">กำลังโหลดเอกสาร...</div>\n <div id=\"nsaidPdfPages\" style=\"width:100%\"></div>\n</div>","anticonvulsant":"<div style=\"width:100%;max-width:1120px;margin:14px auto\">\n <div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px\">\n  <strong>การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก</strong>\n  <a href=\"./%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%8A%E0%B8%B1%E0%B8%81.pdf?v=04976cdb\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:inline-block;padding:9px 14px;border-radius:8px;background:#245b91;color:#fff;text-decoration:none;font-weight:600\">เปิด PDF ต้นฉบับ</a>\n </div>\n <div id=\"anticonvulsantPdfStatus\" style=\"padding:10px 0;color:#687887;font-size:13px\">กำลังโหลดเอกสารต้นฉบับ...</div>\n <div id=\"anticonvulsantPdfPage\" style=\"width:100%;background:#fff\"></div>\n</div>","sulfonamide":"<div style=\"width:100%;max-width:1120px;margin:14px auto\">\n <div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px\">\n  <strong>แนวทางการแพ้ยากลุ่ม Sulfonamide</strong>\n  <a href=\"./Sulfa.pdf?v=5c59e10d\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display:inline-block;padding:9px 14px;border-radius:8px;background:#245b91;color:#fff;text-decoration:none;font-weight:600\">เปิด PDF ต้นฉบับ</a>\n </div>\n <div id=\"sulfonamidePdfStatus\" style=\"padding:10px 0;color:#687887;font-size:13px\">กำลังโหลดเอกสารต้นฉบับ...</div>\n <div id=\"sulfonamidePdfPages\" style=\"width:100%;background:#fff\"></div>\n</div>","beta-no-history":"","beta-history":""};
 function filterAllergyTopics(){const q=(document.getElementById('allergyTopicSearch').value||'').toLowerCase(),c=document.getElementById('allergyTopicCategory').value;document.querySelectorAll('.allergy-topic').forEach(x=>{x.style.display=(c==='all'||x.dataset.category===c)&&((x.dataset.search+' '+x.innerText).toLowerCase().includes(q))?'':'none'})}
 
 
