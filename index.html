@@ -1446,13 +1446,19 @@ function renderAnaphylaxisPdf(){
     label.textContent='หน้า '+pageNo+' / '+pdf.numPages;
     label.style.cssText='font-weight:600;font-size:14px;margin:0 0 8px;color:#334155';
     const canvas=document.createElement('canvas');
-    canvas.width=Math.ceil(viewport.width);
-    canvas.height=Math.ceil(viewport.height);
-    canvas.style.cssText='display:block;width:100%;height:auto;max-width:100%';
+    const outputScale=Math.min(window.devicePixelRatio||2,3);
+    canvas.width=Math.ceil(viewport.width*outputScale);
+    canvas.height=Math.ceil(viewport.height*outputScale);
+    canvas.style.cssText='display:block;width:100%;height:auto;max-width:100%;image-rendering:auto';
     holder.appendChild(label);
     holder.appendChild(canvas);
     wrap.appendChild(holder);
-    await page.render({canvasContext:canvas.getContext('2d',{alpha:false}),viewport}).promise;
+    const context=canvas.getContext('2d',{alpha:false});
+    await page.render({
+     canvasContext:context,
+     viewport,
+     transform:outputScale===1?null:[outputScale,0,0,outputScale,0,0]
+    }).promise;
    }
    if(run===anaphylaxisRenderRun)status.textContent='แสดงเอกสารครบ '+pdf.numPages+' หน้าแล้ว';
   }).catch(err=>{
