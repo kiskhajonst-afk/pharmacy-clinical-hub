@@ -518,6 +518,22 @@ table{max-width:100%}
 .home-assessment-strip::-webkit-scrollbar-thumb{background:#b9c7d2;border-radius:8px}
 @media(max-width:900px){.home-assessment-strip{grid-auto-columns:calc((100% - 15px)/2)}}
 @media(max-width:600px){.home-services.grid{grid-template-columns:minmax(0,1fr)}.home-assessment-strip{grid-auto-columns:86%;gap:12px;scroll-padding-inline:2px}.home-assessment-strip>.card{min-height:230px}}
+</style><style id="drug-menu-redesign">
+#allergyTopicGrid.allergy-topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch;margin-top:20px}
+#allergyTopicGrid .allergy-topic{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:0;min-width:0;min-height:220px;padding:22px 23px 18px;border:1px solid #dce5ec;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#fbfdff 100%);box-shadow:0 4px 14px rgba(24,54,80,.045);cursor:pointer;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+#allergyTopicGrid .allergy-topic:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#3979a5,#258477);opacity:.85}
+#allergyTopicGrid .allergy-topic:hover{transform:translateY(-3px);border-color:#9fb9cb;box-shadow:0 12px 25px rgba(24,54,80,.10)}
+#allergyTopicGrid .allergy-topic:focus-visible{outline:3px solid rgba(57,121,165,.35);outline-offset:3px}
+#allergyTopicGrid .topic-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+#allergyTopicGrid .topic-number{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:#eaf2f7;color:#214f70;font-size:16px!important;font-weight:800;letter-spacing:.4px}
+#allergyTopicGrid .topic-category{display:inline-block;border-radius:30px;background:#edf5f3;color:#397b72;padding:6px 10px;font-size:12px!important;font-weight:650;line-height:1.4!important}
+#allergyTopicGrid .allergy-topic h3{margin:0 0 20px;color:#203a56;font-size:21px!important;font-weight:700;line-height:1.55!important;overflow-wrap:anywhere}
+#allergyTopicGrid .topic-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:13px;border-top:1px solid #e9eff3;color:#5f7f94;font-size:14px!important;font-weight:650}
+#allergyTopicGrid .topic-arrow{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#f0f5f8;color:#285f83;font-size:20px!important;transition:transform .18s ease,background .18s ease}
+#allergyTopicGrid .allergy-topic:hover .topic-arrow{transform:translateX(3px);background:#e2edf4}
+@media(max-width:1050px){#allergyTopicGrid.allergy-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}#allergyTopicGrid .allergy-topic{min-height:210px}}
+@media(max-width:600px){#allergyTopicGrid.allergy-topic-grid{grid-template-columns:minmax(0,1fr);gap:13px;margin-top:14px}#allergyTopicGrid .allergy-topic{min-height:170px;padding:18px 19px 15px}#allergyTopicGrid .topic-card-top{margin-bottom:12px}#allergyTopicGrid .allergy-topic h3{font-size:21px!important;margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){#allergyTopicGrid .allergy-topic,#allergyTopicGrid .topic-arrow{transition:none}}
 </style></head><body>
 <div class="layout"><aside class="side"><div class="brand"><div class="logo">Rx</div><div class="brandtext"><b>PHARMACY<br>CLINICAL HUB</b><small>Clinical knowledge & tools</small></div></div><div><div class="navlabel">เมนูหลัก</div><nav class="nav"><button class="active" data-page="home">⌂ <span class="navtext"> ภาพรวม</span></button><button data-page="drug">▤ <span class="navtext"> ข้อมูลยา</span></button><button data-page="assess">☑ <span class="navtext"> แบบประเมิน</span></button></nav></div><div class="sideinfo">ศูนย์รวมความรู้และเครื่องมือสนับสนุนงานเภสัชกรรม<br>โปรดตรวจสอบผลประเมินก่อนบันทึกเวชระเบียน</div></aside>
 <main class="main"><header class="top"><span>Pharmacy Clinical Hub / <span id="crumb">ภาพรวม</span></span><span class="pill">Public access · Integrated prototype v0.3</span></header><div class="content">
@@ -533,16 +549,45 @@ table{max-width:100%}
 </div>
 <div class="notice">ข้อจำกัดของต้นแบบ: ข้อมูลยาเป็นเพียงโครงสร้าง ยังไม่มีเนื้อหาทางคลินิกที่ผ่านการทบทวน และแบบประเมินต้องได้รับการตรวจสอบโดยผู้เชี่ยวชาญก่อนใช้งานจริง</div></section>
 <section id="drug" class="page">
+<div class="eyebrow">DRUG INFORMATION</div>
 <h1 class="heading">ข้อมูลยาและแนวทางการใช้ยา</h1>
-
-<div class="grid" id="allergyTopicGrid">
-<div class="card allergy-topic" data-category="cross" data-search="cross allergy ยาในกลุ่มต่าง ๆ แพ้ข้ามกลุ่ม" onclick="showAllergyTopic('beta-cross')"><h3>1. ยาในกลุ่มต่าง ๆ ที่มีโอกาสแพ้ข้ามกัน</h3></div>
-<div class="card allergy-topic" data-category="emergency" data-search="anaphylaxis epinephrine adrenaline emergency" onclick="showAllergyTopic('anaphylaxis')"><h3>2. แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น</h3></div>
-<div class="card allergy-topic" data-category="card" data-search="nsaid analgesic painkiller drug allergy card" onclick="showAllergyTopic('nsaid')"><h3>3. แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs</h3></div>
-<div class="card allergy-topic" data-category="management" data-search="anticonvulsant antiepileptic seizure drug allergy" onclick="showAllergyTopic('anticonvulsant')"><h3>4. การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก</h3></div>
-<div class="card allergy-topic" data-category="management" data-search="sulfonamide sulfonamides antibiotic non antibiotic allergy" onclick="showAllergyTopic('sulfonamide')"><h3>5. การจัดการผู้ป่วยที่มีประวัติแพ้ยา Sulfonamide</h3></div>
-<div class="card allergy-topic" data-category="card" data-search="beta-lactam allergy card no previous history naive" onclick="showAllergyTopic('beta-no-history')"><h3>6. แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam: ไม่เคยแพ้มาก่อน</h3></div>
-<div class="card allergy-topic" data-category="card" data-search="beta-lactam allergy card previous history" onclick="showAllergyTopic('beta-history')"><h3>7. แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam: เคยแพ้มาก่อน</h3></div>
+<p class="sub">เลือกหัวข้อเพื่อเปิดดูแนวทางและเอกสารประกอบ</p>
+<div class="grid allergy-topic-grid" id="allergyTopicGrid">
+<div class="card allergy-topic" data-category="cross" data-search="cross allergy ยาในกลุ่มต่าง ๆ แพ้ข้ามกลุ่ม" onclick="showAllergyTopic('beta-cross')">
+ <div class="topic-card-top"><span class="topic-number">01</span><span class="topic-category">Cross-allergy</span></div>
+ <h3>ยาในกลุ่มต่าง ๆ ที่มีโอกาสแพ้ข้ามกัน</h3>
+ <div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div>
+</div>
+<div class="card allergy-topic" data-category="emergency" data-search="anaphylaxis epinephrine adrenaline emergency" onclick="showAllergyTopic('anaphylaxis')">
+ <div class="topic-card-top"><span class="topic-number">02</span><span class="topic-category">Emergency</span></div>
+ <h3>แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น</h3>
+ <div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div>
+</div>
+<div class="card allergy-topic" data-category="card" data-search="nsaid analgesic painkiller drug allergy card" onclick="showAllergyTopic('nsaid')">
+ <div class="topic-card-top"><span class="topic-number">03</span><span class="topic-category">Drug allergy card</span></div>
+ <h3>แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs</h3>
+ <div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div>
+</div>
+<div class="card allergy-topic" data-category="management" data-search="anticonvulsant antiepileptic seizure drug allergy" onclick="showAllergyTopic('anticonvulsant')">
+ <div class="topic-card-top"><span class="topic-number">04</span><span class="topic-category">Patient management</span></div>
+ <h3>การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก</h3>
+ <div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div>
+</div>
+<div class="card allergy-topic" data-category="management" data-search="sulfonamide sulfonamides antibiotic non antibiotic allergy" onclick="showAllergyTopic('sulfonamide')">
+ <div class="topic-card-top"><span class="topic-number">05</span><span class="topic-category">Patient management</span></div>
+ <h3>การจัดการผู้ป่วยที่มีประวัติแพ้ยา Sulfonamide</h3>
+ <div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div>
+</div>
+<div class="card allergy-topic" data-category="card" data-search="beta-lactam allergy card no previous history naive" onclick="showAllergyTopic('beta-no-history')">
+ <div class="topic-card-top"><span class="topic-number">06</span><span class="topic-category">Drug allergy card</span></div>
+ <h3>แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam: ไม่เคยแพ้มาก่อน</h3>
+ <div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div>
+</div>
+<div class="card allergy-topic" data-category="card" data-search="beta-lactam allergy card previous history" onclick="showAllergyTopic('beta-history')">
+ <div class="topic-card-top"><span class="topic-number">07</span><span class="topic-category">Drug allergy card</span></div>
+ <h3>แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam: เคยแพ้มาก่อน</h3>
+ <div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div>
+</div>
 </div>
 </section>
 <section id="allergyTopicDetail" class="page">
