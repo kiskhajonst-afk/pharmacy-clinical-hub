@@ -534,6 +534,14 @@ table{max-width:100%}
 @media(max-width:1050px){#allergyTopicGrid.allergy-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}#allergyTopicGrid .allergy-topic{min-height:120px}}
 @media(max-width:600px){#allergyTopicGrid.allergy-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}#allergyTopicGrid .allergy-topic{min-height:116px;padding:9px 10px 8px}#allergyTopicGrid .topic-card-top{margin-bottom:5px}#allergyTopicGrid .topic-category{font-size:10px!important;padding:3px 5px}#allergyTopicGrid .allergy-topic h3{font-size:17px!important;line-height:1.35!important;margin-bottom:6px}#allergyTopicGrid .topic-number{width:25px;height:25px;font-size:13px!important}#allergyTopicGrid .topic-card-bottom{font-size:12px!important;padding-top:4px}}
 @media(prefers-reduced-motion:reduce){#allergyTopicGrid .allergy-topic,#allergyTopicGrid .topic-arrow{transition:none}}
+</style><style id="full-width-scar-assessments">
+@media(min-width:1101px){
+ .content.wide-clinical-assessment{width:100%;max-width:none}
+}
+#tool.wide-assessment-layout .workgrid{display:grid;grid-template-columns:minmax(0,1fr)!important;width:100%;max-width:none;gap:16px}
+#tool.wide-assessment-layout .workgrid>.panel,
+#tool.wide-assessment-layout>aside.panel,
+#tool.wide-assessment-layout>#caseManagement{width:100%;max-width:none;min-width:0}
 </style></head><body>
 <div class="layout"><aside class="side"><div class="brand"><div class="logo">Rx</div><div class="brandtext"><b>PHARMACY<br>CLINICAL HUB</b><small>Clinical knowledge & tools</small></div></div><div><div class="navlabel">เมนูหลัก</div><nav class="nav"><button class="active" data-page="home">⌂ <span class="navtext"> ภาพรวม</span></button><button data-page="drug">▤ <span class="navtext"> ข้อมูลยา</span></button><button data-page="assess">☑ <span class="navtext"> แบบประเมิน</span></button></nav></div><div class="sideinfo">ศูนย์รวมความรู้และเครื่องมือสนับสนุนงานเภสัชกรรม<br>โปรดตรวจสอบผลประเมินก่อนบันทึกเวชระเบียน</div></aside>
 <main class="main"><header class="top"><span>Pharmacy Clinical Hub / <span id="crumb">ภาพรวม</span></span><span class="pill">Public access · Integrated prototype v0.3</span></header><div class="content">
@@ -939,7 +947,7 @@ attachBEDateInput('assessDate');
 attachBEDateInput('adrDate');
 attachBEDateInput('malaAdmitDate');
 
-function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('crumb').textContent=({home:'ภาพรวม',drug:'ข้อมูลยา',assess:'แบบประเมิน',tool:'กำลังประเมิน',adrAssessment:'ADR assessment',malaAssessment:'MALA assessment'})[id];window.scrollTo(0,0)}
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');const contentWrap=document.querySelector('.content');if(contentWrap)contentWrap.classList.toggle('wide-clinical-assessment',id==='tool'&&['regiscar','euroscar'].includes(current));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('crumb').textContent=({home:'ภาพรวม',drug:'ข้อมูลยา',assess:'แบบประเมิน',tool:'กำลังประเมิน',adrAssessment:'ADR assessment',malaAssessment:'MALA assessment'})[id];window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 
 
@@ -957,7 +965,7 @@ const naranjo=[
 ];
 function selectField(id,label,opts,hint=''){return '<div class="q"><div class="qtitle">'+label+'</div>'+(hint?'<div class="qhint">'+hint+'</div>':'')+'<select id="'+id+'" onchange="recalc()"><option value="">-- เลือกคำตอบ --</option>'+opts.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></div>'}
 function openTool(type){
-current=type;$('tool').classList.toggle('naranjo-layout',type==='naranjo');$('copyMsg').textContent='';$('toolTitle').textContent={naranjo:'Naranjo ADR Probability Scale',regiscar:'RegiSCAR Score for DRESS',euroscar:'EuroSCAR Score for AGEP'}[type];$('toolDesc').textContent={naranjo:'ประเมินความสัมพันธ์ระหว่างยาที่สงสัยกับอาการไม่พึงประสงค์',regiscar:'ประเมินความเป็นไปได้ของ DRESS จากลักษณะทางคลินิก ผลตรวจ และการตัดสาเหตุอื่นออก',euroscar:'ประเมินความเป็นไปได้ของ AGEP จากลักษณะผื่น การดำเนินโรค และผลพยาธิวิทยา'}[type];
+current=type;$('tool').classList.toggle('naranjo-layout',type==='naranjo');$('tool').classList.toggle('wide-assessment-layout',type==='regiscar'||type==='euroscar');$('copyMsg').textContent='';$('toolTitle').textContent={naranjo:'Naranjo ADR Probability Scale',regiscar:'RegiSCAR Score for DRESS',euroscar:'EuroSCAR Score for AGEP'}[type];$('toolDesc').textContent={naranjo:'ประเมินความสัมพันธ์ระหว่างยาที่สงสัยกับอาการไม่พึงประสงค์',regiscar:'ประเมินความเป็นไปได้ของ DRESS จากลักษณะทางคลินิก ผลตรวจ และการตัดสาเหตุอื่นออก',euroscar:'ประเมินความเป็นไปได้ของ AGEP จากลักษณะผื่น การดำเนินโรค และผลพยาธิวิทยา'}[type];
 $('toolNotice').textContent=type==='naranjo'?'ตอบ Yes / No / ไม่ทราบ ตามเกณฑ์ Naranjo ต้นฉบับ การตอบไม่ทราบให้ 0 คะแนน':type==='regiscar'?'แบบฟอร์มนี้ใช้รายการคะแนน RegiSCAR แบบย่อเพื่อช่วยประเมิน DRESS ต้องพิจารณาเกณฑ์ฉบับเต็มและข้อมูลทางคลินิกร่วมด้วย':'EuroSCAR ต้องอาศัยการประเมิน morphology และผล histopathology โดยผู้มีความเชี่ยวชาญ หากไม่มีผลชิ้นเนื้อให้เลือกไม่มี/ไม่สามารถประเมินได้';
 $('toolRef').textContent=type==='naranjo'?'อ้างอิง: Naranjo CA et al. Clin Pharmacol Ther. 1981;30:239–245.':type==='regiscar'?'อ้างอิง: Kardaun SH et al. Br J Dermatol. 2007;156:609–611; RegiSCAR validation criteria.':'อ้างอิง: Sidoroff A et al. J Cutan Pathol. 2001;28:113–119; EuroSCAR validation score.';
 let h='';let caseHtml='';
