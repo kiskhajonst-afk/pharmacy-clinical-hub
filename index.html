@@ -509,17 +509,28 @@ table{max-width:100%}
 .nsaid-pdf-status{font-size:15px;color:#526477;padding:10px 12px;text-align:center}
 .nsaid-pdf-pages{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;overflow:hidden}
 .nsaid-pdf-page{display:block;max-width:100%;height:auto;background:#fff;box-shadow:0 2px 12px rgba(25,45,65,.14);border:1px solid #d8e0e8}
+</style><style id="home-dashboard-layout">
+.home-services.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-assessment-strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 30px)/3);gap:15px;width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 3px 16px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.home-assessment-strip>.card{min-width:0;height:100%;scroll-snap-align:start;display:flex;flex-direction:column}
+.home-assessment-strip>.card .cardfoot{margin-top:auto}
+.home-assessment-strip::-webkit-scrollbar{height:8px}
+.home-assessment-strip::-webkit-scrollbar-thumb{background:#b9c7d2;border-radius:8px}
+@media(max-width:900px){.home-assessment-strip{grid-auto-columns:calc((100% - 15px)/2)}}
+@media(max-width:600px){.home-services.grid{grid-template-columns:minmax(0,1fr)}.home-assessment-strip{grid-auto-columns:86%;gap:12px;scroll-padding-inline:2px}.home-assessment-strip>.card{min-height:230px}}
 </style></head><body>
 <div class="layout"><aside class="side"><div class="brand"><div class="logo">Rx</div><div class="brandtext"><b>PHARMACY<br>CLINICAL HUB</b><small>Clinical knowledge & tools</small></div></div><div><div class="navlabel">เมนูหลัก</div><nav class="nav"><button class="active" data-page="home">⌂ <span class="navtext"> ภาพรวม</span></button><button data-page="drug">▤ <span class="navtext"> ข้อมูลยา</span></button><button data-page="assess">☑ <span class="navtext"> แบบประเมิน</span></button></nav></div><div class="sideinfo">ศูนย์รวมความรู้และเครื่องมือสนับสนุนงานเภสัชกรรม<br>โปรดตรวจสอบผลประเมินก่อนบันทึกเวชระเบียน</div></aside>
 <main class="main"><header class="top"><span>Pharmacy Clinical Hub / <span id="crumb">ภาพรวม</span></span><span class="pill">Public access · Integrated prototype v0.3</span></header><div class="content">
-<section id="home" class="page active"><div class="eyebrow">PHARMACY KNOWLEDGE & CLINICAL TOOLS</div><h1 class="heading">Pharmacy Clinical Hub</h1><p class="sub">ศูนย์รวมข้อมูลยา แนวทางการใช้ยา และเครื่องมือประเมินทางคลินิกสำหรับบุคลากรสุขภาพ</p><div class="search"><span>⌕</span><input id="homeSearch" placeholder="ค้นหาข้อมูลยา แบบประเมิน หรือแนวทาง..."><button class="btn primary" onclick="go('drug')">ค้นหา</button></div><h2 class="section">บริการหลัก</h2><div class="grid">
+<section id="home" class="page active"><div class="eyebrow">PHARMACY KNOWLEDGE & CLINICAL TOOLS</div><h1 class="heading">Pharmacy Clinical Hub</h1><p class="sub">ศูนย์รวมข้อมูลยา แนวทางการใช้ยา และเครื่องมือประเมินทางคลินิกสำหรับบุคลากรสุขภาพ</p><h2 class="section">บริการหลัก</h2><div class="grid home-services">
 <article class="card"><div class="cardtop"><div class="ico">▤</div><span class="tag">Drug information</span></div><h3>ข้อมูลยาและแนวทางการใช้ยา</h3><p>ค้นหาข้อมูลขนาดยา การปรับขนาดยา อันตรกิริยาระหว่างยา และแนวทางการรักษา</p><div class="cardfoot"><span>Knowledge base</span><button class="link" onclick="go('drug')">เข้าสู่เมนู →</button></div></article>
-<article class="card"><div class="cardtop"><div class="ico">☑</div><span class="tag">Assessment tools</span></div><h3>แบบประเมินทางคลินิก</h3><p>Naranjo, RegiSCAR และ EuroSCAR พร้อมระบบคำนวณและสรุปผล</p><div class="cardfoot"><span>3 เครื่องมือ</span><button class="link" onclick="go('assess')">เข้าสู่เมนู →</button></div></article>
-<article class="card"><div class="cardtop"><div class="ico">▣</div><span class="tag">Documentation</span></div><h3>ข้อความสำหรับบันทึก HIS</h3><p>สร้างข้อความผลประเมินพร้อมคะแนน รายละเอียด และผลแปลเพื่อคัดลอก</p><div class="cardfoot"><span>Copy-ready</span><button class="link" onclick="go('assess')">เริ่มใช้งาน →</button></div></article></div>
-<h2 class="section">แบบประเมินที่มีในระบบ</h2><div class="grid">
+<article class="card"><div class="cardtop"><div class="ico">☑</div><span class="tag">Assessment tools</span></div><h3>แบบประเมินทางคลินิก</h3><p>Naranjo, RegiSCAR, EuroSCAR, ADR และ MALA พร้อมระบบประเมินและสรุปผล</p><div class="cardfoot"><span>5 เครื่องมือ</span><button class="link" onclick="go('assess')">เข้าสู่เมนู →</button></div></article></div>
+<h2 class="section">แบบประเมินที่มีในระบบ</h2><div class="home-assessment-strip" aria-label="รายการแบบประเมิน เลื่อนซ้ายหรือขวาเพื่อดูเพิ่มเติม">
 <article class="card"><div class="ico">＋</div><h3>Naranjo Scale</h3><p>ประเมินความสัมพันธ์ระหว่างยาที่สงสัยกับอาการไม่พึงประสงค์</p><div class="cardfoot"><span>10 คำถาม</span><button class="link" onclick="openTool('naranjo')">เปิด →</button></div></article>
 <article class="card"><div class="ico">◇</div><h3>RegiSCAR</h3><p>ประเมินความเป็นไปได้ของ DRESS จากข้อมูลทางคลินิกและผลตรวจ</p><div class="cardfoot"><span>DRESS score</span><button class="link" onclick="openTool('regiscar')">เปิด →</button></div></article>
-<article class="card"><div class="ico">◈</div><h3>EuroSCAR</h3><p>ประเมิน Acute Generalized Exanthematous Pustulosis (AGEP)</p><div class="cardfoot"><span>AGEP score</span><button class="link" onclick="openTool('euroscar')">เปิด →</button></div></article></div>
+<article class="card"><div class="ico">◈</div><h3>EuroSCAR</h3><p>ประเมิน Acute Generalized Exanthematous Pustulosis (AGEP)</p><div class="cardfoot"><span>AGEP score</span><button class="link" onclick="openTool('euroscar')">เปิด →</button></div></article>
+<article class="card"><div class="ico">▤</div><h3>แบบประเมิน Adverse Drug Reaction (ADR)</h3><p>จำแนก Type A/B, ประเมิน Naranjo, Preventability และความรุนแรงของ ADR</p><div class="cardfoot"><span>ADR assessment</span><button class="link" onclick="openADRAssessment()">เปิด →</button></div></article>
+<article class="card"><div class="ico">＋</div><h3>Metformin Associated Lactic Acidosis (MALA)</h3><p>ประเมินผู้ป่วยสงสัย MALA ทบทวนสาเหตุ และแนวทางการใช้ Metformin</p><div class="cardfoot"><span>MALA assessment</span><button class="link" onclick="openMALAAssessment()">เปิด →</button></div></article>
+</div>
 <div class="notice">ข้อจำกัดของต้นแบบ: ข้อมูลยาเป็นเพียงโครงสร้าง ยังไม่มีเนื้อหาทางคลินิกที่ผ่านการทบทวน และแบบประเมินต้องได้รับการตรวจสอบโดยผู้เชี่ยวชาญก่อนใช้งานจริง</div></section>
 <section id="drug" class="page">
 <h1 class="heading">ข้อมูลยาและแนวทางการใช้ยา</h1>
