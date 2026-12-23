@@ -949,7 +949,7 @@
           <div class="panel">
             <h2>ข้อมูลประกอบการประเมิน</h2>
             <p class="sub">กรอกข้อมูลและเลือกคำตอบตามข้อมูลผู้ป่วย</p>
-            <div class="field"><label>ยาที่สงสัย (Suspected drug)</label><input id="drug" list="commonDrugPresets" placeholder="เลือกหรือพิมพ์ชื่อยา"></div>
+            <div class="field"><label>ยาที่สงสัย (Suspected drug)</label><input id="toolDrug" list="commonDrugPresets" placeholder="เลือกหรือพิมพ์ชื่อยา"></div>
             <div class="field"><label>อาการไม่พึงประสงค์ (Adverse reaction)</label><input id="reaction" placeholder="ระบุอาการหรือปฏิกิริยาที่เกิดขึ้น"></div>
             <div class="field"><label>วันที่ประเมิน</label><input id="assessDate" type="date"></div>
             <div id="formQuestions"></div>
@@ -1510,9 +1510,9 @@ function openTool(type){
 
   $('formQuestions').innerHTML=h;
   $('toolMonitorArea').innerHTML=mon;
-  ['drug','reaction','assessDate'].forEach(id=>{if($(id))$(id).oninput=recalc;});
-  recalc();
+  ['toolDrug','reaction','assessDate'].forEach(id=>{if($(id))$(id).oninput=recalc;});
   go('tool');
+  recalc();
 }
 window.openTool=openTool;
 
@@ -1523,7 +1523,7 @@ function getSelectedMonitors(){
 
 function recalc(){
   if(!$('formQuestions')||!$('formQuestions').children.length)return;
-  const drug=($('drug')&&$('drug').value.trim())||'ไม่ระบุ';
+  const drug=($('toolDrug')&&$('toolDrug').value.trim())||'ไม่ระบุ';
   const rx=($('reaction')&&$('reaction').value.trim())||'ไม่ระบุ';
   const dt=formatBEDate($('assessDate')?$('assessDate').value:'');
   const mons=getSelectedMonitors();
@@ -1606,7 +1606,7 @@ async function copyOutput(){
   }catch(e){}
 }
 async function copyToolSummary(){
-  const txt=`ผลสรุป ${$('toolTitle').textContent} | ยา: ${$('drug').value||'ไม่ระบุ'} | คะแนน: ${$('total').textContent} | แปลผล: ${$('interpret').textContent}`;
+  const txt=`ผลสรุป ${$('toolTitle').textContent} | ยา: ${($('toolDrug')&&$('toolDrug').value)||'ไม่ระบุ'} | คะแนน: ${$('total').textContent} | แปลผล: ${$('interpret').textContent}`;
   try{
     await navigator.clipboard.writeText(txt);
     $('copySummaryMsg').textContent='✓ คัดลอกผลสรุปเรียบร้อยแล้ว';
