@@ -939,162 +939,115 @@ h+=selectField('hist','10. Histopathology',[['other','ผลชิ้นเน�
 
 if(type==='regiscar'){
 caseHtml+=`<section class="case-mgmt">
- <h3>แนวทางการประเมินและจัดการผู้ป่วยสงสัย DRESS</h3>
- <p class="case-intro">ใช้ส่วนนี้เป็น checklist สำหรับจัดการเคสควบคู่กับ RegiSCAR score โดยคะแนน RegiSCAR ใช้ประเมินความเป็นไปได้ในการวินิจฉัย ไม่ใช่ตัววัดความรุนแรงและไม่ใช้แทนการประเมินอวัยวะที่ได้รับผลกระทบ</p>
+ <h3>แนวทางประเมินและจัดการผู้ป่วยสงสัย DRESS</h3>
+ <p class="case-intro">RegiSCAR ใช้ประเมินความเป็นไปได้ในการวินิจฉัย ไม่ใช่คะแนนความรุนแรง ต้องประเมิน organ involvement แยกต่างหาก</p>
  <div class="case-section">
-  <h4>1. ประเมินผู้ป่วยครั้งแรก (Initial assessment)</h4>
+  <h4>1. ประเมินและตรวจครั้งแรก</h4>
   <ul>
-   <li><span class="case-step">ทบทวนประวัติยา:</span> ทำ medication timeline ย้อนหลังประมาณ 8 สัปดาห์ก่อนเริ่มผื่น/อาการ รวมยาที่เริ่มใหม่ ปรับขนาดยา ยาปฏิชีวนะ ยากันชัก allopurinol ยาซื้อใช้เอง สมุนไพร และยาที่หยุดไปแล้ว บันทึกวันเริ่ม–หยุดยา ขนาดยา และวันเริ่มอาการ (DRESS มักมี latency 2–8 สัปดาห์ แต่อาจสั้นลงเมื่อเคยได้รับยามาก่อน)</li>
-   <li><span class="case-step">ประเมินความคงที่ของผู้ป่วย:</span> วัด BP, HR, RR, temperature, SpO₂ และประเมิน mental status, hydration, urine output รวมถึงอาการเหนื่อย เจ็บหน้าอก ใจสั่น ปวดท้อง/ตัวเหลือง</li>
-   <li><span class="case-step">ตรวจผิวหนังและเยื่อบุ:</span> บันทึก BSA และการกระจายผื่น ถ่ายภาพเมื่อได้รับความยินยอม ตรวจ facial edema, skin infiltration, purpura, desquamation, lymphadenopathy และ mucosal involvement พร้อมบันทึกการเปลี่ยนแปลงเทียบวันก่อน</li>
-   <li><span class="case-step">ประเมินอวัยวะเป้าหมาย:</span> ค้นหา hepatitis, nephritis, pneumonitis, myocarditis/pericarditis, pancreatitis และความผิดปกติทางระบบประสาท ไม่รอให้คะแนน RegiSCAR ครบก่อนจึงเริ่มประเมิน organ involvement</li>
+   <li><b>ยา:</b> ทำ timeline ยาย้อนหลัง 8 สัปดาห์ รวมยาที่เริ่ม/หยุด ยาซื้อเองและสมุนไพร พร้อมวันเริ่มผื่น</li>
+   <li><b>Clinical:</b> vital signs, SpO₂, mental status, BSA/ลักษณะผื่น, facial edema, lymphadenopathy และเยื่อบุ; ค้นหาอาการตับ ไต หัวใจ ปอด ตับอ่อนและระบบประสาท</li>
+   <li><b>Baseline labs:</b> CBC with differential/platelet, peripheral smear, AST/ALT/ALP/GGT, bilirubin, BUN/SCr/eGFR, electrolytes, urinalysis และ ECG</li>
+   <li><b>ตรวจเพิ่มเติมตามอาการ:</b> PT/INR เมื่อสงสัยตับผิดปกติ; troponin/BNP/echo เมื่อสงสัยหัวใจ; CXR/CT เมื่อสงสัยปอด; lipase เมื่อสงสัยตับอ่อน; infection/viral tests ตาม differential diagnosis</li>
   </ul>
  </div>
  <div class="case-section">
-  <h4>2. การตรวจพื้นฐานและการตรวจเพิ่มเติม</h4>
+  <h4>2. การจัดการ</h4>
   <ul>
-   <li><b>ควรพิจารณาในผู้ป่วยสงสัยทุกราย:</b> CBC with differential (ดู eosinophil, atypical lymphocytes, platelet), peripheral blood smear, AST/ALT, ALP/GGT, total/direct bilirubin, BUN/SCr/eGFR, electrolytes, urinalysis และ ECG</li>
-   <li><b>พิจารณาตามอาการหรือผลตรวจ:</b> INR/PT เมื่อสงสัย hepatic dysfunction; troponin, CK, BNP/NT-proBNP และ echocardiography เมื่อสงสัย cardiac involvement; SpO₂, chest X-ray/CT และการตรวจระบบทางเดินหายใจเมื่อสงสัย pneumonitis; amylase/lipase เมื่อสงสัย pancreatitis</li>
-   <li><b>หาสาเหตุอื่น/การติดเชื้อ:</b> เลือกตรวจ viral hepatitis, blood culture, ANA หรือการตรวจเชื้ออื่นตามบริบทและ differential diagnosis; การตรวจ HHV-6/EBV/CMV reactivation ให้พิจารณาตามความรุนแรงและแนวทางของผู้เชี่ยวชาญ ไม่จำเป็นต้องสั่งทุกการตรวจในผู้ป่วยทุกราย</li>
+   <li>หยุดยาที่สงสัยทันที ทบทวนยาร่วม และบันทึก culprit drug/อาการแพ้ใน HIS พร้อมรายงาน ADR</li>
+   <li>ประเมินความรุนแรงจากตับ ไต ระบบเลือดและอวัยวะอื่น ไม่ใช้ RegiSCAR score ตัดสินการ admit หรือการให้ steroid</li>
+   <li>พิจารณารับไว้รักษาเมื่อมี organ involvement, ผลตรวจแย่ลง, systemic symptoms หรือไม่สามารถติดตามใกล้ชิดได้; ปรึกษา Dermatology/Allergy และแพทย์เฉพาะทางตามอวัยวะ</li>
+   <li>การให้ topical/systemic corticosteroid หรือยากดภูมิให้ทีมรักษาพิจารณาตามความรุนแรงและอวัยวะที่เกี่ยวข้อง</li>
   </ul>
  </div>
  <div class="case-section">
-  <h4>3. การจัดการเบื้องต้น</h4>
-  <ul>
-   <li>หยุดยาที่สงสัยเป็นสาเหตุทันที และทบทวนหยุดยาที่ไม่จำเป็น/ยาที่มีความเป็นไปได้ร่วม โดยประเมินความจำเป็นของยาสำคัญร่วมกับทีมรักษา</li>
-   <li>บันทึก suspected culprit drug, วันเริ่มอาการ, phenotype และข้อห้ามใช้ยาในประวัติแพ้ยา/ระบบ HIS พร้อมรายงาน ADR ตามระบบของโรงพยาบาล</li>
-   <li>ประเมินความรุนแรงจากระดับการบาดเจ็บของตับ ไต ระบบเลือด และอวัยวะอื่น แยก mild / moderate / severe ตาม clinical findings ไม่ใช้ RegiSCAR score เพียงอย่างเดียวเป็นเกณฑ์ตัดสินการ admit หรือการให้ systemic corticosteroid</li>
-   <li>ปรึกษา Dermatology/Allergy และอายุรแพทย์หรือแพทย์เฉพาะทางตามอวัยวะที่เกี่ยวข้อง; พิจารณารับไว้รักษาในโรงพยาบาลเมื่อมี organ involvement, ผลตรวจแย่ลง, อาการระบบชัดเจน หรือไม่สามารถติดตามใกล้ชิดแบบผู้ป่วยนอกได้</li>
-   <li>การให้ topical/systemic corticosteroid หรือ immunomodulator ให้ทีมรักษาพิจารณาตามความรุนแรงและอวัยวะที่เกี่ยวข้อง ไม่ควรเริ่ม/หยุดหรือปรับ steroid จากคะแนน RegiSCAR อย่างเดียว</li>
-  </ul>
- </div>
- <div class="case-section">
-  <h4>4. Monitoring ระหว่างระยะ active disease</h4>
-  <div class="case-note"><b>ความถี่ที่ใช้เป็นกรอบปฏิบัติ:</b> ประเมินอาการทางคลินิกอย่างน้อยวันละครั้งในระยะ acute; หากอาการไม่คงที่หรือมี organ involvement ให้ติดตาม vital signs และอวัยวะนั้นถี่ขึ้นตามความรุนแรง ตรวจ lab ทุกวันเมื่อค่าเปลี่ยนเร็ว/อาการรุนแรง และพิจารณาทุก 48–72 ชั่วโมงเมื่ออาการคงที่และค่า lab มีแนวโน้มดีขึ้น ช่วง taper steroid ให้ติดตาม lab อย่างน้อยรายสัปดาห์เมื่อยังมีความผิดปกติเดิม ทั้งนี้ consensus ไม่ได้กำหนด interval ตายตัว ต้องปรับตาม organ involvement และแนวโน้มของผู้ป่วย</div>
-  <h4>4.1 Clinical monitoring — ต้องดูอะไร</h4>
+  <h4>3. Monitoring</h4>
+  <div class="case-note"><b>ความถี่:</b> ไม่มี interval ตรวจเลือดตายตัวใน DRESS consensus ตารางนี้เป็นกรอบปฏิบัติที่เสนอให้ปรับตามความรุนแรงและ trend หากอาการแย่ลงให้ประเมินและตรวจทันที ไม่รอรอบนัด</div>
+  <h4>Clinical monitoring</h4>
   <div class="monitor-table-wrap"><table class="monitor-table">
-   <thead><tr><th>รายการ</th><th>สิ่งที่ต้องประเมิน/บันทึก</th><th>ความถี่</th></tr></thead>
+   <thead><tr><th>รายการ</th><th>ติดตาม</th><th>ความถี่ที่แนะนำ</th></tr></thead>
    <tbody>
-    <tr><td><b>Vital signs / systemic status</b></td><td>อุณหภูมิ, BP, HR, RR, SpO₂, mental status และอาการอ่อนเพลีย/ซึม เปรียบเทียบแนวโน้มไข้และสัญญาณชีพ</td><td>ทุกเวรหรือตาม acuity; สรุป trend อย่างน้อยวันละครั้ง</td></tr>
-    <tr><td><b>ผิวหนังและเยื่อบุ</b></td><td>ขอบเขตผื่นและ %BSA, erythema/infiltration, facial edema, purpura, scaling/desquamation, บวม และรอยโรคที่ปาก/ตา/อวัยวะเพศ บันทึกภาพและเทียบกับวันก่อน</td><td>อย่างน้อยวันละครั้งในระยะ acute</td></tr>
-    <tr><td><b>ตับ</b></td><td>ตาเหลือง/ตัวเหลือง, ปัสสาวะเข้ม, อุจจาระซีด, คลื่นไส้ อาเจียน ปวดชายโครงขวา คันมากขึ้น หรือมีเลือดออกผิดปกติ</td><td>ซักถามและตรวจทุกวัน</td></tr>
-    <tr><td><b>ไตและสารน้ำ</b></td><td>ปริมาณปัสสาวะ, intake/output, น้ำหนัก, บวม, ภาวะขาดน้ำ และปัสสาวะผิดปกติ</td><td>ทุกเวรเมื่อมี renal involvement; อย่างน้อยวันละครั้งในรายอื่น</td></tr>
-    <tr><td><b>หัวใจ/ปอด/ระบบประสาท</b></td><td>เจ็บหน้าอก ใจสั่น เป็นลม หอบเหนื่อย ไอแห้ง SpO₂ ลดลง ปวดศีรษะรุนแรง สับสน หรือชัก</td><td>ประเมินทุกวันและทันทีเมื่อมีอาการใหม่; ไม่รอผล lab รอบถัดไป</td></tr>
+    <tr><td>Vital signs/อาการระบบ</td><td>Temp, BP, HR, RR, SpO₂, mental status; เจ็บหน้าอก หอบ ซึม/ชัก</td><td>ผู้ป่วยใน: ทุก 4–8 ชม. ตามความคงที่; ผู้ป่วยนอก: ประเมินทุกครั้งที่ติดตาม และให้กลับมาทันทีเมื่อมีอาการเตือน</td></tr>
+    <tr><td>ผื่น/เยื่อบุ</td><td>%BSA, การลุกลาม, facial edema, purpura, desquamation และรอยโรคที่ปาก/ตา/อวัยวะเพศ</td><td>ผู้ป่วยใน: วันละครั้ง; ผู้ป่วยนอก: ทุกครั้งที่ติดตาม</td></tr>
+    <tr><td>ไต/สารน้ำ</td><td>Urine output, I/O, บวม, dehydration</td><td>มี renal involvement: บันทึก I/O ทุกเวร; รายอื่น: ประเมินอย่างน้อยวันละครั้งในระยะ acute</td></tr>
    </tbody>
   </table></div>
-  <h4>4.2 Laboratory monitoring — ต้องติดตามค่าใด</h4>
+  <h4>Laboratory monitoring</h4>
   <div class="monitor-table-wrap"><table class="monitor-table">
-   <thead><tr><th>การตรวจ</th><th>ค่าที่ติดตาม</th><th>การแปลผล/สิ่งที่ต้องเฝ้าระวัง</th></tr></thead>
+   <thead><tr><th>การตรวจ</th><th>ค่าที่ติดตาม</th><th>ความถี่ที่แนะนำ</th></tr></thead>
    <tbody>
-    <tr><td><b>CBC with differential</b></td><td>WBC, absolute eosinophil count (AEC), neutrophil, atypical lymphocyte, Hb และ platelet</td><td>ดู trend ของ eosinophilia และ cytopenia; eosinophilia อาจเกิดช้ากว่าผื่นและไม่ควรใช้ค่า AEC เพียงค่าเดียวตัดสินความรุนแรง</td></tr>
-    <tr><td><b>Liver function</b></td><td>AST, ALT, ALP, GGT, total/direct bilirubin; albumin และ PT/INR เมื่อมี liver involvement</td><td>ติดตามการเพิ่มขึ้น/ลดลงเทียบ baseline โดยเฉพาะ bilirubin และ INR ซึ่งช่วยประเมินการทำงานของตับ</td></tr>
-    <tr><td><b>Renal function / electrolytes</b></td><td>BUN, SCr, eGFR, Na, K, HCO₃⁻ และ electrolytes อื่นตามบริบท</td><td>เทียบ SCr กับ baseline และดูแนวโน้ม eGFR/เกลือแร่ร่วมกับปริมาณปัสสาวะ</td></tr>
-    <tr><td><b>Urinalysis</b></td><td>Protein, blood/hematuria, leukocyte และ sediment ตามข้อบ่งชี้</td><td>มองหาความผิดปกติใหม่ที่สนับสนุน renal involvement; ติดตามซ้ำเมื่อ UA ผิดปกติหรือมีอาการทางไต</td></tr>
-    <tr><td><b>Cardiac assessment</b></td><td>ECG ในผู้ป่วยสงสัย DRESS; troponin, BNP/NT-proBNP และ echocardiography เมื่อสงสัย cardiac involvement</td><td>ตรวจเพิ่มเติมทันทีเมื่อเจ็บหน้าอก ใจสั่น หอบ เป็นลม หรือ ECG ผิดปกติ; cardiac involvement อาจไม่มีอาการชัดในระยะแรก</td></tr>
-    <tr><td><b>การตรวจเฉพาะอวัยวะ</b></td><td>เช่น INR, CK, lipase/amylase, CXR/CT หรือ viral PCR ตามอวัยวะที่สงสัย/เกี่ยวข้อง</td><td>ติดตามซ้ำตาม abnormality ตั้งต้นและแผนของแพทย์เฉพาะทาง ไม่จำเป็นต้องส่งทุกราย</td></tr>
+    <tr><td>CBC with differential</td><td>WBC, AEC/eosinophil, atypical lymphocyte, Hb, platelet</td><td>ผู้ป่วยใน: ทุก 24 ชม. หากค่าแย่ลง/ยัง active; เมื่อแนวโน้มดีขึ้นทุก 48–72 ชม. ผู้ป่วยนอกที่ยัง active: ทุก 3–7 วัน</td></tr>
+    <tr><td>Liver function</td><td>AST, ALT, ALP, GGT, total/direct bilirubin; PT/INR เมื่อมี liver involvement</td><td>ความถี่เดียวกับ CBC; ถ้ามีตับบาดเจ็บหรือค่าเพิ่มเร็วให้ตรวจทุก 24 ชม. หรือตามแพทย์ผู้รักษา</td></tr>
+    <tr><td>Renal function/electrolytes</td><td>BUN, SCr/eGFR, Na, K, HCO₃⁻</td><td>ความถี่เดียวกับ CBC; หากมี AKI/ค่าเปลี่ยนเร็วให้ตรวจทุก 24 ชม. หรือตามความรุนแรง</td></tr>
+    <tr><td>Urinalysis / organ-specific</td><td>UA; ECG และ troponin/BNP, CXR/CT, CK, lipase หรือ INR ตามอวัยวะที่เกี่ยวข้อง</td><td>UA ซ้ำเมื่อผลผิดปกติหรือสงสัยไต; การตรวจเฉพาะอวัยวะให้ทำตามอาการ/ผลเดิม ไม่ต้องส่งทุกราย</td></tr>
    </tbody>
   </table></div>
-  <div class="case-alert"><b>เกณฑ์เตือนที่ควรประเมิน/แจ้งแพทย์ทันที:</b>
-   <ul>
-    <li><b>ตับ:</b> AST/ALT &gt;5 เท่าของ ULN หรือ ALP &gt;2 เท่าของ ULN; หรือ bilirubin &gt;2.5 mg/dL / INR &gt;1.5 ร่วมกับ liver enzyme ผิดปกติ เป็นเกณฑ์เตือน clinically significant DILI ไม่ใช่เกณฑ์วินิจฉัย DRESS โดยลำพัง</li>
-    <li><b>ไต:</b> SCr เพิ่ม ≥0.3 mg/dL ภายใน 48 ชั่วโมง หรือ ≥1.5 เท่าจาก baseline ภายใน 7 วัน หรือ urine output &lt;0.5 mL/kg/hour นาน ≥6 ชั่วโมง เข้าเกณฑ์ AKI ตาม KDIGO</li>
-    <li><b>หัวใจ/ปอด/ระบบประสาท:</b> เจ็บหน้าอก ใจสั่น เป็นลม หอบหรือ SpO₂ ลดลง สับสน/ชัก หรือ hemodynamic instability ให้ประเมิน organ involvement เร่งด่วน</li>
-   </ul>
-  </div>
-  <div class="case-note"><b>หลักการอ่าน trend:</b> อย่าดูเพียงว่าค่าครั้งล่าสุดอยู่ในช่วงอ้างอิงหรือไม่ ให้เทียบ baseline และผลก่อนหน้า โดยเฉพาะช่วงแรกหลังหยุดยา เพราะผื่นอาจดีขึ้นก่อนที่ตับ ไต หรือความผิดปกติทางเลือดจะปรากฏ/กลับสู่ปกติ</div>
+  <div class="case-alert"><b>แจ้งแพทย์/ประเมินเร่งด่วน:</b> เจ็บหน้าอก หอบ/SpO₂ ลดลง hypotension ซึม/ชัก, jaundice หรือ INR เพิ่ม, SCr เพิ่ม ≥0.3 mg/dL ใน 48 ชม. หรือ ≥1.5 เท่าจาก baseline ใน 7 วัน, urine output &lt;0.5 mL/kg/hr ≥6 ชม. หรือผื่น/อาการระบบแย่ลง</div>
  </div>
- <div class="case-alert"><b>Red flags ที่ต้องรีบประเมิน/ยกระดับการดูแล:</b> hypotension หรือ hemodynamic instability, หอบเหนื่อยหรือ SpO₂ ลดลง, เจ็บหน้าอก/ใจสั่น/เป็นลม, ซึม/ชัก, jaundice หรือ INR แย่ลง, creatinine เพิ่มหรือปัสสาวะลดลง, ไข้ต่อเนื่องร่วมกับผื่นลุกลาม/อาการระบบแย่ลง ให้ประเมิน organ failure และปรึกษาทีมเฉพาะทาง/ICU ตามความเหมาะสม</div>
  <div class="case-section">
-  <h4>5. วางแผนก่อนจำหน่ายและติดตามหลังจำหน่าย</h4>
+  <h4>4. จำหน่ายและติดตามต่อเนื่อง</h4>
   <ul>
-   <li>จำหน่ายเมื่ออาการทางคลินิกและอวัยวะที่เกี่ยวข้องมีแนวโน้มคงที่ มีแผนติดตามผลตรวจ/การ taper ยาชัดเจน และผู้ป่วยเข้าใจอาการเตือนที่ต้องกลับมาโรงพยาบาล</li>
-   <li>นัดติดตามครั้งแรกภายในประมาณ 1 เดือนหลังจำหน่าย และติดตามสม่ำเสมอในช่วง 6 เดือนแรกหรือมากกว่านั้นตามอาการ/การใช้ steroid; ตรวจ CBC, liver/renal function ตามอวัยวะที่เคยเกี่ยวข้อง</li>
-   <li>ระยะ convalescence พิจารณาคัดกรอง thyroid dysfunction และ autoantibodies/ภาวะแพ้ภูมิตนเองระยะหลัง รวมถึง adverse effects จาก steroid และให้คำแนะนำด้านจิตใจตามความจำเป็น</li>
-   <li>ออกเอกสารแพ้ยาชั่วคราว/ถาวรตามข้อสรุปของทีม ระบุยาต้องห้ามและทางเลือกที่เหมาะสม หลีกเลี่ยงการ re-exposure ต่อ culprit drug และส่งต่อ Allergy/Drug allergy clinic เพื่อประเมินเพิ่มเติมหลังพ้นระยะ acute</li>
+   <li>จำหน่ายเมื่ออาการและ organ function คงที่ มีแผน taper ยา/ตรวจ lab และผู้ป่วยทราบอาการเตือน</li>
+   <li>นัดครั้งแรกภายใน 1 เดือนหลังจำหน่าย; ติดตามสม่ำเสมอใน 6 เดือนแรก โดยตรวจ CBC/LFT/renal function ตามอวัยวะที่เคยผิดปกติและระหว่าง taper steroid</li>
+   <li>พิจารณาคัดกรอง thyroid dysfunction/autoantibodies ในระยะ convalescence; ออกเอกสารแพ้ยาและหลีกเลี่ยง culprit drug</li>
   </ul>
  </div>
- <div class="case-note"><b>ข้อควรจำ:</b> DRESS อาจมีอาการหรือ organ involvement ปรากฏช้ากว่าผื่น และอาจกำเริบระหว่างลด steroid จึงต้องติดตาม trend ของอาการและผลตรวจต่อเนื่อง แม้หยุดยาต้นเหตุแล้ว</div>
- <div class="case-ref">อ้างอิงหลัก: Brüggen MC, et al. Management of adult patients with DRESS: a Delphi-based international consensus. JAMA Dermatol. 2024;160(1):37–44. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10652220/" target="_blank" rel="noopener">อ่าน consensus</a> · <a href="https://www.worldallergyorganizationjournal.org/article/S1939-4551(24)00066-8/fulltext" target="_blank" rel="noopener">Laboratory workup during DRESS</a></div>
+ <div class="case-ref">อ้างอิง: Brüggen MC, et al. Management of adult patients with DRESS: a Delphi-based international consensus. JAMA Dermatol. 2024;160(1):37–44. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10652220/" target="_blank" rel="noopener">DRESS consensus</a>. Consensus แนะนำเริ่ม follow-up ภายในเดือนแรกและติดตามใน 6 เดือนแรก โดยตรวจเลือดตามอวัยวะที่เกี่ยวข้อง; ความถี่ในตารางเป็นกรอบปฏิบัติที่เสนอ ไม่ใช่ interval ที่ consensus กำหนด</div>
 </section>`;
 }
 if(type==='euroscar'){
 caseHtml+=`<section class="case-mgmt">
- <h3>แนวทางการประเมินและจัดการผู้ป่วยสงสัย AGEP</h3>
- <p class="case-intro">ใช้ส่วนนี้เป็น checklist สำหรับจัดการเคสควบคู่กับ EuroSCAR score โดยคะแนน EuroSCAR ใช้ประเมินความเป็นไปได้ของ AGEP ไม่ใช่ตัววัดความรุนแรงหรือใช้ตัดสินสถานที่รักษาเพียงอย่างเดียว</p>
+ <h3>แนวทางประเมินและจัดการผู้ป่วยสงสัย AGEP</h3>
+ <p class="case-intro">EuroSCAR ใช้ประเมินความเป็นไปได้ของ AGEP ไม่ใช่คะแนนความรุนแรง ต้องประเมิน systemic involvement แยกต่างหาก</p>
  <div class="case-section">
-  <h4>1. ประเมินผู้ป่วยครั้งแรก (Initial assessment)</h4>
+  <h4>1. ประเมินและตรวจครั้งแรก</h4>
   <ul>
-   <li><b>ทบทวนประวัติยา:</b> ทำ timeline ยาที่เริ่มก่อนเกิดผื่น โดยเน้นยาที่เริ่มในช่วงประมาณ 12 วันก่อนเกิดอาการ รวมยาปฏิชีวนะ ยาใหม่ ยาที่หยุดไปแล้ว ยาซื้อใช้เอง และประวัติ AGEP/psoriasis เดิม</li>
-   <li><b>ประเมินความคงที่:</b> วัด temperature, BP, HR, RR, SpO₂, mental status, hydration และ urine output รวมถึงประเมินอายุ โรคร่วม ภาวะไต/ตับเดิม และภูมิคุ้มกัน</li>
-   <li><b>ตรวจลักษณะผื่น:</b> มองหา pinpoint non-follicular pustules บนพื้น erythema โดยเฉพาะบริเวณ skin folds; บันทึก BSA, ตำแหน่งเริ่มและการกระจาย, การรวมตัวของ pustules, facial edema, purpura, vesicle/bulla, desquamation และถ่ายภาพเมื่อได้รับความยินยอม</li>
-   <li><b>ตรวจเยื่อบุและ differential diagnosis:</b> ตรวจช่องปาก ตา และอวัยวะสืบพันธุ์; พิจารณา pustular psoriasis, bacterial/fungal infection, autoimmune pustular disease, DRESS overlap และ SJS/TEN ตามลักษณะทางคลินิก</li>
+   <li><b>ยา:</b> ทบทวนยาที่เริ่มก่อนเกิดผื่น โดยเน้นช่วงประมาณ 12 วัน รวมยาที่หยุดไปแล้ว ยาซื้อเอง และประวัติ AGEP/psoriasis</li>
+   <li><b>Clinical:</b> vital signs, SpO₂, hydration, %BSA, ตำแหน่งและการกระจายของ non-follicular pustules, confluent pustules, desquamation และตรวจเยื่อบุ</li>
+   <li><b>Baseline labs:</b> CBC with differential/platelet, electrolytes, BUN/SCr/eGFR, AST/ALT/ALP/GGT และ CRP</li>
+   <li><b>ตรวจเพิ่มเติม:</b> skin biopsy เมื่อวินิจฉัยไม่ชัด; blood culture/เก็บ pustule เพาะเชื้อเมื่อมีไข้ ≥38.5°C หรือสงสัยติดเชื้อ; ประเมิน DRESS overlap หากมี organ involvement</li>
   </ul>
  </div>
  <div class="case-section">
-  <h4>2. การตรวจพื้นฐานเพื่อยืนยันและประเมินอวัยวะ</h4>
+  <h4>2. การจัดการ</h4>
   <ul>
-   <li><b>ควรส่งใน suspected/confirmed AGEP:</b> CBC with differential (neutrophils, eosinophils, platelets), electrolytes/ionogram, BUN, SCr/eGFR, liver enzymes และ CRP</li>
-   <li><b>Skin biopsy:</b> แนะนำ biopsy ที่มี pustule เพื่อช่วยยืนยันและแยกโรคอื่น; พิจารณา direct immunofluorescence เมื่อสงสัย autoimmune blistering disease เช่น IgA pemphigus และใช้ผล histopathology ประกอบ EuroSCAR ในรายที่วินิจฉัยไม่ชัด</li>
-   <li><b>เมื่อมีไข้ ≥38.5°C:</b> พิจารณา blood cultures และเก็บตัวอย่างจาก pustule ส่ง bacterial/mycological studies เพื่อแยก infection</li>
-   <li><b>เมื่อสงสัย overlap กับ DRESS:</b> ประเมิน organ involvement เพิ่มและพิจารณา HHV-6/EBV/CMV PCR ตามบริบท; การตรวจอื่น เช่น Mycoplasma หรือ viral studies เลือกตาม differential diagnosis ไม่จำเป็นต้องส่งทุกราย</li>
+   <li>หยุด suspected culprit drug ทันทีและรายงาน ADR</li>
+   <li>ให้ supportive care: skin care, emollient, ดูแลแผล และให้สารน้ำตาม volume status; พิจารณา topical corticosteroid ตามความรุนแรง</li>
+   <li>รับไว้รักษาเมื่อมีผื่นกว้าง/confluent pustules, ไข้ดื้อ, organ involvement, hemodynamic instability, dehydration หรือเป็นกลุ่มเปราะบาง; หากเข้าได้กับ DRESS overlap ให้จัดการตามแนวทาง DRESS</li>
   </ul>
  </div>
  <div class="case-section">
-  <h4>3. การจัดการเบื้องต้น</h4>
-  <ul>
-   <li>หยุด suspected culprit drug ทันทีและทบทวนยาที่อาจเป็นสาเหตุร่วม พร้อมแจ้งทีมที่เกี่ยวข้อง/ระบบ pharmacovigilance</li>
-   <li>ให้ supportive care ได้แก่ bed rest ในระยะอาการมาก, gentle skin care/หลีกเลี่ยงสารระคายเคือง, emollient, ดูแลแผลและลดการสูญเสียน้ำ; ให้ oral/IV fluid ตาม volume status และผลตรวจ ไม่ให้สารน้ำเกินจำเป็น</li>
-   <li>อาจพิจารณา topical corticosteroid ระยะสั้นตามความรุนแรงและคำแนะนำแพทย์ผิวหนัง; systemic corticosteroid พิจารณาเฉพาะรายที่รุนแรง/มี systemic involvement โดยทีมผู้เชี่ยวชาญ เนื่องจากหลักฐานการรักษายังจำกัด</li>
-   <li>หากมี systemic organ involvement หรือเข้าได้กับ DRESS overlap (เช่น RegiSCAR ≥4) ให้ประเมินและจัดการตามแนวทาง DRESS ไม่ควรจัดเป็น AGEP uncomplicated เพียงเพราะ EuroSCAR สนับสนุน AGEP</li>
-  </ul>
- </div>
- <div class="case-section">
-  <h4>4. Monitoring ระหว่างระยะ acute และช่วงผื่นกำลังยุบ</h4>
-  <div class="case-note"><b>ความถี่ตามแนวทาง AGEP consensus:</b> ผู้ป่วยในให้ติดตามอาการและผลตรวจตามความรุนแรง โดยประเมินทางคลินิกทุกวัน; หากไม่สามารถรับไว้รักษา ต้องติดตาม clinical ทุกวันหรือวันเว้นวัน และตรวจ lab ซ้ำตามค่าที่ผิดปกติตั้งต้น/อาการเปลี่ยนแปลง ไม่มีค่า lab cutoff ที่ผ่านการยืนยันเพื่อใช้แบ่งความรุนแรงของ AGEP โดยเฉพาะ จึงให้เน้น trend และ systemic involvement</div>
-  <h4>4.1 Clinical monitoring — ต้องดูอะไร</h4>
+  <h4>3. Monitoring</h4>
+  <div class="case-note"><b>ความถี่ตาม AGEP consensus:</b> หากรักษาผู้ป่วยนอกต้องติดตามอาการทุกวันหรือวันเว้นวัน พร้อมตรวจ lab ซ้ำตามความผิดปกติตั้งต้น; consensus ไม่ได้กำหนด interval ตรวจเลือดตายตัว ตารางด้านล่างเป็นกรอบปฏิบัติที่เสนอ</div>
+  <h4>Clinical monitoring</h4>
   <div class="monitor-table-wrap"><table class="monitor-table">
-   <thead><tr><th>รายการ</th><th>สิ่งที่ต้องประเมิน/บันทึก</th><th>ความถี่</th></tr></thead>
+   <thead><tr><th>รายการ</th><th>ติดตาม</th><th>ความถี่ที่แนะนำ</th></tr></thead>
    <tbody>
-    <tr><td><b>Vital signs</b></td><td>อุณหภูมิ, BP, HR, RR, SpO₂, mental status และอาการอ่อนเพลีย/ซึม เน้นไข้ต่อเนื่องและ hemodynamic instability</td><td>ทุกเวรหรือตาม acuity; สรุป trend อย่างน้อยวันละครั้ง</td></tr>
-    <tr><td><b>ผิวหนัง/ตุ่มหนอง</b></td><td>ตำแหน่งและ %BSA, จำนวน/การกระจายของ non-follicular pustules, erythema, pustules ที่รวมตัว (confluent), edema, purpura, vesicle/bulla, desquamation และ pseudo-Nikolsky sign</td><td>อย่างน้อยวันละครั้ง; ถ่ายภาพและเทียบกับวันก่อน</td></tr>
-    <tr><td><b>เยื่อบุและอาการผิวหนัง</b></td><td>รอยโรคที่ปาก ตา อวัยวะเพศ, mucosal erosion, pain/burning, pruritus และความสามารถในการรับประทานอาหาร/น้ำ</td><td>ทุกวันและทันทีเมื่อมีอาการใหม่</td></tr>
-    <tr><td><b>สารน้ำ/ไต</b></td><td>intake/output, urine output, น้ำหนัก, บวม, dehydration และความสามารถในการดื่มน้ำ</td><td>ทุกเวรหากมีภาวะขาดน้ำ/ไตผิดปกติ; อย่างน้อยวันละครั้งในรายอื่น</td></tr>
-    <tr><td><b>อาการระบบอื่น</b></td><td>หอบเหนื่อย ไอ เจ็บหน้าอก ตัวเหลือง ปวดท้อง หรืออาการที่ชวนสงสัย infection/AGEP-DRESS overlap</td><td>ประเมินทุกวันและทันทีเมื่อมีอาการใหม่</td></tr>
+    <tr><td>Vital signs</td><td>Temp, BP, HR, RR, SpO₂, mental status</td><td>ผู้ป่วยใน: ทุก 4–8 ชม. ตามความคงที่; ผู้ป่วยนอก: ทุกวันหรือวันเว้นวัน</td></tr>
+    <tr><td>ผื่น/เยื่อบุ</td><td>%BSA, จำนวน/การรวมตัวของ pustules, erythema, desquamation, mucosal erosion/ตุ่มพอง</td><td>ผู้ป่วยใน: วันละครั้ง; ผู้ป่วยนอก: ทุกวันหรือวันเว้นวัน พร้อมถ่ายภาพเทียบ</td></tr>
+    <tr><td>สารน้ำ/อาการระบบ</td><td>รับประทานน้ำ, I/O/urine output, dehydration, jaundice, หอบหรือเจ็บหน้าอก</td><td>ผู้ป่วยใน: ทุกเวรเมื่อมีภาวะเสี่ยง; ผู้ป่วยนอก: ทุกครั้งที่ติดตาม</td></tr>
    </tbody>
   </table></div>
-  <h4>4.2 Laboratory monitoring — ต้องติดตามค่าใด</h4>
+  <h4>Laboratory monitoring</h4>
   <div class="monitor-table-wrap"><table class="monitor-table">
-   <thead><tr><th>การตรวจ</th><th>ค่าที่ติดตาม</th><th>การแปลผล/สิ่งที่ต้องเฝ้าระวัง</th></tr></thead>
+   <thead><tr><th>การตรวจ</th><th>ค่าที่ติดตาม</th><th>ความถี่ที่แนะนำ</th></tr></thead>
    <tbody>
-    <tr><td><b>CBC with differential</b></td><td>WBC, absolute neutrophil count (ANC), eosinophil และ platelet</td><td>Neutrophilia พบได้บ่อย; ANC ≥7,000/mm³ เป็นองค์ประกอบหนึ่งของ EuroSCAR score ไม่ใช่เกณฑ์บอกความรุนแรง ให้ดู trend และประเมิน infection ร่วมด้วย</td></tr>
-    <tr><td><b>Renal function / electrolytes</b></td><td>BUN, SCr, eGFR, Na, K, HCO₃⁻ และ electrolytes อื่นตามบริบท</td><td>ดู AKI, electrolyte disturbance และเทียบกับ baseline โดยเฉพาะในรายไข้สูง/รับประทานได้น้อย/มี dehydration</td></tr>
-    <tr><td><b>Liver function</b></td><td>AST, ALT, ALP, GGT, total/direct bilirubin; PT/INR เมื่อมี liver involvement</td><td>ติดตามค่าที่สูงขึ้นใหม่หรือเพิ่มต่อเนื่อง เพราะผู้ป่วยบางรายมี hepatic involvement</td></tr>
-    <tr><td><b>Inflammatory marker</b></td><td>CRP (และ procalcitonin เมื่อมีข้อบ่งชี้)</td><td>ใช้ประกอบการประเมินการอักเสบ/แยก infection ตามบริบท ไม่ใช้ค่า CRP เพียงอย่างเดียวตัดสินว่า AGEP ดีขึ้นหรือแย่ลง</td></tr>
-    <tr><td><b>ตรวจเชื้อเมื่อมีไข้</b></td><td>Blood culture และ bacterial/mycological swab จาก pustule</td><td>เมื่อมีไข้ ≥38.5°C ให้พิจารณาเก็บ blood culture และตัวอย่างจาก pustule เพื่อแยกการติดเชื้อ</td></tr>
-    <tr><td><b>เมื่อสงสัย DRESS overlap</b></td><td>CBC/differential, LFT, renal function, urinalysis และพิจารณา EBV/HHV-6/CMV PCR ตามบริบท</td><td>ประเมินตามแนวทาง DRESS เพิ่มเติม ไม่ใช้ AGEP monitoring เพียงอย่างเดียว</td></tr>
+    <tr><td>CBC with differential</td><td>WBC, ANC/neutrophil, eosinophil, platelet</td><td>ผู้ป่วยใน: ทุก 24 ชม. หากอาการรุนแรง/ค่าเปลี่ยน; เมื่อดีขึ้นทุก 48–72 ชม. ผู้ป่วยนอก: ตรวจซ้ำใน 48–72 ชม. หากมีค่าผิดปกติหรืออาการยัง active</td></tr>
+    <tr><td>Renal function/electrolytes</td><td>BUN, SCr/eGFR, Na, K, HCO₃⁻</td><td>ทุก 24 ชม. เมื่อมี AKI/ขาดน้ำ/ค่าเปลี่ยนเร็ว; เมื่อคงที่ทุก 48–72 ชม. จนดีขึ้น</td></tr>
+    <tr><td>Liver function</td><td>AST, ALT, ALP, GGT, bilirubin; PT/INR เมื่อมี liver involvement</td><td>ทุก 24–48 ชม. หากค่าผิดปกติหรือเพิ่มขึ้น; เมื่อดีขึ้นทุก 48–72 ชม. จนมีแนวโน้มคงที่</td></tr>
+    <tr><td>ตรวจหา infection</td><td>Blood culture และ pustule culture</td><td>เมื่อมีไข้ ≥38.5°C หรือสงสัย infection ไม่ต้องส่งซ้ำตามรอบหากไม่มีข้อบ่งชี้</td></tr>
    </tbody>
   </table></div>
-  <div class="case-alert"><b>เกณฑ์เตือนที่ควรประเมิน/แจ้งแพทย์:</b>
-   <ul>
-    <li><b>ไต:</b> SCr เพิ่ม ≥0.3 mg/dL ภายใน 48 ชั่วโมง หรือ ≥1.5 เท่าจาก baseline ภายใน 7 วัน หรือ urine output &lt;0.5 mL/kg/hour นาน ≥6 ชั่วโมง เข้าเกณฑ์ AKI ตาม KDIGO</li>
-    <li><b>ตับ:</b> AST/ALT หรือ ALP เพิ่มขึ้นต่อเนื่อง โดยเฉพาะ AST/ALT &gt;5 เท่าของ ULN หรือ ALP &gt;2 เท่าของ ULN; หาก bilirubin หรือ INR เพิ่มร่วมด้วยให้เร่งประเมิน hepatic dysfunction</li>
-    <li><b>ความรุนแรงทางคลินิก:</b> ไข้ไม่ลด/ไข้ ≥38.5°C, BP ลดหรือชีพจรเร็วร่วมกับอาการระบบ, ผื่น/ตุ่มหนองลุกลามเร็วหรือ confluent, mucosal erosion/ตุ่มพอง, หอบหรือ SpO₂ ลดลง, jaundice, ปัสสาวะลดลง หรือสงสัย sepsis/AGEP-DRESS overlap</li>
-   </ul>
-  </div>
-  <div class="case-note"><b>ข้อควรจำ:</b> อย่าใช้ ANC ≥7,000/mm³ ซึ่งเป็นเกณฑ์คะแนน EuroSCAR เป็น severity threshold; AGEP ไม่มี cutoff lab เฉพาะที่ใช้แบ่งความรุนแรงได้ ให้พิจารณาการเปลี่ยนแปลงของไต ตับ เกลือแร่ สัญญาณชีพ และสภาพผิวหนังร่วมกัน</div>
+  <div class="case-alert"><b>แจ้งแพทย์/ประเมินเร่งด่วน:</b> ไข้ต่อเนื่อง ≥38.5°C, hypotension, ผื่นลุกลามเร็ว/confluent pustules, mucosal erosion/ตุ่มพอง, หอบหรือ SpO₂ ลดลง, jaundice, SCr เพิ่ม ≥0.3 mg/dL ใน 48 ชม. หรือ ≥1.5 เท่าจาก baseline ใน 7 วัน, urine output &lt;0.5 mL/kg/hr ≥6 ชม. หรือสงสัย sepsis/DRESS overlap</div>
  </div>
- <div class="case-alert"><b>Red flags:</b> hypotension, tachycardia หรือสัญญาณ shock, ไข้ต่อเนื่อง, ผื่นลุกลามเร็ว/erythroderma, pustules confluent หรือ pseudo-Nikolsky sign, mucosal erosion/ตุ่มพองที่ชวนคิดถึง SJS/TEN, หอบเหนื่อย, jaundice, creatinine เพิ่ม หรือปัสสาวะลดลง ต้องประเมิน systemic involvement, infection และ overlap SCAR โดยเร่งด่วน; แจ้ง ICU เมื่อมี hemodynamic instability หรือ vital signs ผิดปกติรุนแรง</div>
  <div class="case-section">
-  <h4>5. วางแผนก่อนจำหน่ายและติดตามหลังจำหน่าย</h4>
+  <h4>4. จำหน่ายและติดตามต่อเนื่อง</h4>
   <ul>
-   <li>ก่อนจำหน่ายควรเห็นแนวโน้มผื่นและอาการระบบดีขึ้น รับประทาน/ดื่มได้ ไม่มีสัญญาณ hemodynamic instability และมีแผนติดตามผลตรวจที่ยังผิดปกติ</li>
-   <li>ออก provisional allergy card ระบุยาที่สงสัยและคำแนะนำหลีกเลี่ยง ห้าม re-challenge culprit drug; ส่งรายงาน ADR ตามระบบของโรงพยาบาล</li>
-   <li>นัดติดตามประมาณ 1 เดือนหลังจำหน่ายเพื่อยืนยันว่าผื่นหายและวางแผน allergy work-up; skin testing โดยผู้เชี่ยวชาญมักพิจารณาช่วง 6 สัปดาห์ถึง 6 เดือนหลัง acute phase</li>
-   <li>โดยทั่วไปไม่จำเป็นต้องตรวจ lab ติดตามต่อเนื่องหลังผื่นหาย หากผลตรวจช่วง acute ไม่เคยผิดปกติ; แต่ถ้ามี liver/kidney/hematologic abnormality ให้ติดตามจนกลับสู่ baseline หรือคงที่</li>
+   <li>จำหน่ายเมื่อผื่นและอาการระบบดีขึ้น รับประทาน/ดื่มได้ และผลตรวจที่ผิดปกติมีแผนติดตามชัดเจน</li>
+   <li>ออก provisional allergy card และหลีกเลี่ยง culprit drug</li>
+   <li>นัดติดตามประมาณ 1 เดือนหลังจำหน่าย; หากผล lab ระยะ acute ปกติและผื่นหาย ไม่จำเป็นต้องตรวจ lab ต่อเนื่อง แต่ถ้าผิดปกติให้ตรวจจนกลับสู่ baseline/คงที่</li>
   </ul>
  </div>
- <div class="case-note"><b>ข้อควรจำ:</b> AGEP ส่วนใหญ่ดีขึ้นหลังหยุดยาต้นเหตุ แต่ห้ามใช้การดีขึ้นของผื่นเพียงอย่างเดียวตัด systemic involvement; ให้ติดตามผล CBC, ไต และตับตามความผิดปกติในระยะ acute</div>
- <div class="case-ref">อ้างอิงหลัก: Tetart F, et al. Acute generalized exanthematous pustulosis: European expert consensus for diagnosis and management. J Eur Acad Dermatol Venereol. 2024;38:2073–2081. <a href="https://onlinelibrary.wiley.com/doi/10.1111/jdv.20232" target="_blank" rel="noopener">อ่าน European expert consensus</a></div>
+ <div class="case-ref">อ้างอิง: Tetart F, et al. Acute generalized exanthematous pustulosis: European expert consensus for diagnosis and management. J Eur Acad Dermatol Venereol. 2024;38:2073–2081. <a href="https://onlinelibrary.wiley.com/doi/10.1111/jdv.20232" target="_blank" rel="noopener">AGEP consensus</a>. ระบุ outpatient monitoring ทุกวันหรือวันเว้นวัน และไม่ต้องตรวจ lab ต่อหลังหาย เว้นแต่มีความผิดปกติสำคัญในระยะ acute; lab intervals ในตารางเป็นกรอบปฏิบัติที่เสนอ</div>
 </section>`;
 }
 $('formQuestions').innerHTML=h;$('caseManagement').innerHTML=caseHtml;['drug','reaction','assessDate'].forEach(id=>$(id).oninput=recalc);recalc();go('tool')}
