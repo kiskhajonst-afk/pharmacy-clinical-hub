@@ -2056,37 +2056,37 @@ allergyArticleContent['beta-history']='<div style="width:100%;max-width:1120px;m
 })();
 </script></body></html>
 <style id="minimal-pastel-theme">
-  /* 1. พื้นหลังโทนขาวนวล-ชมพู-ฟ้าจางๆ แบบ Minimal */
+  /* 1. พื้นหลังโทนขาวสะอาด-ฟ้าอ่อน-เขียวมินต์จางๆ สบายตา */
   :root {
-    --navy: #2d3748;
-    --blue: #ec4899;
-    --teal: #10b981;
-    --bg: #f8f9fc;
-    --line: #eaeef4;
+    --navy: #1e3a4c;
+    --blue: #0284c7;
+    --teal: #0d9488;
+    --bg: #f4f9f9;
+    --line: #e2edf0;
     --muted: #64748b;
-    --ink: #334155;
-    --pink-grad: linear-gradient(135deg, #f472b6 0%, #fb7185 100%);
-    --rainbow-line: linear-gradient(90deg, #e879f9, #f472b6, #fb923c, #facc15, #4ade80);
+    --ink: #2c3e50;
+    --accent-grad: linear-gradient(135deg, #2dd4bf 0%, #0ea5e9 100%);
+    --top-line: linear-gradient(90deg, #5eead4, #2dd4bf, #38bdf8, #818cf8);
   }
 
   body {
-    background: linear-gradient(135deg, #fdf2f8 0%, #f8f9fc 45%, #f0f9ff 100%) !important;
+    background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 45%, #f0f9ff 100%) !important;
     color: var(--ink) !important;
   }
 
-  /* 2. ปรับ Sidebar ให้เป็นสีขาวมินิมอล แทนสีกรมท่าทึบ */
+  /* 2. Sidebar สีขาวโปร่งสไตล์ Minimal */
   .side {
     background: rgba(255, 255, 255, 0.92) !important;
     backdrop-filter: blur(10px);
     color: var(--ink) !important;
     border-right: 1px solid var(--line) !important;
-    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.03);
+    box-shadow: 4px 0 24px rgba(13, 148, 136, 0.04);
   }
 
   .logo {
-    background: var(--pink-grad) !important;
+    background: var(--accent-grad) !important;
     color: #fff !important;
-    box-shadow: 0 6px 16px rgba(244, 114, 182, 0.35);
+    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.3);
   }
 
   .brand b { color: var(--navy) !important; }
@@ -2094,12 +2094,12 @@ allergyArticleContent['beta-history']='<div style="width:100%;max-width:1120px;m
   .navlabel { color: #94a3b8 !important; }
 
   .sideinfo {
-    background: #fdf2f8 !important;
-    border: 1px solid #fce7f3 !important;
-    color: #831843 !important;
+    background: #f0fdfa !important;
+    border: 1px solid #ccfbf1 !important;
+    color: #0f766e !important;
   }
 
-  /* 3. ปุ่มเมนูหลัก: ปกติสีเรียบ กดแล้วมีสีชมพูไล่เฉด (เหมือนในรูป) */
+  /* 3. ปุ่มเมนูหลัก: ปกติสีเรียบ กดแล้วเปลี่ยนเป็นไล่เฉดเขียว-ฟ้า */
   .nav button {
     color: #475569 !important;
     border-radius: 16px !important;
@@ -2108,18 +2108,18 @@ allergyArticleContent['beta-history']='<div style="width:100%;max-width:1120px;m
   }
 
   .nav button:hover {
-    background: #fdf2f8 !important;
-    color: #db2777 !important;
+    background: #f0fdfa !important;
+    color: #0d9488 !important;
   }
 
   .nav button.active {
-    background: var(--pink-grad) !important;
+    background: var(--accent-grad) !important;
     color: #ffffff !important;
-    box-shadow: 0 8px 20px rgba(244, 114, 182, 0.4) !important;
+    box-shadow: 0 8px 20px rgba(20, 184, 166, 0.35) !important;
     transform: translateY(-1px);
   }
 
-  /* 4. แถบ Top bar พร้อมเส้นสายรุ้งบางๆ ด้านล่างเหมือนในรูป */
+  /* 4. แถบ Top bar พร้อมเส้นไล่เฉดเขียว-ฟ้าบางๆ ด้านล่าง */
   .top {
     background: rgba(255, 255, 255, 0.9) !important;
     backdrop-filter: blur(8px);
@@ -2134,114 +2134,122 @@ allergyArticleContent['beta-history']='<div style="width:100%;max-width:1120px;m
     right: 0;
     bottom: 0;
     height: 3.5px;
-    background: var(--rainbow-line);
+    background: var(--top-line);
   }
 
   .pill {
-    background: #fdf2f8 !important;
-    color: #db2777 !important;
-    border: 1px solid #fbcfe8 !important;
+    background: #f0fdfa !important;
+    color: #0f766e !important;
+    border: 1px solid #99f6e4 !important;
     font-weight: 600;
   }
 
   /* 5. การ์ดและแผงเนื้อหาสไตล์ Soft Minimal */
   .card, .panel, .adr-panel, .mala-panel, .assessment-row {
     background: #ffffff !important;
-    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    border: 1px solid rgba(204, 251, 241, 0.8) !important;
     border-radius: 20px !important;
-    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.04) !important;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.035) !important;
     transition: transform 0.2s ease, box-shadow 0.2s ease !important;
   }
 
   .card:hover, .assessment-row:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(244, 114, 182, 0.12) !important;
-    border-color: #fbcfe8 !important;
+    box-shadow: 0 12px 32px rgba(14, 165, 233, 0.12) !important;
+    border-color: #7dd3fc !important;
   }
 
-  /* 6. การ์ดหัวข้อข้อมูลยา (01–07) กด/ชี้แล้วมีขอบสีชมพู */
+  /* 6. การ์ดหัวข้อข้อมูลยา (01–07) */
   #allergyTopicGrid .allergy-topic {
     border-radius: 18px !important;
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid #e2edf0 !important;
   }
   #allergyTopicGrid .allergy-topic::before {
-    background: var(--pink-grad) !important;
+    background: var(--accent-grad) !important;
     width: 4px !important;
   }
   #allergyTopicGrid .allergy-topic:hover {
-    border-color: #f9a8d4 !important;
-    box-shadow: 0 10px 24px rgba(244, 114, 182, 0.15) !important;
+    border-color: #5eead4 !important;
+    box-shadow: 0 10px 24px rgba(20, 184, 166, 0.14) !important;
   }
   #allergyTopicGrid .topic-number {
-    background: #fdf2f8 !important;
-    color: #db2777 !important;
+    background: #f0fdfa !important;
+    color: #0f766e !important;
   }
   #allergyTopicGrid .topic-category {
-    background: #f0f9ff !important;
-    color: #0284c7 !important;
+    background: #e0f2fe !important;
+    color: #0369a1 !important;
   }
 
-  /* 7. ปุ่มกดต่างๆ (Primary, Teal, Default) */
+  /* 7. ปุ่มกดต่างๆ */
   .btn {
     border-radius: 14px !important;
     transition: all 0.2s ease !important;
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid #dce8ec !important;
   }
   .btn:hover {
-    border-color: #f9a8d4 !important;
-    color: #db2777 !important;
-    background: #fdf2f8 !important;
+    border-color: #5eead4 !important;
+    color: #0f766e !important;
+    background: #f0fdfa !important;
   }
   .btn.primary {
-    background: var(--pink-grad) !important;
+    background: var(--accent-grad) !important;
     border-color: transparent !important;
     color: #fff !important;
-    box-shadow: 0 6px 16px rgba(244, 114, 182, 0.35) !important;
+    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.3) !important;
   }
   .btn.primary:hover {
     opacity: 0.92;
     transform: translateY(-1px);
   }
   .btn.teal {
-    background: linear-gradient(135deg, #34d399 0%, #10b981 100%) !important;
+    background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%) !important;
     border-color: transparent !important;
     color: #fff !important;
-    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3) !important;
+    box-shadow: 0 6px 16px rgba(13, 148, 136, 0.28) !important;
   }
 
-  /* 8. ปุ่มเลือก Radio / Checkbox ในแบบประเมิน กดแล้วมีสีชมพูอ่อนๆ */
+  /* 8. ปุ่มเลือก Radio / Checkbox ในแบบประเมิน กดแล้วขึ้นสีเขียวมินต์อ่อน */
   .mala-management .mala-management-options label:has(input:checked),
   .adr-inline label:has(input:checked) {
-    background: #fdf2f8 !important;
-    border-color: #f472b6 !important;
-    color: #be185d !important;
+    background: #f0fdfa !important;
+    border-color: #2dd4bf !important;
+    color: #0f766e !important;
     font-weight: 700 !important;
   }
   input[type="radio"], input[type="checkbox"] {
-    accent-color: #ec4899 !important;
+    accent-color: #0d9488 !important;
   }
 
   /* 9. กล่องไอคอนและป้ายเล็กๆ */
   .ico {
-    background: #fdf2f8 !important;
-    color: #ec4899 !important;
+    background: #f0fdfa !important;
+    color: #0d9488 !important;
     border-radius: 14px !important;
   }
-  .eyebrow { color: #ec4899 !important; }
-  .link { color: #db2777 !important; }
+  .eyebrow { color: #0284c7 !important; }
+  .link { color: #0d9488 !important; }
   .scoreline {
-    background: linear-gradient(135deg, #fdf2f8 0%, #f0f9ff 100%) !important;
-    border: 1px solid #fce7f3 !important;
+    background: linear-gradient(135deg, #f0fdfa 0%, #f0f9ff 100%) !important;
+    border: 1px solid #ccfbf1 !important;
     border-radius: 16px !important;
   }
-  .score { color: #be185d !important; }
+  .score { color: #0f766e !important; }
 
-  /* ปรับสีขอบเมนูด้านบนเวลาเปิดในมือถือ */
+  /* ปรับขอบเมนูบนมือถือ */
   @media (max-width: 700px) {
     .side {
       border-right: 0 !important;
       border-bottom: 1px solid var(--line) !important;
     }
+    .nav {
+      background: #f4f9f9;
+      padding: 6px !important;
+      border-radius: 20px;
+      border: 1px solid #e2edf0;
+    }
+  }
+</style>
     .nav {
       background: #f8fafc;
       padding: 6px !important;
