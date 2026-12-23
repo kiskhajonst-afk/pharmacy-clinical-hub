@@ -1302,7 +1302,17 @@
 const $=id=>document.getElementById(id);let current='naranjo';
 function formatBEDate(value){if(!value)return 'ไม่ระบุ';const v=String(value).trim();let d,m,y;if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(v)){const a=v.split('-').map(Number);y=a[0]+543;m=a[1];d=a[2];}else{return v;}return String(d).padStart(2,'0')+'/'+String(m).padStart(2,'0')+'/'+String(y);}
 function todayISODate(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('crumb').textContent=({home:'ภาพรวม',drug:'ข้อมูลยา',assess:'แบบประเมิน',protocol:'แนวทางการออกบัตร',tool:'กำลังประเมิน',adrAssessment:'ADR assessment',malaAssessment:'MALA assessment',htimeline:'Timeline',allergyTopicDetail:'แนวทางการแพ้ยา'})[id]||id;window.scrollTo(0,0);}
+function go(id){
+  const target=$(id);
+  if(!target)return;
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  target.classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  const crumb=$('crumb');
+  if(crumb)crumb.textContent=({home:'ภาพรวม',drug:'ข้อมูลยา',assess:'แบบประเมิน',protocol:'แนวทางการออกบัตร',tool:'กำลังประเมิน',adrAssessment:'ADR assessment',malaAssessment:'MALA assessment',htimeline:'Timeline',allergyTopicDetail:'แนวทางการแพ้ยา'})[id]||id;
+  window.scrollTo(0,0);
+}
+window.go=go;
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 
 function showProtocolTab(key){
@@ -1311,10 +1321,12 @@ function showProtocolTab(key){
   if(target)target.classList.add('active');
   document.querySelectorAll('#protocol .proto-card').forEach(c=>c.classList.toggle('active-proto',c.dataset.proto===key));
 }
+window.showProtocolTab=showProtocolTab;
 function openProtocolFromAnywhere(key){
   go('protocol');
   showProtocolTab(key);
 }
+window.openProtocolFromAnywhere=openProtocolFromAnywhere;
 function filterCrossTable(q){
   const term=String(q||'').trim().toLowerCase();
   document.querySelectorAll('#crossTable tbody tr').forEach(tr=>{
@@ -1322,6 +1334,7 @@ function filterCrossTable(q){
     tr.style.display=tr.textContent.toLowerCase().includes(term)?'':'none';
   });
 }
+window.filterCrossTable=filterCrossTable;
 
 /* ข้อมูลแบบประเมินทั้งหมด */
 const naranjo=[
@@ -1433,9 +1446,9 @@ function renderMonitorCard(rows,theme){
 
 function openTool(type){
   current=type;
-  $('copyMsg').textContent='';
-  $('copySummaryMsg').textContent='';
-  if(!$('assessDate').value)$('assessDate').value=todayISODate();
+  if($('copyMsg'))$('copyMsg').textContent='';
+  if($('copySummaryMsg'))$('copySummaryMsg').textContent='';
+  if($('assessDate') && !$('assessDate').value)$('assessDate').value=todayISODate();
   $('toolTitle').textContent={
     naranjo:'Naranjo ADR Probability Scale',
     regiscar:'RegiSCAR Score for DRESS',
@@ -1497,10 +1510,11 @@ function openTool(type){
 
   $('formQuestions').innerHTML=h;
   $('toolMonitorArea').innerHTML=mon;
-  ['drug','reaction','assessDate'].forEach(id=>$(id).oninput=recalc);
+  ['drug','reaction','assessDate'].forEach(id=>{if($(id))$(id).oninput=recalc;});
   recalc();
   go('tool');
 }
+window.openTool=openTool;
 
 function getCheckedRadio(name){return document.querySelector('input[type="radio"][name="'+name+'"]:checked');}
 function getSelectedMonitors(){
@@ -1509,9 +1523,9 @@ function getSelectedMonitors(){
 
 function recalc(){
   if(!$('formQuestions')||!$('formQuestions').children.length)return;
-  const drug=$('drug').value.trim()||'ไม่ระบุ';
-  const rx=$('reaction').value.trim()||'ไม่ระบุ';
-  const dt=formatBEDate($('assessDate').value);
+  const drug=($('drug')&&$('drug').value.trim())||'ไม่ระบุ';
+  const rx=($('reaction')&&$('reaction').value.trim())||'ไม่ระบุ';
+  const dt=formatBEDate($('assessDate')?$('assessDate').value:'');
   const mons=getSelectedMonitors();
 
   if(current==='naranjo'){
@@ -1582,6 +1596,7 @@ function recalc(){
     $('output').textContent=`SJS/TEN Assessment (SCORTEN & ALDEN)\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\n\n[SCORTEN] คะแนน: ${scScore}/7 (${scAns?scLabel:'รอตอบ'})\n${scDet.length?scDet.join('\n'):'-'}\n\n[ALDEN] คะแนน: ${alScore} (${alAns?alLabel:'รอตอบ'})\n${alDet.length?alDet.join('\n'):'-'}`+(mons.length?'\n\nแผนติดตาม (Monitor):\n'+mons.join('\n'):'');
   }
 }
+window.recalc=recalc;
 
 async function copyOutput(){
   try{
@@ -1603,11 +1618,13 @@ async function copyToolSummary(){
 const adrTypeItems=['ADR ที่เกิดขึ้นสามารถอธิบายได้ด้วยฤทธิ์ทางเภสัชวิทยาใช่หรือไม่','ADR ที่เกิดขึ้นมีความสัมพันธ์กับขนาดยาใช่หรือไม่','ADR ที่เกิดขึ้นจัดการได้โดยการปรับลดขนาดยาใช่หรือไม่'];
 const adrPreventItems=['ยาที่สงสัยไม่เหมาะสมต่อโรค/เงื่อนไขของผู้ป่วย (ME)','ขนาดใช้ วิธีการให้ยา หรือความถี่ไม่เหมาะสม (ME)','ไม่มีการติดตามและการตรวจทางห้องปฏิบัติการที่เหมาะสม','ผู้ป่วยไม่ได้ให้ความร่วมมือกับแผนการรักษาด้วยยา','ผู้ป่วยมีประวัติแพ้ยาหรือเคยเกิดปฏิกิริยาต่อยามาก่อน (ME)','ปฏิกิริยานี้มีส่วนเกี่ยวข้องกับอันตรกิริยาของยา (ME)','มีการบันทึกการตรวจระดับยาหรือผลตรวจที่บ่งบอกความเป็นพิษ'];
 function buildADRForm(){
- const typeRoot=$('adrTypeQuestions');if(typeRoot.dataset.ready==='1'){updateADRForm();return;}
+ const typeRoot=$('adrTypeQuestions');
+ if(!typeRoot)return;
+ if(typeRoot.dataset.ready==='1'){updateADRForm();return;}
  typeRoot.innerHTML=adrTypeItems.map((q,i)=>'<div class="adr-choice"><span style="flex:1">'+(i+1)+'. '+q+'</span><span class="adr-options"><label><input type="radio" name="adrTypeQ'+i+'" value="yes">ใช่</label><label><input type="radio" name="adrTypeQ'+i+'" value="no">ไม่ใช่</label></span></div>').join('');
  $('adrNaranjoRows').innerHTML=naranjo.map((item,i)=>'<tr><td>'+(i+1)+'. '+item[0]+'</td><td><div class="adr-answer-options"><label><input type="radio" name="adrNaranjoQ'+i+'" value="yes">ใช่ <span class="pts-tag">'+fmtPts(item[1].yes)+'</span></label><label><input type="radio" name="adrNaranjoQ'+i+'" value="no">ไม่ใช่ <span class="pts-tag">'+fmtPts(item[1].no)+'</span></label><label><input type="radio" name="adrNaranjoQ'+i+'" value="unknown">ไม่ทราบ <span class="pts-tag">'+fmtPts(item[1].unknown)+'</span></label></div></td></tr>').join('');
  $('adrPreventQuestions').innerHTML=adrPreventItems.map((q,i)=>'<div class="adr-choice"><span style="flex:1">'+(i+1)+'. '+q+'</span><span class="adr-options"><label><input type="radio" name="adrPrevent'+i+'" value="yes">ใช่</label><label><input type="radio" name="adrPrevent'+i+'" value="no">ไม่ใช่</label></span></div>').join('');
- typeRoot.dataset.ready='1';document.querySelectorAll('#adrAssessment input,#adrAssessment textarea').forEach(el=>{el.addEventListener('input',updateADRForm);el.addEventListener('change',updateADRForm);});$('adrDate').value=todayISODate();updateADRForm();
+ typeRoot.dataset.ready='1';document.querySelectorAll('#adrAssessment input,#adrAssessment textarea').forEach(el=>{el.addEventListener('input',updateADRForm);el.addEventListener('change',updateADRForm);});if($('adrDate'))$('adrDate').value=todayISODate();updateADRForm();
 }
 function adrRadioVal(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:''}
 function updateADRForm(){
@@ -1623,13 +1640,16 @@ function updateADRForm(){
  $('adrReport').textContent=`แบบประเมิน ADR\nวันที่: ${formatBEDate($('adrDate').value)}\nยา: ${$('adrDrug1').value||'ไม่ระบุ'}\nอาการ: ${$('adrReaction').value||'ไม่ระบุ'}\nประเภท: ${adrType||'ยังไม่สรุป'}\nSeverity: ${sev||'ยังไม่ระบุ'}`;
 }
 function openADRAssessment(){buildADRForm();go('adrAssessment');}
+window.openADRAssessment=openADRAssessment;
 async function copyADRReport(){try{await navigator.clipboard.writeText($('adrReport').textContent);$('adrCopyStatus').textContent='คัดลอกแล้ว';}catch(e){}}
 async function copyADRSummary(){await copyADRReport();}
 function resetADRForm(){document.querySelectorAll('#adrAssessment input').forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=false;else el.value='';});updateADRForm();}
 
 /* MALA */
 function openMALAAssessment(){updateMALA();go('malaAssessment')}
+window.openMALAAssessment=openMALAAssessment;
 function updateMALA(){
+ if(!$('malaHCO3'))return;
  const h=parseFloat($('malaHCO3').value),p=parseFloat($('malaPH').value);
  if((!isNaN(h)&&h<15)||(!isNaN(p)&&p<7.2)){$('malaC4').checked=true;}
  const cnt=[$('malaC1').checked,$('malaC2').checked,$('malaC3').checked,$('malaC4').checked].filter(Boolean).length;
@@ -1673,7 +1693,7 @@ function updateMALA(){
 async function copyMALAReport(){try{await navigator.clipboard.writeText($('malaReport').textContent);$('malaCopyStatus').textContent='คัดลอกสรุปการประเมิน MALA แล้ว';setTimeout(()=>$('malaCopyStatus').textContent='',2500);}catch(e){}}
 function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaAssessment select').forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value='';});updateMALA();}
 
-/* Timeline (อัปเกรดตามภาพตัวอย่างทั้ง 3 ภาพ) */
+/* Timeline */
 (function(){
   const byId=id=>document.getElementById(id);
   const drugList=byId('ht_drugList'),rxList=byId('ht_rxList'),labList=byId('ht_labList');
@@ -1883,12 +1903,10 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
 
     let out=`<line x1="${padL}" y1="54" x2="${W-padR}" y2="54" stroke="#94a3b8" stroke-width="1.5"/>`;
 
-    // เส้นแกนวันที่หัว-ท้าย
     const fmtShort=t=>{const dt=new Date(t);return String(dt.getDate()).padStart(2,'0')+'/'+String(dt.getMonth()+1).padStart(2,'0')+'/'+(dt.getFullYear()+543);};
     out+=`<text x="${padL}" y="70" text-anchor="middle" fill="#64748b" font-size="11">${fmtShort(minT)}</text>`;
     if(maxT>minT)out+=`<text x="${W-padR}" y="70" text-anchor="middle" fill="#64748b" font-size="11">${fmtShort(maxT)}</text>`;
 
-    // อาการไม่พึงประสงค์จากยา (ADR)
     rxs.forEach(r=>{
       if(!r.date)return;
       const x=xOf(r.date);
@@ -1897,7 +1915,6 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
       out+=`<text x="${x}" y="30" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="bold">${esc(r.name||'อาการไม่พึงประสงค์จากยา')}</text>`;
     });
 
-    // รายการยา
     validDrugs.forEach((d,idx)=>{
       const y=96+idx*48;
       const col=COLOR_MAP[d.color]||'#1d4ed8';
