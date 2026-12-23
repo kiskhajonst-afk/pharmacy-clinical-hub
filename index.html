@@ -2,7 +2,22 @@
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pharmacy Clinical Hub</title>
 <style>
 :root{--navy:#183650;--blue:#3979a5;--teal:#258477;--bg:#f3f6f9;--line:#dce4eb;--muted:#687887;--ink:#20313e;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.layout{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{background:var(--navy);color:#fff;padding:22px 15px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:10px;padding:0 7px}.logo{width:42px;height:42px;border-radius:12px;background:white;color:var(--navy);display:grid;place-items:center;font-weight:800}.brand b{font-size:14px;line-height:1.2}.brand small{display:block;color:#c6d5e0;font-size:10px;margin-top:4px}.navlabel{font-size:10px;letter-spacing:1px;color:#9db3c3;padding:0 10px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;border-radius:9px;padding:12px;color:#dce6ed;background:transparent;text-align:left;font:inherit;cursor:pointer}.nav button.active,.nav button:hover{background:#2b526e;color:white}.sideinfo{margin-top:auto;border:1px solid #48667d;border-radius:10px;padding:12px;font-size:11px;line-height:1.6;color:#d4e0e8}.main{min-width:0}.top{height:64px;background:white;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 30px;font-size:12px;color:var(--muted)}.pill{background:#edf5f3;color:#267367;padding:6px 10px;border-radius:30px}.content{max-width:1250px;margin:auto;padding:30px}.page{display:none}.page.active{display:block}.eyebrow{font-size:11px;color:var(--blue);font-weight:750;letter-spacing:.7px}.heading{font-size:26px;color:var(--navy);margin:6px 0}.sub{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 22px}.search{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 15px;display:flex;gap:10px;max-width:650px;margin:20px 0 28px}.search input{border:0;outline:0;flex:1;font:inherit}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 5px 18px #193b5508}.ico{width:42px;height:42px;border-radius:11px;background:#eaf1f6;display:grid;place-items:center;font-size:20px;color:var(--navy)}.tag{font-size:10px;color:#287568;background:#edf5f3;padding:5px 8px;border-radius:20px}.cardtop{display:flex;justify-content:space-between;align-items:center}.card h3{font-size:15px;color:var(--navy);margin:14px 0 6px}.card p{font-size:12px;color:var(--muted);line-height:1.6;min-height:38px}.cardfoot{border-top:1px solid #edf1f4;padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}button{cursor:pointer}.link{border:0;background:transparent;color:var(--blue);font-weight:700}.section{margin:26px 0 13px;color:var(--navy);font-size:17px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.toolbar input,.toolbar select,.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:10px 11px;font:inherit;font-size:13px;background:white}.toolbar input{flex:1;min-width:220px}.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 13px;font:inherit;font-size:12px;font-weight:700;color:var(--navy)}.btn.primary{background:var(--navy);border-color:var(--navy);color:white}.btn.teal{background:var(--teal);border-color:var(--teal);color:white}.assessment-list{display:grid;gap:11px}.assessment-row{display:flex;justify-content:space-between;align-items:center;gap:15px;background:white;border:1px solid var(--line);border-radius:11px;padding:16px}.assessment-row h3{font-size:14px;color:var(--navy);margin:0 0 5px}.assessment-row p{font-size:12px;color:var(--muted);margin:0}.workgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.8fr);gap:16px}.panel h2{font-size:16px;color:var(--navy);margin:0 0 5px}.panel .sub{font-size:12px;margin-bottom:15px}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%}.q{padding:13px 0;border-top:1px solid #edf1f4}.qtitle{font-size:12px;font-weight:650;line-height:1.55;margin-bottom:8px}.qhint{font-size:11px;line-height:1.7;color:#526575;background:#f4f7f9;border-left:3px solid #9aafbf;padding:8px 10px;border-radius:6px;margin:-1px 0 9px}.score-guide{font-size:12px;line-height:1.75;background:#eef4f7;border:1px solid #dce6ec;border-radius:9px;padding:12px 14px;margin:8px 0 12px;color:#334b5e}.score-guide strong{color:#183650}.q select{width:100%;max-width:440px;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;font-size:12px;background:#fff}.scoreline{display:flex;justify-content:space-between;align-items:center;background:#eef4f7;padding:12px;border-radius:9px;margin:12px 0}.score{font-size:24px;color:var(--navy);font-weight:800}.result{font-size:12px;font-weight:700;color:var(--teal)}.preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fb;border:1px solid var(--line);border-radius:9px;padding:13px;font:12px/1.65 ui-monospace,monospace;min-height:230px}.notice{font-size:11px;line-height:1.6;color:#735d2b;background:#fff8e8;border:1px solid #efdfb6;border-radius:9px;padding:11px;margin-top:12px}.ref{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}.footer{border-top:1px solid var(--line);padding:15px 0;margin-top:30px;font-size:10px;color:#82909c;display:flex;justify-content:space-between;gap:15px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.layout{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{background:var(--navy);color:#fff;padding:22px 15px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:10px;padding:0 7px}.logo{width:42px;height:42px;border-radius:12px;background:white;color:var(--navy);display:grid;place-items:center;font-weight:800}.brand b{font-size:14px;line-height:1.2}.brand small{display:block;color:#c6d5e0;font-size:10px;margin-top:4px}.navlabel{font-size:10px;letter-spacing:1px;color:#9db3c3;padding:0 10px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;border-radius:9px;padding:12px;color:#dce6ed;background:transparent;text-align:left;font:inherit;cursor:pointer}.nav button.active,.nav button:hover{background:#2b526e;color:white}.sideinfo{margin-top:auto;border:1px solid #48667d;border-radius:10px;padding:12px;font-size:11px;line-height:1.6;color:#d4e0e8}.main{min-width:0}.top{height:64px;background:white;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 30px;font-size:12px;color:var(--muted)}.pill{background:#edf5f3;color:#267367;padding:6px 10px;border-radius:30px}.content{max-width:1250px;margin:auto;padding:30px}.page{display:none}.page.active{display:block}.eyebrow{font-size:11px;color:var(--blue);font-weight:750;letter-spacing:.7px}.heading{font-size:26px;color:var(--navy);margin:6px 0}.sub{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 22px}.search{background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 15px;display:flex;gap:10px;max-width:650px;margin:20px 0 28px}.search input{border:0;outline:0;flex:1;font:inherit}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 5px 18px #193b5508}.ico{width:42px;height:42px;border-radius:11px;background:#eaf1f6;display:grid;place-items:center;font-size:20px;color:var(--navy)}.tag{font-size:10px;color:#287568;background:#edf5f3;padding:5px 8px;border-radius:20px}.cardtop{display:flex;justify-content:space-between;align-items:center}.card h3{font-size:15px;color:var(--navy);margin:14px 0 6px}.card p{font-size:12px;color:var(--muted);line-height:1.6;min-height:38px}.cardfoot{border-top:1px solid #edf1f4;padding-top:12px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}button{cursor:pointer}.link{border:0;background:transparent;color:var(--blue);font-weight:700}.section{margin:26px 0 13px;color:var(--navy);font-size:17px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.toolbar input,.toolbar select,.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:8px;padding:10px 11px;font:inherit;font-size:13px;background:white}.toolbar input{flex:1;min-width:220px}.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 13px;font:inherit;font-size:12px;font-weight:700;color:var(--navy)}.btn.primary{background:var(--navy);border-color:var(--navy);color:white}.btn.teal{background:var(--teal);border-color:var(--teal);color:white}.assessment-list{display:grid;gap:11px}.assessment-row{display:flex;justify-content:space-between;align-items:center;gap:15px;background:white;border:1px solid var(--line);border-radius:11px;padding:16px}.assessment-row h3{font-size:14px;color:var(--navy);margin:0 0 5px}.assessment-row p{font-size:12px;color:var(--muted);margin:0}.workgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.8fr);gap:16px}.panel h2{font-size:16px;color:var(--navy);margin:0 0 5px}.panel .sub{font-size:12px;margin-bottom:15px}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%}.q{padding:13px 0;border-top:1px solid #edf1f4}.qtitle{font-size:12px;font-weight:650;line-height:1.55;margin-bottom:8px}
+.case-mgmt{margin-top:18px;border:1px solid #d7e2ea;border-radius:12px;background:#fbfcfd;padding:15px}
+.case-mgmt h3{font-size:15px;color:#183650;margin:0 0 6px}
+.case-mgmt .case-intro{font-size:12px;line-height:1.7;color:#5c6e7c;margin:0 0 12px}
+.case-mgmt .case-section{background:#fff;border:1px solid #e0e7ed;border-radius:9px;padding:12px;margin:10px 0}
+.case-mgmt .case-section h4{font-size:13px;color:#245b79;margin:0 0 7px}
+.case-mgmt ul{margin:5px 0 0;padding-left:20px}
+.case-mgmt li{font-size:12px;line-height:1.75;margin:3px 0}
+.case-mgmt .case-alert{background:#fff5f0;border-left:4px solid #c66b4b;padding:10px 12px;border-radius:7px;margin:10px 0;font-size:12px;line-height:1.7;color:#623f35}
+.case-mgmt .case-note{background:#eef4f7;border-left:4px solid #61849b;padding:10px 12px;border-radius:7px;margin:10px 0;font-size:12px;line-height:1.7;color:#334d60}
+.case-mgmt .case-ref{font-size:11px;line-height:1.7;color:#687887;margin-top:10px}
+.case-mgmt a{color:#28658b}
+.case-mgmt .case-step{font-weight:700;color:#203a56}
+.case-mgmt details{margin:8px 0}
+.case-mgmt summary{font-size:13px;font-weight:700;color:#203a56;cursor:pointer}
+@media(max-width:600px){.case-mgmt{padding:11px}.case-mgmt .case-section{padding:10px}.case-mgmt li{font-size:12px}}.qhint{font-size:11px;line-height:1.7;color:#526575;background:#f4f7f9;border-left:3px solid #9aafbf;padding:8px 10px;border-radius:6px;margin:-1px 0 9px}.score-guide{font-size:12px;line-height:1.75;background:#eef4f7;border:1px solid #dce6ec;border-radius:9px;padding:12px 14px;margin:8px 0 12px;color:#334b5e}.score-guide strong{color:#183650}.q select{width:100%;max-width:440px;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit;font-size:12px;background:#fff}.scoreline{display:flex;justify-content:space-between;align-items:center;background:#eef4f7;padding:12px;border-radius:9px;margin:12px 0}.score{font-size:24px;color:var(--navy);font-weight:800}.result{font-size:12px;font-weight:700;color:var(--teal)}.preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fb;border:1px solid var(--line);border-radius:9px;padding:13px;font:12px/1.65 ui-monospace,monospace;min-height:230px}.notice{font-size:11px;line-height:1.6;color:#735d2b;background:#fff8e8;border:1px solid #efdfb6;border-radius:9px;padding:11px;margin-top:12px}.ref{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}.footer{border-top:1px solid var(--line);padding:15px 0;margin-top:30px;font-size:10px;color:#82909c;display:flex;justify-content:space-between;gap:15px}
 @media(max-width:900px){.layout{grid-template-columns:72px 1fr}.side{padding:18px 9px}.brand{justify-content:center}.brandtext,.navlabel,.navtext,.sideinfo{display:none}.nav button{text-align:center;padding:13px 5px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workgrid{grid-template-columns:1fr}}
 @media(max-width:600px){.layout{display:block}.side{height:60px;position:sticky;top:0;z-index:4;padding:7px 10px;display:flex;flex-direction:row;justify-content:space-between;align-items:center}.brand{justify-content:flex-start}.brandtext{display:block}.nav{display:flex}.nav button{padding:9px}.top{height:45px;padding:0 15px}.content{padding:20px 14px}.heading{font-size:22px}.grid{grid-template-columns:1fr}.assessment-row{align-items:flex-start;flex-direction:column}.assessment-row .btn{width:100%}.footer{display:block}.footer span{display:block;margin-top:5px}}
 
@@ -914,6 +929,115 @@ h+=selectField('resolve','7. Resolution ภายใน ≤15 วัน',[['yes'
 h+=selectField('temp','8. ไข้ ≥38°C',[['yes','มีไข้ ≥38°C (+1)'],['no','ไม่มีไข้ (0)'],['unknown','ไม่ทราบ (0)']],'ใช้ค่าอุณหภูมิที่วัดได้จริง หากมีไข้ตั้งแต่ 38°C ขึ้นไปได้ +1 คะแนน');
 h+=selectField('neut','9. Neutrophils ≥7,000/mm³',[['yes','Neutrophils ≥7,000/mm³ (+1)'],['no','Neutrophils <7,000/mm³ (0)'],['unknown','ไม่มีผลตรวจ / ไม่ทราบ (0)']],'ใช้ absolute neutrophil count จาก CBC ไม่ใช่ total WBC หากมีค่า ≥7,000 cells/mm³ ได้ +1 คะแนน');
 h+=selectField('hist','10. Histopathology',[['other','ผลชิ้นเนื้อสนับสนุนโรคอื่น (-10)'],['none','ไม่ได้ตรวจ / ชิ้นเนื้อไม่ represent (0)'],['exo','พบ neutrophil exocytosis (+1)'],['two','พบ non-spongiform subcorneal/intraepidermal pustules ร่วมกับ papillary edema หรือ spongiform pustules ที่ไม่มี papillary edema (+2)'],['three','พบ spongiform subcorneal/intraepidermal pustules ร่วมกับ papillary edema (+3)']],'เลือกตามรายงานพยาธิวิทยาโดยผู้เชี่ยวชาญ: exocytosis คือ neutrophils แทรกผ่านเข้า epidermis; papillary edema คือชั้น papillary dermis บวมน้ำ; spongiform คือ neutrophils รวมตัวใน epidermis เป็นลักษณะคล้ายฟองน้ำ หากรายงานชี้ไปโรคอื่นจึงเลือก -10 ไม่ใช่เพียงเพราะผลไม่จำเพาะ');
+}
+
+if(type==='regiscar'){
+h+=`<section class="case-mgmt">
+ <h3>แนวทางการประเมินและจัดการผู้ป่วยสงสัย DRESS</h3>
+ <p class="case-intro">ใช้ส่วนนี้เป็น checklist สำหรับจัดการเคสควบคู่กับ RegiSCAR score โดยคะแนน RegiSCAR ใช้ประเมินความเป็นไปได้ในการวินิจฉัย ไม่ใช่ตัววัดความรุนแรงและไม่ใช้แทนการประเมินอวัยวะที่ได้รับผลกระทบ</p>
+ <div class="case-section">
+  <h4>1. ประเมินผู้ป่วยครั้งแรก (Initial assessment)</h4>
+  <ul>
+   <li><span class="case-step">ทบทวนประวัติยา:</span> ทำ medication timeline ย้อนหลังประมาณ 8 สัปดาห์ก่อนเริ่มผื่น/อาการ รวมยาที่เริ่มใหม่ ปรับขนาดยา ยาปฏิชีวนะ ยากันชัก allopurinol ยาซื้อใช้เอง สมุนไพร และยาที่หยุดไปแล้ว บันทึกวันเริ่ม–หยุดยา ขนาดยา และวันเริ่มอาการ (DRESS มักมี latency 2–8 สัปดาห์ แต่อาจสั้นลงเมื่อเคยได้รับยามาก่อน)</li>
+   <li><span class="case-step">ประเมินความคงที่ของผู้ป่วย:</span> วัด BP, HR, RR, temperature, SpO₂ และประเมิน mental status, hydration, urine output รวมถึงอาการเหนื่อย เจ็บหน้าอก ใจสั่น ปวดท้อง/ตัวเหลือง</li>
+   <li><span class="case-step">ตรวจผิวหนังและเยื่อบุ:</span> บันทึก BSA และการกระจายผื่น ถ่ายภาพเมื่อได้รับความยินยอม ตรวจ facial edema, skin infiltration, purpura, desquamation, lymphadenopathy และ mucosal involvement พร้อมบันทึกการเปลี่ยนแปลงเทียบวันก่อน</li>
+   <li><span class="case-step">ประเมินอวัยวะเป้าหมาย:</span> ค้นหา hepatitis, nephritis, pneumonitis, myocarditis/pericarditis, pancreatitis และความผิดปกติทางระบบประสาท ไม่รอให้คะแนน RegiSCAR ครบก่อนจึงเริ่มประเมิน organ involvement</li>
+  </ul>
+ </div>
+ <div class="case-section">
+  <h4>2. การตรวจพื้นฐานและการตรวจเพิ่มเติม</h4>
+  <ul>
+   <li><b>ควรพิจารณาในผู้ป่วยสงสัยทุกราย:</b> CBC with differential (ดู eosinophil, atypical lymphocytes, platelet), peripheral blood smear, AST/ALT, ALP/GGT, total/direct bilirubin, BUN/SCr/eGFR, electrolytes, urinalysis และ ECG</li>
+   <li><b>พิจารณาตามอาการหรือผลตรวจ:</b> INR/PT เมื่อสงสัย hepatic dysfunction; troponin, CK, BNP/NT-proBNP และ echocardiography เมื่อสงสัย cardiac involvement; SpO₂, chest X-ray/CT และการตรวจระบบทางเดินหายใจเมื่อสงสัย pneumonitis; amylase/lipase เมื่อสงสัย pancreatitis</li>
+   <li><b>หาสาเหตุอื่น/การติดเชื้อ:</b> เลือกตรวจ viral hepatitis, blood culture, ANA หรือการตรวจเชื้ออื่นตามบริบทและ differential diagnosis; การตรวจ HHV-6/EBV/CMV reactivation ให้พิจารณาตามความรุนแรงและแนวทางของผู้เชี่ยวชาญ ไม่จำเป็นต้องสั่งทุกการตรวจในผู้ป่วยทุกราย</li>
+  </ul>
+ </div>
+ <div class="case-section">
+  <h4>3. การจัดการเบื้องต้น</h4>
+  <ul>
+   <li>หยุดยาที่สงสัยเป็นสาเหตุทันที และทบทวนหยุดยาที่ไม่จำเป็น/ยาที่มีความเป็นไปได้ร่วม โดยประเมินความจำเป็นของยาสำคัญร่วมกับทีมรักษา</li>
+   <li>บันทึก suspected culprit drug, วันเริ่มอาการ, phenotype และข้อห้ามใช้ยาในประวัติแพ้ยา/ระบบ HIS พร้อมรายงาน ADR ตามระบบของโรงพยาบาล</li>
+   <li>ประเมินความรุนแรงจากระดับการบาดเจ็บของตับ ไต ระบบเลือด และอวัยวะอื่น แยก mild / moderate / severe ตาม clinical findings ไม่ใช้ RegiSCAR score เพียงอย่างเดียวเป็นเกณฑ์ตัดสินการ admit หรือการให้ systemic corticosteroid</li>
+   <li>ปรึกษา Dermatology/Allergy และอายุรแพทย์หรือแพทย์เฉพาะทางตามอวัยวะที่เกี่ยวข้อง; พิจารณารับไว้รักษาในโรงพยาบาลเมื่อมี organ involvement, ผลตรวจแย่ลง, อาการระบบชัดเจน หรือไม่สามารถติดตามใกล้ชิดแบบผู้ป่วยนอกได้</li>
+   <li>การให้ topical/systemic corticosteroid หรือ immunomodulator ให้ทีมรักษาพิจารณาตามความรุนแรงและอวัยวะที่เกี่ยวข้อง ไม่ควรเริ่ม/หยุดหรือปรับ steroid จากคะแนน RegiSCAR อย่างเดียว</li>
+  </ul>
+ </div>
+ <div class="case-section">
+  <h4>4. การ Monitor ระหว่างรักษา</h4>
+  <ul>
+   <li><b>Clinical monitoring:</b> ติดตาม vital signs, ไข้, extent/สี/การลอกของผื่น, facial edema, mucosa, lymph node, oral intake, fluid balance และ urine output อย่างต่อเนื่อง; บันทึกแนวโน้มผื่นและอาการใหม่ทุกวันในระยะ acute</li>
+   <li><b>Laboratory monitoring:</b> ติดตาม CBC with differential, liver function, renal function/electrolytes และ urinalysis ซ้ำตามอวัยวะที่ผิดปกติและแนวโน้มอาการ; ผู้ป่วยที่ยังไม่คงที่หรือค่า lab เปลี่ยนเร็วอาจต้องตรวจถี่ถึงรายวัน ส่วนผู้ป่วยคงที่จึงค่อยยืดช่วงตรวจตามดุลยพินิจ</li>
+   <li><b>ติดตามอวัยวะเฉพาะ:</b> หากมี cardiac/pulmonary/hepatic/renal involvement ให้ติดตาม marker และการตรวจเฉพาะอวัยวะนั้นร่วมกับแพทย์ผู้เชี่ยวชาญ ไม่ใช้ CBC หรือ LFT ปกติเพียงชุดเดียวสรุปว่าปลอดภัย</li>
+   <li><b>ระหว่าง taper steroid:</b> ติดตามอาการกลับเป็นซ้ำและผล CBC, liver/renal function ตามอวัยวะที่เคยผิดปกติ โดยอาจต้องติดตามถี่ (เช่น รายสัปดาห์ในช่วงที่ยังมี active disease/ปรับยา) และปรับช่วงตามผลตรวจจริง</li>
+  </ul>
+ </div>
+ <div class="case-alert"><b>Red flags ที่ต้องรีบประเมิน/ยกระดับการดูแล:</b> hypotension หรือ hemodynamic instability, หอบเหนื่อยหรือ SpO₂ ลดลง, เจ็บหน้าอก/ใจสั่น/เป็นลม, ซึม/ชัก, jaundice หรือ INR แย่ลง, creatinine เพิ่มหรือปัสสาวะลดลง, ไข้ต่อเนื่องร่วมกับผื่นลุกลาม/อาการระบบแย่ลง ให้ประเมิน organ failure และปรึกษาทีมเฉพาะทาง/ICU ตามความเหมาะสม</div>
+ <div class="case-section">
+  <h4>5. วางแผนก่อนจำหน่ายและติดตามหลังจำหน่าย</h4>
+  <ul>
+   <li>จำหน่ายเมื่ออาการทางคลินิกและอวัยวะที่เกี่ยวข้องมีแนวโน้มคงที่ มีแผนติดตามผลตรวจ/การ taper ยาชัดเจน และผู้ป่วยเข้าใจอาการเตือนที่ต้องกลับมาโรงพยาบาล</li>
+   <li>นัดติดตามครั้งแรกภายในประมาณ 1 เดือนหลังจำหน่าย และติดตามสม่ำเสมอในช่วง 6 เดือนแรกหรือมากกว่านั้นตามอาการ/การใช้ steroid; ตรวจ CBC, liver/renal function ตามอวัยวะที่เคยเกี่ยวข้อง</li>
+   <li>ระยะ convalescence พิจารณาคัดกรอง thyroid dysfunction และ autoantibodies/ภาวะแพ้ภูมิตนเองระยะหลัง รวมถึง adverse effects จาก steroid และให้คำแนะนำด้านจิตใจตามความจำเป็น</li>
+   <li>ออกเอกสารแพ้ยาชั่วคราว/ถาวรตามข้อสรุปของทีม ระบุยาต้องห้ามและทางเลือกที่เหมาะสม หลีกเลี่ยงการ re-exposure ต่อ culprit drug และส่งต่อ Allergy/Drug allergy clinic เพื่อประเมินเพิ่มเติมหลังพ้นระยะ acute</li>
+  </ul>
+ </div>
+ <div class="case-note"><b>ข้อควรจำ:</b> DRESS อาจมีอาการหรือ organ involvement ปรากฏช้ากว่าผื่น และอาจกำเริบระหว่างลด steroid จึงต้องติดตาม trend ของอาการและผลตรวจต่อเนื่อง แม้หยุดยาต้นเหตุแล้ว</div>
+ <div class="case-ref">อ้างอิงหลัก: Brüggen MC, et al. Management of adult patients with DRESS: a Delphi-based international consensus. JAMA Dermatol. 2024;160(1):37–44. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10652220/" target="_blank" rel="noopener">อ่าน consensus</a> · <a href="https://www.worldallergyorganizationjournal.org/article/S1939-4551(24)00066-8/fulltext" target="_blank" rel="noopener">Laboratory workup during DRESS</a></div>
+</section>`;
+}
+if(type==='euroscar'){
+h+=`<section class="case-mgmt">
+ <h3>แนวทางการประเมินและจัดการผู้ป่วยสงสัย AGEP</h3>
+ <p class="case-intro">ใช้ส่วนนี้เป็น checklist สำหรับจัดการเคสควบคู่กับ EuroSCAR score โดยคะแนน EuroSCAR ใช้ประเมินความเป็นไปได้ของ AGEP ไม่ใช่ตัววัดความรุนแรงหรือใช้ตัดสินสถานที่รักษาเพียงอย่างเดียว</p>
+ <div class="case-section">
+  <h4>1. ประเมินผู้ป่วยครั้งแรก (Initial assessment)</h4>
+  <ul>
+   <li><b>ทบทวนประวัติยา:</b> ทำ timeline ยาที่เริ่มก่อนเกิดผื่น โดยเน้นยาที่เริ่มในช่วงประมาณ 12 วันก่อนเกิดอาการ รวมยาปฏิชีวนะ ยาใหม่ ยาที่หยุดไปแล้ว ยาซื้อใช้เอง และประวัติ AGEP/psoriasis เดิม</li>
+   <li><b>ประเมินความคงที่:</b> วัด temperature, BP, HR, RR, SpO₂, mental status, hydration และ urine output รวมถึงประเมินอายุ โรคร่วม ภาวะไต/ตับเดิม และภูมิคุ้มกัน</li>
+   <li><b>ตรวจลักษณะผื่น:</b> มองหา pinpoint non-follicular pustules บนพื้น erythema โดยเฉพาะบริเวณ skin folds; บันทึก BSA, ตำแหน่งเริ่มและการกระจาย, การรวมตัวของ pustules, facial edema, purpura, vesicle/bulla, desquamation และถ่ายภาพเมื่อได้รับความยินยอม</li>
+   <li><b>ตรวจเยื่อบุและ differential diagnosis:</b> ตรวจช่องปาก ตา และอวัยวะสืบพันธุ์; พิจารณา pustular psoriasis, bacterial/fungal infection, autoimmune pustular disease, DRESS overlap และ SJS/TEN ตามลักษณะทางคลินิก</li>
+  </ul>
+ </div>
+ <div class="case-section">
+  <h4>2. การตรวจพื้นฐานเพื่อยืนยันและประเมินอวัยวะ</h4>
+  <ul>
+   <li><b>ควรส่งใน suspected/confirmed AGEP:</b> CBC with differential (neutrophils, eosinophils, platelets), electrolytes/ionogram, BUN, SCr/eGFR, liver enzymes และ CRP</li>
+   <li><b>Skin biopsy:</b> แนะนำ biopsy ที่มี pustule เพื่อช่วยยืนยันและแยกโรคอื่น; พิจารณา direct immunofluorescence เมื่อสงสัย autoimmune blistering disease เช่น IgA pemphigus และใช้ผล histopathology ประกอบ EuroSCAR ในรายที่วินิจฉัยไม่ชัด</li>
+   <li><b>เมื่อมีไข้ ≥38.5°C:</b> พิจารณา blood cultures และเก็บตัวอย่างจาก pustule ส่ง bacterial/mycological studies เพื่อแยก infection</li>
+   <li><b>เมื่อสงสัย overlap กับ DRESS:</b> ประเมิน organ involvement เพิ่มและพิจารณา HHV-6/EBV/CMV PCR ตามบริบท; การตรวจอื่น เช่น Mycoplasma หรือ viral studies เลือกตาม differential diagnosis ไม่จำเป็นต้องส่งทุกราย</li>
+  </ul>
+ </div>
+ <div class="case-section">
+  <h4>3. การจัดการเบื้องต้น</h4>
+  <ul>
+   <li>หยุด suspected culprit drug ทันทีและทบทวนยาที่อาจเป็นสาเหตุร่วม พร้อมแจ้งทีมที่เกี่ยวข้อง/ระบบ pharmacovigilance</li>
+   <li>ให้ supportive care ได้แก่ bed rest ในระยะอาการมาก, gentle skin care/หลีกเลี่ยงสารระคายเคือง, emollient, ดูแลแผลและลดการสูญเสียน้ำ; ให้ oral/IV fluid ตาม volume status และผลตรวจ ไม่ให้สารน้ำเกินจำเป็น</li>
+   <li>อาจพิจารณา topical corticosteroid ระยะสั้นตามความรุนแรงและคำแนะนำแพทย์ผิวหนัง; systemic corticosteroid พิจารณาเฉพาะรายที่รุนแรง/มี systemic involvement โดยทีมผู้เชี่ยวชาญ เนื่องจากหลักฐานการรักษายังจำกัด</li>
+   <li>หากมี systemic organ involvement หรือเข้าได้กับ DRESS overlap (เช่น RegiSCAR ≥4) ให้ประเมินและจัดการตามแนวทาง DRESS ไม่ควรจัดเป็น AGEP uncomplicated เพียงเพราะ EuroSCAR สนับสนุน AGEP</li>
+  </ul>
+ </div>
+ <div class="case-section">
+  <h4>4. การตัดสินใจรับไว้รักษาและ Monitor</h4>
+  <ul>
+   <li><b>ควรพิจารณารับไว้รักษา:</b> ผื่นกว้าง/erythroderma, pustules รวมตัวเป็นบริเวณกว้างหรือมี pseudo-Nikolsky sign, ไข้สูงหรือไข้ไม่ตอบสนอง, มีตับ/ไตผิดปกติ, hemodynamic instability, ภาวะขาดน้ำ หรือเป็นผู้ป่วยเปราะบาง เช่น ผู้สูงอายุ มีโรคร่วมมาก หรือ immunosuppression</li>
+   <li><b>Clinical monitoring:</b> ติดตาม vital signs, ไข้, BSA/การกระจายผื่น, จำนวนและการรวมตัวของ pustules, erythema, mucosal lesion, pain/pruritus, fluid intake/output และ urine output; ในระยะ acute ให้ประเมินซ้ำทุกวัน</li>
+   <li><b>Laboratory monitoring:</b> ติดตาม CBC/differential, electrolytes, renal function, liver enzymes และ CRP โดยเน้นค่าที่ผิดปกติตั้งต้น; ตรวจซ้ำทุกวันหรือถี่ตามความรุนแรง/แนวโน้มในผู้ป่วยใน และลดความถี่เมื่ออาการกับผลตรวจดีขึ้น</li>
+   <li><b>ผู้ป่วยนอก:</b> หากไม่มีข้อบ่งชี้รับไว้รักษา ต้องมีระบบติดตามใกล้ชิดทุกวันหรือวันเว้นวันในช่วง acute โดยติดตามอาการทางคลินิก และตรวจ lab ซ้ำตามความผิดปกติเดิม/อาการเปลี่ยนแปลง</li>
+  </ul>
+ </div>
+ <div class="case-alert"><b>Red flags:</b> hypotension, tachycardia หรือสัญญาณ shock, ไข้ต่อเนื่อง, ผื่นลุกลามเร็ว/erythroderma, pustules confluent หรือ pseudo-Nikolsky sign, mucosal erosion/ตุ่มพองที่ชวนคิดถึง SJS/TEN, หอบเหนื่อย, jaundice, creatinine เพิ่ม หรือปัสสาวะลดลง ต้องประเมิน systemic involvement, infection และ overlap SCAR โดยเร่งด่วน; แจ้ง ICU เมื่อมี hemodynamic instability หรือ vital signs ผิดปกติรุนแรง</div>
+ <div class="case-section">
+  <h4>5. วางแผนก่อนจำหน่ายและติดตามหลังจำหน่าย</h4>
+  <ul>
+   <li>ก่อนจำหน่ายควรเห็นแนวโน้มผื่นและอาการระบบดีขึ้น รับประทาน/ดื่มได้ ไม่มีสัญญาณ hemodynamic instability และมีแผนติดตามผลตรวจที่ยังผิดปกติ</li>
+   <li>ออก provisional allergy card ระบุยาที่สงสัยและคำแนะนำหลีกเลี่ยง ห้าม re-challenge culprit drug; ส่งรายงาน ADR ตามระบบของโรงพยาบาล</li>
+   <li>นัดติดตามประมาณ 1 เดือนหลังจำหน่ายเพื่อยืนยันว่าผื่นหายและวางแผน allergy work-up; skin testing โดยผู้เชี่ยวชาญมักพิจารณาช่วง 6 สัปดาห์ถึง 6 เดือนหลัง acute phase</li>
+   <li>โดยทั่วไปไม่จำเป็นต้องตรวจ lab ติดตามต่อเนื่องหลังผื่นหาย หากผลตรวจช่วง acute ไม่เคยผิดปกติ; แต่ถ้ามี liver/kidney/hematologic abnormality ให้ติดตามจนกลับสู่ baseline หรือคงที่</li>
+  </ul>
+ </div>
+ <div class="case-note"><b>ข้อควรจำ:</b> AGEP ส่วนใหญ่ดีขึ้นหลังหยุดยาต้นเหตุ แต่ห้ามใช้การดีขึ้นของผื่นเพียงอย่างเดียวตัด systemic involvement; ให้ติดตามผล CBC, ไต และตับตามความผิดปกติในระยะ acute</div>
+ <div class="case-ref">อ้างอิงหลัก: Tetart F, et al. Acute generalized exanthematous pustulosis: European expert consensus for diagnosis and management. J Eur Acad Dermatol Venereol. 2024;38:2073–2081. <a href="https://onlinelibrary.wiley.com/doi/10.1111/jdv.20232" target="_blank" rel="noopener">อ่าน European expert consensus</a></div>
+</section>`;
 }
 $('formQuestions').innerHTML=h;['drug','reaction','assessDate'].forEach(id=>$(id).oninput=recalc);recalc();go('tool')}
 function val(id){const selected=document.querySelector('input[type="radio"][name="'+id+'"]:checked');return selected?selected.value:($(id)?.value||'')}
