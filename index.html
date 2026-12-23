@@ -543,7 +543,7 @@ table{max-width:100%}
 
 <section id="tool" class="page"><button class="btn" onclick="go('assess')">← กลับไปแบบประเมิน</button><div class="eyebrow" style="margin-top:18px">ASSESSMENT WORKSPACE</div><h1 class="heading" id="toolTitle">Naranjo</h1><p class="sub" id="toolDesc"></p><div class="workgrid"><div class="panel"><h2>ข้อมูลประกอบการประเมิน</h2><p class="sub">กรอกข้อมูลและเลือกคำตอบตามข้อมูลผู้ป่วย</p><div class="field"><label>ยาที่สงสัย (Suspected drug)</label><input id="drug" placeholder="ระบุชื่อยา"></div><div class="field"><label>อาการไม่พึงประสงค์ (Adverse reaction)</label><input id="reaction" placeholder="ระบุอาการหรือปฏิกิริยาที่เกิดขึ้น"></div><div class="field"><label>วันที่ประเมิน</label><input id="assessDate" type="text" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)"></div><div id="formQuestions"></div><div class="notice" id="toolNotice"></div><div class="ref" id="toolRef"></div></div>
 </div>
-<aside class="panel"><h2>ผลการประเมิน</h2><p class="sub">คะแนนและข้อความสรุปจะอัปเดตตามคำตอบ</p><div class="scoreline"><div><div style="font-size:11px;color:#687887">คะแนนรวม</div><div class="score" id="total">—</div></div><div class="result" id="interpret">ยังไม่ได้ประเมิน</div></div><div class="preview" id="output">กรอกข้อมูลและตอบคำถามเพื่อสร้างข้อความสรุป</div><div class="assessment-copy-actions"><button class="btn primary" style="width:100%;margin-top:12px" onclick="copyOutput()">คัดลอกข้อความสำหรับ HIS (รายละเอียด)</button><button class="btn teal" style="width:100%;margin-top:8px" onclick="copyToolSummary()">คัดลอกผลสรุปการประเมิน</button></div><div id="copySummaryMsg" style="font-size:11px;color:var(--teal);margin-top:8px"></div><div id="copyMsg" style="font-size:11px;color:var(--teal);margin-top:8px"></div><div class="notice">ตรวจสอบความถูกต้องของคำตอบ คะแนน และผลแปลก่อนคัดลอกลงเวชระเบียนทุกครั้ง ห้ามใช้คะแนนแทนดุลยพินิจทางคลินิก</div></aside></section>
+<aside class="panel"><h2>ผลการประเมิน</h2><p class="sub">คะแนนและข้อความสรุปจะอัปเดตตามคำตอบ</p><div class="scoreline"><div><div style="font-size:11px;color:#687887">คะแนนรวม</div><div class="score" id="total">—</div></div><div class="result" id="interpret">ยังไม่ได้ประเมิน</div></div><div class="preview" id="output">กรอกข้อมูลและตอบคำถามเพื่อสร้างข้อความสรุป</div><div class="assessment-copy-actions"><button class="btn primary" style="width:100%;margin-top:12px" onclick="copyOutput()">คัดลอกข้อความสำหรับ HIS (รายละเอียด)</button><button class="btn teal" style="width:100%;margin-top:8px" onclick="copyToolSummary()">คัดลอกผลสรุปการประเมิน</button></div><div id="copySummaryMsg" style="font-size:11px;color:var(--teal);margin-top:8px"></div><div id="copyMsg" style="font-size:11px;color:var(--teal);margin-top:8px"></div><div class="notice">ตรวจสอบความถูกต้องของคำตอบ คะแนน และผลแปลก่อนคัดลอกลงเวชระเบียนทุกครั้ง ห้ามใช้คะแนนแทนดุลยพินิจทางคลินิก</div></aside><div id="caseManagement"></div></section>
 
 <section id="adrAssessment" class="page">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
@@ -895,7 +895,7 @@ function openTool(type){
 current=type;$('tool').classList.toggle('naranjo-layout',type==='naranjo');$('copyMsg').textContent='';$('toolTitle').textContent={naranjo:'Naranjo ADR Probability Scale',regiscar:'RegiSCAR Score for DRESS',euroscar:'EuroSCAR Score for AGEP'}[type];$('toolDesc').textContent={naranjo:'ประเมินความสัมพันธ์ระหว่างยาที่สงสัยกับอาการไม่พึงประสงค์',regiscar:'ประเมินความเป็นไปได้ของ DRESS จากลักษณะทางคลินิก ผลตรวจ และการตัดสาเหตุอื่นออก',euroscar:'ประเมินความเป็นไปได้ของ AGEP จากลักษณะผื่น การดำเนินโรค และผลพยาธิวิทยา'}[type];
 $('toolNotice').textContent=type==='naranjo'?'ตอบ Yes / No / ไม่ทราบ ตามเกณฑ์ Naranjo ต้นฉบับ การตอบไม่ทราบให้ 0 คะแนน':type==='regiscar'?'แบบฟอร์มนี้ใช้รายการคะแนน RegiSCAR แบบย่อเพื่อช่วยประเมิน DRESS ต้องพิจารณาเกณฑ์ฉบับเต็มและข้อมูลทางคลินิกร่วมด้วย':'EuroSCAR ต้องอาศัยการประเมิน morphology และผล histopathology โดยผู้มีความเชี่ยวชาญ หากไม่มีผลชิ้นเนื้อให้เลือกไม่มี/ไม่สามารถประเมินได้';
 $('toolRef').textContent=type==='naranjo'?'อ้างอิง: Naranjo CA et al. Clin Pharmacol Ther. 1981;30:239–245.':type==='regiscar'?'อ้างอิง: Kardaun SH et al. Br J Dermatol. 2007;156:609–611; RegiSCAR validation criteria.':'อ้างอิง: Sidoroff A et al. J Cutan Pathol. 2001;28:113–119; EuroSCAR validation score.';
-let h='';
+let h='';let caseHtml='';
 if(type==='naranjo'){
  const fmtPoints=value=>value>0?'+'+value:String(value);
  h+='<div class="naranjo-table-wrap"><table class="naranjo-table"><thead><tr><th>Naranjo ADR Probability Scale</th><th>ใช่</th><th>ไม่ใช่</th><th>ไม่ทราบ</th><th>คำตอบ</th></tr></thead><tbody>';
@@ -933,7 +933,7 @@ h+=selectField('hist','10. Histopathology',[['other','ผลชิ้นเน�
 }
 
 if(type==='regiscar'){
-h+=`<section class="case-mgmt">
+caseHtml+=`<section class="case-mgmt">
  <h3>แนวทางการประเมินและจัดการผู้ป่วยสงสัย DRESS</h3>
  <p class="case-intro">ใช้ส่วนนี้เป็น checklist สำหรับจัดการเคสควบคู่กับ RegiSCAR score โดยคะแนน RegiSCAR ใช้ประเมินความเป็นไปได้ในการวินิจฉัย ไม่ใช่ตัววัดความรุนแรงและไม่ใช้แทนการประเมินอวัยวะที่ได้รับผลกระทบ</p>
  <div class="case-section">
@@ -987,7 +987,7 @@ h+=`<section class="case-mgmt">
 </section>`;
 }
 if(type==='euroscar'){
-h+=`<section class="case-mgmt">
+caseHtml+=`<section class="case-mgmt">
  <h3>แนวทางการประเมินและจัดการผู้ป่วยสงสัย AGEP</h3>
  <p class="case-intro">ใช้ส่วนนี้เป็น checklist สำหรับจัดการเคสควบคู่กับ EuroSCAR score โดยคะแนน EuroSCAR ใช้ประเมินความเป็นไปได้ของ AGEP ไม่ใช่ตัววัดความรุนแรงหรือใช้ตัดสินสถานที่รักษาเพียงอย่างเดียว</p>
  <div class="case-section">
@@ -1040,7 +1040,7 @@ h+=`<section class="case-mgmt">
  <div class="case-ref">อ้างอิงหลัก: Tetart F, et al. Acute generalized exanthematous pustulosis: European expert consensus for diagnosis and management. J Eur Acad Dermatol Venereol. 2024;38:2073–2081. <a href="https://onlinelibrary.wiley.com/doi/10.1111/jdv.20232" target="_blank" rel="noopener">อ่าน European expert consensus</a></div>
 </section>`;
 }
-$('formQuestions').innerHTML=h;['drug','reaction','assessDate'].forEach(id=>$(id).oninput=recalc);recalc();go('tool')}
+$('formQuestions').innerHTML=h;$('caseManagement').innerHTML=caseHtml;['drug','reaction','assessDate'].forEach(id=>$(id).oninput=recalc);recalc();go('tool')}
 function val(id){const selected=document.querySelector('input[type="radio"][name="'+id+'"]:checked');return selected?selected.value:($(id)?.value||'')}
 function calc(){let score=0,details=[],interpret='',label='';
 if(current==='naranjo'){naranjo.forEach((q,i)=>{let a=val('q'+i),p=a?q[1][a]:0;score+=p;details.push(`${i+1}. ${q[0]} — ${a?({yes:'Yes',no:'No',unknown:'ไม่ทราบ'}[a]):'ยังไม่ตอบ'} (${p>0?'+':''}${p})`)});interpret=score>=9?'Definite':score>=5?'Probable':score>=1?'Possible':'Doubtful';label=score>=9?'แน่นอน (Definite)':score>=5?'น่าจะใช่ (Probable)':score>=1?'อาจเป็นไปได้ (Possible)':'ไม่น่าใช่ (Doubtful)';}
