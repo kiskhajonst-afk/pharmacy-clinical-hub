@@ -2447,3 +2447,38 @@ allergyArticleContent['beta-history']='<div style="width:100%;max-width:1120px;m
     }
   }
 </style>
+<!-- แท็บ Timeline (แนวนอน) -->
+<main id="htimeline" class="ht-wrap" hidden>
+  <section>
+    <div class="ht-card">
+      <h3>ข้อมูลหัวกระดาษ</h3>
+      <label>ชื่อโรงพยาบาล</label><input id="ht_hosp" value="โรงพยาบาลมหาสารคาม">
+      <label>ชื่อผู้ป่วย</label><input id="ht_ptName" placeholder="ชื่อ-นามสกุล ผู้ป่วย">
+      <div class="ht-row2">
+        <div><label>HN</label><input id="ht_ptHN" placeholder="HN"></div>
+        <div><label>AN</label><input id="ht_ptAN" placeholder="AN"></div>
+      </div>
+      <div class="ht-row2">
+        <div><label>จัดทำโดย</label><input id="ht_author" placeholder="ระบุชื่อผู้จัดทำ (ถ้ามี)"></div>
+        <div><label>วันที่จัดทำ</label><input id="ht_docDate" placeholder="เช่น 20 ธ.ค. 2569"></div>
+      </div>
+      <label>Pharmacist Note / Clinical Comment</label>
+      <textarea id="ht_note" rows="3" placeholder="บันทึกข้อสังเกตหรือการประเมินเพิ่มเติม..."></textarea>
+    </div>
+
+    <div class="ht-card">
+      <h3>รายการยา <button type="button" class="sm" id="ht_addDrug">+ เพิ่มยา</button></h3>
+      <div id="ht_drugList"></div>
+    </div>
+
+    <div class="ht-card">
+      <h3>อาการแพ้ / เหตุการณ์ <button type="button" class="sm" id="ht_addRx">+ เพิ่มอาการ</button></h3>
+      <div id="ht_rxList"></div>
+    </div>
+
+    <div class="ht-card">
+      <h3>ผลแล็บ <button type="button" class="sm" id="ht_addLab">+ เพิ่มแล็บ</button></h3>
+      <div id="ht_labList"></div>
+      <datalist id="ht_labPresets"></datalist>
+    </div>
+  </section>
