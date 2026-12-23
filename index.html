@@ -13,6 +13,11 @@
 .case-mgmt .case-alert{background:#fff5f0;border-left:4px solid #c66b4b;padding:10px 12px;border-radius:7px;margin:10px 0;font-size:12px;line-height:1.7;color:#623f35}
 .case-mgmt .case-note{background:#eef4f7;border-left:4px solid #61849b;padding:10px 12px;border-radius:7px;margin:10px 0;font-size:12px;line-height:1.7;color:#334d60}
 .case-mgmt .case-ref{font-size:11px;line-height:1.7;color:#687887;margin-top:10px}
+.case-mgmt .monitor-table-wrap{width:100%;overflow-x:auto;margin:8px 0 14px;-webkit-overflow-scrolling:touch}
+.case-mgmt table.monitor-table{width:100%;min-width:680px;border-collapse:collapse;font-size:12px;line-height:1.65}
+.case-mgmt table.monitor-table th,.case-mgmt table.monitor-table td{border:1px solid #dce4eb;padding:9px 10px;text-align:left;vertical-align:top}
+.case-mgmt table.monitor-table th{background:#eaf1f6;color:#183650;font-weight:750}
+.case-mgmt table.monitor-table td:first-child{width:20%;font-weight:600;color:#203a56}
 .case-mgmt a{color:#28658b}
 .case-mgmt .case-step{font-weight:700;color:#203a56}
 .case-mgmt details{margin:8px 0}
@@ -964,13 +969,39 @@ caseHtml+=`<section class="case-mgmt">
   </ul>
  </div>
  <div class="case-section">
-  <h4>4. การ Monitor ระหว่างรักษา</h4>
-  <ul>
-   <li><b>Clinical monitoring:</b> ติดตาม vital signs, ไข้, extent/สี/การลอกของผื่น, facial edema, mucosa, lymph node, oral intake, fluid balance และ urine output อย่างต่อเนื่อง; บันทึกแนวโน้มผื่นและอาการใหม่ทุกวันในระยะ acute</li>
-   <li><b>Laboratory monitoring:</b> ติดตาม CBC with differential, liver function, renal function/electrolytes และ urinalysis ซ้ำตามอวัยวะที่ผิดปกติและแนวโน้มอาการ; ผู้ป่วยที่ยังไม่คงที่หรือค่า lab เปลี่ยนเร็วอาจต้องตรวจถี่ถึงรายวัน ส่วนผู้ป่วยคงที่จึงค่อยยืดช่วงตรวจตามดุลยพินิจ</li>
-   <li><b>ติดตามอวัยวะเฉพาะ:</b> หากมี cardiac/pulmonary/hepatic/renal involvement ให้ติดตาม marker และการตรวจเฉพาะอวัยวะนั้นร่วมกับแพทย์ผู้เชี่ยวชาญ ไม่ใช้ CBC หรือ LFT ปกติเพียงชุดเดียวสรุปว่าปลอดภัย</li>
-   <li><b>ระหว่าง taper steroid:</b> ติดตามอาการกลับเป็นซ้ำและผล CBC, liver/renal function ตามอวัยวะที่เคยผิดปกติ โดยอาจต้องติดตามถี่ (เช่น รายสัปดาห์ในช่วงที่ยังมี active disease/ปรับยา) และปรับช่วงตามผลตรวจจริง</li>
-  </ul>
+  <h4>4. Monitoring ระหว่างระยะ active disease</h4>
+  <div class="case-note"><b>ความถี่ที่ใช้เป็นกรอบปฏิบัติ:</b> ประเมินอาการทางคลินิกอย่างน้อยวันละครั้งในระยะ acute; หากอาการไม่คงที่หรือมี organ involvement ให้ติดตาม vital signs และอวัยวะนั้นถี่ขึ้นตามความรุนแรง ตรวจ lab ทุกวันเมื่อค่าเปลี่ยนเร็ว/อาการรุนแรง และพิจารณาทุก 48–72 ชั่วโมงเมื่ออาการคงที่และค่า lab มีแนวโน้มดีขึ้น ช่วง taper steroid ให้ติดตาม lab อย่างน้อยรายสัปดาห์เมื่อยังมีความผิดปกติเดิม ทั้งนี้ consensus ไม่ได้กำหนด interval ตายตัว ต้องปรับตาม organ involvement และแนวโน้มของผู้ป่วย</div>
+  <h4>4.1 Clinical monitoring — ต้องดูอะไร</h4>
+  <div class="monitor-table-wrap"><table class="monitor-table">
+   <thead><tr><th>รายการ</th><th>สิ่งที่ต้องประเมิน/บันทึก</th><th>ความถี่</th></tr></thead>
+   <tbody>
+    <tr><td><b>Vital signs / systemic status</b></td><td>อุณหภูมิ, BP, HR, RR, SpO₂, mental status และอาการอ่อนเพลีย/ซึม เปรียบเทียบแนวโน้มไข้และสัญญาณชีพ</td><td>ทุกเวรหรือตาม acuity; สรุป trend อย่างน้อยวันละครั้ง</td></tr>
+    <tr><td><b>ผิวหนังและเยื่อบุ</b></td><td>ขอบเขตผื่นและ %BSA, erythema/infiltration, facial edema, purpura, scaling/desquamation, บวม และรอยโรคที่ปาก/ตา/อวัยวะเพศ บันทึกภาพและเทียบกับวันก่อน</td><td>อย่างน้อยวันละครั้งในระยะ acute</td></tr>
+    <tr><td><b>ตับ</b></td><td>ตาเหลือง/ตัวเหลือง, ปัสสาวะเข้ม, อุจจาระซีด, คลื่นไส้ อาเจียน ปวดชายโครงขวา คันมากขึ้น หรือมีเลือดออกผิดปกติ</td><td>ซักถามและตรวจทุกวัน</td></tr>
+    <tr><td><b>ไตและสารน้ำ</b></td><td>ปริมาณปัสสาวะ, intake/output, น้ำหนัก, บวม, ภาวะขาดน้ำ และปัสสาวะผิดปกติ</td><td>ทุกเวรเมื่อมี renal involvement; อย่างน้อยวันละครั้งในรายอื่น</td></tr>
+    <tr><td><b>หัวใจ/ปอด/ระบบประสาท</b></td><td>เจ็บหน้าอก ใจสั่น เป็นลม หอบเหนื่อย ไอแห้ง SpO₂ ลดลง ปวดศีรษะรุนแรง สับสน หรือชัก</td><td>ประเมินทุกวันและทันทีเมื่อมีอาการใหม่; ไม่รอผล lab รอบถัดไป</td></tr>
+   </tbody>
+  </table></div>
+  <h4>4.2 Laboratory monitoring — ต้องติดตามค่าใด</h4>
+  <div class="monitor-table-wrap"><table class="monitor-table">
+   <thead><tr><th>การตรวจ</th><th>ค่าที่ติดตาม</th><th>การแปลผล/สิ่งที่ต้องเฝ้าระวัง</th></tr></thead>
+   <tbody>
+    <tr><td><b>CBC with differential</b></td><td>WBC, absolute eosinophil count (AEC), neutrophil, atypical lymphocyte, Hb และ platelet</td><td>ดู trend ของ eosinophilia และ cytopenia; eosinophilia อาจเกิดช้ากว่าผื่นและไม่ควรใช้ค่า AEC เพียงค่าเดียวตัดสินความรุนแรง</td></tr>
+    <tr><td><b>Liver function</b></td><td>AST, ALT, ALP, GGT, total/direct bilirubin; albumin และ PT/INR เมื่อมี liver involvement</td><td>ติดตามการเพิ่มขึ้น/ลดลงเทียบ baseline โดยเฉพาะ bilirubin และ INR ซึ่งช่วยประเมินการทำงานของตับ</td></tr>
+    <tr><td><b>Renal function / electrolytes</b></td><td>BUN, SCr, eGFR, Na, K, HCO₃⁻ และ electrolytes อื่นตามบริบท</td><td>เทียบ SCr กับ baseline และดูแนวโน้ม eGFR/เกลือแร่ร่วมกับปริมาณปัสสาวะ</td></tr>
+    <tr><td><b>Urinalysis</b></td><td>Protein, blood/hematuria, leukocyte และ sediment ตามข้อบ่งชี้</td><td>มองหาความผิดปกติใหม่ที่สนับสนุน renal involvement; ติดตามซ้ำเมื่อ UA ผิดปกติหรือมีอาการทางไต</td></tr>
+    <tr><td><b>Cardiac assessment</b></td><td>ECG ในผู้ป่วยสงสัย DRESS; troponin, BNP/NT-proBNP และ echocardiography เมื่อสงสัย cardiac involvement</td><td>ตรวจเพิ่มเติมทันทีเมื่อเจ็บหน้าอก ใจสั่น หอบ เป็นลม หรือ ECG ผิดปกติ; cardiac involvement อาจไม่มีอาการชัดในระยะแรก</td></tr>
+    <tr><td><b>การตรวจเฉพาะอวัยวะ</b></td><td>เช่น INR, CK, lipase/amylase, CXR/CT หรือ viral PCR ตามอวัยวะที่สงสัย/เกี่ยวข้อง</td><td>ติดตามซ้ำตาม abnormality ตั้งต้นและแผนของแพทย์เฉพาะทาง ไม่จำเป็นต้องส่งทุกราย</td></tr>
+   </tbody>
+  </table></div>
+  <div class="case-alert"><b>เกณฑ์เตือนที่ควรประเมิน/แจ้งแพทย์ทันที:</b>
+   <ul>
+    <li><b>ตับ:</b> AST/ALT &gt;5 เท่าของ ULN หรือ ALP &gt;2 เท่าของ ULN; หรือ bilirubin &gt;2.5 mg/dL / INR &gt;1.5 ร่วมกับ liver enzyme ผิดปกติ เป็นเกณฑ์เตือน clinically significant DILI ไม่ใช่เกณฑ์วินิจฉัย DRESS โดยลำพัง</li>
+    <li><b>ไต:</b> SCr เพิ่ม ≥0.3 mg/dL ภายใน 48 ชั่วโมง หรือ ≥1.5 เท่าจาก baseline ภายใน 7 วัน หรือ urine output &lt;0.5 mL/kg/hour นาน ≥6 ชั่วโมง เข้าเกณฑ์ AKI ตาม KDIGO</li>
+    <li><b>หัวใจ/ปอด/ระบบประสาท:</b> เจ็บหน้าอก ใจสั่น เป็นลม หอบหรือ SpO₂ ลดลง สับสน/ชัก หรือ hemodynamic instability ให้ประเมิน organ involvement เร่งด่วน</li>
+   </ul>
+  </div>
+  <div class="case-note"><b>หลักการอ่าน trend:</b> อย่าดูเพียงว่าค่าครั้งล่าสุดอยู่ในช่วงอ้างอิงหรือไม่ ให้เทียบ baseline และผลก่อนหน้า โดยเฉพาะช่วงแรกหลังหยุดยา เพราะผื่นอาจดีขึ้นก่อนที่ตับ ไต หรือความผิดปกติทางเลือดจะปรากฏ/กลับสู่ปกติ</div>
  </div>
  <div class="case-alert"><b>Red flags ที่ต้องรีบประเมิน/ยกระดับการดูแล:</b> hypotension หรือ hemodynamic instability, หอบเหนื่อยหรือ SpO₂ ลดลง, เจ็บหน้าอก/ใจสั่น/เป็นลม, ซึม/ชัก, jaundice หรือ INR แย่ลง, creatinine เพิ่มหรือปัสสาวะลดลง, ไข้ต่อเนื่องร่วมกับผื่นลุกลาม/อาการระบบแย่ลง ให้ประเมิน organ failure และปรึกษาทีมเฉพาะทาง/ICU ตามความเหมาะสม</div>
  <div class="case-section">
@@ -1018,13 +1049,39 @@ caseHtml+=`<section class="case-mgmt">
   </ul>
  </div>
  <div class="case-section">
-  <h4>4. การตัดสินใจรับไว้รักษาและ Monitor</h4>
-  <ul>
-   <li><b>ควรพิจารณารับไว้รักษา:</b> ผื่นกว้าง/erythroderma, pustules รวมตัวเป็นบริเวณกว้างหรือมี pseudo-Nikolsky sign, ไข้สูงหรือไข้ไม่ตอบสนอง, มีตับ/ไตผิดปกติ, hemodynamic instability, ภาวะขาดน้ำ หรือเป็นผู้ป่วยเปราะบาง เช่น ผู้สูงอายุ มีโรคร่วมมาก หรือ immunosuppression</li>
-   <li><b>Clinical monitoring:</b> ติดตาม vital signs, ไข้, BSA/การกระจายผื่น, จำนวนและการรวมตัวของ pustules, erythema, mucosal lesion, pain/pruritus, fluid intake/output และ urine output; ในระยะ acute ให้ประเมินซ้ำทุกวัน</li>
-   <li><b>Laboratory monitoring:</b> ติดตาม CBC/differential, electrolytes, renal function, liver enzymes และ CRP โดยเน้นค่าที่ผิดปกติตั้งต้น; ตรวจซ้ำทุกวันหรือถี่ตามความรุนแรง/แนวโน้มในผู้ป่วยใน และลดความถี่เมื่ออาการกับผลตรวจดีขึ้น</li>
-   <li><b>ผู้ป่วยนอก:</b> หากไม่มีข้อบ่งชี้รับไว้รักษา ต้องมีระบบติดตามใกล้ชิดทุกวันหรือวันเว้นวันในช่วง acute โดยติดตามอาการทางคลินิก และตรวจ lab ซ้ำตามความผิดปกติเดิม/อาการเปลี่ยนแปลง</li>
-  </ul>
+  <h4>4. Monitoring ระหว่างระยะ acute และช่วงผื่นกำลังยุบ</h4>
+  <div class="case-note"><b>ความถี่ตามแนวทาง AGEP consensus:</b> ผู้ป่วยในให้ติดตามอาการและผลตรวจตามความรุนแรง โดยประเมินทางคลินิกทุกวัน; หากไม่สามารถรับไว้รักษา ต้องติดตาม clinical ทุกวันหรือวันเว้นวัน และตรวจ lab ซ้ำตามค่าที่ผิดปกติตั้งต้น/อาการเปลี่ยนแปลง ไม่มีค่า lab cutoff ที่ผ่านการยืนยันเพื่อใช้แบ่งความรุนแรงของ AGEP โดยเฉพาะ จึงให้เน้น trend และ systemic involvement</div>
+  <h4>4.1 Clinical monitoring — ต้องดูอะไร</h4>
+  <div class="monitor-table-wrap"><table class="monitor-table">
+   <thead><tr><th>รายการ</th><th>สิ่งที่ต้องประเมิน/บันทึก</th><th>ความถี่</th></tr></thead>
+   <tbody>
+    <tr><td><b>Vital signs</b></td><td>อุณหภูมิ, BP, HR, RR, SpO₂, mental status และอาการอ่อนเพลีย/ซึม เน้นไข้ต่อเนื่องและ hemodynamic instability</td><td>ทุกเวรหรือตาม acuity; สรุป trend อย่างน้อยวันละครั้ง</td></tr>
+    <tr><td><b>ผิวหนัง/ตุ่มหนอง</b></td><td>ตำแหน่งและ %BSA, จำนวน/การกระจายของ non-follicular pustules, erythema, pustules ที่รวมตัว (confluent), edema, purpura, vesicle/bulla, desquamation และ pseudo-Nikolsky sign</td><td>อย่างน้อยวันละครั้ง; ถ่ายภาพและเทียบกับวันก่อน</td></tr>
+    <tr><td><b>เยื่อบุและอาการผิวหนัง</b></td><td>รอยโรคที่ปาก ตา อวัยวะเพศ, mucosal erosion, pain/burning, pruritus และความสามารถในการรับประทานอาหาร/น้ำ</td><td>ทุกวันและทันทีเมื่อมีอาการใหม่</td></tr>
+    <tr><td><b>สารน้ำ/ไต</b></td><td>intake/output, urine output, น้ำหนัก, บวม, dehydration และความสามารถในการดื่มน้ำ</td><td>ทุกเวรหากมีภาวะขาดน้ำ/ไตผิดปกติ; อย่างน้อยวันละครั้งในรายอื่น</td></tr>
+    <tr><td><b>อาการระบบอื่น</b></td><td>หอบเหนื่อย ไอ เจ็บหน้าอก ตัวเหลือง ปวดท้อง หรืออาการที่ชวนสงสัย infection/AGEP-DRESS overlap</td><td>ประเมินทุกวันและทันทีเมื่อมีอาการใหม่</td></tr>
+   </tbody>
+  </table></div>
+  <h4>4.2 Laboratory monitoring — ต้องติดตามค่าใด</h4>
+  <div class="monitor-table-wrap"><table class="monitor-table">
+   <thead><tr><th>การตรวจ</th><th>ค่าที่ติดตาม</th><th>การแปลผล/สิ่งที่ต้องเฝ้าระวัง</th></tr></thead>
+   <tbody>
+    <tr><td><b>CBC with differential</b></td><td>WBC, absolute neutrophil count (ANC), eosinophil และ platelet</td><td>Neutrophilia พบได้บ่อย; ANC ≥7,000/mm³ เป็นองค์ประกอบหนึ่งของ EuroSCAR score ไม่ใช่เกณฑ์บอกความรุนแรง ให้ดู trend และประเมิน infection ร่วมด้วย</td></tr>
+    <tr><td><b>Renal function / electrolytes</b></td><td>BUN, SCr, eGFR, Na, K, HCO₃⁻ และ electrolytes อื่นตามบริบท</td><td>ดู AKI, electrolyte disturbance และเทียบกับ baseline โดยเฉพาะในรายไข้สูง/รับประทานได้น้อย/มี dehydration</td></tr>
+    <tr><td><b>Liver function</b></td><td>AST, ALT, ALP, GGT, total/direct bilirubin; PT/INR เมื่อมี liver involvement</td><td>ติดตามค่าที่สูงขึ้นใหม่หรือเพิ่มต่อเนื่อง เพราะผู้ป่วยบางรายมี hepatic involvement</td></tr>
+    <tr><td><b>Inflammatory marker</b></td><td>CRP (และ procalcitonin เมื่อมีข้อบ่งชี้)</td><td>ใช้ประกอบการประเมินการอักเสบ/แยก infection ตามบริบท ไม่ใช้ค่า CRP เพียงอย่างเดียวตัดสินว่า AGEP ดีขึ้นหรือแย่ลง</td></tr>
+    <tr><td><b>ตรวจเชื้อเมื่อมีไข้</b></td><td>Blood culture และ bacterial/mycological swab จาก pustule</td><td>เมื่อมีไข้ ≥38.5°C ให้พิจารณาเก็บ blood culture และตัวอย่างจาก pustule เพื่อแยกการติดเชื้อ</td></tr>
+    <tr><td><b>เมื่อสงสัย DRESS overlap</b></td><td>CBC/differential, LFT, renal function, urinalysis และพิจารณา EBV/HHV-6/CMV PCR ตามบริบท</td><td>ประเมินตามแนวทาง DRESS เพิ่มเติม ไม่ใช้ AGEP monitoring เพียงอย่างเดียว</td></tr>
+   </tbody>
+  </table></div>
+  <div class="case-alert"><b>เกณฑ์เตือนที่ควรประเมิน/แจ้งแพทย์:</b>
+   <ul>
+    <li><b>ไต:</b> SCr เพิ่ม ≥0.3 mg/dL ภายใน 48 ชั่วโมง หรือ ≥1.5 เท่าจาก baseline ภายใน 7 วัน หรือ urine output &lt;0.5 mL/kg/hour นาน ≥6 ชั่วโมง เข้าเกณฑ์ AKI ตาม KDIGO</li>
+    <li><b>ตับ:</b> AST/ALT หรือ ALP เพิ่มขึ้นต่อเนื่อง โดยเฉพาะ AST/ALT &gt;5 เท่าของ ULN หรือ ALP &gt;2 เท่าของ ULN; หาก bilirubin หรือ INR เพิ่มร่วมด้วยให้เร่งประเมิน hepatic dysfunction</li>
+    <li><b>ความรุนแรงทางคลินิก:</b> ไข้ไม่ลด/ไข้ ≥38.5°C, BP ลดหรือชีพจรเร็วร่วมกับอาการระบบ, ผื่น/ตุ่มหนองลุกลามเร็วหรือ confluent, mucosal erosion/ตุ่มพอง, หอบหรือ SpO₂ ลดลง, jaundice, ปัสสาวะลดลง หรือสงสัย sepsis/AGEP-DRESS overlap</li>
+   </ul>
+  </div>
+  <div class="case-note"><b>ข้อควรจำ:</b> อย่าใช้ ANC ≥7,000/mm³ ซึ่งเป็นเกณฑ์คะแนน EuroSCAR เป็น severity threshold; AGEP ไม่มี cutoff lab เฉพาะที่ใช้แบ่งความรุนแรงได้ ให้พิจารณาการเปลี่ยนแปลงของไต ตับ เกลือแร่ สัญญาณชีพ และสภาพผิวหนังร่วมกัน</div>
  </div>
  <div class="case-alert"><b>Red flags:</b> hypotension, tachycardia หรือสัญญาณ shock, ไข้ต่อเนื่อง, ผื่นลุกลามเร็ว/erythroderma, pustules confluent หรือ pseudo-Nikolsky sign, mucosal erosion/ตุ่มพองที่ชวนคิดถึง SJS/TEN, หอบเหนื่อย, jaundice, creatinine เพิ่ม หรือปัสสาวะลดลง ต้องประเมิน systemic involvement, infection และ overlap SCAR โดยเร่งด่วน; แจ้ง ICU เมื่อมี hemodynamic instability หรือ vital signs ผิดปกติรุนแรง</div>
  <div class="case-section">
