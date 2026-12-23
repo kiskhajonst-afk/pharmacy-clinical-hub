@@ -305,47 +305,140 @@
           <div class="proto-card proto-rose" onclick="showAllergyTopic('anaphylaxis')"><h3>Anaphylaxis 2017</h3><p>แนวทางการรักษาและวินิจฉัยภาวะ anaphylaxis</p></div>
         </div>
 
-        <!-- โครงสร้างผังต้นไม้ Protocol (ตาม CSS ที่ส่งมา) -->
-        <div class="prt hmode" id="protocolTreeWrap">
-          <div class="ptitle">
-            <span>ตัวอย่างผังตัดสินใจ (Protocol Flowchart)</span>
-            <span class="pbadge" style="background:#0d9488">Interactive Tree</span>
-            <button type="button" class="btn" style="margin-left:auto" onclick="document.getElementById('protocolTreeWrap').classList.toggle('hmode')">สลับมุมมอง แนวนอน / แนวตั้ง</button>
+        <!-- แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs (เหมือนภาพต้นฉบับเป๊ะ ตัดรอยปากกาออกทั้งหมด) -->
+<div class="prt hmode" id="protocolTreeWrap">
+  <div class="ptitle">
+    <span>แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs</span>
+    <span class="pbadge" style="background:#0284c7">NSAIDs Protocol</span>
+    <button type="button" class="btn" style="margin-left:auto" onclick="document.getElementById('protocolTreeWrap').classList.toggle('hmode')">สลับมุมมอง แนวนอน / แนวตั้ง</button>
+  </div>
+  <div class="tw">
+    <div class="forest">
+      <ul class="tr">
+        <li>
+          <div class="bx kq kw" style="text-align:center">
+            <p><strong>แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs</strong></p>
           </div>
-          <div class="tw">
-            <div class="forest">
-              <ul class="tr">
+          <ul>
+            <!-- กิ่งที่ 1: เคยใช้ยา NSAIDs มาก่อน ไม่แพ้ -->
+            <li>
+              <div class="bx kn ar" style="text-align:center">
+                <p>เคยใช้ยา NSAIDs มาก่อน <strong>ไม่แพ้</strong></p>
+              </div>
+              <ul>
                 <li>
-                  <div class="bx kq kw">
-                    <div class="bh">ประเมินผู้ป่วยสงสัยแพ้ยา</div>
-                    <p>แยกลักษณะอาการแพ้: Type A (อาการข้างเคียง) vs Type B (ภูมิแพ้ยา)</p>
+                  <div class="bx kq ar" style="text-align:center">
+                    <p>เป็นยาที่โครงสร้าง<u>ต่างกัน</u></p>
                   </div>
                   <ul>
                     <li>
-                      <div class="bx kn ar">
-                        <div class="bh">Non-severe / Delayed</div>
-                        <p>เช่น MP rash ไม่มีอาการเตือนอันตราย</p>
+                      <div class="bx kn ar" style="text-align:center">
+                        <p>True allergy</p>
                       </div>
+                      <ul>
+                        <li>
+                          <div class="bx kr ar">
+                            <p><u>หมายเหตุในบัตรแพ้ยาว่า</u></p>
+                            <p>ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)</p>
+                          </div>
+                        </li>
+                      </ul>
                     </li>
+                  </ul>
+                </li>
+                <li>
+                  <div class="bx kq ar" style="text-align:center">
+                    <p>เป็นยาที่โครงสร้าง<u>เหมือนกัน</u></p>
+                  </div>
+                  <ul>
+                    <li>
+                      <div class="bx kn ar" style="text-align:center">
+                        <p>True allergy - เป็นไปได้น้อย ควรประเมินซ้ำ</p>
+                      </div>
+                      <ul>
+                        <li>
+                          <div class="bx kr ar">
+                            <p><u>หมายเหตุในบัตรแพ้ยาว่า</u></p>
+                            <p>สามารถใช้ยาชนิดอื่นในกลุ่มเดียวกันได้ (ระบุ)</p>
+                          </div>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+
+            <!-- กิ่งที่ 2: เคยแพ้ยา NSAIDs มาก่อน -->
+            <li>
+              <div class="bx kn ar" style="text-align:center">
+                <p>เคยแพ้ยา NSAIDs มาก่อน</p>
+              </div>
+              <ul>
+                <li>
+                  <div class="bx kq ar" style="text-align:center">
+                    <p>แพ้ยาที่โครงสร้าง<u>ต่างกัน</u></p>
+                  </div>
+                  <ul>
+                    <li>
+                      <div class="bx kr kw ar">
+                        <p>**กรณีแพ้แบบ <u>urticaria, angioedema, asthma, anaphylaxis</u> : อาจเป็น true or pseudoallergy</p>
+                        <p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ควรหลีกเลี่ยงการใช้ NSAIDs ที่ยับยั้ง COX-I หากมีความจำเป็นต้องใช้ยาควรเลี่ยงไปใช้กลุ่มอื่นหรือ COX-II แทน หรือถ้ามีประวัติใช้ NSAIDs ตัวใดได้ ให้เลือกใช้ตัวนั้น</p>
+                      </div>
+                      <ul>
+                        <li>
+                          <div class="bx kr ar">
+                            <p>** กรณีแพ้แบบ <u>MP rash, fixed drug</u> : เป็น true allergy</p>
+                            <p><u>หมายเหตุ</u> ในบัตรแพ้ยาว่า<br>ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)</p>
+                          </div>
+                        </li>
+                        <li>
+                          <div class="bx kr ar">
+                            <p>** กรณีแพ้แบบ <u>SJS, TEN</u> : เป็น true allergy</p>
+                            <p><u>หมายเหตุ</u> ในบัตรแพ้ยาว่า<br>ควรหลีกเลี่ยงยา NSAIDs และเลือกใช้ยาแก้ปวดกลุ่มอื่นแทน</p>
+                          </div>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li>
+                  <div class="bx kq ar" style="text-align:center">
+                    <p>แพ้ยาที่โครงสร้าง<u>เหมือนกัน</u></p>
+                  </div>
+                  <ul>
                     <li>
                       <div class="bx kr ar">
-                        <div class="bh">Severe / Immediate</div>
-                        <p>เช่น Anaphylaxis, SJS/TEN, DRESS, AGEP → <u>ออกบัตรแพ้ยา</u> และหลีกเลี่ยงยาในกลุ่ม</p>
-                      </div>
-                    </li>
-                    <li>
-                      <div class="bx kh ar">
-                        <div class="bh">ตรวจสอบ Cross-reactivity</div>
-                        <p>พิจารณาโครงสร้างเคมี/R1 side chain ก่อนเลือกยาทางเลือก</p>
+                        <p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)</p>
                       </div>
                     </li>
                   </ul>
                 </li>
               </ul>
-            </div>
-            <div class="pnote"><u>หมายเหตุ:</u> คุณสามารถนำโค้ดผังต้นไม้ (<code>&lt;ul class="tr"&gt;</code> และตาราง <code>&lt;table class="xt"&gt;</code>) ของแต่ละกลุ่มยามาใส่เพิ่มในส่วนนี้ได้ทันที โดยสไตล์ CSS รองรับทั้งโหมดแนวนอน (<code>.hmode</code>) และหน้าจอมือถือเรียบร้อยแล้วครับ</div>
-          </div>
-        </div>
+            </li>
+
+            <!-- กิ่งที่ 3: ไม่เคยใช้ NSAIDs มาก่อน -->
+            <li>
+              <div class="bx kn ar" style="text-align:center">
+                <p>ไม่เคยใช้ NSAIDs มาก่อน</p>
+              </div>
+              <ul>
+                <li>
+                  <div class="bx kr kw ar">
+                    <p>** กรณีแพ้แบบ <u>MP rash, fixed drug</u> :<br>เป็น true allergy<br><u>หมายเหตุในบัตรแพ้ยาว่า</u> ควรหลีกเลี่ยงยาที่มีโครงสร้างเหมือนกัน (ระบุ)</p>
+                    <p>** กรณีแพ้แบบ <u>urticaria, asthma, angioedema, anaphylaxis + มีประวัติ asthma, ภูมิแพ้</u> : เป็น Pseudoallergy</p>
+                    <p>** กรณีแพ้แบบ <u>urticaria, asthma, angioedema, anaphylaxis แต่ไม่มีประวัติ asthma, ภูมิแพ้</u> :<br>อาจเป็น true or pseudoallergy<br><u>หมายเหตุในบัตรแพ้ยาว่า</u> ควรหลีกเลี่ยงการใช้ NSAIDs ที่ยับยั้ง COX-I หากมีความจำเป็นต้องใช้ยา ควรหลีกเลี่ยงไปใช้กลุ่มอื่นหรือใช้ยา COX-II แทน</p>
+                    <p>** กรณีแพ้แบบ <u>SJS, TEN</u>:<br>เป็น true allergy<br><u>หมายเหตุในบัตรแพ้ยาว่า</u> ควรหลีกเลี่ยงยากลุ่ม NSAIDs และเลือกใช้ยาแก้ปวดกลุ่มอื่นแทน</p>
+                  </div>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
       </section>
 
       <section id="allergyTopicDetail" class="page">
