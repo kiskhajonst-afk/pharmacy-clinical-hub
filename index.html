@@ -36,7 +36,7 @@
 @media(max-width:1050px){#allergyTopicGrid.allergy-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
-<!-- สไตล์สำหรับ RegiSCAR, EuroSCAR, SJS/TEN (ตามรูป 3-8) -->
+<!-- สไตล์สำหรับ RegiSCAR, EuroSCAR, SJS/TEN -->
 <style id="scar-tool-css">
 .scar-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;margin-top:14px;box-shadow:0 4px 16px rgba(15,23,42,0.04)}
 .scar-head{padding:12px 18px;font-weight:700;font-size:20px!important;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #e2e8f0}
@@ -267,7 +267,6 @@
   .home-assessment-strip .card .link{padding:3px 10px;border-radius:999px;background:rgba(13,148,136,0.08);transition:all .18s ease}
   .home-assessment-strip .card:hover .link{background:#0d9488;color:#fff!important}
 
-  /* หน้า แนวทางการออกบัตร — ปรับตัวอักษรใหญ่ขึ้นพอดีกรอบ + สีพาสเทลละมุน */
   .proto-top-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:12px}
   .proto-bottom-row{display:grid;grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;gap:12px;margin-bottom:16px}
   .proto-card{border-radius:18px;padding:20px 14px;text-align:center;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,background .2s ease,color .2s ease;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:126px;border:2px solid transparent;position:relative;overflow:hidden}
@@ -276,7 +275,6 @@
   .proto-card h3{margin:0 0 6px!important;font-size:25px!important;font-weight:800!important;line-height:1.15!important;transition:color .18s ease}
   .proto-card p{margin:0!important;font-size:17.5px!important;line-height:1.25!important;font-weight:600!important;transition:color .18s ease}
 
-  /* สีพาสเทลปกติ */
   .proto-red-solid{background:#ffe4e6!important;border-color:#fda4af!important}.proto-red-solid h3{color:#be123c!important}.proto-red-solid p{color:#881337!important}
   .proto-yellow{background:#fef3c7!important;border-color:#fcd34d!important}.proto-yellow h3{color:#b45309!important}.proto-yellow p{color:#78350f!important}
   .proto-purple{background:#f3e8ff!important;border-color:#d8b4fe!important}.proto-purple h3{color:#6b21a8!important}.proto-purple p{color:#581c87!important}
@@ -285,7 +283,6 @@
   .proto-green{background:#d1fae5!important;border-color:#6ee7b7!important}.proto-green h3{color:#047857!important}.proto-green p{color:#064e3b!important}
   .proto-rose{background:#ffe4e6!important;border-color:#fda4af!important}.proto-rose h3{color:#9f1239!important}.proto-rose p{color:#881337!important}
 
-  /* สีพาสเทลตอนกดเลือก (เข้มขึ้นนิดๆ ละมุนตา ตัวอักษรคมชัด) */
   .proto-card.active-proto{transform:translateY(-4px) scale(1.02)!important}
   .proto-card.active-proto h3,.proto-card.active-proto p{color:#ffffff!important}
   .proto-red-solid.active-proto{background:linear-gradient(135deg,#fb7185 0%,#e11d48 100%)!important;border-color:#f43f5e!important;box-shadow:0 10px 24px rgba(244,63,94,0.32)!important}
@@ -299,20 +296,40 @@
   @media(max-width:1050px){.proto-top-row,.proto-bottom-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:600px){.proto-top-row,.proto-bottom-row{grid-template-columns:1fr}}
 
-  /* หน้า Timeline */
-  .ht-grid{display:grid!important;grid-template-columns:320px 1fr!important;gap:14px!important;align-items:start!important}
+  /* หน้า Timeline - ปรับให้กว้างพอดีกับฟอร์มตามภาพตัวอย่าง */
+  .ht-grid{display:grid!important;grid-template-columns:390px 1fr!important;gap:14px!important;align-items:start!important}
   @media(max-width:1024px){.ht-grid{grid-template-columns:1fr!important}}
   .ht-card{background:#fff!important;border:1px solid #e2e8f0!important;border-radius:14px!important;padding:14px!important;margin-bottom:12px!important;box-shadow:0 4px 14px rgba(15,23,42,0.04)!important}
   .ht-card h3{margin:0 0 8px!important;font-size:18px!important;color:#1e293b!important}
-  .ht-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .ht-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
   .ht-card-head h3{margin:0!important}
   .ht-card label{display:block;font-size:15px!important;color:#475569;margin:6px 0 3px;font-weight:600}
-  .ht-card input,.ht-card textarea{width:100%;padding:6px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:15.5px!important;background:#fff}
+  .ht-card input[type="text"],.ht-card input[type="date"],.ht-card input:not([type]),.ht-card select,.ht-card textarea{width:100%;padding:6px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15.5px!important;background:#fff;color:#1e293b}
   .ht-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .ht-sm{background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;border-radius:8px;padding:4px 10px;font-size:14.5px!important;font-weight:700}
-  .ht-item-box{border:1px solid #e2e8f0;background:#f8fafc;border-radius:10px;padding:8px;margin-bottom:6px}
-  .ht-item-row{display:flex;gap:6px;align-items:center;margin-bottom:4px}
-  .ht-del{background:#fef2f2;color:#dc2626;border:1px solid #fecaca;border-radius:8px;padding:4px 8px;font-size:14px!important;font-weight:700;white-space:nowrap}
+  .ht-sm{background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:8px;padding:4px 12px;font-size:14.5px!important;font-weight:700;white-space:nowrap}
+  .ht-sm:hover{background:#f8fafc;border-color:#94a3b8}
+  .ht-item-box{border:1px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:12px;margin-bottom:10px}
+  .ht-item-row{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+  .ht-drug-top{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+  .ht-drug-top input{flex:1;min-width:130px}
+  .ht-drug-top select{width:88px;flex-shrink:0}
+  .ht-period-box{border-top:1px dashed #cbd5e1;margin-top:8px;padding-top:8px}
+  .ht-period-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:14.5px!important;color:#475569;font-weight:700}
+  .ht-chk-group{border:1px dashed #cbd5e1;border-radius:10px;background:#fff;padding:8px 10px;margin-top:8px;display:grid;gap:4px}
+  .ht-chk-label{display:flex!important;align-items:center;gap:8px;margin:0!important;font-size:14.5px!important;font-weight:600!important;color:#334155!important;cursor:pointer}
+  .ht-chk-label input[type="checkbox"]{width:16px!important;height:16px!important;accent-color:#0f766e;cursor:pointer;flex-shrink:0}
+  .ht-del{background:#fff;color:#ef4444;border:1px solid #fca5a5;border-radius:8px;padding:4px 10px;font-size:14.5px!important;font-weight:700;white-space:nowrap}
+  .ht-del:hover{background:#fef2f2}
+  .ht-del-x{background:#fff;color:#ef4444;border:1px solid #fca5a5;border-radius:8px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+  .ht-del-x:hover{background:#fef2f2}
+  .ht-lab-row{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+  .ht-lab-row input[type="date"]{flex:1.15;min-width:0}
+  .ht-lab-row input[type="text"]{flex:1;min-width:0}
+  .ht-add-row-dashed{width:100%;margin-top:6px;padding:6px 10px;background:#fff;color:#7c3aed;border:1.5px dashed #a78bfa;border-radius:10px;font-weight:700;font-size:15px!important;transition:all .16s ease}
+  .ht-add-row-dashed:hover{background:#f5f3ff;border-color:#7c3aed}
+  .ht-hint-sm{font-size:13.5px!important;color:#64748b;margin:2px 0 8px}
+  .ht-btn-save-graph{width:100%;margin-top:10px;background:#0f766e;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:17px!important;box-shadow:0 4px 12px rgba(15,118,110,0.22);transition:all .16s ease}
+  .ht-btn-save-graph:hover{background:#115e59;transform:translateY(-1px)}
   .ht-actions{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
   .ht-btn-primary{background:#0f766e;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700}
   .ht-btn-dark{background:#1e293b;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700}
@@ -411,7 +428,7 @@
           <article class="card"><div class="ico">●</div><h3>SJS/TEN (SCORTEN &amp; ALDEN)</h3><p>ประเมินความรุนแรงและยาที่เป็นสาเหตุของ SJS/TEN</p><div class="cardfoot"><span>SCORTEN + ALDEN</span><button class="link" onclick="openTool('sjsten')">เปิด →</button></div></article>
           <article class="card"><div class="ico">▤</div><h3>แบบประเมิน Adverse Drug Reaction (ADR)</h3><p>จำแนก Type A/B, ประเมิน Naranjo, Preventability และความรุนแรงของ ADR</p><div class="cardfoot"><span>ADR assessment</span><button class="link" onclick="openADRAssessment()">เปิด →</button></div></article>
           <article class="card"><div class="ico">＋</div><h3>Metformin Associated Lactic Acidosis (MALA)</h3><p>ประเมินผู้ป่วยสงสัย MALA ทบทวนสาเหตุ และแนวทางการใช้ Metformin</p><div class="cardfoot"><span>MALA assessment</span><button class="link" onclick="openMALAAssessment()">เปิด →</button></div></article>
-          <article class="card"><div class="ico">▬</div><h3>Drug Allergy Timeline</h3><p>สร้างเส้นเวลาการเริ่มยา หยุดยา อาการที่แพ้ และผลแล็บ</p><div class="cardfoot"><span>Timeline PNG</span><button class="link" onclick="go('htimeline')">เปิด →</button></div></article>
+          <article class="card"><div class="ico">▬</div><h3>Drug Allergy Timeline</h3><p>สร้างเส้นเวลาการเริ่มยา หยุดยา อาการไม่พึงประสงค์จากยา และผลแล็บ</p><div class="cardfoot"><span>Timeline PNG</span><button class="link" onclick="go('htimeline')">เปิด →</button></div></article>
         </div>
       </section>
 
@@ -1176,39 +1193,95 @@
         </div>
       </section>
 
+      <!-- หน้า Timeline ที่ปรับปรุงตามภาพตัวอย่าง -->
       <section id="htimeline" class="page">
         <div class="eyebrow">CLINICAL ASSESSMENT / TIMELINE</div>
         <h1 class="heading">Drug Allergy Timeline</h1>
-        <p class="sub">สร้างเส้นเวลาการเริ่มยา หยุดยา อาการที่แพ้ และผลแล็บ พร้อมบันทึกเป็นรูปภาพ PNG</p>
+        <p class="sub">สร้างเส้นเวลาการเริ่มยา หยุดยา อาการไม่พึงประสงค์จากยา และผลตรวจทางห้องปฏิบัติการ พร้อมบันทึกเป็นรูปภาพ PNG</p>
         <div class="ht-grid">
           <div class="ht-form-col">
-            <div class="ht-card"><h3>ข้อมูลหัวกระดาษ</h3><label>ชื่อโรงพยาบาล</label><input id="ht_hosp" value="โรงพยาบาลมหาสารคาม"><label>ชื่อผู้ป่วย</label><input id="ht_ptName" placeholder="ชื่อ-นามสกุล ผู้ป่วย"><div class="ht-row2"><div><label>HN</label><input id="ht_ptHN" placeholder="HN"></div><div><label>AN</label><input id="ht_ptAN" placeholder="AN"></div></div><div class="ht-row2"><div><label>จัดทำโดย</label><input id="ht_author" placeholder="ชื่อผู้จัดทำ"></div><div><label>วันที่จัดทำ</label><input id="ht_docDate" type="date"></div></div><label>Pharmacist Note</label><textarea id="ht_note" rows="3"></textarea></div>
-            <div class="ht-card"><div class="ht-card-head"><h3>รายการยา</h3><button type="button" class="ht-sm" id="ht_addDrug">+ เพิ่มยา</button></div><div id="ht_drugList"></div></div>
-            <div class="ht-card"><div class="ht-card-head"><h3>อาการที่แพ้</h3><button type="button" class="ht-sm" id="ht_addRx">+ เพิ่มอาการ</button></div><div id="ht_rxList"></div></div>
-            <div class="ht-card"><div class="ht-card-head"><h3>ผลแล็บ</h3><button type="button" class="ht-sm" id="ht_addLab">+ เพิ่มแล็บ</button></div><div id="ht_labList"></div>
+            <!-- 1. ข้อมูลหัวกระดาษ -->
+            <div class="ht-card">
+              <h3>ข้อมูลหัวกระดาษ</h3>
+              <label>ชื่อโรงพยาบาล</label><input id="ht_hosp" value="โรงพยาบาลมหาสารคาม">
+              <label>ชื่อผู้ป่วย</label><input id="ht_ptName" placeholder="ชื่อ-นามสกุล ผู้ป่วย">
+              <div class="ht-row2">
+                <div><label>HN</label><input id="ht_ptHN" placeholder="HN"></div>
+                <div><label>AN</label><input id="ht_ptAN" placeholder="AN"></div>
+              </div>
+              <div class="ht-row2">
+                <div><label>จัดทำโดย</label><input id="ht_author" placeholder="ชื่อผู้จัดทำ"></div>
+                <div><label>วันที่จัดทำ</label><input id="ht_docDate" type="date"></div>
+              </div>
+            </div>
+
+            <!-- 2. บันทึกรายการยา -->
+            <div class="ht-card">
+              <div class="ht-card-head">
+                <h3>บันทึกรายการยา</h3>
+                <button type="button" class="ht-sm" id="ht_addDrug">+ เพิ่มยา</button>
+              </div>
+              <div id="ht_drugList"></div>
+            </div>
+
+            <!-- 3. บันทึกอาการไม่พึงประสงค์จากยา (ADR) -->
+            <div class="ht-card">
+              <div class="ht-card-head">
+                <h3>บันทึกอาการไม่พึงประสงค์จากยา (ADR)</h3>
+                <button type="button" class="ht-sm" id="ht_addRx">+ เพิ่มอาการ</button>
+              </div>
+              <div id="ht_rxList"></div>
+            </div>
+
+            <!-- 4. บันทึกผลตรวจทางห้องปฏิบัติการ -->
+            <div class="ht-card">
+              <div class="ht-card-head">
+                <h3>บันทึกผลตรวจทางห้องปฏิบัติการ</h3>
+                <button type="button" class="ht-sm" id="ht_addLab">+ เพิ่มแล็บ</button>
+              </div>
+              <div id="ht_labList"></div>
               <datalist id="ht_labPresets">
-                <option value="AST (U/L) [<40]"></option>
-                <option value="ALT (U/L) [<41]"></option>
-                <option value="ALP (U/L) [40-129]"></option>
-                <option value="Total Bilirubin (mg/dL) [<1.2]"></option>
-                <option value="Eosinophil (%) [1-6]"></option>
-                <option value="WBC (cells/mm³) [4,500-11,000]"></option>
-                <option value="Neutrophil (cells/mm³)"></option>
+                <option value="AST"></option>
+                <option value="ALT"></option>
+                <option value="ALP"></option>
+                <option value="Total Bilirubin"></option>
+                <option value="Eosinophil"></option>
+                <option value="WBC"></option>
+                <option value="Neutrophil"></option>
                 <option value="Atypical lymphocyte"></option>
-                <option value="Cr (mg/dL)"></option>
-                <option value="BUN (mg/dL)"></option>
-                <option value="HCO3 (mmol/L)"></option>
-                <option value="Glucose (mg/dL)"></option>
+                <option value="Cr"></option>
+                <option value="BUN"></option>
+                <option value="HCO3"></option>
+                <option value="Glucose"></option>
               </datalist>
             </div>
+
+            <!-- 5. ความเห็นเภสัชกร (Pharmacist Note) -->
+            <div class="ht-card">
+              <div class="ht-card-head"><h3>ความเห็นเภสัชกร (Pharmacist Note)</h3></div>
+              <div class="ht-hint-sm">ข้อความในส่วนนี้จะแสดงบริเวณด้านล่างของเอกสารขนาด A4</div>
+              <textarea id="ht_note" rows="4" placeholder="ระบุข้อเสนอแนะ ผลตรวจที่เกี่ยวข้อง หรือแผนการดูแลผู้ป่วย"></textarea>
+              <button type="button" class="ht-btn-save-graph" id="ht_saveGraph">บันทึกและอัปเดตลงกราฟ</button>
+            </div>
           </div>
+
           <div class="ht-preview-col">
             <div class="ht-card">
-              <div class="ht-actions"><button type="button" class="ht-btn-primary" id="ht_dlPng">ดาวน์โหลดเป็นรูปภาพ (PNG)</button><button type="button" class="ht-btn-dark" id="ht_copyImg">Copy รูปภาพ</button></div>
+              <div class="ht-actions">
+                <button type="button" class="ht-btn-primary" id="ht_dlPng">ดาวน์โหลดเป็นรูปภาพ (PNG)</button>
+                <button type="button" class="ht-btn-dark" id="ht_copyImg">Copy รูปภาพ</button>
+              </div>
               <div id="ht_captureArea" class="ht-capture">
                 <h2 id="ht_viewHosp" class="ht-hosp-title">โรงพยาบาลมหาสารคาม</h2>
                 <div id="ht_viewPt" class="ht-pt-meta"></div>
-                <div class="ht-legend"><b>หมายเหตุสัญลักษณ์:</b><span><i class="dot-start"></i> วันเริ่มยา</span><span><i class="dot-stop"></i> วันหยุดยา</span><span><i class="line-drug"></i> ช่วงได้รับยา</span><span><i class="tri-rx">▼</i> อาการที่แพ้</span><span><i class="box-lab"></i> ผลแล็บ</span></div>
+                <div class="ht-legend">
+                  <b>หมายเหตุสัญลักษณ์:</b>
+                  <span><i class="dot-start"></i> วันเริ่มยา</span>
+                  <span><i class="dot-stop"></i> วันหยุดยา</span>
+                  <span><i class="line-drug"></i> ช่วงได้รับยา</span>
+                  <span><i class="tri-rx">▼</i> อาการไม่พึงประสงค์จากยา</span>
+                  <span><i class="box-lab"></i> ผลแล็บ</span>
+                </div>
                 <div class="ht-svg-scroll"><svg id="ht_svg" width="820" height="220" viewBox="0 0 820 220"></svg></div>
                 <div id="ht_viewLabs" class="ht-lab-tags"></div>
                 <div class="ht-note-box"><b>Pharmacist Note / Clinical Comment:</b><div id="ht_viewNote">-</div></div>
@@ -1600,38 +1673,260 @@ function updateMALA(){
 async function copyMALAReport(){try{await navigator.clipboard.writeText($('malaReport').textContent);$('malaCopyStatus').textContent='คัดลอกสรุปการประเมิน MALA แล้ว';setTimeout(()=>$('malaCopyStatus').textContent='',2500);}catch(e){}}
 function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaAssessment select').forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value='';});updateMALA();}
 
-/* Timeline */
+/* Timeline (อัปเกรดตามภาพตัวอย่างทั้ง 3 ภาพ) */
 (function(){
   const byId=id=>document.getElementById(id);
-  const drugList=byId('ht_drugList'),rxList=byId('ht_rxList'),labList=byId('ht_labList');if(!drugList)return;
-  let drugs=[{name:'',start:'',stop:''}],rxs=[],labs=[{name:'AST (U/L) [<40]',value:'',date:''}];
+  const drugList=byId('ht_drugList'),rxList=byId('ht_rxList'),labList=byId('ht_labList');
+  if(!drugList)return;
+
+  const COLOR_MAP={
+    blue:'#1d4ed8',
+    teal:'#0f766e',
+    orange:'#ea580c',
+    purple:'#7c3aed',
+    red:'#dc2626',
+    slate:'#0f172a'
+  };
+
+  const LAB_DEFAULTS={
+    'AST':{unit:'U/L',ref:'<40'},
+    'ALT':{unit:'U/L',ref:'<41'},
+    'ALP':{unit:'U/L',ref:'40-129'},
+    'Total Bilirubin':{unit:'mg/dL',ref:'<1.2'},
+    'Eosinophil':{unit:'%',ref:'1-6'},
+    'WBC':{unit:'cells/mm³',ref:'4,500-11,000'},
+    'Neutrophil':{unit:'cells/mm³',ref:'1,500-7,500'},
+    'Atypical lymphocyte':{unit:'%',ref:'0'},
+    'Cr':{unit:'mg/dL',ref:'0.6-1.2'},
+    'BUN':{unit:'mg/dL',ref:'7-20'},
+    'HCO3':{unit:'mmol/L',ref:'22-28'},
+    'Glucose':{unit:'mg/dL',ref:'70-100'}
+  };
+
+  let drugs=[
+    {
+      name:'',
+      color:'blue',
+      periods:[
+        {dose:'',start:'',stop:'',timeFirst:'',timeLast:'',unknownStart:false,ongoing:false}
+      ]
+    }
+  ];
+  let rxs=[
+    {name:'',date:''}
+  ];
+  let labs=[
+    {
+      name:'AST',
+      unit:'U/L',
+      ref:'<40',
+      rows:[{date:'',value:''}]
+    }
+  ];
+
   const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
   function renderInputs(){
-    drugList.innerHTML=drugs.map((d,i)=>`<div class="ht-item-box"><div class="ht-item-row"><input list="commonDrugPresets" placeholder="เลือกหรือพิมพ์ชื่อยา" value="${esc(d.name)}" oninput="htUpdateDrug(${i},'name',this.value)"><button type="button" class="ht-del" onclick="htDelDrug(${i})">ลบ</button></div><div class="ht-row2"><div><label>เริ่ม</label><input type="date" value="${esc(d.start)}" oninput="htUpdateDrug(${i},'start',this.value)"></div><div><label>หยุด</label><input type="date" value="${esc(d.stop)}" oninput="htUpdateDrug(${i},'stop',this.value)"></div></div></div>`).join('');
-    rxList.innerHTML=rxs.map((r,i)=>`<div class="ht-item-box"><div class="ht-item-row"><input placeholder="อาการที่แพ้" value="${esc(r.name)}" oninput="htUpdateRx(${i},'name',this.value)"><button type="button" class="ht-del" onclick="htDelRx(${i})">ลบ</button></div><label>วันที่</label><input type="date" value="${esc(r.date)}" oninput="htUpdateRx(${i},'date',this.value)"></div>`).join('');
-    labList.innerHTML=labs.map((l,i)=>`<div class="ht-item-box"><div class="ht-item-row"><input list="ht_labPresets" placeholder="เลือกหรือพิมพ์ชื่อแล็บ" value="${esc(l.name)}" oninput="htUpdateLab(${i},'name',this.value)"><button type="button" class="ht-del" onclick="htDelLab(${i})">ลบ</button></div><div class="ht-row2"><div><label>ค่า</label><input placeholder="เช่น 120" value="${esc(l.value)}" oninput="htUpdateLab(${i},'value',this.value)"></div><div><label>วันที่</label><input type="date" value="${esc(l.date)}" oninput="htUpdateLab(${i},'date',this.value)"></div></div></div>`).join('');
+    drugList.innerHTML=drugs.map((d,i)=>`
+      <div class="ht-item-box">
+        <label style="margin-top:0">ชื่อยาและขนาดยา *</label>
+        <div class="ht-drug-top">
+          <input list="commonDrugPresets" placeholder="ชื่อยา เช่น Amoxicillin" value="${esc(d.name)}" oninput="htUpdateDrug(${i},'name',this.value)">
+          <select onchange="htUpdateDrug(${i},'color',this.value)">
+            <option value="blue" ${d.color==='blue'?'selected':''}>น้ำเงิน</option>
+            <option value="teal" ${d.color==='teal'?'selected':''}>เขียว</option>
+            <option value="orange" ${d.color==='orange'?'selected':''}>ส้ม</option>
+            <option value="purple" ${d.color==='purple'?'selected':''}>ม่วง</option>
+            <option value="red" ${d.color==='red'?'selected':''}>แดง</option>
+            <option value="slate" ${d.color==='slate'?'selected':''}>ดำ</option>
+          </select>
+          <button type="button" class="ht-sm" onclick="htAddDrugPeriod(${i})">+ ช่วง</button>
+        </div>
+        <button type="button" class="ht-del" onclick="htDelDrug(${i})" style="margin-bottom:4px">ลบ</button>
+
+        ${d.periods.map((p,pi)=>`
+          <div class="ht-period-box">
+            ${d.periods.length>1?`<div class="ht-period-head"><span>ช่วงที่ ${pi+1}</span><button type="button" class="ht-del" style="padding:2px 8px" onclick="htDelDrugPeriod(${i},${pi})">ลบช่วง</button></div>`:''}
+            <label>ขนาดยา / วิธีใช้ (ถ้ามี)</label>
+            <input type="text" placeholder="เช่น 1 g IV ทุก 24 ชั่วโมง" value="${esc(p.dose)}" oninput="htUpdatePeriod(${i},${pi},'dose',this.value)">
+            <div class="ht-row2">
+              <div><label>วันที่เริ่มใช้ยา *</label><input type="date" value="${esc(p.start)}" oninput="htUpdatePeriod(${i},${pi},'start',this.value)"></div>
+              <div><label>วันที่หยุดยา *</label><input type="date" value="${esc(p.stop)}" oninput="htUpdatePeriod(${i},${pi},'stop',this.value)"></div>
+            </div>
+            <div class="ht-row2">
+              <div><label>เวลาที่ได้รับยาครั้งแรก (ถ้ามี)</label><input type="text" placeholder="เช่น 08:00 น." value="${esc(p.timeFirst)}" oninput="htUpdatePeriod(${i},${pi},'timeFirst',this.value)"></div>
+              <div><label>เวลาที่ได้รับยาครั้งสุดท้าย (ถ้ามี)</label><input type="text" placeholder="เช่น 18:00 น." value="${esc(p.timeLast)}" oninput="htUpdatePeriod(${i},${pi},'timeLast',this.value)"></div>
+            </div>
+            <div class="ht-chk-group">
+              <label class="ht-chk-label"><input type="checkbox" ${p.unknownStart?'checked':''} onchange="htUpdatePeriod(${i},${pi},'unknownStart',this.checked)"> ไม่ทราบวันที่เริ่มใช้ยา สำหรับยาเดิมที่ผู้ป่วยใช้มาก่อนหน้า (◀)</label>
+              <label class="ht-chk-label"><input type="checkbox" ${p.ongoing?'checked':''} onchange="htUpdatePeriod(${i},${pi},'ongoing',this.checked)"> ยังใช้ยาอยู่ในปัจจุบัน (▶)</label>
+            </div>
+          </div>
+        `).join('')}
+      </div>`).join('');
+
+    rxList.innerHTML=rxs.map((r,i)=>`
+      <div class="ht-item-box">
+        <label style="margin-top:0">ลักษณะอาการไม่พึงประสงค์ที่ตรวจพบ *</label>
+        <input type="text" placeholder="ระบุอาการที่ตรวจพบ เช่น Maculopapular rash" value="${esc(r.name)}" oninput="htUpdateRx(${i},'name',this.value)">
+        <label>วันที่เริ่มปรากฏอาการ *</label>
+        <input type="date" value="${esc(r.date)}" oninput="htUpdateRx(${i},'date',this.value)">
+        <div style="margin-top:8px"><button type="button" class="ht-del" onclick="htDelRx(${i})">ลบ</button></div>
+      </div>`).join('');
+
+    labList.innerHTML=labs.map((l,i)=>`
+      <div class="ht-item-box">
+        <label style="margin-top:0">ชื่อรายการตรวจ *</label>
+        <div class="ht-drug-top">
+          <input list="ht_labPresets" placeholder="เช่น AST" value="${esc(l.name)}" oninput="htUpdateLabName(${i},this.value)">
+          <button type="button" class="ht-del" onclick="htDelLab(${i})">ลบ</button>
+        </div>
+        <div class="ht-hint-sm">เมื่อเลือกจากรายการที่ระบบแนะนำ ระบบจะเติมหน่วยและค่าอ้างอิงให้อัตโนมัติ</div>
+        <div class="ht-row2">
+          <div><label>หน่วยวัด</label><input type="text" placeholder="เช่น U/L" value="${esc(l.unit)}" oninput="htUpdateLab(${i},'unit',this.value)"></div>
+          <div><label>ค่าอ้างอิงปกติ</label><input type="text" placeholder="เช่น <40" value="${esc(l.ref)}" oninput="htUpdateLab(${i},'ref',this.value)"></div>
+        </div>
+        <div class="ht-period-box">
+          <label style="margin-top:0">ผลตรวจรายวัน * <span style="font-weight:400;color:#64748b">(บันทึกได้หลายวัน)</span></label>
+          ${l.rows.map((row,ri)=>`
+            <div class="ht-lab-row">
+              <input type="date" value="${esc(row.date)}" oninput="htUpdateLabRow(${i},${ri},'date',this.value)">
+              <input type="text" placeholder="เช่น 1.5" value="${esc(row.value)}" oninput="htUpdateLabRow(${i},${ri},'value',this.value)">
+              <button type="button" class="ht-del-x" title="ลบแถว" onclick="htDelLabRow(${i},${ri})">✕</button>
+            </div>
+          `).join('')}
+          <button type="button" class="ht-add-row-dashed" onclick="htAddLabRow(${i})">+ เพิ่มแถว</button>
+        </div>
+      </div>`).join('');
+
     drawTimeline();
   }
-  window.htUpdateDrug=(i,k,v)=>{drugs[i][k]=v;drawTimeline();};window.htDelDrug=i=>{drugs.splice(i,1);renderInputs();};
-  window.htUpdateRx=(i,k,v)=>{rxs[i][k]=v;drawTimeline();};window.htDelRx=i=>{rxs.splice(i,1);renderInputs();};
-  window.htUpdateLab=(i,k,v)=>{labs[i][k]=v;drawTimeline();};window.htDelLab=i=>{labs.splice(i,1);renderInputs();};
-  byId('ht_addDrug').onclick=()=>{drugs.push({name:'',start:'',stop:''});renderInputs();};
+
+  window.htUpdateDrug=(i,k,v)=>{drugs[i][k]=v;drawTimeline();};
+  window.htDelDrug=i=>{drugs.splice(i,1);renderInputs();};
+  window.htAddDrugPeriod=i=>{drugs[i].periods.push({dose:'',start:'',stop:'',timeFirst:'',timeLast:'',unknownStart:false,ongoing:false});renderInputs();};
+  window.htDelDrugPeriod=(i,pi)=>{drugs[i].periods.splice(pi,1);renderInputs();};
+  window.htUpdatePeriod=(i,pi,k,v)=>{drugs[i].periods[pi][k]=v;drawTimeline();};
+
+  window.htUpdateRx=(i,k,v)=>{rxs[i][k]=v;drawTimeline();};
+  window.htDelRx=i=>{rxs.splice(i,1);renderInputs();};
+
+  window.htUpdateLab=(i,k,v)=>{labs[i][k]=v;drawTimeline();};
+  window.htUpdateLabName=(i,v)=>{
+    labs[i].name=v;
+    const key=Object.keys(LAB_DEFAULTS).find(k=>k.toLowerCase()===v.trim().toLowerCase());
+    if(key){
+      labs[i].unit=LAB_DEFAULTS[key].unit;
+      labs[i].ref=LAB_DEFAULTS[key].ref;
+      renderInputs();
+      return;
+    }
+    drawTimeline();
+  };
+  window.htDelLab=i=>{labs.splice(i,1);renderInputs();};
+  window.htAddLabRow=i=>{labs[i].rows.push({date:'',value:''});renderInputs();};
+  window.htDelLabRow=(i,ri)=>{
+    if(labs[i].rows.length>1)labs[i].rows.splice(ri,1);
+    else labs[i].rows=[{date:'',value:''}];
+    renderInputs();
+  };
+  window.htUpdateLabRow=(i,ri,k,v)=>{labs[i].rows[ri][k]=v;drawTimeline();};
+
+  byId('ht_addDrug').onclick=()=>{drugs.push({name:'',color:'blue',periods:[{dose:'',start:'',stop:'',timeFirst:'',timeLast:'',unknownStart:false,ongoing:false}]});renderInputs();};
   byId('ht_addRx').onclick=()=>{rxs.push({name:'',date:''});renderInputs();};
-  byId('ht_addLab').onclick=()=>{labs.push({name:'',value:'',date:''});renderInputs();};
+  byId('ht_addLab').onclick=()=>{labs.push({name:'',unit:'',ref:'',rows:[{date:'',value:''}]});renderInputs();};
+  byId('ht_saveGraph').onclick=()=>{drawTimeline();};
   ['ht_hosp','ht_ptName','ht_ptHN','ht_ptAN','ht_author','ht_docDate','ht_note'].forEach(id=>byId(id).addEventListener('input',drawTimeline));
+
   function drawTimeline(){
     byId('ht_viewHosp').textContent=byId('ht_hosp').value||'โรงพยาบาลมหาสารคาม';
+    const ptName=byId('ht_ptName').value.trim(),hn=byId('ht_ptHN').value.trim(),an=byId('ht_ptAN').value.trim();
+    const metaParts=[];
+    if(ptName)metaParts.push('ชื่อ-สกุล: '+ptName);
+    if(hn)metaParts.push('HN: '+hn);
+    if(an)metaParts.push('AN: '+an);
+    byId('ht_viewPt').textContent=metaParts.join(' | ');
     byId('ht_viewNote').textContent=byId('ht_note').value||'-';
-    const allDates=[];drugs.forEach(d=>{if(d.start)allDates.push(d.start);if(d.stop)allDates.push(d.stop);});rxs.forEach(r=>{if(r.date)allDates.push(r.date);});labs.forEach(l=>{if(l.date)allDates.push(l.date);});
-    const svg=byId('ht_svg'),W=820,padL=160,padR=40,validDrugs=drugs.filter(d=>d.name||d.start||d.stop),H=Math.max(200,110+validDrugs.length*44);
+    const author=byId('ht_author').value.trim(),docDate=byId('ht_docDate').value;
+    byId('ht_viewFooter').textContent=(author?'จัดทำโดย: '+author:'')+(author&&docDate?' | ':'')+(docDate?'วันที่จัดทำ: '+formatBEDate(docDate):'');
+
+    const labTags=[];
+    labs.forEach(l=>{
+      if(!l.name)return;
+      const validRows=l.rows.filter(r=>r.date||r.value);
+      if(!validRows.length)return;
+      const meta=(l.unit?` ${l.unit}`:'')+(l.ref?` [${l.ref}]`:'');
+      validRows.forEach(r=>{
+        labTags.push(`<span class="ht-lab-pill">${esc(l.name)}: <b>${esc(r.value||'-')}</b>${esc(meta)}${r.date?' ('+formatBEDate(r.date)+')':''}</span>`);
+      });
+    });
+    byId('ht_viewLabs').innerHTML=labTags.join('');
+
+    const allDates=[];
+    drugs.forEach(d=>d.periods.forEach(p=>{if(p.start)allDates.push(p.start);if(p.stop)allDates.push(p.stop);}));
+    rxs.forEach(r=>{if(r.date)allDates.push(r.date);});
+    labs.forEach(l=>l.rows.forEach(r=>{if(r.date)allDates.push(r.date);}));
+
+    const svg=byId('ht_svg'),W=820,padL=185,padR=45;
+    const validDrugs=drugs.filter(d=>d.name||d.periods.some(p=>p.start||p.stop||p.dose));
+    const H=Math.max(210,115+validDrugs.length*48);
     svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-    if(!allDates.length){svg.innerHTML=`<line x1="${padL}" y1="70" x2="${W-padR}" y2="70" stroke="#cbd5e1" stroke-width="2"/><text x="${W/2}" y="110" text-anchor="middle" fill="#94a3b8" font-size="14">กรอกวันที่เริ่มยา / หยุดยา / อาการที่แพ้ เพื่อแสดงเส้น Timeline</text>`;return;}
-    const times=allDates.map(d=>new Date(d).getTime()),minT=Math.min(...times),maxT=Math.max(...times),span=Math.max(86400000,maxT-minT),xOf=d=>padL+((new Date(d).getTime()-minT)/span)*(W-padL-padR);
-    let out=`<line x1="${padL}" y1="50" x2="${W-padR}" y2="50" stroke="#94a3b8" stroke-width="1.5"/>`;
-    rxs.forEach(r=>{if(!r.date)return;const x=xOf(r.date);out+=`<line x1="${x}" y1="50" x2="${x}" y2="${H-20}" stroke="#fecaca" stroke-dasharray="4 4"/><text x="${x}" y="44" text-anchor="middle" fill="#dc2626" font-size="13">▼</text><text x="${x}" y="28" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="bold">${esc(r.name||'อาการที่แพ้')}</text>`;});
-    validDrugs.forEach((d,idx)=>{const y=86+idx*44;out+=`<text x="${padL-12}" y="${y+5}" text-anchor="end" fill="#0f172a" font-size="12" font-weight="600">${esc(d.name||'ไม่ระบุชื่อยา')}</text><line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#f1f5f9" stroke-width="1"/>`;if(d.start){const x1=xOf(d.start),x2=d.stop?xOf(d.stop):x1;out+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#0f172a" stroke-width="3"/><circle cx="${x1}" cy="${y}" r="4.5" fill="#0f172a"/>`;if(d.stop)out+=`<circle cx="${x2}" cy="${y}" r="4.5" fill="#fff" stroke="#0f172a" stroke-width="2"/>`;}});
+
+    if(!allDates.length){
+      svg.innerHTML=`<line x1="${padL}" y1="70" x2="${W-padR}" y2="70" stroke="#cbd5e1" stroke-width="2"/><text x="${W/2}" y="110" text-anchor="middle" fill="#94a3b8" font-size="14">กรอกวันที่เริ่มยา / หยุดยา / อาการไม่พึงประสงค์จากยา เพื่อแสดงเส้น Timeline</text>`;
+      return;
+    }
+
+    const times=allDates.map(d=>new Date(d).getTime());
+    const minT=Math.min(...times),maxT=Math.max(...times),span=Math.max(86400000,maxT-minT);
+    const xOf=d=>padL+((new Date(d).getTime()-minT)/span)*(W-padL-padR);
+
+    let out=`<line x1="${padL}" y1="54" x2="${W-padR}" y2="54" stroke="#94a3b8" stroke-width="1.5"/>`;
+
+    // เส้นแกนวันที่หัว-ท้าย
+    const fmtShort=t=>{const dt=new Date(t);return String(dt.getDate()).padStart(2,'0')+'/'+String(dt.getMonth()+1).padStart(2,'0')+'/'+(dt.getFullYear()+543);};
+    out+=`<text x="${padL}" y="70" text-anchor="middle" fill="#64748b" font-size="11">${fmtShort(minT)}</text>`;
+    if(maxT>minT)out+=`<text x="${W-padR}" y="70" text-anchor="middle" fill="#64748b" font-size="11">${fmtShort(maxT)}</text>`;
+
+    // อาการไม่พึงประสงค์จากยา (ADR)
+    rxs.forEach(r=>{
+      if(!r.date)return;
+      const x=xOf(r.date);
+      out+=`<line x1="${x}" y1="54" x2="${x}" y2="${H-16}" stroke="#fecaca" stroke-dasharray="4 4"/>`;
+      out+=`<text x="${x}" y="48" text-anchor="middle" fill="#dc2626" font-size="14">▼</text>`;
+      out+=`<text x="${x}" y="30" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="bold">${esc(r.name||'อาการไม่พึงประสงค์จากยา')}</text>`;
+    });
+
+    // รายการยา
+    validDrugs.forEach((d,idx)=>{
+      const y=96+idx*48;
+      const col=COLOR_MAP[d.color]||'#1d4ed8';
+      const doseTxt=(d.periods[0]&&d.periods[0].dose)?` (${d.periods[0].dose})`:'';
+      out+=`<text x="${padL-12}" y="${y+4}" text-anchor="end" fill="#0f172a" font-size="12.5" font-weight="700">${esc(d.name||'ไม่ระบุชื่อยา')}</text>`;
+      if(doseTxt)out+=`<text x="${padL-12}" y="${y+18}" text-anchor="end" fill="#64748b" font-size="10.5">${esc(d.periods[0].dose)}</text>`;
+      out+=`<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#f1f5f9" stroke-width="1"/>`;
+
+      d.periods.forEach(p=>{
+        if(!p.start&&!p.stop)return;
+        const x1=p.start?xOf(p.start):padL;
+        const x2=p.ongoing?(W-padR):(p.stop?xOf(p.stop):x1);
+        out+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="3.5"/>`;
+        if(p.unknownStart){
+          out+=`<text x="${x1-2}" y="${y+4}" text-anchor="end" fill="${col}" font-size="12">◀</text>`;
+        }else if(p.start){
+          out+=`<circle cx="${x1}" cy="${y}" r="4.5" fill="${col}"/>`;
+        }
+        if(p.ongoing){
+          out+=`<text x="${x2+2}" y="${y+4}" text-anchor="start" fill="${col}" font-size="12">▶</text>`;
+        }else if(p.stop){
+          out+=`<circle cx="${x2}" cy="${y}" r="4.5" fill="#fff" stroke="${col}" stroke-width="2.5"/>`;
+        }
+      });
+    });
+
     svg.innerHTML=out;
   }
+
   byId('ht_dlPng').onclick=async()=>{const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#ffffff'});const a=document.createElement('a');a.download='drug-allergy-timeline.png';a.href=c.toDataURL('image/png');a.click();};
   byId('ht_copyImg').onclick=async()=>{const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#ffffff'});c.toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);alert('Copy รูปภาพเรียบร้อยแล้วครับ');}catch(e){alert('เบราว์เซอร์ไม่รองรับ กรุณากดดาวน์โหลดเป็น PNG แทนครับ');}});};
   renderInputs();
