@@ -3,8 +3,7 @@
 <style>
 :root{--navy:#183650;--blue:#3979a5;--teal:#258477;--bg:#f3f6f9;--line:#dce4eb;--muted:#687887;--ink:#20313e;--white:#fff;--panel:#fff;--red:#dc2626;--mute:#64748b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.layout{min-height:100vh;display:grid;grid-template-columns:230px 1fr}.side{background:var(--navy);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:10px;padding:0 6px}.logo{width:38px;height:38px;border-radius:11px;background:white;color:var(--navy);display:grid;place-items:center;font-weight:800;flex-shrink:0}.brand b{font-size:13px;line-height:1.1;display:block}.brand small{display:block;color:#c6d5e0;font-size:10px;margin-top:2px;line-height:1.15}.navlabel{font-size:10px;letter-spacing:1px;color:#9db3c3;padding:0 10px;margin-bottom:6px}.nav{display:grid;gap:4px}.nav button{border:0;border-radius:9px;padding:10px 12px;color:#dce6ed;background:transparent;text-align:left;font:inherit;cursor:pointer}.nav button.active,.nav button:hover{background:#2b526e;color:white}.sideinfo{margin-top:auto;border:1px solid #48667d;border-radius:10px;padding:10px 12px;font-size:11px;line-height:1.5;color:#d4e0e8}.main{min-width:0}.top{height:58px;background:white;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:12px;color:var(--muted)}.pill{background:#edf5f3;color:#267367;padding:4px 10px;border-radius:30px}.content{max-width:1240px;margin:auto;padding:24px}.page{display:none}.page.active{display:block}.eyebrow{font-size:11px;color:var(--blue);font-weight:750;letter-spacing:.7px}.heading{font-size:24px;color:var(--navy);margin:4px 0}.sub{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 5px 18px #193b5508}.ico{width:38px;height:38px;border-radius:10px;background:#eaf1f6;display:grid;place-items:center;font-size:18px;color:var(--navy)}.tag{font-size:10px;color:#287568;background:#edf5f3;padding:4px 8px;border-radius:20px}.cardtop{display:flex;justify-content:space-between;align-items:center}.card h3{font-size:15px;color:var(--navy);margin:12px 0 6px}.card p{font-size:12px;color:var(--muted);line-height:1.5;min-height:34px}.cardfoot{border-top:1px solid #edf1f4;padding-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}button{cursor:pointer}.link{border:0;background:transparent;color:var(--blue);font-weight:700}.section{margin:22px 0 12px;color:var(--navy);font-size:16px}.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font:inherit;font-size:12px;font-weight:700;color:var(--navy)}.btn.primary{background:var(--navy);border-color:var(--navy);color:white}.btn.teal{background:var(--teal);border-color:var(--teal);color:white}.assessment-list{display:grid;gap:10px}.assessment-row{display:flex;justify-content:space-between;align-items:center;gap:14px;background:white;border:1px solid var(--line);border-radius:11px;padding:14px 16px}.assessment-row h3{font-size:14px;color:var(--navy);margin:0 0 4px}.assessment-row p{font-size:12px;color:var(--muted);margin:0}.workgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.panel h2{font-size:16px;color:var(--navy);margin:0 0 5px}.panel .sub{font-size:12px;margin-bottom:12px}.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;background:white}.q{padding:11px 0;border-top:1px solid #edf1f4}.qtitle{font-size:12px;font-weight:650;line-height:1.5;margin-bottom:6px}
-.case-mgmt{margin-top:16px;border:1px solid #d7e2ea;border-radius:12px;background:#fbfcfd;padding:14px}.case-mgmt h3{font-size:15px;color:#183650;margin:0 0 6px}.case-mgmt .case-intro{font-size:12px;line-height:1.6;color:#5c6e7c;margin:0 0 10px}.case-mgmt .case-section{background:#fff;border:1px solid #e0e7ed;border-radius:9px;padding:11px;margin:8px 0}.case-mgmt .case-section h4{font-size:13px;color:#245b79;margin:0 0 6px}.case-mgmt ul{margin:4px 0 0;padding-left:20px}.case-mgmt li{font-size:12px;line-height:1.65;margin:3px 0}.case-mgmt .case-alert{background:#fff5f0;border-left:4px solid #c66b4b;padding:9px 11px;border-radius:7px;margin:8px 0;color:#623f35}.case-mgmt .case-note{background:#eef4f7;border-left:4px solid #61849b;padding:9px 11px;border-radius:7px;margin:8px 0;color:#334d60}.case-mgmt .case-ref{font-size:11px;color:#687887;margin-top:8px}.case-mgmt .monitor-table-wrap{width:100%;overflow-x:auto;margin:6px 0 12px}.case-mgmt table.monitor-table{width:100%;min-width:640px;border-collapse:collapse}.case-mgmt table.monitor-table th,.case-mgmt table.monitor-table td{border:1px solid #dce4eb;padding:7px 9px;text-align:left;vertical-align:top}.case-mgmt table.monitor-table th{background:#eaf1f6;color:#183650;font-weight:750}.case-mgmt table.monitor-table td:first-child{width:20%;font-weight:600;color:#203a56}
-.qhint{line-height:1.6;color:#526575;background:#f4f7f9;border-left:3px solid #9aafbf;padding:7px 10px;border-radius:6px;margin:-1px 0 8px}.score-guide{line-height:1.65;background:#eef4f7;border:1px solid #dce6ec;border-radius:9px;padding:10px 12px;margin:6px 0 10px;color:#334b5e}.q select{width:100%;max-width:440px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;background:#fff}.scoreline{display:flex;justify-content:space-between;align-items:center;background:#eef4f7;padding:10px 12px;border-radius:9px;margin:10px 0}.score{font-size:22px;color:var(--navy);font-weight:800}.result{font-weight:700;color:var(--teal)}.preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fb;border:1px solid var(--line);border-radius:9px;padding:12px;font-family:ui-monospace,monospace;min-height:180px}.notice{line-height:1.55;color:#735d2b;background:#fff8e8;border:1px solid #efdfb6;border-radius:9px;padding:10px;margin-top:10px}.ref{color:var(--muted);line-height:1.55;margin-top:10px}.footer{border-top:1px solid var(--line);padding:12px 0;margin-top:24px;color:#82909c;display:flex;justify-content:space-between;gap:12px}
+.scoreline{display:flex;justify-content:space-between;align-items:center;background:#eef4f7;padding:10px 12px;border-radius:9px;margin:10px 0}.score{font-size:22px;color:var(--navy);font-weight:800}.result{font-weight:700;color:var(--teal)}.preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fb;border:1px solid var(--line);border-radius:9px;padding:12px;font-family:ui-monospace,monospace;min-height:180px}.notice{line-height:1.55;color:#735d2b;background:#fff8e8;border:1px solid #efdfb6;border-radius:9px;padding:10px;margin-top:10px}.ref{color:var(--muted);line-height:1.55;margin-top:10px}.footer{border-top:1px solid var(--line);padding:12px 0;margin-top:24px;color:#82909c;display:flex;justify-content:space-between;gap:12px}
 @media(max-width:900px){.layout{grid-template-columns:70px 1fr}.side{padding:16px 8px}.brand{justify-content:center}.brandtext,.navlabel,.navtext,.sideinfo{display:none}.nav button{text-align:center;padding:11px 4px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.layout{display:block}.side{height:56px;position:sticky;top:0;z-index:4;padding:6px 10px;display:flex;flex-direction:row;justify-content:space-between;align-items:center}.brand{justify-content:flex-start}.brandtext{display:block}.nav{display:flex}.nav button{padding:8px}.top{height:42px;padding:0 12px}.content{padding:16px 12px}.grid{grid-template-columns:1fr}.assessment-row{align-items:flex-start;flex-direction:column}.assessment-row .btn{width:100%}.footer{display:block}.footer span{display:block;margin-top:4px}}
 
@@ -35,6 +34,47 @@
 #allergyTopicGrid .topic-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:5px;border-top:1px solid #edf1f4;color:#668095;font-weight:600}
 #allergyTopicGrid .topic-arrow{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#f1f5f8;color:#285f83}
 @media(max-width:1050px){#allergyTopicGrid.allergy-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<!-- สไตล์สำหรับ RegiSCAR, EuroSCAR, SJS/TEN (ตามรูป 3-8) -->
+<style id="scar-tool-css">
+.scar-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;margin-top:14px;box-shadow:0 4px 16px rgba(15,23,42,0.04)}
+.scar-head{padding:12px 18px;font-weight:700;font-size:20px!important;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #e2e8f0}
+.scar-head.regi{background:#fee2e2;color:#7f1d1d;border-bottom-color:#fecaca}
+.scar-head.euro{background:#fef3c7;color:#78350f;border-bottom-color:#fde68a}
+.scar-head.sjs{background:#e2e8f0;color:#1e293b;border-bottom-color:#cbd5e1}
+.scar-body{padding:14px 18px}
+.scar-note{border:1.5px dashed;border-radius:12px;padding:12px 14px;margin-bottom:12px;line-height:1.55}
+.scar-note.regi{background:#fff5f5;border-color:#fca5a5;color:#7f1d1d}
+.scar-note.euro{background:#fffbeb;border-color:#fcd34d;color:#78350f}
+.scar-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid #f1f5f9;flex-wrap:wrap}
+.scar-row:last-child{border-bottom:0}
+.scar-q{display:flex;align-items:flex-start;gap:10px;flex:1;min-width:240px}
+.scar-num{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:15px!important;color:#fff;flex-shrink:0;margin-top:2px}
+.scar-num.regi{background:#ef4444}
+.scar-num.euro{background:#f59e0b}
+.scar-num.sjs{background:#475569}
+.scar-qtext{font-weight:700;color:#1e293b;line-height:1.35}
+.scar-qhint{display:block;font-weight:400;color:#64748b;font-size:15px!important;margin-top:2px}
+.scar-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.scar-pills input[type="radio"]{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.scar-pills label{display:inline-flex;align-items:center;gap:5px;padding:5px 14px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-weight:700;cursor:pointer;transition:all .16s ease;user-select:none}
+.scar-pills.regi label{border-color:#fca5a5;background:#fff5f5;color:#b91c1c}
+.scar-pills.regi label:has(input:checked){background:#ef4444;border-color:#ef4444;color:#fff}
+.scar-pills.euro label{border-color:#fcd34d;background:#fffbeb;color:#b45309}
+.scar-pills.euro label:has(input:checked){background:#f59e0b;border-color:#f59e0b;color:#fff}
+.scar-pills.sjs label{border-color:#cbd5e1;background:#f8fafc;color:#334155}
+.scar-pills.sjs label:has(input:checked){background:#475569;border-color:#475569;color:#fff}
+.scar-scorebar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#f8fafc;border-top:1px solid #e2e8f0;gap:12px;flex-wrap:wrap}
+.scar-status-pill{padding:5px 14px;border-radius:10px;border:1.5px dashed #cbd5e1;background:#fff;font-weight:700;color:#475569}
+.scar-status-pill.done{border-style:solid;border-color:#0d9488;background:#f0fdfa;color:#0f766e}
+.scar-subhead{font-size:18px!important;font-weight:800;color:#334155;margin:14px 0 6px;padding:6px 10px;background:#f1f5f9;border-radius:8px}
+.mon-table{width:100%;border-collapse:collapse}
+.mon-table th,.mon-table td{border-bottom:1px solid #e2e8f0;padding:10px 12px;text-align:left;vertical-align:middle}
+.mon-table th{color:#475569;font-weight:700;background:#f8fafc}
+.mon-table input[type="checkbox"]{width:20px;height:20px;cursor:pointer;accent-color:#ef4444}
+.mon-table.euro input[type="checkbox"]{accent-color:#f59e0b}
+.mon-table.sjs input[type="checkbox"]{accent-color:#475569}
 </style>
 
 <!-- แนวทางการออกบัตร (Protocol Flowchart) -->
@@ -110,7 +150,6 @@
  .bx.ar::before{display:none}
 }
 
-/* กล่องการ์ด Anaphylaxis ด้านล่าง */
 .ana-info-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px;box-shadow:0 4px 12px rgba(15,23,42,0.03)}
 .ana-info-head{padding:10px 16px;font-weight:700;display:flex;align-items:center;gap:8px;color:#0f172a}
 .ana-info-body{padding:12px 18px 14px}
@@ -135,7 +174,6 @@
   body :is(h1,.heading){font-size:30px!important;line-height:1.25!important;font-weight:700!important}
   body :is(h2,.section,.panel h2,.allergy-article h2,.adr-panel h2,.mala-panel h2){font-size:23px!important;line-height:1.3!important}
   body :is(h3,.card h3,.assessment-row h3,.allergy-article h3,.adr-panel h3,.mala-panel h3){font-size:20px!important;line-height:1.3!important}
-  /* ปรับระยะบรรทัดโลโก้ Rx / PHARMACY CLINICAL HUB ให้ชิดสวยพอดี */
   body .brand{gap:10px!important;align-items:center!important}
   body .brand b{font-size:18px!important;line-height:1.05!important;letter-spacing:.2px!important;margin:0!important}
   body .brand small{font-size:13px!important;line-height:1.1!important;margin-top:2px!important}
@@ -163,13 +201,11 @@
   .eyebrow{color:#0284c7!important}
   .link{color:#0d9488!important}
 
-  /* แถบหัวข้อในหน้า ADR */
   #adrAssessment .adr-panel h2{margin:-14px -16px 10px -16px!important;padding:11px 16px!important;background:#fefce8!important;border-bottom:1px solid #fef08a!important;color:#1e293b!important;border-radius:16px 16px 0 0}
   #adrAssessment #adrNaranjoSection h2{background:#fef2f2!important;border-bottom:1px solid #fecaca!important;color:#1e293b!important}
   #adrTypeResult{display:inline-block;background:#2563eb;color:#ffffff!important;padding:3px 14px;border-radius:10px;box-shadow:0 4px 12px rgba(37,99,235,0.25)}
   .naranjo-badge-red{display:inline-flex;align-items:center;gap:5px;background:#e11d1d!important;color:#fff!important;padding:4px 14px!important;border-radius:999px!important;font-weight:700!important;font-size:15px!important;box-shadow:0 4px 12px rgba(225,29,29,0.28)}
 
-  /* ปุ่ม ใช่ / ไม่ใช่ / ไม่ทราบ แบบแคปซูลมีสี */
   .adr-naranjo-table th,.naranjo-table th{background:#fef2f2!important;color:#991b1b!important;border-color:#fee2e2!important}
   .adr-options input[type="radio"],.adr-answer-options input[type="radio"],.naranjo-answer-options input[type="radio"]{position:absolute!important;opacity:0!important;width:0!important;height:0!important;pointer-events:none}
   .adr-options,.adr-answer-options,.naranjo-answer-options{display:inline-flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center;justify-content:center}
@@ -192,7 +228,6 @@
 
   input[type="date"]{border:1.5px solid #cbd5e1!important;border-radius:10px!important;padding:6px 12px!important;background:#fff!important;color:#1e293b!important;min-height:38px;cursor:pointer}
 
-  /* 🎨 Template หน้าแรก (บริการหลัก & แบบประเมิน) ให้มีสีสันสดใส มีมิติ ไม่จืดชืด */
   .home-services .card{position:relative;overflow:hidden;border:1px solid transparent!important;transition:transform .22s ease,box-shadow .22s ease!important}
   .home-services .card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px}
   .home-services .card:nth-child(1){background:linear-gradient(135deg,#ecfeff 0%,#ffffff 65%)!important;border-color:#a5f3fc!important;box-shadow:0 8px 24px rgba(14,165,233,0.1)!important}
@@ -217,51 +252,54 @@
   .home-assessment-strip>.card:nth-child(3){background:linear-gradient(180deg,#fff7ed 0%,#fff 55%)!important;border-color:#fed7aa!important}
   .home-assessment-strip>.card:nth-child(3)::before{background:#ea580c}
   .home-assessment-strip>.card:nth-child(3) .ico{background:#ea580c!important;color:#fff!important}
-  .home-assessment-strip>.card:nth-child(4){background:linear-gradient(180deg,#fef2f2 0%,#fff 55%)!important;border-color:#fecaca!important}
-  .home-assessment-strip>.card:nth-child(4)::before{background:#e11d1d}
-  .home-assessment-strip>.card:nth-child(4) .ico{background:#e11d1d!important;color:#fff!important}
-  .home-assessment-strip>.card:nth-child(5){background:linear-gradient(180deg,#ecfdf5 0%,#fff 55%)!important;border-color:#a7f3d0!important}
-  .home-assessment-strip>.card:nth-child(5)::before{background:#059669}
-  .home-assessment-strip>.card:nth-child(5) .ico{background:#059669!important;color:#fff!important}
-  .home-assessment-strip>.card:nth-child(6){background:linear-gradient(180deg,#fff1f2 0%,#fff 55%)!important;border-color:#fecdd3!important}
-  .home-assessment-strip>.card:nth-child(6)::before{background:#e11d48}
-  .home-assessment-strip>.card:nth-child(6) .ico{background:#e11d48!important;color:#fff!important}
+  .home-assessment-strip>.card:nth-child(4){background:linear-gradient(180deg,#f1f5f9 0%,#fff 55%)!important;border-color:#cbd5e1!important}
+  .home-assessment-strip>.card:nth-child(4)::before{background:#475569}
+  .home-assessment-strip>.card:nth-child(4) .ico{background:#475569!important;color:#fff!important}
+  .home-assessment-strip>.card:nth-child(5){background:linear-gradient(180deg,#fef2f2 0%,#fff 55%)!important;border-color:#fecaca!important}
+  .home-assessment-strip>.card:nth-child(5)::before{background:#e11d1d}
+  .home-assessment-strip>.card:nth-child(5) .ico{background:#e11d1d!important;color:#fff!important}
+  .home-assessment-strip>.card:nth-child(6){background:linear-gradient(180deg,#ecfdf5 0%,#fff 55%)!important;border-color:#a7f3d0!important}
+  .home-assessment-strip>.card:nth-child(6)::before{background:#059669}
+  .home-assessment-strip>.card:nth-child(6) .ico{background:#059669!important;color:#fff!important}
+  .home-assessment-strip>.card:nth-child(7){background:linear-gradient(180deg,#fff1f2 0%,#fff 55%)!important;border-color:#fecdd3!important}
+  .home-assessment-strip>.card:nth-child(7)::before{background:#e11d48}
+  .home-assessment-strip>.card:nth-child(7) .ico{background:#e11d48!important;color:#fff!important}
   .home-assessment-strip .card .link{padding:3px 10px;border-radius:999px;background:rgba(13,148,136,0.08);transition:all .18s ease}
   .home-assessment-strip .card:hover .link{background:#0d9488;color:#fff!important}
 
-  /* หน้า แนวทางการออกบัตร (การ์ดสี 7 หัวข้อ — กดแล้วเป็นสีเข้มเต็มใบพร้อมลูกเล่น) */
+  /* หน้า แนวทางการออกบัตร — ปรับตัวอักษรใหญ่ขึ้นพอดีกรอบ + สีพาสเทลละมุน */
   .proto-top-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:12px}
-  .proto-bottom-row{display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;gap:12px;margin-bottom:16px}
-  .proto-card{border-radius:16px;padding:18px 12px;text-align:center;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,background .2s ease,color .2s ease;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:112px;border:2px solid transparent;position:relative;overflow:hidden}
-  .proto-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(15,23,42,0.1)}
+  .proto-bottom-row{display:grid;grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;gap:12px;margin-bottom:16px}
+  .proto-card{border-radius:18px;padding:20px 14px;text-align:center;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,background .2s ease,color .2s ease;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:126px;border:2px solid transparent;position:relative;overflow:hidden}
+  .proto-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(15,23,42,0.08)}
   .proto-card:active{transform:scale(.97)}
-  .proto-card h3{margin:0 0 4px!important;font-size:20px!important;font-weight:700!important;line-height:1.25!important;transition:color .18s ease}
-  .proto-card p{margin:0!important;font-size:14.5px!important;line-height:1.3!important;transition:color .18s ease}
+  .proto-card h3{margin:0 0 6px!important;font-size:25px!important;font-weight:800!important;line-height:1.15!important;transition:color .18s ease}
+  .proto-card p{margin:0!important;font-size:17.5px!important;line-height:1.25!important;font-weight:600!important;transition:color .18s ease}
 
-  /* สีปกติ (อ่อน) */
-  .proto-red-solid{background:#fff1f2!important;border-color:#e11d1d!important}.proto-red-solid h3{color:#e11d1d!important}.proto-red-solid p{color:#475569!important}
-  .proto-yellow{background:#fff8eb!important;border-color:#f59e0b!important}.proto-yellow h3{color:#d97706!important}.proto-yellow p{color:#475569!important}
-  .proto-purple{background:#f5f3ff!important;border-color:#7c3aed!important}.proto-purple h3{color:#6d28d9!important}.proto-purple p{color:#475569!important}
-  .proto-blue{background:#eff6ff!important;border-color:#2563eb!important}.proto-blue h3{color:#1d4ed8!important}.proto-blue p{color:#475569!important}
-  .proto-pink-red{background:#fff1f2!important;border-color:#e11d48!important}.proto-pink-red h3{color:#be123c!important}.proto-pink-red p{color:#475569!important}
-  .proto-green{background:#ecfdf5!important;border-color:#059669!important}.proto-green h3{color:#047857!important}.proto-green p{color:#475569!important}
-  .proto-rose{background:#fff1f2!important;border-color:#be123c!important}.proto-rose h3{color:#9f1239!important}.proto-rose p{color:#475569!important}
+  /* สีพาสเทลปกติ */
+  .proto-red-solid{background:#ffe4e6!important;border-color:#fda4af!important}.proto-red-solid h3{color:#be123c!important}.proto-red-solid p{color:#881337!important}
+  .proto-yellow{background:#fef3c7!important;border-color:#fcd34d!important}.proto-yellow h3{color:#b45309!important}.proto-yellow p{color:#78350f!important}
+  .proto-purple{background:#f3e8ff!important;border-color:#d8b4fe!important}.proto-purple h3{color:#6b21a8!important}.proto-purple p{color:#581c87!important}
+  .proto-blue{background:#e0f2fe!important;border-color:#7dd3fc!important}.proto-blue h3{color:#0369a1!important}.proto-blue p{color:#0c4a6e!important}
+  .proto-pink-red{background:#fce7f3!important;border-color:#f9a8d4!important}.proto-pink-red h3{color:#be185d!important}.proto-pink-red p{color:#831843!important}
+  .proto-green{background:#d1fae5!important;border-color:#6ee7b7!important}.proto-green h3{color:#047857!important}.proto-green p{color:#064e3b!important}
+  .proto-rose{background:#ffe4e6!important;border-color:#fda4af!important}.proto-rose h3{color:#9f1239!important}.proto-rose p{color:#881337!important}
 
-  /* สีตอนถูกกดเลือก (สีเข้มเต็มใบ + ตัวอักษรสีขาว + เงาเรืองแสง) */
+  /* สีพาสเทลตอนกดเลือก (เข้มขึ้นนิดๆ ละมุนตา ตัวอักษรคมชัด) */
   .proto-card.active-proto{transform:translateY(-4px) scale(1.02)!important}
   .proto-card.active-proto h3,.proto-card.active-proto p{color:#ffffff!important}
-  .proto-red-solid.active-proto{background:linear-gradient(135deg,#ef4444 0%,#b91c1c 100%)!important;border-color:#991b1b!important;box-shadow:0 10px 26px rgba(220,38,38,0.38)!important}
-  .proto-yellow.active-proto{background:linear-gradient(135deg,#f59e0b 0%,#b45309 100%)!important;border-color:#92400e!important;box-shadow:0 10px 26px rgba(217,119,6,0.38)!important}
-  .proto-purple.active-proto{background:linear-gradient(135deg,#8b5cf6 0%,#6d28d9 100%)!important;border-color:#5b21b6!important;box-shadow:0 10px 26px rgba(109,40,217,0.38)!important}
-  .proto-blue.active-proto{background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%)!important;border-color:#1e40af!important;box-shadow:0 10px 26px rgba(37,99,235,0.38)!important}
-  .proto-pink-red.active-proto{background:linear-gradient(135deg,#f43f5e 0%,#be123c 100%)!important;border-color:#9f1239!important;box-shadow:0 10px 26px rgba(190,18,60,0.38)!important}
-  .proto-green.active-proto{background:linear-gradient(135deg,#10b981 0%,#047857 100%)!important;border-color:#065f46!important;box-shadow:0 10px 26px rgba(5,150,105,0.38)!important}
-  .proto-rose.active-proto{background:linear-gradient(135deg,#e11d48 0%,#881337 100%)!important;border-color:#881337!important;box-shadow:0 10px 26px rgba(159,18,57,0.38)!important}
+  .proto-red-solid.active-proto{background:linear-gradient(135deg,#fb7185 0%,#e11d48 100%)!important;border-color:#f43f5e!important;box-shadow:0 10px 24px rgba(244,63,94,0.32)!important}
+  .proto-yellow.active-proto{background:linear-gradient(135deg,#fbbf24 0%,#d97706 100%)!important;border-color:#f59e0b!important;box-shadow:0 10px 24px rgba(245,158,11,0.32)!important}
+  .proto-purple.active-proto{background:linear-gradient(135deg,#c084fc 0%,#9333ea 100%)!important;border-color:#a855f7!important;box-shadow:0 10px 24px rgba(168,85,247,0.32)!important}
+  .proto-blue.active-proto{background:linear-gradient(135deg,#38bdf8 0%,#0284c7 100%)!important;border-color:#0ea5e9!important;box-shadow:0 10px 24px rgba(14,165,233,0.32)!important}
+  .proto-pink-red.active-proto{background:linear-gradient(135deg,#f472b6 0%,#db2777 100%)!important;border-color:#ec4899!important;box-shadow:0 10px 24px rgba(236,72,153,0.32)!important}
+  .proto-green.active-proto{background:linear-gradient(135deg,#34d399 0%,#059669 100%)!important;border-color:#10b981!important;box-shadow:0 10px 24px rgba(16,185,129,0.32)!important}
+  .proto-rose.active-proto{background:linear-gradient(135deg,#fb7185 0%,#be123c 100%)!important;border-color:#e11d48!important;box-shadow:0 10px 24px rgba(225,29,72,0.32)!important}
 
   @media(max-width:1050px){.proto-top-row,.proto-bottom-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:600px){.proto-top-row,.proto-bottom-row{grid-template-columns:1fr}}
 
-  /* หน้า Timeline แนวนอน */
+  /* หน้า Timeline */
   .ht-grid{display:grid!important;grid-template-columns:320px 1fr!important;gap:14px!important;align-items:start!important}
   @media(max-width:1024px){.ht-grid{grid-template-columns:1fr!important}}
   .ht-card{background:#fff!important;border:1px solid #e2e8f0!important;border-radius:14px!important;padding:14px!important;margin-bottom:12px!important;box-shadow:0 4px 14px rgba(15,23,42,0.04)!important}
@@ -296,6 +334,46 @@
   @media(max-width:700px){.side{border-right:0!important;border-bottom:1px solid var(--line)!important}.nav{background:#f8fafc;padding:6px!important;border-radius:16px;border:1px solid #e2e8f0}}
 </style>
 </head><body>
+
+<!-- รายการยาแนะนำสำหรับทุกช่อง "ยาที่สงสัย" และ Timeline -->
+<datalist id="commonDrugPresets">
+  <option value="Amoxicillin"></option>
+  <option value="Amoxicillin/Clavulanate (Augmentin®)"></option>
+  <option value="Ampicillin"></option>
+  <option value="Penicillin G"></option>
+  <option value="Piperacillin/Tazobactam"></option>
+  <option value="Ceftriaxone"></option>
+  <option value="Cefotaxime"></option>
+  <option value="Ceftazidime"></option>
+  <option value="Cefepime"></option>
+  <option value="Cefuroxime"></option>
+  <option value="Cephalexin"></option>
+  <option value="Meropenem"></option>
+  <option value="Imipenem/Cilastatin"></option>
+  <option value="Sulfamethoxazole/Trimethoprim (Bactrim®)"></option>
+  <option value="Ciprofloxacin"></option>
+  <option value="Levofloxacin"></option>
+  <option value="Moxifloxacin"></option>
+  <option value="Vancomycin"></option>
+  <option value="Dapsone"></option>
+  <option value="Allopurinol"></option>
+  <option value="Phenytoin (Dilantin®)"></option>
+  <option value="Carbamazepine (Tegretol®)"></option>
+  <option value="Phenobarbital"></option>
+  <option value="Lamotrigine (Lamictal®)"></option>
+  <option value="Valproic acid"></option>
+  <option value="Ibuprofen"></option>
+  <option value="Naproxen"></option>
+  <option value="Diclofenac"></option>
+  <option value="Mefenamic acid (Ponstan®)"></option>
+  <option value="Aspirin"></option>
+  <option value="Celecoxib"></option>
+  <option value="Etoricoxib"></option>
+  <option value="Paracetamol"></option>
+  <option value="Metformin"></option>
+  <option value="Warfarin"></option>
+</datalist>
+
 <div class="layout">
   <aside class="side">
     <div class="brand"><div class="logo">Rx</div><div class="brandtext"><b>PHARMACY<br>CLINICAL HUB</b><small>Clinical knowledge &amp; tools</small></div></div>
@@ -313,7 +391,7 @@
   </aside>
 
   <main class="main">
-    <header class="top"><span>Pharmacy Clinical Hub / <span id="crumb">ภาพรวม</span></span><span class="pill">Public access · Integrated prototype v0.5</span></header>
+    <header class="top"><span>Pharmacy Clinical Hub / <span id="crumb">ภาพรวม</span></span><span class="pill">Public access · Integrated prototype v0.6</span></header>
     <div class="content">
 
       <section id="home" class="page active">
@@ -323,16 +401,17 @@
         <h2 class="section">บริการหลัก</h2>
         <div class="grid home-services">
           <article class="card"><div class="cardtop"><div class="ico">▤</div><span class="tag">Drug information</span></div><h3>ข้อมูลยาและแนวทางการใช้ยา</h3><p>ค้นหาข้อมูลขนาดยา การปรับขนาดยา อันตรกิริยาระหว่างยา และแนวทางการรักษา</p><div class="cardfoot"><span>Knowledge base</span><button class="link" onclick="go('drug')">เข้าสู่เมนู →</button></div></article>
-          <article class="card"><div class="cardtop"><div class="ico">☑</div><span class="tag">Assessment tools</span></div><h3>แบบประเมินทางคลินิก</h3><p>Naranjo, RegiSCAR, EuroSCAR, ADR, MALA และ Drug Allergy Timeline</p><div class="cardfoot"><span>6 เครื่องมือ</span><button class="link" onclick="go('assess')">เข้าสู่เมนู →</button></div></article>
+          <article class="card"><div class="cardtop"><div class="ico">☑</div><span class="tag">Assessment tools</span></div><h3>แบบประเมินทางคลินิก</h3><p>Naranjo, RegiSCAR, EuroSCAR, SJS/TEN, ADR, MALA และ Drug Allergy Timeline</p><div class="cardfoot"><span>7 เครื่องมือ</span><button class="link" onclick="go('assess')">เข้าสู่เมนู →</button></div></article>
         </div>
         <h2 class="section">แบบประเมินที่มีในระบบ</h2>
         <div class="home-assessment-strip" aria-label="รายการแบบประเมิน เลื่อนซ้ายหรือขวาเพื่อดูเพิ่มเติม">
           <article class="card"><div class="ico">＋</div><h3>Naranjo Scale</h3><p>ประเมินความสัมพันธ์ระหว่างยาที่สงสัยกับอาการไม่พึงประสงค์</p><div class="cardfoot"><span>10 คำถาม</span><button class="link" onclick="openTool('naranjo')">เปิด →</button></div></article>
           <article class="card"><div class="ico">◇</div><h3>RegiSCAR</h3><p>ประเมินความเป็นไปได้ของ DRESS จากข้อมูลทางคลินิกและผลตรวจ</p><div class="cardfoot"><span>DRESS score</span><button class="link" onclick="openTool('regiscar')">เปิด →</button></div></article>
           <article class="card"><div class="ico">◈</div><h3>EuroSCAR</h3><p>ประเมิน Acute Generalized Exanthematous Pustulosis (AGEP)</p><div class="cardfoot"><span>AGEP score</span><button class="link" onclick="openTool('euroscar')">เปิด →</button></div></article>
+          <article class="card"><div class="ico">●</div><h3>SJS/TEN (SCORTEN &amp; ALDEN)</h3><p>ประเมินความรุนแรงและยาที่เป็นสาเหตุของ SJS/TEN</p><div class="cardfoot"><span>SCORTEN + ALDEN</span><button class="link" onclick="openTool('sjsten')">เปิด →</button></div></article>
           <article class="card"><div class="ico">▤</div><h3>แบบประเมิน Adverse Drug Reaction (ADR)</h3><p>จำแนก Type A/B, ประเมิน Naranjo, Preventability และความรุนแรงของ ADR</p><div class="cardfoot"><span>ADR assessment</span><button class="link" onclick="openADRAssessment()">เปิด →</button></div></article>
           <article class="card"><div class="ico">＋</div><h3>Metformin Associated Lactic Acidosis (MALA)</h3><p>ประเมินผู้ป่วยสงสัย MALA ทบทวนสาเหตุ และแนวทางการใช้ Metformin</p><div class="cardfoot"><span>MALA assessment</span><button class="link" onclick="openMALAAssessment()">เปิด →</button></div></article>
-          <article class="card"><div class="ico">▬</div><h3>Drug Allergy Timeline</h3><p>สร้างเส้นเวลาการเริ่มยา หยุดยา อาการแพ้ และผลแล็บแนวนอน</p><div class="cardfoot"><span>Timeline PNG</span><button class="link" onclick="go('htimeline')">เปิด →</button></div></article>
+          <article class="card"><div class="ico">▬</div><h3>Drug Allergy Timeline</h3><p>สร้างเส้นเวลาการเริ่มยา หยุดยา อาการที่แพ้ และผลแล็บ</p><div class="cardfoot"><span>Timeline PNG</span><button class="link" onclick="go('htimeline')">เปิด →</button></div></article>
         </div>
       </section>
 
@@ -371,7 +450,7 @@
         <div class="prt hmode active" id="proto-nsaid">
           <div class="ptitle">
             <span>แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs</span>
-            <span class="pbadge" style="background:#e11d1d">NSAIDs Protocol</span>
+            <span class="pbadge" style="background:#f43f5e">NSAIDs Protocol</span>
             <button type="button" class="btn" style="margin-left:auto" onclick="this.closest('.prt').classList.toggle('hmode')">สลับมุมมอง แนวนอน / แนวตั้ง</button>
           </div>
           <div class="tw">
@@ -441,7 +520,7 @@
         <div class="prt hmode" id="proto-anticonvulsant">
           <div class="ptitle">
             <span>การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก</span>
-            <span class="pbadge" style="background:#d97706">ยากันชัก</span>
+            <span class="pbadge" style="background:#f59e0b">ยากันชัก</span>
             <button type="button" class="btn" style="margin-left:auto" onclick="this.closest('.prt').classList.toggle('hmode')">สลับมุมมอง แนวนอน / แนวตั้ง</button>
           </div>
           <div class="tw">
@@ -493,7 +572,7 @@
         <div class="prt hmode" id="proto-sulfonamide">
           <div class="ptitle">
             <span>การจัดการผู้ป่วยที่มีประวัติแพ้ยา Sulfonamides</span>
-            <span class="pbadge" style="background:#7c3aed">Sulfonamides</span>
+            <span class="pbadge" style="background:#a855f7">Sulfonamides</span>
             <button type="button" class="btn" style="margin-left:auto" onclick="this.closest('.prt').classList.toggle('hmode')">สลับมุมมอง แนวนอน / แนวตั้ง</button>
           </div>
           <div class="tw">
@@ -525,11 +604,11 @@
         <!-- 4. Beta-lactam ไม่เคยแพ้ -->
         <div class="prt hmode" id="proto-beta-no-history">
           <div class="ptitle">
-            <span class="pbadge" style="background:#0284c7">ไม่เคยแพ้มาก่อน</span>
+            <span class="pbadge" style="background:#0ea5e9">ไม่เคยแพ้มาก่อน</span>
             <span>แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam - [กรณี <u>ไม่เคยแพ้</u> ยากลุ่ม beta-lactam มาก่อน]</span>
             <button type="button" class="btn" style="margin-left:auto" onclick="this.closest('.prt').classList.toggle('hmode')">สลับมุมมอง แนวนอน / แนวตั้ง</button>
           </div>
-          <div class="tw" style="border-top:4px solid #0284c7">
+          <div class="tw" style="border-top:4px solid #38bdf8">
             <div class="forest">
               <ul class="tr">
                 <li>
@@ -563,11 +642,11 @@
         <!-- 5. Beta-lactam เคยแพ้ -->
         <div class="prt hmode" id="proto-beta-history">
           <div class="ptitle">
-            <span class="pbadge" style="background:#e11d1d">เคยแพ้มาก่อน</span>
+            <span class="pbadge" style="background:#ec4899">เคยแพ้มาก่อน</span>
             <span>แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam - [กรณี <u>เคยแพ้</u> ยากลุ่ม Beta-lactam มาก่อน]</span>
             <button type="button" class="btn" style="margin-left:auto" onclick="this.closest('.prt').classList.toggle('hmode')">สลับมุมมอง แนวนอน / แนวตั้ง</button>
           </div>
-          <div class="tw" style="border-top:4px solid #e11d1d">
+          <div class="tw" style="border-top:4px solid #f472b6">
             <div class="forest">
               <ul class="tr">
                 <li>
@@ -606,7 +685,7 @@
         <div class="prt" id="proto-beta-cross">
           <div class="ptitle">
             <span>ยาในกลุ่มต่าง ๆ ต่อไปนี้มีโอกาสแพ้ข้ามกันได้ ควรหลีกเลี่ยงการใช้ยาที่มีสูตรโครงสร้างในกลุ่มเดียวกันหรือใกล้เคียงกัน</span>
-            <span class="pbadge" style="background:#059669">Cross-allergy Table</span>
+            <span class="pbadge" style="background:#10b981">Cross-allergy Table</span>
           </div>
           <div class="xbar">
             <input type="search" class="tx" id="crossSearch" placeholder="ค้นหาชื่อยา หรือกลุ่มยา..." oninput="filterCrossTable(this.value)">
@@ -658,7 +737,7 @@
         <div class="prt hmode" id="proto-anaphylaxis">
           <div class="ptitle">
             <span>แนวทางการรักษาและวินิจฉัยภาวะ Anaphylaxis (2017)</span>
-            <span class="pbadge" style="background:#be123c">Anaphylaxis 2017</span>
+            <span class="pbadge" style="background:#e11d48">Anaphylaxis 2017</span>
             <button type="button" class="btn" style="margin-left:auto" onclick="this.closest('.prt').classList.toggle('hmode')">สลับมุมมอง แนวนอน / แนวตั้ง</button>
           </div>
           <div class="tw">
@@ -836,8 +915,9 @@
         <p class="sub">เลือกเครื่องมือเพื่อประเมิน คำนวณคะแนน และสร้างข้อความสรุปสำหรับ HIS</p>
         <div class="assessment-list">
           <div class="assessment-row"><div><h3>Naranjo ADR Probability Scale</h3><p>ประเมินความสัมพันธ์ระหว่างยากับอาการไม่พึงประสงค์ · 10 ข้อ</p></div><button class="btn primary" onclick="openTool('naranjo')">เริ่มประเมิน</button></div>
-          <div class="assessment-row"><div><h3>RegiSCAR Score</h3><p>ประเมิน DRESS (Drug Reaction with Eosinophilia and Systemic Symptoms)</p></div><button class="btn primary" onclick="openTool('regiscar')">เริ่มประเมิน</button></div>
-          <div class="assessment-row"><div><h3>EuroSCAR Score</h3><p>ประเมิน AGEP (Acute Generalized Exanthematous Pustulosis)</p></div><button class="btn primary" onclick="openTool('euroscar')">เริ่มประเมิน</button></div>
+          <div class="assessment-row"><div><h3>RegiSCAR Score for DRESS</h3><p>ประเมิน DRESS (Drug Reaction with Eosinophilia and Systemic Symptoms) · 10 ข้อ + แผนติดตาม</p></div><button class="btn primary" onclick="openTool('regiscar')">เริ่มประเมิน</button></div>
+          <div class="assessment-row"><div><h3>EuroSCAR Score for AGEP</h3><p>ประเมิน AGEP (Acute Generalized Exanthematous Pustulosis) · 9 ข้อ + แผนติดตาม</p></div><button class="btn primary" onclick="openTool('euroscar')">เริ่มประเมิน</button></div>
+          <div class="assessment-row"><div><h3>SJS/TEN (SCORTEN &amp; ALDEN)</h3><p>ประเมินความรุนแรง (SCORTEN 7 ข้อ) และยาที่เป็นสาเหตุ (ALDEN 6 ข้อ) + แผนติดตาม</p></div><button class="btn primary" onclick="openTool('sjsten')">เริ่มประเมิน</button></div>
           <div class="assessment-row"><div><h3>แบบประเมิน Adverse Drug Reaction (ADR)</h3><p>จำแนก Type A/B, Naranjo, Preventability และ NCC MERP</p></div><button class="btn primary" onclick="openADRAssessment()">เริ่มประเมิน</button></div>
           <div class="assessment-row"><div><h3>แนวทางการประเมิน Metformin Associated Lactic Acidosis (MALA)</h3><p>ประเมินผู้ป่วยสงสัย MALA, ทบทวนสาเหตุ และแนวทางการปรับขนาด Metformin ตาม eGFR</p></div><button class="btn primary" onclick="openMALAAssessment()">เริ่มประเมิน</button></div>
         </div>
@@ -852,12 +932,13 @@
           <div class="panel">
             <h2>ข้อมูลประกอบการประเมิน</h2>
             <p class="sub">กรอกข้อมูลและเลือกคำตอบตามข้อมูลผู้ป่วย</p>
-            <div class="field"><label>ยาที่สงสัย (Suspected drug)</label><input id="drug" placeholder="ระบุชื่อยา"></div>
+            <div class="field"><label>ยาที่สงสัย (Suspected drug)</label><input id="drug" list="commonDrugPresets" placeholder="เลือกหรือพิมพ์ชื่อยา"></div>
             <div class="field"><label>อาการไม่พึงประสงค์ (Adverse reaction)</label><input id="reaction" placeholder="ระบุอาการหรือปฏิกิริยาที่เกิดขึ้น"></div>
             <div class="field"><label>วันที่ประเมิน</label><input id="assessDate" type="date"></div>
             <div id="formQuestions"></div>
-            <div class="notice" id="toolNotice"></div>
-            <div class="ref" id="toolRef"></div>
+            <div id="toolMonitorArea"></div>
+            <div class="notice" id="toolNotice" style="display:none"></div>
+            <div class="ref" id="toolRef" style="display:none"></div>
           </div>
         </div>
         <aside class="panel" style="margin-top:14px">
@@ -869,8 +950,8 @@
             <button class="btn primary" style="width:100%;margin-top:10px" onclick="copyOutput()">คัดลอกข้อความสำหรับ HIS (รายละเอียด)</button>
             <button class="btn teal" style="width:100%;margin-top:8px" onclick="copyToolSummary()">คัดลอกผลสรุปการประเมิน</button>
           </div>
-          <div id="copySummaryMsg" style="color:var(--teal);margin-top:6px"></div>
-          <div id="copyMsg" style="color:var(--teal);margin-top:6px"></div>
+          <div id="copySummaryMsg" style="color:var(--teal);margin-top:6px;font-weight:700"></div>
+          <div id="copyMsg" style="color:var(--teal);margin-top:6px;font-weight:700"></div>
         </aside>
         <div id="caseManagement"></div>
       </section>
@@ -887,7 +968,7 @@
               <div class="adr-field"><label for="adrDate">วันที่ประเมิน</label><input id="adrDate" type="date"></div>
               <div class="adr-field"><label for="adrReaction">อาการไม่พึงประสงค์ (Adverse reaction)</label><input id="adrReaction" placeholder="ระบุอาการหรือปฏิกิริยาที่เกิดขึ้น"></div>
             </div>
-            <div class="adr-drugs" style="margin-top:8px"><div class="adr-field"><label for="adrDrug1">ยาที่สงสัย (ประเมินทีละ 1 รายการ)</label><input id="adrDrug1" placeholder="ชื่อยาที่ต้องการประเมิน"></div></div>
+            <div class="adr-drugs" style="margin-top:8px"><div class="adr-field"><label for="adrDrug1">ยาที่สงสัย (ประเมินทีละ 1 รายการ)</label><input id="adrDrug1" list="commonDrugPresets" placeholder="เลือกหรือพิมพ์ชื่อยาที่ต้องการประเมิน"></div></div>
           </section>
           <section class="adr-panel">
             <h2>1. ประเมิน Type ADR</h2>
@@ -930,9 +1011,9 @@
           </section>
           <section class="adr-panel">
             <div class="adr-bottom-grid">
-              <div class="adr-subcard"><h3>การแพ้ยาซ้ำ</h3><div class="adr-field"><label for="adrRepeatDrug">ยา</label><input id="adrRepeatDrug"></div><div class="adr-choice-list"><label class="adr-choice"><input type="radio" name="adrRepeatReason" value="การแพ้ยาซ้ำเนื่องจากระบบโรงพยาบาล">1. จากระบบโรงพยาบาล</label><label class="adr-choice"><input type="radio" name="adrRepeatReason" value="การแพ้ยาซ้ำที่ไม่ใช่สาเหตุจากโรงพยาบาล">2. ไม่ใช่จากโรงพยาบาล</label><label class="adr-choice"><input type="radio" name="adrRepeatReason" value="การแพ้ยาซ้ำจากความตั้งใจเพื่อประโยชน์ในการรักษา">3. เพื่อประโยชน์ในการรักษา</label></div></div>
-              <div class="adr-subcard"><h3>การแพ้ยาในกลุ่มเดียวกัน</h3><div class="adr-field"><label for="adrCrossPrevious">ยาเดิมที่แพ้</label><input id="adrCrossPrevious"></div><div class="adr-field"><label for="adrCrossCurrent">ยาที่แพ้ครั้งนี้</label><input id="adrCrossCurrent"></div></div>
-              <div class="adr-subcard"><h3>เฝ้าระวัง SJS/TEN</h3><div class="adr-field"><label for="adrScareDrug">ยา</label><input id="adrScareDrug"></div><div class="adr-field" style="margin-top:8px"><label for="adrDI">ADR จาก DI</label><textarea id="adrDI"></textarea></div></div>
+              <div class="adr-subcard"><h3>การแพ้ยาซ้ำ</h3><div class="adr-field"><label for="adrRepeatDrug">ยา</label><input id="adrRepeatDrug" list="commonDrugPresets" placeholder="เลือกหรือพิมพ์ชื่อยา"></div><div class="adr-choice-list"><label class="adr-choice"><input type="radio" name="adrRepeatReason" value="การแพ้ยาซ้ำเนื่องจากระบบโรงพยาบาล">1. จากระบบโรงพยาบาล</label><label class="adr-choice"><input type="radio" name="adrRepeatReason" value="การแพ้ยาซ้ำที่ไม่ใช่สาเหตุจากโรงพยาบาล">2. ไม่ใช่จากโรงพยาบาล</label><label class="adr-choice"><input type="radio" name="adrRepeatReason" value="การแพ้ยาซ้ำจากความตั้งใจเพื่อประโยชน์ในการรักษา">3. เพื่อประโยชน์ในการรักษา</label></div></div>
+              <div class="adr-subcard"><h3>การแพ้ยาในกลุ่มเดียวกัน</h3><div class="adr-field"><label for="adrCrossPrevious">ยาเดิมที่แพ้</label><input id="adrCrossPrevious" list="commonDrugPresets" placeholder="เลือกหรือพิมพ์ชื่อยา"></div><div class="adr-field"><label for="adrCrossCurrent">ยาที่แพ้ครั้งนี้</label><input id="adrCrossCurrent" list="commonDrugPresets" placeholder="เลือกหรือพิมพ์ชื่อยา"></div></div>
+              <div class="adr-subcard"><h3>เฝ้าระวัง SJS/TEN</h3><div class="adr-field"><label for="adrScareDrug">ยา</label><input id="adrScareDrug" list="commonDrugPresets" placeholder="เลือกหรือพิมพ์ชื่อยา"></div><div class="adr-field" style="margin-top:8px"><label for="adrDI">ADR จาก DI</label><textarea id="adrDI"></textarea></div></div>
             </div>
           </section>
           <section class="adr-panel">
@@ -943,7 +1024,7 @@
         </div>
       </section>
 
-      <!-- หน้า แนวทางการประเมิน MALA (ปรับตามภาพต้นแบบ + ตาราง eGFR ตัวใหญ่ขึ้น) -->
+      <!-- หน้า แนวทางการประเมิน MALA -->
       <section id="malaAssessment" class="page">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
           <div>
@@ -983,7 +1064,7 @@
               <label class="mala-check"><input type="checkbox" id="malaC3" onchange="updateMALA()"> <strong>3. ไม่มีลักษณะของการติดเชื้อที่ชัดเจน</strong></label>
               <div class="mala-labs">
                 <div class="mala-field"><label for="malaCBC">CBC (WBC / N / L / Eos)</label><input id="malaCBC" oninput="updateMALA()"></div>
-                <div class="mala-field"><label for="malaATB">Antibiotic ที่ได้รับใน รพ.</label><input id="malaATB" oninput="updateMALA()"></div>
+                <div class="mala-field"><label for="malaATB">Antibiotic ที่ได้รับใน รพ.</label><input id="malaATB" list="commonDrugPresets" oninput="updateMALA()"></div>
               </div>
             </div>
 
@@ -1097,14 +1178,29 @@
 
       <section id="htimeline" class="page">
         <div class="eyebrow">CLINICAL ASSESSMENT / TIMELINE</div>
-        <h1 class="heading">Drug Allergy Timeline (แนวนอน)</h1>
-        <p class="sub">สร้างเส้นเวลาการเริ่มยา หยุดยา อาการแพ้ และผลแล็บ พร้อมบันทึกเป็นรูปภาพ PNG</p>
+        <h1 class="heading">Drug Allergy Timeline</h1>
+        <p class="sub">สร้างเส้นเวลาการเริ่มยา หยุดยา อาการที่แพ้ และผลแล็บ พร้อมบันทึกเป็นรูปภาพ PNG</p>
         <div class="ht-grid">
           <div class="ht-form-col">
             <div class="ht-card"><h3>ข้อมูลหัวกระดาษ</h3><label>ชื่อโรงพยาบาล</label><input id="ht_hosp" value="โรงพยาบาลมหาสารคาม"><label>ชื่อผู้ป่วย</label><input id="ht_ptName" placeholder="ชื่อ-นามสกุล ผู้ป่วย"><div class="ht-row2"><div><label>HN</label><input id="ht_ptHN" placeholder="HN"></div><div><label>AN</label><input id="ht_ptAN" placeholder="AN"></div></div><div class="ht-row2"><div><label>จัดทำโดย</label><input id="ht_author" placeholder="ชื่อผู้จัดทำ"></div><div><label>วันที่จัดทำ</label><input id="ht_docDate" type="date"></div></div><label>Pharmacist Note</label><textarea id="ht_note" rows="3"></textarea></div>
             <div class="ht-card"><div class="ht-card-head"><h3>รายการยา</h3><button type="button" class="ht-sm" id="ht_addDrug">+ เพิ่มยา</button></div><div id="ht_drugList"></div></div>
-            <div class="ht-card"><div class="ht-card-head"><h3>อาการแพ้</h3><button type="button" class="ht-sm" id="ht_addRx">+ เพิ่มอาการ</button></div><div id="ht_rxList"></div></div>
-            <div class="ht-card"><div class="ht-card-head"><h3>ผลแล็บ</h3><button type="button" class="ht-sm" id="ht_addLab">+ เพิ่มแล็บ</button></div><div id="ht_labList"></div><datalist id="ht_labPresets"><option value="AST (U/L) [<40]"></option><option value="ALT (U/L) [<41]"></option><option value="Eosinophil (%) [1-6]"></option><option value="Cr (mg/dL)"></option></datalist></div>
+            <div class="ht-card"><div class="ht-card-head"><h3>อาการที่แพ้</h3><button type="button" class="ht-sm" id="ht_addRx">+ เพิ่มอาการ</button></div><div id="ht_rxList"></div></div>
+            <div class="ht-card"><div class="ht-card-head"><h3>ผลแล็บ</h3><button type="button" class="ht-sm" id="ht_addLab">+ เพิ่มแล็บ</button></div><div id="ht_labList"></div>
+              <datalist id="ht_labPresets">
+                <option value="AST (U/L) [<40]"></option>
+                <option value="ALT (U/L) [<41]"></option>
+                <option value="ALP (U/L) [40-129]"></option>
+                <option value="Total Bilirubin (mg/dL) [<1.2]"></option>
+                <option value="Eosinophil (%) [1-6]"></option>
+                <option value="WBC (cells/mm³) [4,500-11,000]"></option>
+                <option value="Neutrophil (cells/mm³)"></option>
+                <option value="Atypical lymphocyte"></option>
+                <option value="Cr (mg/dL)"></option>
+                <option value="BUN (mg/dL)"></option>
+                <option value="HCO3 (mmol/L)"></option>
+                <option value="Glucose (mg/dL)"></option>
+              </datalist>
+            </div>
           </div>
           <div class="ht-preview-col">
             <div class="ht-card">
@@ -1112,7 +1208,7 @@
               <div id="ht_captureArea" class="ht-capture">
                 <h2 id="ht_viewHosp" class="ht-hosp-title">โรงพยาบาลมหาสารคาม</h2>
                 <div id="ht_viewPt" class="ht-pt-meta"></div>
-                <div class="ht-legend"><b>หมายเหตุสัญลักษณ์:</b><span><i class="dot-start"></i> วันเริ่มยา</span><span><i class="dot-stop"></i> วันหยุดยา</span><span><i class="line-drug"></i> ช่วงได้รับยา</span><span><i class="tri-rx">▼</i> อาการแพ้</span><span><i class="box-lab"></i> ผลแล็บ</span></div>
+                <div class="ht-legend"><b>หมายเหตุสัญลักษณ์:</b><span><i class="dot-start"></i> วันเริ่มยา</span><span><i class="dot-stop"></i> วันหยุดยา</span><span><i class="line-drug"></i> ช่วงได้รับยา</span><span><i class="tri-rx">▼</i> อาการที่แพ้</span><span><i class="box-lab"></i> ผลแล็บ</span></div>
                 <div class="ht-svg-scroll"><svg id="ht_svg" width="820" height="220" viewBox="0 0 820 220"></svg></div>
                 <div id="ht_viewLabs" class="ht-lab-tags"></div>
                 <div class="ht-note-box"><b>Pharmacist Note / Clinical Comment:</b><div id="ht_viewNote">-</div></div>
@@ -1123,7 +1219,7 @@
         </div>
       </section>
 
-      <div class="footer"><span>Pharmacy Clinical Hub · Integrated prototype v0.5</span><span>เพื่อการศึกษาและพัฒนาต้นแบบ</span></div>
+      <div class="footer"><span>Pharmacy Clinical Hub · Integrated prototype v0.6</span><span>เพื่อการศึกษาและพัฒนาต้นแบบ</span></div>
     </div>
   </main>
 </div>
@@ -1136,7 +1232,6 @@ function todayISODate(){const d=new Date();return d.getFullYear()+'-'+String(d.g
 function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('crumb').textContent=({home:'ภาพรวม',drug:'ข้อมูลยา',assess:'แบบประเมิน',protocol:'แนวทางการออกบัตร',tool:'กำลังประเมิน',adrAssessment:'ADR assessment',malaAssessment:'MALA assessment',htimeline:'Timeline',allergyTopicDetail:'แนวทางการแพ้ยา'})[id]||id;window.scrollTo(0,0);}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 
-/* ฟังก์ชันสลับหัวข้อในหน้า แนวทางการออกบัตรแพ้ยา */
 function showProtocolTab(key){
   document.querySelectorAll('#protocol .prt').forEach(el=>el.classList.remove('active'));
   const target=$('proto-'+key);
@@ -1155,6 +1250,7 @@ function filterCrossTable(q){
   });
 }
 
+/* ข้อมูลแบบประเมินทั้งหมด */
 const naranjo=[
 ["มีรายงานที่น่าเชื่อถือก่อนหน้านี้เกี่ยวกับปฏิกิริยานี้หรือไม่?",{yes:1,no:0,unknown:0}],
 ["อาการไม่พึงประสงค์เกิดขึ้นหลังจากได้รับยาที่สงสัยหรือไม่?",{yes:2,no:-1,unknown:0}],
@@ -1167,20 +1263,268 @@ const naranjo=[
 ["ผู้ป่วยเคยมีปฏิกิริยาเช่นเดียวกันจากยานี้หรือยาที่คล้ายกันมาก่อนหรือไม่?",{yes:1,no:0,unknown:0}],
 ["มีหลักฐานเชิงวัตถุวิสัยยืนยันอาการไม่พึงประสงค์หรือไม่?",{yes:1,no:0,unknown:0}]
 ];
+
+const regiscarItems=[
+  {q:"ไข้ ≥ 38.5°C",hint:"ใช้ไข้สูงสุดตลอดช่วงป่วย · ข้อนี้ไม่มีไข้ได้ −1 (ไม่ใช่ 0)",opts:[{l:"ใช่",v:0},{l:"ไม่ใช่/ไม่ทราบ",v:-1}]},
+  {q:"ต่อมน้ำเหลืองโต > 1 cm ≥ 2 ตำแหน่ง",hint:"คลำคอ รักแร้ ขาหนีบ ต้องโต ≥ 2 กลุ่ม",opts:[{l:"ใช่",v:1},{l:"ไม่ใช่/ไม่ทราบ",v:0}]},
+  {q:"Eosinophil",hint:"ใช้ค่าสูงสุดระหว่างการดำเนินโรค · AEC = WBC × %Eo ÷ 100",opts:[{l:"≥ 1,500/μL หรือ ≥ 20%",v:2},{l:"700–1,499/μL หรือ 10–19.9%",v:1},{l:"ไม่ถึง",v:0}]},
+  {q:"Atypical lymphocyte",hint:"ดูจาก CBC smear",opts:[{l:"มี",v:1},{l:"ไม่มี/ไม่ทราบ",v:0}]},
+  {q:"ผื่น > 50% BSA",hint:"ใช้กฎเลข 9 หรือฝ่ามือผู้ป่วย = 1%",opts:[{l:"ใช่",v:1},{l:"ไม่ใช่/ไม่ทราบ",v:0}]},
+  {q:"ลักษณะผื่นเข้าได้ (≥ 2 ใน: หน้าบวม, นูนหนา, purpura, ผิวลอก)",hint:"",opts:[{l:"ใช่",v:1},{l:"ไม่ใช่",v:-1},{l:"ไม่ทราบ",v:0}]},
+  {q:"ผล biopsy",hint:"",opts:[{l:"เข้าได้/ไม่ได้ทำ",v:0},{l:"ไม่เข้ากับ DRESS",v:-1}]},
+  {q:"อวัยวะภายใน (ALT > 2×ULN, Cr > 1.5× baseline, ปอด, หัวใจ ฯลฯ)",hint:"",opts:[{l:"≥ 2 อวัยวะ",v:2},{l:"1 อวัยวะ",v:1},{l:"ไม่มี",v:0}]},
+  {q:"หายช้า ≥ 15 วัน",hint:"",opts:[{l:"ใช่",v:0},{l:"ไม่ใช่/ไม่ทราบ",v:-1}]},
+  {q:"ตัดสาเหตุอื่น ≥ 3 อย่างผลลบ (ANA, hemoculture, HAV/HBV/HCV, mycoplasma/chlamydia)",hint:"",opts:[{l:"ใช่",v:1},{l:"ไม่ใช่/ไม่ได้ตรวจ",v:0}]}
+];
+const regiscarMonitor=[
+  ["ผื่น (ถ่ายรูปเทียบ), ไข้","ทุกวัน","ไม่มีผื่นใหม่ ไข้ลง"],
+  ["CBC + Eo + atypical lymph","ทุก 2–3 วัน ช่วงแรก แล้วทุกสัปดาห์","Eo ลดลง"],
+  ["AST/ALT, bilirubin, Cr, UA","ทุก 2–3 วัน ช่วงแรก","ไม่เพิ่มขึ้น"],
+  ["อาการกำเริบช่วงลดสเตียรอยด์","ทุกครั้งที่ปรับขนาด","ไม่กำเริบ"],
+  ["TSH, glucose","2–3 เดือน","thyroiditis, DM"]
+];
+
+const euroscarItems=[
+  {q:"ตุ่มหนอง",opts:[{l:"ลักษณะทั่วไป",v:2},{l:"เข้าได้",v:1},{l:"ไม่ชัด",v:0}]},
+  {q:"ผื่นแดง",opts:[{l:"ลักษณะทั่วไป",v:2},{l:"เข้าได้",v:1},{l:"ไม่ชัด",v:0}]},
+  {q:"การกระจาย (ซอกพับ/ลำตัว/หน้า)",opts:[{l:"ลักษณะทั่วไป",v:2},{l:"เข้าได้",v:1},{l:"ไม่ชัด",v:0}]},
+  {q:"ผิวลอกหลังตุ่มหนอง",opts:[{l:"มี",v:1},{l:"ไม่มี/ยังไม่ถึง",v:0}]},
+  {q:"แผลเยื่อบุ",opts:[{l:"มี",v:-2},{l:"ไม่มี",v:0}]},
+  {q:"เริ่มเร็ว ≤ 10 วันหลังได้ยา",opts:[{l:"ใช่",v:0},{l:"ไม่ใช่",v:-2}]},
+  {q:"หายภายใน ≤ 15 วัน",opts:[{l:"ใช่/ยังประเมินไม่ได้",v:0},{l:"ไม่ใช่",v:-4}]},
+  {q:"ไข้ ≥ 38°C",opts:[{l:"ใช่",v:1},{l:"ไม่ใช่",v:0}]},
+  {q:"Neutrophil ≥ 7,000/mm³",opts:[{l:"ใช่",v:1},{l:"ไม่ใช่",v:0}]}
+];
+const euroscarMonitor=[
+  ["ตุ่มหนอง ผื่น","ทุกวัน","ตุ่มยุบใน 4–10 วัน"],
+  ["ไข้","ทุกเวร",""],
+  ["CBC (neutrophil)","ทุก 2–3 วัน","ลดลง"],
+  ["Cr, AST/ALT, Ca","ทุก 2–3 วัน","ไม่ผิดปกติ"]
+];
+
+const scortenItems=[
+  {q:"อายุ ≥ 40 ปี",opts:[{l:"ใช่",v:1},{l:"ไม่ใช่",v:0}]},
+  {q:"มีมะเร็ง",opts:[{l:"ใช่",v:1},{l:"ไม่ใช่",v:0}]},
+  {q:"HR ≥ 120/นาที",opts:[{l:"ใช่",v:1},{l:"ไม่ใช่",v:0}]},
+  {q:"ผิวหลุด ≥ 10% BSA วันแรก",opts:[{l:"ใช่",v:1},{l:"ไม่ใช่",v:0}]},
+  {q:"BUN > 28 mg/dL",opts:[{l:"ใช่",v:1},{l:"ไม่ใช่",v:0}]},
+  {q:"Glucose > 252 mg/dL",opts:[{l:"ใช่",v:1},{l:"ไม่ใช่",v:0}]},
+  {q:"HCO3 < 20 mmol/L",opts:[{l:"ใช่",v:1},{l:"ไม่ใช่",v:0}]}
+];
+const aldenItems=[
+  {q:"ระยะจากเริ่มยาถึงวันเกิดอาการ",opts:[{l:"5–28 วัน",v:3},{l:"29–56 วัน",v:2},{l:"1–4 วัน",v:1},{l:"> 56 วัน",v:-1},{l:"เริ่มยาหลังเกิดอาการ",v:-3}]},
+  {q:"ยายังอยู่ในร่างกายวันเกิดอาการ",opts:[{l:"แน่นอน",v:0},{l:"ไม่แน่ใจ",v:-1},{l:"ไม่มีแล้ว (> 5 half-life)",v:-3}]},
+  {q:"เคยได้ยานี้มาก่อน",opts:[{l:"เกิด SJS/TEN จากยานี้",v:4},{l:"เกิดปฏิกิริยาคล้ายกัน",v:2},{l:"เกิดปฏิกิริยาอื่น",v:1},{l:"ไม่เคย/ไม่ทราบ",v:0},{l:"เคยได้โดยไม่มีปัญหา",v:-2}]},
+  {q:"หลังหยุดยา",opts:[{l:"หยุดแล้ว / ไม่ทราบ",v:0},{l:"ยังใช้ต่อโดยไม่แย่ลง",v:-2}]},
+  {q:"ชนิดยา",opts:[{l:"เสี่ยงสูง",v:3},{l:"เสี่ยง",v:2},{l:"สงสัย",v:1},{l:"ไม่ทราบ",v:0},{l:"ไม่เคยรายงาน",v:-1}]},
+  {q:"มียาตัวอื่นคะแนนกลาง > 3",opts:[{l:"มี",v:-1},{l:"ไม่มี",v:0}]}
+];
+const sjsMonitor=[
+  ["%BSA ผิวหลุด","ทุกวัน","ไม่ลามเพิ่ม"],
+  ["SCORTEN","วันที่ 1 และ 3",""],
+  ["สารน้ำ ปัสสาวะออก, BUN/Cr","ทุกวัน","UO ≥ 0.5 mL/kg/hr"]
+];
+
 function fmtPts(v){return v>0?'+'+v:String(v);}
-function selectField(id,label,opts,hint=''){return '<div class="q"><div class="qtitle">'+label+'</div>'+(hint?'<div class="qhint">'+hint+'</div>':'')+'<select id="'+id+'" onchange="recalc()"><option value="">-- เลือกคำตอบ --</option>'+opts.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select></div>'}
+
+function renderScarRows(items,prefix,theme){
+  return items.map((item,i)=>`
+    <div class="scar-row">
+      <div class="scar-q">
+        <span class="scar-num ${theme}">${i+1}</span>
+        <div class="scar-qtext">${item.q}${item.hint?`<span class="scar-qhint">${item.hint}</span>`:''}</div>
+      </div>
+      <div class="scar-pills ${theme}">
+        ${item.opts.map((o,j)=>`<label><input type="radio" name="${prefix}${i}" value="${o.v}" data-label="${o.l}" onchange="recalc()">${o.l} <span class="pts-tag">${fmtPts(o.v)}</span></label>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function renderMonitorCard(rows,theme){
+  return `
+  <div class="scar-card">
+    <div class="scar-head ${theme}">
+      <span>💊 6 · แผนติดตาม (monitor)</span>
+      <span style="font-size:14.5px!important;background:#fff;padding:2px 12px;border-radius:999px;font-weight:600;border:1px solid #cbd5e1">ติ๊กข้อที่ใส่ในแผน</span>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="mon-table ${theme}">
+        <thead><tr><th style="width:48px"></th><th>ติดตาม</th><th>ความถี่</th><th>เป้าหมาย</th></tr></thead>
+        <tbody>
+          ${rows.map((r,i)=>`<tr><td><input type="checkbox" class="scar-mon-chk" checked data-text="${r[0]} (${r[1]}${r[2]?' · เป้าหมาย: '+r[2]:''})" onchange="recalc()"></td><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]||'-'}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
 function openTool(type){
-current=type;$('copyMsg').textContent='';$('copySummaryMsg').textContent='';if(!$('assessDate').value)$('assessDate').value=todayISODate();
-$('toolTitle').textContent={naranjo:'Naranjo ADR Probability Scale',regiscar:'RegiSCAR Score for DRESS',euroscar:'EuroSCAR Score for AGEP'}[type];
-$('toolDesc').textContent={naranjo:'ประเมินความสัมพันธ์ระหว่างยาที่สงสัยกับอาการไม่พึงประสงค์',regiscar:'ประเมินความเป็นไปได้ของ DRESS',euroscar:'ประเมินความเป็นไปได้ของ AGEP'}[type];
-let h='';
-if(type==='naranjo'){h+='<div class="adr-table-wrap"><table class="adr-naranjo-table"><thead><tr><th>Naranjo ADR Probability Scale</th><th>คำตอบ</th></tr></thead><tbody>';naranjo.forEach((q,i)=>{h+='<tr><td>'+(i+1)+'. '+q[0]+'</td><td><div class="naranjo-answer-options"><label><input type="radio" name="q'+i+'" value="yes" onchange="recalc()">ใช่ <span class="pts-tag">'+fmtPts(q[1].yes)+'</span></label><label><input type="radio" name="q'+i+'" value="no" onchange="recalc()">ไม่ใช่ <span class="pts-tag">'+fmtPts(q[1].no)+'</span></label><label><input type="radio" name="q'+i+'" value="unknown" onchange="recalc()">ไม่ทราบ <span class="pts-tag">'+fmtPts(q[1].unknown)+'</span></label></div></td></tr>';});h+='</tbody></table></div><div id="naranjoProgress" style="margin-top:8px;font-weight:700;color:var(--muted)">ตอบแล้ว 0/10 ข้อ</div>';}
-$('formQuestions').innerHTML=h;['drug','reaction','assessDate'].forEach(id=>$(id).oninput=recalc);recalc();go('tool');}
-function val(id){const selected=document.querySelector('input[type="radio"][name="'+id+'"]:checked');return selected?selected.value:($(id)?.value||'')}
-function calc(){let score=0,details=[],label='';if(current==='naranjo'){naranjo.forEach((q,i)=>{let a=val('q'+i),p=a?q[1][a]:0;score+=p;details.push(`${i+1}. ${q[0]} — ${a||'ยังไม่ตอบ'} (${p>0?'+':''}${p})`)});label=score>=9?'แน่นอน (Definite)':score>=5?'น่าจะใช่ (Probable)':score>=1?'อาจเป็นไปได้ (Possible)':'ไม่น่าใช่ (Doubtful)';}return {score,details,label};}
-function recalc(){if(!$('formQuestions')||!$('formQuestions').children.length)return;const r=calc();const n=naranjo.filter((q,i)=>!!document.querySelector('input[name="q'+i+'"]:checked')).length;const prog=$('naranjoProgress');if(prog)prog.textContent='ตอบแล้ว '+n+'/10 ข้อ';$('total').textContent=n?r.score:'—';$('interpret').textContent=n===10?r.label:`กรอกให้ครบ (${n}/10 ข้อ)`;$('output').textContent=n?`คะแนนรวม: ${r.score} (${r.label})\n`+r.details.join('\n'):'กรอกข้อมูลและตอบคำถามเพื่อสร้างข้อความสรุป';}
-async function copyOutput(){try{await navigator.clipboard.writeText($('output').textContent);$('copyMsg').textContent='คัดลอกข้อความแล้ว'}catch(e){}}
-async function copyToolSummary(){try{await navigator.clipboard.writeText($('output').textContent);$('copySummaryMsg').textContent='คัดลอกผลสรุปแล้ว'}catch(e){}}
+  current=type;
+  $('copyMsg').textContent='';
+  $('copySummaryMsg').textContent='';
+  if(!$('assessDate').value)$('assessDate').value=todayISODate();
+  $('toolTitle').textContent={
+    naranjo:'Naranjo ADR Probability Scale',
+    regiscar:'RegiSCAR Score for DRESS',
+    euroscar:'EuroSCAR Score for AGEP',
+    sjsten:'SJS/TEN (SCORTEN & ALDEN)'
+  }[type];
+  $('toolDesc').textContent={
+    naranjo:'ประเมินความสัมพันธ์ระหว่างยาที่สงสัยกับอาการไม่พึงประสงค์',
+    regiscar:'ประเมินความเป็นไปได้ของ DRESS (Drug Reaction with Eosinophilia and Systemic Symptoms)',
+    euroscar:'ประเมินความเป็นไปได้ของ AGEP (Acute Generalized Exanthematous Pustulosis)',
+    sjsten:'ประเมินความรุนแรงของ SJS/TEN ด้วย SCORTEN และประเมินยาที่เป็นสาเหตุด้วย ALDEN'
+  }[type];
+
+  let h='', mon='';
+  if(type==='naranjo'){
+    h+='<div class="adr-table-wrap"><table class="adr-naranjo-table"><thead><tr><th>Naranjo ADR Probability Scale</th><th>คำตอบ</th></tr></thead><tbody>';
+    naranjo.forEach((q,i)=>{
+      h+='<tr><td>'+(i+1)+'. '+q[0]+'</td><td><div class="naranjo-answer-options"><label><input type="radio" name="q'+i+'" value="yes" onchange="recalc()">ใช่ <span class="pts-tag">'+fmtPts(q[1].yes)+'</span></label><label><input type="radio" name="q'+i+'" value="no" onchange="recalc()">ไม่ใช่ <span class="pts-tag">'+fmtPts(q[1].no)+'</span></label><label><input type="radio" name="q'+i+'" value="unknown" onchange="recalc()">ไม่ทราบ <span class="pts-tag">'+fmtPts(q[1].unknown)+'</span></label></div></td></tr>';
+    });
+    h+='</tbody></table></div><div id="naranjoProgress" style="margin-top:8px;font-weight:700;color:var(--muted)">ตอบแล้ว 0/10 ข้อ</div>';
+  }else if(type==='regiscar'){
+    h=`<div class="scar-card">
+      <div class="scar-head regi"><span>💊 5 · ประเมิน / คะแนน</span><span style="font-size:15px!important">RegiSCAR</span></div>
+      <div class="scar-body">
+        <div class="scar-note regi">
+          <strong>ใช้เมื่อ</strong> ผื่นจากยา + สัญญาณระบบอย่างน้อย 1 ข้อ (ไข้, หน้าบวม, ต่อมน้ำเหลืองโต, Eo สูง, ตับ/ไตผิดปกติ) โดยเฉพาะเริ่ม 2–8 สัปดาห์หลังได้ยา<br>
+          <strong>ใช้ยืนยันว่าเป็น DRESS</strong> ไม่ได้บอกว่ายาตัวไหนเป็นสาเหตุ (ใช้ Naranjo / WHO-UMC แยก)<br>
+          <strong>ประเมินซ้ำ 3 ครั้ง:</strong> ① วันรับเคส ② หลัง lab รอบถัดไป 2–3 วัน ③ วันที่ ≥ 15 หลังเริ่มอาการ
+        </div>
+        ${renderScarRows(regiscarItems,'rg','regi')}
+      </div>
+      <div class="scar-scorebar"><div><b>รวม <span id="rgSum">0</span></b> &nbsp; <span id="rgCnt" style="color:#64748b">ตอบแล้ว 0/10</span></div><span id="rgBadge" class="scar-status-pill">รอตอบ</span></div>
+    </div>`;
+    mon=renderMonitorCard(regiscarMonitor,'regi');
+  }else if(type==='euroscar'){
+    h=`<div class="scar-card">
+      <div class="scar-head euro"><span>💊 5 · ประเมิน / คะแนน</span><span style="font-size:15px!important">EuroSCAR AGEP</span></div>
+      <div class="scar-body">
+        <div class="scar-note euro"><strong>ใช้เมื่อ</strong> มีตุ่มหนองเล็กจำนวนมากบนผื่นแดง เริ่มเร็วหลังได้ยา</div>
+        ${renderScarRows(euroscarItems,'eu','euro')}
+      </div>
+      <div class="scar-scorebar"><div><b>รวม <span id="euSum">0</span></b> &nbsp; <span id="euCnt" style="color:#64748b">ตอบแล้ว 0/9</span></div><span id="euBadge" class="scar-status-pill">รอตอบ</span></div>
+    </div>`;
+    mon=renderMonitorCard(euroscarMonitor,'euro');
+  }else if(type==='sjsten'){
+    h=`<div class="scar-card">
+      <div class="scar-head sjs"><span>💊 5 · ประเมิน / คะแนน</span><span style="font-size:15px!important">SJS/TEN</span></div>
+      <div class="scar-body">
+        <div class="scar-subhead">SCORTEN</div>
+        ${renderScarRows(scortenItems,'sc','sjs')}
+        <div class="scar-scorebar" style="border-radius:10px;margin:8px 0 14px"><div><b>รวม <span id="scSum">0</span></b> &nbsp; <span id="scCnt" style="color:#64748b">ตอบแล้ว 0/7</span></div><span id="scBadge" class="scar-status-pill">รอตอบ</span></div>
+        <div class="scar-subhead">ALDEN</div>
+        ${renderScarRows(aldenItems,'al','sjs')}
+        <div class="scar-scorebar" style="border-radius:10px;margin-top:8px"><div><b>รวม <span id="alSum">0</span></b> &nbsp; <span id="alCnt" style="color:#64748b">ตอบแล้ว 0/6</span></div><span id="alBadge" class="scar-status-pill">รอตอบ</span></div>
+      </div>
+    </div>`;
+    mon=renderMonitorCard(sjsMonitor,'sjs');
+  }
+
+  $('formQuestions').innerHTML=h;
+  $('toolMonitorArea').innerHTML=mon;
+  ['drug','reaction','assessDate'].forEach(id=>$(id).oninput=recalc);
+  recalc();
+  go('tool');
+}
+
+function getCheckedRadio(name){return document.querySelector('input[type="radio"][name="'+name+'"]:checked');}
+function getSelectedMonitors(){
+  return Array.from(document.querySelectorAll('#toolMonitorArea .scar-mon-chk:checked')).map(el=>'- '+el.dataset.text);
+}
+
+function recalc(){
+  if(!$('formQuestions')||!$('formQuestions').children.length)return;
+  const drug=$('drug').value.trim()||'ไม่ระบุ';
+  const rx=$('reaction').value.trim()||'ไม่ระบุ';
+  const dt=formatBEDate($('assessDate').value);
+  const mons=getSelectedMonitors();
+
+  if(current==='naranjo'){
+    let score=0,ans=0,details=[];
+    naranjo.forEach((q,i)=>{
+      const el=getCheckedRadio('q'+i);
+      const a=el?el.value:'';
+      const p=a?q[1][a]:0;
+      if(a)ans++;
+      score+=p;
+      details.push(`${i+1}. ${q[0]} — ${a||'ยังไม่ตอบ'} (${p>0?'+':''}${p})`);
+    });
+    const label=score>=9?'แน่นอน (Definite)':score>=5?'น่าจะใช่ (Probable)':score>=1?'อาจเป็นไปได้ (Possible)':'ไม่น่าใช่ (Doubtful)';
+    const prog=$('naranjoProgress');if(prog)prog.textContent='ตอบแล้ว '+ans+'/10 ข้อ';
+    $('total').textContent=ans?score:'—';
+    $('interpret').textContent=ans===10?label:`กรอกให้ครบ (${ans}/10 ข้อ)`;
+    $('output').textContent=ans?`Naranjo ADR Probability Scale\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\nคะแนนรวม: ${score} (${label})\n\n`+details.join('\n'):'กรอกข้อมูลและตอบคำถามเพื่อสร้างข้อความสรุป';
+  }else if(current==='regiscar'){
+    let score=0,ans=0,details=[];
+    regiscarItems.forEach((item,i)=>{
+      const el=getCheckedRadio('rg'+i);
+      if(el){ans++;const v=Number(el.value);score+=v;details.push(`${i+1}. ${item.q}: ${el.dataset.label} (${fmtPts(v)})`);}
+    });
+    const label=score<2?'No case (< 2)':score<=3?'Possible (2–3)':score<=5?'Probable (4–5)':'Definite (≥ 6)';
+    if($('rgSum'))$('rgSum').textContent=score;
+    if($('rgCnt'))$('rgCnt').textContent=`ตอบแล้ว ${ans}/10`;
+    if($('rgBadge')){$('rgBadge').textContent=ans?label:'รอตอบ';$('rgBadge').classList.toggle('done',ans>0);}
+    $('total').textContent=ans?score:'—';
+    $('interpret').textContent=ans?label:'ยังไม่ได้ประเมิน';
+    $('output').textContent=`RegiSCAR Score for DRESS\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\nคะแนนรวม: ${score} (${ans?label:'ยังไม่ประเมิน'})\n\n`+(details.length?details.join('\n'):'-')+(mons.length?'\n\nแผนติดตาม (Monitor):\n'+mons.join('\n'):'');
+  }else if(current==='euroscar'){
+    let score=0,ans=0,details=[];
+    euroscarItems.forEach((item,i)=>{
+      const el=getCheckedRadio('eu'+i);
+      if(el){ans++;const v=Number(el.value);score+=v;details.push(`${i+1}. ${item.q}: ${el.dataset.label} (${fmtPts(v)})`);}
+    });
+    const label=score<=0?'No AGEP (≤ 0)':score<=4?'Possible (1–4)':score<=7?'Probable (5–7)':'Definite (8–12)';
+    if($('euSum'))$('euSum').textContent=score;
+    if($('euCnt'))$('euCnt').textContent=`ตอบแล้ว ${ans}/9`;
+    if($('euBadge')){$('euBadge').textContent=ans?label:'รอตอบ';$('euBadge').classList.toggle('done',ans>0);}
+    $('total').textContent=ans?score:'—';
+    $('interpret').textContent=ans?label:'ยังไม่ได้ประเมิน';
+    $('output').textContent=`EuroSCAR Score for AGEP\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\nคะแนนรวม: ${score} (${ans?label:'ยังไม่ประเมิน'})\n\n`+(details.length?details.join('\n'):'-')+(mons.length?'\n\nแผนติดตาม (Monitor):\n'+mons.join('\n'):'');
+  }else if(current==='sjsten'){
+    let scScore=0,scAns=0,scDet=[];
+    scortenItems.forEach((item,i)=>{
+      const el=getCheckedRadio('sc'+i);
+      if(el){scAns++;const v=Number(el.value);scScore+=v;scDet.push(`${i+1}. ${item.q}: ${el.dataset.label} (${fmtPts(v)})`);}
+    });
+    const mort=scScore<=1?'3.2%':scScore===2?'12.1%':scScore===3?'35.3%':scScore===4?'58.3%':'90.0%';
+    const scLabel=`อัตราตายคาดการณ์ ~${mort}`;
+    if($('scSum'))$('scSum').textContent=scScore;
+    if($('scCnt'))$('scCnt').textContent=`ตอบแล้ว ${scAns}/7`;
+    if($('scBadge')){$('scBadge').textContent=scAns?scLabel:'รอตอบ';$('scBadge').classList.toggle('done',scAns>0);}
+
+    let alScore=0,alAns=0,alDet=[];
+    aldenItems.forEach((item,i)=>{
+      const el=getCheckedRadio('al'+i);
+      if(el){alAns++;const v=Number(el.value);alScore+=v;alDet.push(`${i+1}. ${item.q}: ${el.dataset.label} (${fmtPts(v)})`);}
+    });
+    const alLabel=alScore<0?'Very unlikely (< 0)':alScore<=1?'Unlikely (0–1)':alScore<=3?'Possible (2–3)':alScore<=5?'Probable (4–5)':'Very probable (≥ 6)';
+    if($('alSum'))$('alSum').textContent=alScore;
+    if($('alCnt'))$('alCnt').textContent=`ตอบแล้ว ${alAns}/6`;
+    if($('alBadge')){$('alBadge').textContent=alAns?alLabel:'รอตอบ';$('alBadge').classList.toggle('done',alAns>0);}
+
+    $('total').textContent=(scAns||alAns)?`SCORTEN ${scScore} | ALDEN ${alScore}`:'—';
+    $('interpret').textContent=(scAns||alAns)?`${scAns?scLabel:'SCORTEN รอตอบ'} · ${alAns?alLabel:'ALDEN รอตอบ'}`:'ยังไม่ได้ประเมิน';
+    $('output').textContent=`SJS/TEN Assessment (SCORTEN & ALDEN)\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\n\n[SCORTEN] คะแนน: ${scScore}/7 (${scAns?scLabel:'รอตอบ'})\n${scDet.length?scDet.join('\n'):'-'}\n\n[ALDEN] คะแนน: ${alScore} (${alAns?alLabel:'รอตอบ'})\n${alDet.length?alDet.join('\n'):'-'}`+(mons.length?'\n\nแผนติดตาม (Monitor):\n'+mons.join('\n'):'');
+  }
+}
+
+async function copyOutput(){
+  try{
+    await navigator.clipboard.writeText($('output').textContent);
+    $('copyMsg').textContent='✓ คัดลอกข้อความสำหรับ HIS เรียบร้อยแล้ว';
+    setTimeout(()=>$('copyMsg').textContent='',2500);
+  }catch(e){}
+}
+async function copyToolSummary(){
+  const txt=`ผลสรุป ${$('toolTitle').textContent} | ยา: ${$('drug').value||'ไม่ระบุ'} | คะแนน: ${$('total').textContent} | แปลผล: ${$('interpret').textContent}`;
+  try{
+    await navigator.clipboard.writeText(txt);
+    $('copySummaryMsg').textContent='✓ คัดลอกผลสรุปเรียบร้อยแล้ว';
+    setTimeout(()=>$('copySummaryMsg').textContent='',2500);
+  }catch(e){}
+}
 
 /* ADR */
 const adrTypeItems=['ADR ที่เกิดขึ้นสามารถอธิบายได้ด้วยฤทธิ์ทางเภสัชวิทยาใช่หรือไม่','ADR ที่เกิดขึ้นมีความสัมพันธ์กับขนาดยาใช่หรือไม่','ADR ที่เกิดขึ้นจัดการได้โดยการปรับลดขนาดยาใช่หรือไม่'];
@@ -1217,13 +1561,8 @@ function updateMALA(){
  if((!isNaN(h)&&h<15)||(!isNaN(p)&&p<7.2)){$('malaC4').checked=true;}
  const cnt=[$('malaC1').checked,$('malaC2').checked,$('malaC3').checked,$('malaC4').checked].filter(Boolean).length;
  const pill=$('malaSummaryCount');
- if(cnt===4){
-   pill.textContent='ติ๊กแล้ว 4/4 ข้อ = Activate MALA Fast track';
-   pill.classList.add('ready');
- }else{
-   pill.textContent='ติ๊กแล้ว '+cnt+'/4 ข้อ';
-   pill.classList.remove('ready');
- }
+ if(cnt===4){pill.textContent='ติ๊กแล้ว 4/4 ข้อ = Activate MALA Fast track';pill.classList.add('ready');}
+ else{pill.textContent='ติ๊กแล้ว '+cnt+'/4 ข้อ';pill.classList.remove('ready');}
  const causes=[];
  if($('malaCause1').checked) causes.push('ผู้ป่วยรับประทานยาไม่ถูกต้องตามแพทย์สั่ง ('+($('malaCause1Dose').value||'ไม่ระบุขนาด')+')');
  if($('malaCause2').checked){
@@ -1268,9 +1607,9 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
   let drugs=[{name:'',start:'',stop:''}],rxs=[],labs=[{name:'AST (U/L) [<40]',value:'',date:''}];
   const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   function renderInputs(){
-    drugList.innerHTML=drugs.map((d,i)=>`<div class="ht-item-box"><div class="ht-item-row"><input placeholder="ชื่อยา" value="${esc(d.name)}" oninput="htUpdateDrug(${i},'name',this.value)"><button type="button" class="ht-del" onclick="htDelDrug(${i})">ลบ</button></div><div class="ht-row2"><div><label>เริ่ม</label><input type="date" value="${esc(d.start)}" oninput="htUpdateDrug(${i},'start',this.value)"></div><div><label>หยุด</label><input type="date" value="${esc(d.stop)}" oninput="htUpdateDrug(${i},'stop',this.value)"></div></div></div>`).join('');
-    rxList.innerHTML=rxs.map((r,i)=>`<div class="ht-item-box"><div class="ht-item-row"><input placeholder="อาการแพ้" value="${esc(r.name)}" oninput="htUpdateRx(${i},'name',this.value)"><button type="button" class="ht-del" onclick="htDelRx(${i})">ลบ</button></div><label>วันที่</label><input type="date" value="${esc(r.date)}" oninput="htUpdateRx(${i},'date',this.value)"></div>`).join('');
-    labList.innerHTML=labs.map((l,i)=>`<div class="ht-item-box"><div class="ht-item-row"><input list="ht_labPresets" placeholder="ชื่อแล็บ" value="${esc(l.name)}" oninput="htUpdateLab(${i},'name',this.value)"><button type="button" class="ht-del" onclick="htDelLab(${i})">ลบ</button></div><div class="ht-row2"><div><label>ค่า</label><input placeholder="เช่น 120" value="${esc(l.value)}" oninput="htUpdateLab(${i},'value',this.value)"></div><div><label>วันที่</label><input type="date" value="${esc(l.date)}" oninput="htUpdateLab(${i},'date',this.value)"></div></div></div>`).join('');
+    drugList.innerHTML=drugs.map((d,i)=>`<div class="ht-item-box"><div class="ht-item-row"><input list="commonDrugPresets" placeholder="เลือกหรือพิมพ์ชื่อยา" value="${esc(d.name)}" oninput="htUpdateDrug(${i},'name',this.value)"><button type="button" class="ht-del" onclick="htDelDrug(${i})">ลบ</button></div><div class="ht-row2"><div><label>เริ่ม</label><input type="date" value="${esc(d.start)}" oninput="htUpdateDrug(${i},'start',this.value)"></div><div><label>หยุด</label><input type="date" value="${esc(d.stop)}" oninput="htUpdateDrug(${i},'stop',this.value)"></div></div></div>`).join('');
+    rxList.innerHTML=rxs.map((r,i)=>`<div class="ht-item-box"><div class="ht-item-row"><input placeholder="อาการที่แพ้" value="${esc(r.name)}" oninput="htUpdateRx(${i},'name',this.value)"><button type="button" class="ht-del" onclick="htDelRx(${i})">ลบ</button></div><label>วันที่</label><input type="date" value="${esc(r.date)}" oninput="htUpdateRx(${i},'date',this.value)"></div>`).join('');
+    labList.innerHTML=labs.map((l,i)=>`<div class="ht-item-box"><div class="ht-item-row"><input list="ht_labPresets" placeholder="เลือกหรือพิมพ์ชื่อแล็บ" value="${esc(l.name)}" oninput="htUpdateLab(${i},'name',this.value)"><button type="button" class="ht-del" onclick="htDelLab(${i})">ลบ</button></div><div class="ht-row2"><div><label>ค่า</label><input placeholder="เช่น 120" value="${esc(l.value)}" oninput="htUpdateLab(${i},'value',this.value)"></div><div><label>วันที่</label><input type="date" value="${esc(l.date)}" oninput="htUpdateLab(${i},'date',this.value)"></div></div></div>`).join('');
     drawTimeline();
   }
   window.htUpdateDrug=(i,k,v)=>{drugs[i][k]=v;drawTimeline();};window.htDelDrug=i=>{drugs.splice(i,1);renderInputs();};
@@ -1286,10 +1625,10 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
     const allDates=[];drugs.forEach(d=>{if(d.start)allDates.push(d.start);if(d.stop)allDates.push(d.stop);});rxs.forEach(r=>{if(r.date)allDates.push(r.date);});labs.forEach(l=>{if(l.date)allDates.push(l.date);});
     const svg=byId('ht_svg'),W=820,padL=160,padR=40,validDrugs=drugs.filter(d=>d.name||d.start||d.stop),H=Math.max(200,110+validDrugs.length*44);
     svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-    if(!allDates.length){svg.innerHTML=`<line x1="${padL}" y1="70" x2="${W-padR}" y2="70" stroke="#cbd5e1" stroke-width="2"/><text x="${W/2}" y="110" text-anchor="middle" fill="#94a3b8" font-size="14">กรอกวันที่เริ่มยา / หยุดยา / อาการแพ้ เพื่อแสดงเส้น Timeline</text>`;return;}
+    if(!allDates.length){svg.innerHTML=`<line x1="${padL}" y1="70" x2="${W-padR}" y2="70" stroke="#cbd5e1" stroke-width="2"/><text x="${W/2}" y="110" text-anchor="middle" fill="#94a3b8" font-size="14">กรอกวันที่เริ่มยา / หยุดยา / อาการที่แพ้ เพื่อแสดงเส้น Timeline</text>`;return;}
     const times=allDates.map(d=>new Date(d).getTime()),minT=Math.min(...times),maxT=Math.max(...times),span=Math.max(86400000,maxT-minT),xOf=d=>padL+((new Date(d).getTime()-minT)/span)*(W-padL-padR);
     let out=`<line x1="${padL}" y1="50" x2="${W-padR}" y2="50" stroke="#94a3b8" stroke-width="1.5"/>`;
-    rxs.forEach(r=>{if(!r.date)return;const x=xOf(r.date);out+=`<line x1="${x}" y1="50" x2="${x}" y2="${H-20}" stroke="#fecaca" stroke-dasharray="4 4"/><text x="${x}" y="44" text-anchor="middle" fill="#dc2626" font-size="13">▼</text><text x="${x}" y="28" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="bold">${esc(r.name||'อาการแพ้')}</text>`;});
+    rxs.forEach(r=>{if(!r.date)return;const x=xOf(r.date);out+=`<line x1="${x}" y1="50" x2="${x}" y2="${H-20}" stroke="#fecaca" stroke-dasharray="4 4"/><text x="${x}" y="44" text-anchor="middle" fill="#dc2626" font-size="13">▼</text><text x="${x}" y="28" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="bold">${esc(r.name||'อาการที่แพ้')}</text>`;});
     validDrugs.forEach((d,idx)=>{const y=86+idx*44;out+=`<text x="${padL-12}" y="${y+5}" text-anchor="end" fill="#0f172a" font-size="12" font-weight="600">${esc(d.name||'ไม่ระบุชื่อยา')}</text><line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#f1f5f9" stroke-width="1"/>`;if(d.start){const x1=xOf(d.start),x2=d.stop?xOf(d.stop):x1;out+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#0f172a" stroke-width="3"/><circle cx="${x1}" cy="${y}" r="4.5" fill="#0f172a"/>`;if(d.stop)out+=`<circle cx="${x2}" cy="${y}" r="4.5" fill="#fff" stroke="#0f172a" stroke-width="2"/>`;}});
     svg.innerHTML=out;
   }
