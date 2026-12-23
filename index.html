@@ -2056,87 +2056,109 @@ allergyArticleContent['beta-history']='<div style="width:100%;max-width:1120px;m
 })();
 </script></body></html>
 <style id="minimal-pastel-theme">
-  /* 1. พื้นหลังโทนขาวสะอาด-ฟ้าอ่อน-เขียวมินต์จางๆ สบายตา */
+  /* =========================================================
+     1. ธีมหลัก สะอาดตา สบายตา + ตัวอักษรใหญ่ขึ้นทั้งเว็บ
+     ========================================================= */
   :root {
     --navy: #1e3a4c;
     --blue: #0284c7;
     --teal: #0d9488;
-    --bg: #f4f9f9;
-    --line: #e2edf0;
+    --bg: #f4f7f9;
+    --line: #e2e8f0;
     --muted: #64748b;
-    --ink: #2c3e50;
+    --ink: #1e293b;
     --accent-grad: linear-gradient(135deg, #2dd4bf 0%, #0ea5e9 100%);
     --top-line: linear-gradient(90deg, #5eead4, #2dd4bf, #38bdf8, #818cf8);
+
+    /* สีปุ่ม ใช่ / ไม่ใช่ / ไม่ทราบ ตามแบบในรูป */
+    --yes-border: #86efac;
+    --yes-text: #15803d;
+    --yes-bg: #f0fdf4;
+    --yes-active: #16a34a;
+
+    --no-border: #fdba74;
+    --no-text: #c2410c;
+    --no-bg: #fff7ed;
+    --no-active: #ea580c;
+
+    --unk-border: #cbd5e1;
+    --unk-text: #475569;
+    --unk-bg: #f8fafc;
+    --unk-active: #64748b;
   }
 
   body {
-    background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 45%, #f0f9ff 100%) !important;
+    background: linear-gradient(135deg, #f4f9f9 0%, #f8fafc 50%, #f1f5f9 100%) !important;
     color: var(--ink) !important;
+    font-size: 25px !important;
   }
 
-  /* 2. Sidebar สีขาวโปร่งสไตล์ Minimal */
+  /* ขยายขนาดตัวอักษรทั้งเว็บไซต์ให้อ่านง่ายขึ้น */
+  body :is(p, li, label, small, strong, em, b, i, a, span, div, td, th, caption, summary, legend, figcaption, blockquote, code, pre, button, input, select, textarea) {
+    font-size: 23px !important;
+    line-height: 1.5 !important;
+  }
+  body :is(h1, .heading) { font-size: 44px !important; line-height: 1.25 !important; font-weight: 700 !important; }
+  body :is(h2, .section, .panel h2, .allergy-article h2, .adr-panel h2, .mala-panel h2) { font-size: 32px !important; line-height: 1.35 !important; }
+  body :is(h3, .card h3, .assessment-row h3, .allergy-article h3, .adr-panel h3, .mala-panel h3) { font-size: 28px !important; line-height: 1.4 !important; }
+  body :is(.brand b) { font-size: 25px !important; }
+  body :is(.navlabel, .eyebrow, .tag, .pill) { font-size: 20px !important; }
+  body :is(.score, .mala-result strong) { font-size: 36px !important; }
+  body :is(.preview, .mala-preview, .adr-note-preview) { font-size: 22px !important; }
+
+  /* =========================================================
+     2. Sidebar & Topbar สไตล์ Minimal
+     ========================================================= */
   .side {
-    background: rgba(255, 255, 255, 0.92) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
     backdrop-filter: blur(10px);
     color: var(--ink) !important;
     border-right: 1px solid var(--line) !important;
-    box-shadow: 4px 0 24px rgba(13, 148, 136, 0.04);
+    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.03);
   }
-
   .logo {
     background: var(--accent-grad) !important;
     color: #fff !important;
-    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.3);
+    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.25);
   }
-
   .brand b { color: var(--navy) !important; }
   .brand small { color: var(--muted) !important; }
   .navlabel { color: #94a3b8 !important; }
-
   .sideinfo {
     background: #f0fdfa !important;
     border: 1px solid #ccfbf1 !important;
     color: #0f766e !important;
+    border-radius: 14px !important;
   }
-
-  /* 3. ปุ่มเมนูหลัก: ปกติสีเรียบ กดแล้วเปลี่ยนเป็นไล่เฉดเขียว-ฟ้า */
   .nav button {
     color: #475569 !important;
-    border-radius: 16px !important;
-    transition: all 0.25s ease !important;
+    border-radius: 14px !important;
+    transition: all 0.2s ease !important;
     font-weight: 600;
   }
-
   .nav button:hover {
     background: #f0fdfa !important;
     color: #0d9488 !important;
   }
-
   .nav button.active {
     background: var(--accent-grad) !important;
     color: #ffffff !important;
-    box-shadow: 0 8px 20px rgba(20, 184, 166, 0.35) !important;
-    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(20, 184, 166, 0.3) !important;
   }
 
-  /* 4. แถบ Top bar พร้อมเส้นไล่เฉดเขียว-ฟ้าบางๆ ด้านล่าง */
   .top {
-    background: rgba(255, 255, 255, 0.9) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
     backdrop-filter: blur(8px);
     border-bottom: 0 !important;
     position: relative;
   }
-
   .top::after {
     content: "";
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    left: 0; right: 0; bottom: 0;
     height: 3.5px;
     background: var(--top-line);
   }
-
   .pill {
     background: #f0fdfa !important;
     color: #0f766e !important;
@@ -2144,48 +2166,233 @@ allergyArticleContent['beta-history']='<div style="width:100%;max-width:1120px;m
     font-weight: 600;
   }
 
-  /* 5. การ์ดและแผงเนื้อหาสไตล์ Soft Minimal */
+  /* =========================================================
+     3. การ์ดและแผงเนื้อหา (สะอาดตา ขอบมน)
+     ========================================================= */
   .card, .panel, .adr-panel, .mala-panel, .assessment-row {
     background: #ffffff !important;
-    border: 1px solid rgba(204, 251, 241, 0.8) !important;
+    border: 1px solid #e2e8f0 !important;
     border-radius: 20px !important;
-    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.035) !important;
-    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04) !important;
+    overflow: hidden;
   }
-
   .card:hover, .assessment-row:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(14, 165, 233, 0.12) !important;
-    border-color: #7dd3fc !important;
+    border-color: #bae6fd !important;
+    box-shadow: 0 10px 28px rgba(14, 165, 233, 0.09) !important;
   }
 
-  /* 6. การ์ดหัวข้อข้อมูลยา (01–07) */
-  #allergyTopicGrid .allergy-topic {
-    border-radius: 18px !important;
-    border: 1px solid #e2edf0 !important;
+  /* แถบหัวข้อในหน้า ADR ให้เหมือนในรูปตัวอย่าง */
+  #adrAssessment .adr-panel h2 {
+    margin: -16px -16px 12px -16px !important;
+    padding: 14px 20px !important;
+    background: #fefce8 !important; /* เหลืองนวลสำหรับหัวข้อ 1 */
+    border-bottom: 1px solid #fef08a !important;
+    color: #1e293b !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-  #allergyTopicGrid .allergy-topic::before {
-    background: var(--accent-grad) !important;
-    width: 4px !important;
+  #adrAssessment #adrNaranjoSection h2 {
+    background: #fef2f2 !important; /* ชมพูอ่อนสำหรับหัวข้อ 2 Naranjo */
+    border-bottom: 1px solid #fecaca !important;
+    color: #1e293b !important;
   }
-  #allergyTopicGrid .allergy-topic:hover {
-    border-color: #5eead4 !important;
-    box-shadow: 0 10px 24px rgba(20, 184, 166, 0.14) !important;
+
+  /* วงกลมตัวเลขข้อ 1, 2, 3 ในแบบประเมิน ADR */
+  #adrTypeQuestions .adr-choice > span:first-child,
+  #adrPreventQuestions .adr-choice > span:first-child {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    border-radius: 50%;
+    background: #eab308;
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px !important;
+    margin-right: 6px;
   }
-  #allergyTopicGrid .topic-number {
+  #adrPreventQuestions .adr-choice > span:first-child {
+    background: #0d9488;
+  }
+
+  /* จัดระยะห่างคำถามแต่ละแถวให้โปร่งสบายตา */
+  .adr-choice {
+    padding: 14px 6px !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  /* =========================================================
+     4. ปุ่มเลือก ใช่ / ไม่ใช่ / ไม่ทราบ แบบแคปซูลมีสีเวลากด (เหมือนรูป)
+     ========================================================= */
+  /* ซ่อนวงกลม radio เดิมในปุ่มแคปซูล */
+  .adr-options input[type="radio"],
+  .adr-answer-options input[type="radio"],
+  .naranjo-answer-options input[type="radio"] {
+    position: absolute !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    pointer-events: none;
+  }
+
+  .adr-options,
+  .adr-answer-options,
+  .naranjo-answer-options {
+    display: inline-flex !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    align-items: center;
+  }
+
+  /* สไตล์ปุ่มแคปซูลพื้นฐาน */
+  .adr-options label,
+  .adr-answer-options label,
+  .naranjo-answer-options label {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 18px !important;
+    min-width: 88px;
+    border-radius: 999px !important;
+    border: 2px solid #cbd5e1 !important;
+    background: #fff !important;
+    color: #475569 !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    transition: all 0.18s ease !important;
+    user-select: none;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+
+  .adr-options label:hover,
+  .adr-answer-options label:hover,
+  .naranjo-answer-options label:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+  }
+
+  /* ปุ่ม "ใช่" / "YES" (เขียว) */
+  .adr-options label:has(input[value="yes"]),
+  .adr-answer-options label:has(input[value="yes"]),
+  .naranjo-answer-options label:has(input[value="yes"]) {
+    border-color: var(--yes-border) !important;
+    color: var(--yes-text) !important;
+    background: var(--yes-bg) !important;
+  }
+  .adr-options label:has(input[value="yes"]:checked),
+  .adr-answer-options label:has(input[value="yes"]:checked),
+  .naranjo-answer-options label:has(input[value="yes"]:checked) {
+    background: var(--yes-active) !important;
+    border-color: var(--yes-active) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 14px rgba(22, 163, 74, 0.35) !important;
+  }
+  .adr-options label:has(input[value="yes"]:checked)::before,
+  .adr-answer-options label:has(input[value="yes"]:checked)::before,
+  .naranjo-answer-options label:has(input[value="yes"]:checked)::before {
+    content: "✓";
+    font-weight: 800;
+  }
+
+  /* ปุ่ม "ไม่ใช่" / "NO" (ส้มแดง) */
+  .adr-options label:has(input[value="no"]),
+  .adr-answer-options label:has(input[value="no"]),
+  .naranjo-answer-options label:has(input[value="no"]) {
+    border-color: var(--no-border) !important;
+    color: var(--no-text) !important;
+    background: var(--no-bg) !important;
+  }
+  .adr-options label:has(input[value="no"]:checked),
+  .adr-answer-options label:has(input[value="no"]:checked),
+  .naranjo-answer-options label:has(input[value="no"]:checked) {
+    background: var(--no-active) !important;
+    border-color: var(--no-active) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 14px rgba(234, 88, 12, 0.35) !important;
+  }
+  .adr-options label:has(input[value="no"]:checked)::before,
+  .adr-answer-options label:has(input[value="no"]:checked)::before,
+  .naranjo-answer-options label:has(input[value="no"]:checked)::before {
+    content: "✓";
+    font-weight: 800;
+  }
+
+  /* ปุ่ม "ไม่ทราบ" (เทาฟ้า) */
+  .adr-options label:has(input[value="unknown"]),
+  .adr-answer-options label:has(input[value="unknown"]),
+  .naranjo-answer-options label:has(input[value="unknown"]) {
+    border-color: var(--unk-border) !important;
+    color: var(--unk-text) !important;
+    background: var(--unk-bg) !important;
+  }
+  .adr-options label:has(input[value="unknown"]:checked),
+  .adr-answer-options label:has(input[value="unknown"]:checked),
+  .naranjo-answer-options label:has(input[value="unknown"]:checked) {
+    background: var(--unk-active) !important;
+    border-color: var(--unk-active) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 14px rgba(100, 116, 139, 0.35) !important;
+  }
+  .adr-options label:has(input[value="unknown"]:checked)::before,
+  .adr-answer-options label:has(input[value="unknown"]:checked)::before,
+  .naranjo-answer-options label:has(input[value="unknown"]:checked)::before {
+    content: "✓";
+    font-weight: 800;
+  }
+
+  /* ปุ่มเลือกในหน้า MALA และ Severity */
+  .mala-management .mala-management-options label:has(input:checked),
+  .adr-inline label:has(input:checked) {
     background: #f0fdfa !important;
+    border-color: #14b8a6 !important;
     color: #0f766e !important;
+    font-weight: 700 !important;
   }
-  #allergyTopicGrid .topic-category {
-    background: #e0f2fe !important;
-    color: #0369a1 !important;
+  input[type="radio"], input[type="checkbox"] {
+    accent-color: #0d9488 !important;
   }
 
-  /* 7. ปุ่มกดต่างๆ */
+  /* =========================================================
+     5. ตาราง Naranjo, ป้ายผลสรุป และปุ่ม Action
+     ========================================================= */
+  .adr-naranjo-table th,
+  .naranjo-table th {
+    background: #fef2f2 !important;
+    color: #991b1b !important;
+    border-color: #fee2e2 !important;
+  }
+  .adr-naranjo-table td,
+  .naranjo-table td {
+    border-color: #f1f5f9 !important;
+    padding: 12px 10px !important;
+  }
+
+  .scoreline {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    padding: 14px 18px !important;
+  }
+  #adrTypeResult {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff !important;
+    padding: 4px 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  }
+
   .btn {
     border-radius: 14px !important;
     transition: all 0.2s ease !important;
-    border: 1px solid #dce8ec !important;
+    border: 1px solid #cbd5e1 !important;
+    font-weight: 700 !important;
   }
   .btn:hover {
     border-color: #5eead4 !important;
@@ -2196,32 +2403,15 @@ allergyArticleContent['beta-history']='<div style="width:100%;max-width:1120px;m
     background: var(--accent-grad) !important;
     border-color: transparent !important;
     color: #fff !important;
-    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.3) !important;
-  }
-  .btn.primary:hover {
-    opacity: 0.92;
-    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28) !important;
   }
   .btn.teal {
     background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%) !important;
     border-color: transparent !important;
     color: #fff !important;
-    box-shadow: 0 6px 16px rgba(13, 148, 136, 0.28) !important;
+    box-shadow: 0 6px 16px rgba(13, 148, 136, 0.26) !important;
   }
 
-  /* 8. ปุ่มเลือก Radio / Checkbox ในแบบประเมิน กดแล้วขึ้นสีเขียวมินต์อ่อน */
-  .mala-management .mala-management-options label:has(input:checked),
-  .adr-inline label:has(input:checked) {
-    background: #f0fdfa !important;
-    border-color: #2dd4bf !important;
-    color: #0f766e !important;
-    font-weight: 700 !important;
-  }
-  input[type="radio"], input[type="checkbox"] {
-    accent-color: #0d9488 !important;
-  }
-
-  /* 9. กล่องไอคอนและป้ายเล็กๆ */
   .ico {
     background: #f0fdfa !important;
     color: #0d9488 !important;
@@ -2229,12 +2419,6 @@ allergyArticleContent['beta-history']='<div style="width:100%;max-width:1120px;m
   }
   .eyebrow { color: #0284c7 !important; }
   .link { color: #0d9488 !important; }
-  .scoreline {
-    background: linear-gradient(135deg, #f0fdfa 0%, #f0f9ff 100%) !important;
-    border: 1px solid #ccfbf1 !important;
-    border-radius: 16px !important;
-  }
-  .score { color: #0f766e !important; }
 
   /* ปรับขอบเมนูบนมือถือ */
   @media (max-width: 700px) {
@@ -2243,18 +2427,15 @@ allergyArticleContent['beta-history']='<div style="width:100%;max-width:1120px;m
       border-bottom: 1px solid var(--line) !important;
     }
     .nav {
-      background: #f4f9f9;
-      padding: 6px !important;
-      border-radius: 20px;
-      border: 1px solid #e2edf0;
-    }
-  }
-</style>
-    .nav {
       background: #f8fafc;
       padding: 6px !important;
       border-radius: 20px;
       border: 1px solid #e2e8f0;
+    }
+    .adr-options,
+    .adr-answer-options,
+    .naranjo-answer-options {
+      flex-wrap: wrap !important;
     }
   }
 </style>
