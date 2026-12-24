@@ -2550,8 +2550,8 @@ async function hpvcDownloadPng(){
             <label>ขนาดยา / วิธีใช้ (ถ้ามี)</label>
             <input type="text" placeholder="เช่น 1 g IV ทุก 24 ชั่วโมง" value="${esc(p.dose)}" oninput="htUpdatePeriod(${i},${pi},'dose',this.value)">
             <div class="ht-row2">
-              <div><label>วันที่เริ่มใช้ยา *</label><input type="date" value="${esc(p.start)}" oninput="htUpdatePeriod(${i},${pi},'start',this.value)"></div>
-              <div><label>วันที่หยุดยา *</label><input type="date" value="${esc(p.stop)}" oninput="htUpdatePeriod(${i},${pi},'stop',this.value)"></div>
+              <div><label>วันที่เริ่มใช้ยา *</label><input type="text" class="be-date ht-date" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" value="${esc(formatDateInput(p.start))}" oninput="formatDateEntry(this);htUpdatePeriod(${i},${pi},'start',this.value)" onchange="formatDateEntry(this)"></div>
+              <div><label>วันที่หยุดยา *</label><input type="text" class="be-date ht-date" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" value="${esc(formatDateInput(p.stop))}" oninput="formatDateEntry(this);htUpdatePeriod(${i},${pi},'stop',this.value)" onchange="formatDateEntry(this)"></div>
             </div>
             <div class="ht-row2">
               <div><label>เวลาที่ได้รับยาครั้งแรก (ถ้ามี)</label><input type="text" placeholder="เช่น 08:00 น." value="${esc(p.timeFirst)}" oninput="htUpdatePeriod(${i},${pi},'timeFirst',this.value)"></div>
@@ -2570,7 +2570,7 @@ async function hpvcDownloadPng(){
         <label style="margin-top:0">ลักษณะอาการไม่พึงประสงค์ที่ตรวจพบ *</label>
         <input type="text" placeholder="ระบุอาการที่ตรวจพบ เช่น Maculopapular rash" value="${esc(r.name)}" oninput="htUpdateRx(${i},'name',this.value)">
         <label>วันที่เริ่มปรากฏอาการ *</label>
-        <input type="date" value="${esc(r.date)}" oninput="htUpdateRx(${i},'date',this.value)">
+        <input type="text" class="be-date ht-date" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" value="${esc(formatDateInput(r.date))}" oninput="formatDateEntry(this);htUpdateRx(${i},'date',this.value)" onchange="formatDateEntry(this)">
         <div style="margin-top:8px"><button type="button" class="ht-del" onclick="htDelRx(${i})">ลบ</button></div>
       </div>`).join('');
 
@@ -2590,7 +2590,7 @@ async function hpvcDownloadPng(){
           <label style="margin-top:0">ผลตรวจรายวัน * <span style="font-weight:400;color:#64748b">(บันทึกได้หลายวัน)</span></label>
           ${l.rows.map((row,ri)=>`
             <div class="ht-lab-row">
-              <input type="date" value="${esc(row.date)}" oninput="htUpdateLabRow(${i},${ri},'date',this.value)">
+              <input type="text" class="be-date ht-date" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" value="${esc(formatDateInput(row.date))}" oninput="formatDateEntry(this);htUpdateLabRow(${i},${ri},'date',this.value)" onchange="formatDateEntry(this)">
               <input type="text" placeholder="เช่น 1.5" value="${esc(row.value)}" oninput="htUpdateLabRow(${i},${ri},'value',this.value)">
               <button type="button" class="ht-del-x" title="ลบแถว" onclick="htDelLabRow(${i},${ri})">✕</button>
             </div>
@@ -2606,9 +2606,9 @@ async function hpvcDownloadPng(){
   window.htDelDrug=i=>{drugs.splice(i,1);renderInputs();};
   window.htAddDrugPeriod=i=>{drugs[i].periods.push({dose:'',start:'',stop:'',timeFirst:'',timeLast:'',unknownStart:false,ongoing:false});renderInputs();};
   window.htDelDrugPeriod=(i,pi)=>{drugs[i].periods.splice(pi,1);renderInputs();};
-  window.htUpdatePeriod=(i,pi,k,v)=>{drugs[i].periods[pi][k]=v;drawTimeline();};
+  window.htUpdatePeriod=(i,pi,k,v)=>{drugs[i].periods[pi][k]=(k==='start'||k==='stop')?parseDateToISO(v):v;drawTimeline();};
 
-  window.htUpdateRx=(i,k,v)=>{rxs[i][k]=v;drawTimeline();};
+  window.htUpdateRx=(i,k,v)=>{rxs[i][k]=k==='date'?parseDateToISO(v):v;drawTimeline();};
   window.htDelRx=i=>{rxs.splice(i,1);renderInputs();};
 
   window.htUpdateLab=(i,k,v)=>{labs[i][k]=v;drawTimeline();};
@@ -2630,7 +2630,7 @@ async function hpvcDownloadPng(){
     else labs[i].rows=[{date:'',value:''}];
     renderInputs();
   };
-  window.htUpdateLabRow=(i,ri,k,v)=>{labs[i].rows[ri][k]=v;drawTimeline();};
+  window.htUpdateLabRow=(i,ri,k,v)=>{labs[i].rows[ri][k]=k==='date'?parseDateToISO(v):v;drawTimeline();};
 
   byId('ht_addDrug').onclick=()=>{drugs.push({name:'',color:'blue',periods:[{dose:'',start:'',stop:'',timeFirst:'',timeLast:'',unknownStart:false,ongoing:false}]});renderInputs();};
   byId('ht_addRx').onclick=()=>{rxs.push({name:'',date:''});renderInputs();};
@@ -2662,7 +2662,7 @@ async function hpvcDownloadPng(){
     drugs.forEach(d => d.periods.forEach(p => { if(p.start) dateSet.add(p.start); if(p.stop) dateSet.add(p.stop); }));
     rxs.forEach(r => { if(r.date) dateSet.add(r.date); });
     labs.forEach(l => l.rows.forEach(r => { if(r.date) dateSet.add(r.date); }));
-    const sortedDates = Array.from(dateSet).sort((a,b) => new Date(a) - new Date(b));
+    const sortedDates = Array.from(dateSet).filter(d=>parseDateToISO(d)).sort((a,b) => a.localeCompare(b));
 
     const validDrugs = drugs.filter(d => d.name || d.periods.some(p => p.start || p.stop || p.dose));
     const validRxs = rxs.filter(r => r.date || r.name);
@@ -2675,7 +2675,7 @@ async function hpvcDownloadPng(){
 
     const yearGroups = {};
     sortedDates.forEach(d => {
-      const yBE = new Date(d).getFullYear() + 543;
+      const yBE = Number(d.slice(0,4)) + 543;
       if(!yearGroups[yBE]) yearGroups[yBE] = [];
       yearGroups[yBE].push(d);
     });
@@ -2698,16 +2698,16 @@ async function hpvcDownloadPng(){
         return xStart + (idx / (yrDates.length - 1)) * (xEnd - xStart);
       };
 
-      const yrRxs = validRxs.filter(r => r.date && (new Date(r.date).getFullYear() + 543) == yr);
+      const yrRxs = validRxs.filter(r => r.date && (Number(r.date.slice(0,4)) + 543) == yr);
       const topOffset = yrRxs.length > 0 ? 112 : 76;
       const rowH = 54;
       const drugsInYear = validDrugs.filter(d => d.periods.some(p => {
-        const yS = p.start ? new Date(p.start).getFullYear() + 543 : null;
-        const yE = p.stop ? new Date(p.stop).getFullYear() + 543 : null;
+        const yS = p.start ? Number(p.start.slice(0,4)) + 543 : null;
+        const yE = p.stop ? Number(p.stop.slice(0,4)) + 543 : null;
         return (yS == yr || yE == yr || (yS && yE && yS < yr && yE > yr) || (yS && p.ongoing && yS <= yr));
       }));
       const labRowH = 44;
-      const H = topOffset + Math.max(1, drugsInYear.length) * rowH + validLabs.filter(l => l.rows.some(r => r.date && (new Date(r.date).getFullYear()+543)==yr)).length * labRowH + 34;
+      const H = topOffset + Math.max(1, drugsInYear.length) * rowH + validLabs.filter(l => l.rows.some(r => r.date && (Number(r.date.slice(0,4))+543)==yr)).length * labRowH + 34;
 
       let s = `<div style="margin-bottom:14px">`;
       if(years.length > 1 || yrIdx === 0){
@@ -2745,8 +2745,8 @@ async function hpvcDownloadPng(){
         s += `<line x1="${xStart - 16}" y1="${curY}" x2="${xEnd + 16}" y2="${curY}" stroke="#f1f5f9" stroke-width="1"/>`;
 
         d.periods.forEach(p => {
-          const yS = p.start ? new Date(p.start).getFullYear() + 543 : null;
-          const yE = p.stop ? new Date(p.stop).getFullYear() + 543 : null;
+          const yS = p.start ? Number(p.start.slice(0,4)) + 543 : null;
+          const yE = p.stop ? Number(p.stop.slice(0,4)) + 543 : null;
           if(!(yS == yr || yE == yr || (yS && yE && yS < yr && yE > yr) || (yS && p.ongoing && yS <= yr))) return;
 
           const startInYr = p.start && yS == yr;
@@ -2781,7 +2781,7 @@ async function hpvcDownloadPng(){
         curY += rowH;
       });
 
-      const labsInYear = validLabs.filter(l => l.rows.some(r => r.date && (new Date(r.date).getFullYear()+543)==yr));
+      const labsInYear = validLabs.filter(l => l.rows.some(r => r.date && (Number(r.date.slice(0,4))+543)==yr));
       if(labsInYear.length){
         curY += 4;
         labsInYear.forEach(l => {
@@ -2791,7 +2791,7 @@ async function hpvcDownloadPng(){
             s += `<text x="12" y="${curY + 17}" font-size="12" fill="#64748b">Ref: ${esc(l.ref)}</text>`;
           }
           l.rows.forEach(row => {
-            if(!row.date || (new Date(row.date).getFullYear()+543)!=yr) return;
+            if(!row.date || (Number(row.date.slice(0,4))+543)!=yr) return;
             const x = xOf(row.date);
             if(x === null) return;
             const parsed = parseRefFlag(row.value, l.ref);
