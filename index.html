@@ -550,7 +550,16 @@
     }
   }
 </style>
-</head><body>
+<style id="buddhist-date-picker">
+.be-date-wrap{display:inline-flex;position:relative;align-items:center;vertical-align:middle;min-width:0;max-width:100%;box-sizing:border-box}
+.be-date-wrap>.be-date{flex:1 1 auto;min-width:0;box-sizing:border-box!important;padding-right:42px!important}
+.be-date-picker-icon{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:27px;height:27px;display:flex;align-items:center;justify-content:center;border-radius:7px;background:#edf4f8;color:#315e7b;font-size:18px;line-height:1;pointer-events:none;z-index:1}
+.be-date-native{position:absolute!important;right:0!important;top:0!important;width:42px!important;height:100%!important;min-height:0!important;padding:0!important;margin:0!important;opacity:0!important;cursor:pointer!important;z-index:2!important;border:0!important;background:transparent!important}
+.be-date-native::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ht-lab-row .be-date-wrap{flex:1.15;min-width:0}
+.hpvc-sheet .be-date-wrap{vertical-align:middle}
+@media print{.be-date-picker-icon,.be-date-native{display:none!important}.be-date-wrap{display:inline}}
+</style></head><body>
 
 <!-- รายการยาแนะนำสำหรับทุกช่อง "ยาที่สงสัย" และ Timeline -->
 <datalist id="commonDrugPresets">
@@ -1994,6 +2003,53 @@ function formatDateEntry(el){
  const iso=parseDateToISO(el.value);if(iso)el.value=formatBEDate(iso);
 }
 function todayISODate(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+
+function attachBEDatePicker(el){
+ if(!el||el.dataset.bePickerReady==='1')return;
+ el.dataset.bePickerReady='1';
+ const wrap=document.createElement('span');
+ wrap.className='be-date-wrap';
+ const parent=el.parentNode;
+ const specifiedWidth=el.style.width;
+ if(specifiedWidth)wrap.style.width=specifiedWidth;
+ else wrap.style.width='100%';
+ if(el.closest('.ht-lab-row')){wrap.style.flex='1.15';wrap.style.width='auto';}
+ parent.insertBefore(wrap,el);
+ wrap.appendChild(el);
+ el.style.width='100%';
+ const icon=document.createElement('span');
+ icon.className='be-date-picker-icon';
+ icon.setAttribute('aria-hidden','true');
+ icon.textContent='▦';
+ const native=document.createElement('input');
+ native.type='date';
+ native.className='be-date-native';
+ native.tabIndex=-1;
+ native.setAttribute('aria-label','เลือกวันที่จากปฏิทิน');
+ native.title='เลือกวันที่จากปฏิทิน';
+ native.addEventListener('pointerdown',()=>{native.value=parseDateToISO(el.value)||todayISODate();});
+ native.addEventListener('click',()=>{
+  native.value=parseDateToISO(el.value)||native.value||todayISODate();
+  if(typeof native.showPicker==='function'){try{native.showPicker();}catch(e){}}
+ });
+ native.addEventListener('change',()=>{
+  if(!native.value)return;
+  el.value=formatBEDate(native.value);
+  el.dispatchEvent(new Event('input',{bubbles:true}));
+  el.dispatchEvent(new Event('change',{bubbles:true}));
+ });
+ wrap.appendChild(icon);
+ wrap.appendChild(native);
+}
+function initBEDatePickers(root){
+ const scope=root||document;
+ if(scope.matches&&scope.matches('.be-date'))attachBEDatePicker(scope);
+ if(scope.querySelectorAll)scope.querySelectorAll('.be-date').forEach(attachBEDatePicker);
+}
+
+initBEDatePickers(document);
+const beDateObserver=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)initBEDatePickers(node);} )));
+beDateObserver.observe(document.body,{childList:true,subtree:true});
 function go(id){
   const target=$(id);
   if(!target)return;
