@@ -2002,7 +2002,7 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
   byId('ht_saveGraph').onclick=()=>{drawTimeline();};
   ['ht_hosp','ht_ptName','ht_ptHN','ht_ptAN','ht_author','ht_docDate','ht_note'].forEach(id=>byId(id).addEventListener('input',drawTimeline));
 
-  function drawTimeline(){
+    function drawTimeline(){
     byId('ht_viewHosp').textContent = byId('ht_hosp').value || 'โรงพยาบาลมหาสารคาม';
     const ptName = byId('ht_ptName').value.trim(), hn = byId('ht_ptHN').value.trim(), an = byId('ht_ptAN').value.trim();
     const metaParts = [];
@@ -2026,115 +2026,159 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
     const validRxs = rxs.filter(r => r.date || r.name);
     const validLabs = labs.filter(l => l.name && l.rows.some(r => r.date || r.value));
 
-    const W = 820, padL = 175, padR = 55;
-    const drugStartY = 62, drugRowH = 44;
-    const drugsEndY = drugStartY + Math.max(1, validDrugs.length) * drugRowH;
-    const rxBoxY = drugsEndY + (validRxs.length ? 34 : 10);
-    const labStartY = rxBoxY + (validRxs.length ? 46 : 22);
-    const labRowH = 38;
-    const H = Math.max(210, labStartY + validLabs.length * labRowH + 24);
-
-    const svg = byId('ht_svg');
-    svg.setAttribute('width', W);
-    svg.setAttribute('height', H);
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const scrollBox = byId('ht_svg').parentElement;
 
     if(!sortedDates.length){
-      svg.innerHTML = `<line x1="${padL}" y1="70" x2="${W-padR}" y2="70" stroke="#cbd5e1" stroke-width="2"/><text x="${W/2}" y="110" text-anchor="middle" fill="#94a3b8" font-size="14">กรอกวันที่เริ่มยา / หยุดยา / อาการแพ้ / ผลแล็บ เพื่อแสดงเส้น Timeline</text>`;
+      scrollBox.innerHTML = `<svg id="ht_svg" width="820" height="200" viewBox="0 0 820 200"><line x1="175" y1="70" x2="765" y2="70" stroke="#cbd5e1" stroke-width="2"/><text x="410" y="110" text-anchor="middle" fill="#94a3b8" font-size="14">กรอกวันที่เริ่มยา / หยุดยา / อาการแพ้ / ผลแล็บ เพื่อแสดงเส้น Timeline</text></svg>`;
       return;
     }
 
-    const times = sortedDates.map(d => new Date(d).getTime());
-    const minT = Math.min(...times), maxT = Math.max(...times);
-    const span = Math.max(86400000, maxT - minT);
-    const xOf = d => maxT === minT ? (padL + (W - padL - padR) / 2) : padL + ((new Date(d).getTime() - minT) / span) * (W - padL - padR);
-
-    let out = '';
-
-    // 1. เส้นคั่นแนวนอน
-    out += `<line x1="12" y1="36" x2="${W-12}" y2="36" stroke="#e2e8f0" stroke-width="1"/>`;
-    if(validLabs.length){
-      out += `<line x1="12" y1="${labStartY - 18}" x2="${W-12}" y2="${labStartY - 18}" stroke="#e2e8f0" stroke-width="1"/>`;
-    }
-
-    // 2. วันที่ทั้งหมดด้านบน + เส้นประแนวตั้ง
+    // แยกกลุ่มวันที่อัตโนมัติตามปี พ.ศ. (ถ้ามีหลายปีจะเพิ่มหน้าแยกให้อัตโนมัติ)
+    const yearGroups = {};
     sortedDates.forEach(d => {
-      const x = xOf(d);
-      out += `<text x="${x}" y="24" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">${fmtShortBE(d)}</text>`;
-      out += `<line x1="${x}" y1="36" x2="${x}" y2="${H-14}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>`;
+      const yBE = new Date(d).getFullYear() + 543;
+      if(!yearGroups[yBE]) yearGroups[yBE] = [];
+      yearGroups[yBE].push(d);
     });
+    const years = Object.keys(yearGroups).sort((a,b) => Number(a) - Number(b));
 
-    // 3. แถวรายการยา
-    validDrugs.forEach((d, idx) => {
-      const y = drugStartY + idx * drugRowH;
-      const col = COLOR_MAP[d.color] || '#2563eb';
-      if(idx % 2 === 1){
-        out += `<rect x="12" y="${y - 20}" width="${W - 24}" height="${drugRowH}" rx="4" fill="#f8fafc"/>`;
+    // กำหนดระยะขั้นต่ำระหว่างแต่ละวันที่ไม่ให้ซ้อนกัน
+    const MIN_GAP = 88;
+    const padL = 185, padR = 65;
+
+    let html = '';
+    years.forEach((yBE, pageIdx) => {
+      const pageDates = yearGroups[yBE];
+      const pageDateSet = new Set(pageDates);
+      const minD = new Date(pageDates[0]).getTime();
+      const maxD = new Date(pageDates[pageDates.length - 1]).getTime();
+
+      // คำนวณความกว้าง SVG ตามจำนวนวันในหน้านั้น
+      const neededW = padL + padR + Math.max(0, pageDates.length - 1) * MIN_GAP;
+      const W = Math.max(820, neededW);
+      const usableW = W - padL - padR;
+
+      const xOf = d => {
+        const idx = pageDates.indexOf(d);
+        if(idx === -1) return null;
+        if(pageDates.length === 1) return padL + usableW / 2;
+        return padL + (idx / (pageDates.length - 1)) * usableW;
+      };
+
+      // กรองรายการยาที่เกี่ยวข้องกับปีนี้ (หรือคาบเกี่ยวข้ามปีนี้)
+      const pageDrugs = validDrugs.filter(d => d.periods.some(p => {
+        const s = p.start ? new Date(p.start).getTime() : null;
+        const e = p.ongoing ? Infinity : (p.stop ? new Date(p.stop).getTime() : s);
+        if(s === null && e === null) return false;
+        const pStart = s !== null ? s : -Infinity;
+        const pEnd = e !== null ? e : Infinity;
+        return pStart <= maxD && pEnd >= minD;
+      }));
+
+      const pageRxs = validRxs.filter(r => r.date && pageDateSet.has(r.date));
+      const pageLabs = validLabs.filter(l => l.rows.some(r => r.date && pageDateSet.has(r.date)));
+
+      const drugStartY = 62, drugRowH = 44;
+      const drugsEndY = drugStartY + Math.max(1, pageDrugs.length) * drugRowH;
+      const rxBoxY = drugsEndY + (pageRxs.length ? 34 : 10);
+      const labStartY = rxBoxY + (pageRxs.length ? 46 : 22);
+      const labRowH = 38;
+      const H = Math.max(200, labStartY + pageLabs.length * labRowH + 24);
+
+      let out = '';
+
+      // 1. เส้นคั่นแนวนอน
+      out += `<line x1="12" y1="36" x2="${W-12}" y2="36" stroke="#e2e8f0" stroke-width="1"/>`;
+      if(pageLabs.length){
+        out += `<line x1="12" y1="${labStartY - 18}" x2="${W-12}" y2="${labStartY - 18}" stroke="#e2e8f0" stroke-width="1"/>`;
       }
-      out += `<text x="20" y="${y + 4}" text-anchor="start" fill="#0f172a" font-size="14" font-weight="700">${esc(d.name || 'ไม่ระบุชื่อยา')}</text>`;
-      if(d.periods[0] && d.periods[0].dose){
-        out += `<text x="20" y="${y + 18}" text-anchor="start" fill="#64748b" font-size="11">${esc(d.periods[0].dose)}</text>`;
-      }
 
-      d.periods.forEach(p => {
-        if(!p.start && !p.stop) return;
-        const x1 = p.start ? xOf(p.start) : padL;
-        const x2 = p.ongoing ? (W - padR) : (p.stop ? xOf(p.stop) : x1);
-        out += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="3"/>`;
-
-        // เริ่มยา = จุดกลมโปร่งไม่มีสี
-        if(p.unknownStart){
-          out += `<text x="${x1 - 3}" y="${y + 5}" text-anchor="end" fill="${col}" font-size="13">◀</text>`;
-        }else if(p.start){
-          out += `<circle cx="${x1}" cy="${y}" r="5" fill="#fff" stroke="${col}" stroke-width="2.5"/>`;
-        }
-
-        // หยุดยา = จุดกลมมีจุดสีด้านใน
-        if(p.ongoing){
-          out += `<text x="${x2 + 3}" y="${y + 5}" text-anchor="start" fill="${col}" font-size="13">▶</text>`;
-        }else if(p.stop){
-          out += `<circle cx="${x2}" cy="${y}" r="5.5" fill="#fff" stroke="${col}" stroke-width="2"/>`;
-          out += `<circle cx="${x2}" cy="${y}" r="2.5" fill="${col}"/>`;
-        }
+      // 2. วันที่ทั้งหมดด้านบน + เส้นประแนวตั้ง (เว้นระยะไม่ให้ซ้อนกัน)
+      pageDates.forEach(d => {
+        const x = xOf(d);
+        out += `<text x="${x}" y="24" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">${fmtShortBE(d)}</text>`;
+        out += `<line x1="${x}" y1="36" x2="${x}" y2="${H-14}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>`;
       });
-    });
 
-    // 4. เส้นอาการแพ้ (แสดงแค่วันที่ · อาการ ไม่มี R1)
-    validRxs.forEach(r => {
-      if(!r.date) return;
-      const x = xOf(r.date);
-      const label = `${fmtShortBE(r.date)} · ${r.name || 'อาการแพ้'}`;
-      const boxW = Math.max(96, label.length * 7.2);
-      out += `<line x1="${x}" y1="36" x2="${x}" y2="${rxBoxY - 12}" stroke="#ef4444" stroke-width="2"/>`;
-      out += `<polygon points="${x-4.5},${rxBoxY-16} ${x+4.5},${rxBoxY-16} ${x},${rxBoxY-7}" fill="#ef4444"/>`;
-      out += `<rect x="${x - boxW/2}" y="${rxBoxY - 4}" width="${boxW}" height="24" rx="5" fill="#fff" stroke="#ef4444" stroke-width="1.5"/>`;
-      out += `<text x="${x}" y="${rxBoxY + 12}" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="700">${esc(label)}</text>`;
-    });
+      // 3. แถวรายการยา
+      pageDrugs.forEach((d, idx) => {
+        const y = drugStartY + idx * drugRowH;
+        const col = COLOR_MAP[d.color] || '#2563eb';
+        if(idx % 2 === 1){
+          out += `<rect x="12" y="${y - 20}" width="${W - 24}" height="${drugRowH}" rx="4" fill="#f8fafc"/>`;
+        }
+        out += `<text x="20" y="${y + 4}" text-anchor="start" fill="#0f172a" font-size="14" font-weight="700">${esc(d.name || 'ไม่ระบุชื่อยา')}</text>`;
+        if(d.periods[0] && d.periods[0].dose){
+          out += `<text x="20" y="${y + 18}" text-anchor="start" fill="#64748b" font-size="11">${esc(d.periods[0].dose)}</text>`;
+        }
 
-    // 5. แถวผล Lab ตรงกับวันที่
-    validLabs.forEach((l, idx) => {
-      const y = labStartY + idx * labRowH + 8;
-      const meta = (l.unit ? ` (${l.unit})` : '') + (l.ref ? ` [${l.ref}]` : '');
-      out += `<text x="20" y="${y + 4}" text-anchor="start" font-size="13.5"><tspan fill="#5b21b6" font-weight="700">${esc(l.name)}</tspan><tspan fill="#64748b" font-size="11.5">${esc(meta)}</tspan></text>`;
+        d.periods.forEach(p => {
+          if(!p.start && !p.stop) return;
+          const sTime = p.start ? new Date(p.start).getTime() : -Infinity;
+          const eTime = p.ongoing ? Infinity : (p.stop ? new Date(p.stop).getTime() : sTime);
+          if(sTime > maxD || eTime < minD) return;
 
-      l.rows.forEach(r => {
-        if(!r.date || !r.value) return;
+          const startInPage = p.start && pageDateSet.has(p.start);
+          const stopInPage = p.stop && pageDateSet.has(p.stop);
+          const x1 = startInPage ? xOf(p.start) : padL;
+          const x2 = p.ongoing ? (W - padR) : (stopInPage ? xOf(p.stop) : (eTime > maxD ? W - padR : x1));
+
+          out += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="3"/>`;
+
+          // เริ่มยา
+          if(p.unknownStart || (!startInPage && sTime < minD)){
+            out += `<text x="${x1 - 4}" y="${y + 5}" text-anchor="end" fill="${col}" font-size="13">◀</text>`;
+          }else if(startInPage){
+            out += `<circle cx="${x1}" cy="${y}" r="5" fill="#fff" stroke="${col}" stroke-width="2.5"/>`;
+          }
+
+          // หยุดยา / ใช้ต่อข้ามปี
+          if(p.ongoing || (!stopInPage && eTime > maxD)){
+            out += `<text x="${x2 + 4}" y="${y + 5}" text-anchor="start" fill="${col}" font-size="13">▶</text>`;
+          }else if(stopInPage){
+            out += `<circle cx="${x2}" cy="${y}" r="5.5" fill="#fff" stroke="${col}" stroke-width="2"/>`;
+            out += `<circle cx="${x2}" cy="${y}" r="2.5" fill="${col}"/>`;
+          }
+        });
+      });
+
+      // 4. เส้นอาการแพ้
+      pageRxs.forEach(r => {
         const x = xOf(r.date);
-        const res = parseRefFlag(r.value, l.ref);
-        const bw = Math.max(36, res.text.length * 8.5 + 14);
-        const bg = res.flag === 'high' ? '#fee2e2' : (res.flag === 'low' ? '#e0f2fe' : '#f3e8ff');
-        const fg = res.flag === 'high' ? '#b91c1c' : (res.flag === 'low' ? '#0369a1' : '#6b21a8');
-        out += `<rect x="${x - bw/2}" y="${y - 12}" width="${bw}" height="22" rx="4" fill="${bg}"/>`;
-        out += `<text x="${x}" y="${y + 3}" text-anchor="middle" fill="${fg}" font-size="12" font-weight="700">${esc(res.text)}</text>`;
+        if(x === null) return;
+        const label = `${fmtShortBE(r.date)} · ${r.name || 'อาการแพ้'}`;
+        const boxW = Math.max(96, label.length * 7.2);
+        const safeX = Math.max(boxW / 2 + 8, Math.min(W - boxW / 2 - 8, x));
+        out += `<line x1="${x}" y1="36" x2="${x}" y2="${rxBoxY - 12}" stroke="#ef4444" stroke-width="2"/>`;
+        out += `<polygon points="${x-4.5},${rxBoxY-16} ${x+4.5},${rxBoxY-16} ${x},${rxBoxY-7}" fill="#ef4444"/>`;
+        out += `<rect x="${safeX - boxW/2}" y="${rxBoxY - 4}" width="${boxW}" height="24" rx="5" fill="#fff" stroke="#ef4444" stroke-width="1.5"/>`;
+        out += `<text x="${safeX}" y="${rxBoxY + 12}" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="700">${esc(label)}</text>`;
       });
+
+      // 5. แถวผล Lab
+      pageLabs.forEach((l, idx) => {
+        const y = labStartY + idx * labRowH + 8;
+        const meta = (l.unit ? ` (${l.unit})` : '') + (l.ref ? ` [${l.ref}]` : '');
+        out += `<text x="20" y="${y + 4}" text-anchor="start" font-size="13.5"><tspan fill="#5b21b6" font-weight="700">${esc(l.name)}</tspan><tspan fill="#64748b" font-size="11.5">${esc(meta)}</tspan></text>`;
+
+        l.rows.forEach(r => {
+          if(!r.date || !r.value || !pageDateSet.has(r.date)) return;
+          const x = xOf(r.date);
+          const res = parseRefFlag(r.value, l.ref);
+          const bw = Math.max(36, res.text.length * 8.5 + 14);
+          const bg = res.flag === 'high' ? '#fee2e2' : (res.flag === 'low' ? '#e0f2fe' : '#f3e8ff');
+          const fg = res.flag === 'high' ? '#b91c1c' : (res.flag === 'low' ? '#0369a1' : '#6b21a8');
+          out += `<rect x="${x - bw/2}" y="${y - 12}" width="${bw}" height="22" rx="4" fill="${bg}"/>`;
+          out += `<text x="${x}" y="${y + 3}" text-anchor="middle" fill="${fg}" font-size="12" font-weight="700">${esc(res.text)}</text>`;
+        });
+      });
+
+      // หัวกระดาษย่อยเมื่อมีมากกว่า 1 หน้า (แยกตามปี)
+      if(years.length > 1){
+        html += `<div style="margin:${pageIdx > 0 ? '18px' : '4px'} 0 6px;padding:4px 10px;background:#f1f5f9;border-left:4px solid #0f766e;border-radius:4px;font-size:15px;font-weight:700;color:#0f172a">หน้า ${pageIdx + 1}/${years.length} · ปี พ.ศ. ${yBE}</div>`;
+      }
+      html += `<div style="overflow-x:auto;margin-bottom:6px"><svg ${pageIdx === 0 ? 'id="ht_svg"' : ''} width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${out}</svg></div>`;
     });
 
-    svg.innerHTML = out;
+    scrollBox.innerHTML = html;
   }
-
-  byId('ht_dlPng').onclick=async()=>{const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#ffffff'});const a=document.createElement('a');a.download='drug-allergy-timeline.png';a.href=c.toDataURL('image/png');a.click();};
-  byId('ht_copyImg').onclick=async()=>{const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#ffffff'});c.toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);alert('Copy รูปภาพเรียบร้อยแล้วครับ');}catch(e){alert('เบราว์เซอร์ไม่รองรับ กรุณากดดาวน์โหลดเป็น PNG แทนครับ');}});};
-  renderInputs();
-})();
-</script>
-</body></html>
