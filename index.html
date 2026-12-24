@@ -268,7 +268,7 @@
   .home-assessment-strip .card:hover .link{background:#0d9488;color:#fff!important}
 
   .proto-top-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:12px}
-  .proto-bottom-row{display:grid;grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;gap:12px;margin-bottom:16px}
+  .proto-bottom-row{display:grid;grid-template-columns:repeat(3,minmax(0,340px));justify-content:center;gap:12px;margin-bottom:16px}
   .proto-card{border-radius:18px;padding:20px 14px;text-align:center;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,background .2s ease,color .2s ease;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:126px;border:2px solid transparent;position:relative;overflow:hidden}
   .proto-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(15,23,42,0.08)}
   .proto-card:active{transform:scale(.97)}
@@ -282,6 +282,7 @@
   .proto-pink-red{background:#fce7f3!important;border-color:#f9a8d4!important}.proto-pink-red h3{color:#be185d!important}.proto-pink-red p{color:#831843!important}
   .proto-green{background:#d1fae5!important;border-color:#6ee7b7!important}.proto-green h3{color:#047857!important}.proto-green p{color:#064e3b!important}
   .proto-rose{background:#ffe4e6!important;border-color:#fda4af!important}.proto-rose h3{color:#9f1239!important}.proto-rose p{color:#881337!important}
+  .proto-teal{background:#ccfbf1!important;border-color:#5eead4!important}.proto-teal h3{color:#0f766e!important}.proto-teal p{color:#115e59!important}
 
   .proto-card.active-proto{transform:translateY(-4px) scale(1.02)!important}
   .proto-card.active-proto h3,.proto-card.active-proto p{color:#ffffff!important}
@@ -292,6 +293,7 @@
   .proto-pink-red.active-proto{background:linear-gradient(135deg,#f472b6 0%,#db2777 100%)!important;border-color:#ec4899!important;box-shadow:0 10px 24px rgba(236,72,153,0.32)!important}
   .proto-green.active-proto{background:linear-gradient(135deg,#34d399 0%,#059669 100%)!important;border-color:#10b981!important;box-shadow:0 10px 24px rgba(16,185,129,0.32)!important}
   .proto-rose.active-proto{background:linear-gradient(135deg,#fb7185 0%,#be123c 100%)!important;border-color:#e11d48!important;box-shadow:0 10px 24px rgba(225,29,72,0.32)!important}
+  .proto-teal.active-proto{background:linear-gradient(135deg,#2dd4bf 0%,#0f766e 100%)!important;border-color:#14b8a6!important;box-shadow:0 10px 24px rgba(15,118,110,0.32)!important}
 
   @media(max-width:1050px){.proto-top-row,.proto-bottom-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:600px){.proto-top-row,.proto-bottom-row{grid-template-columns:1fr}}
@@ -399,8 +401,9 @@
       <div class="navlabel">เมนูหลัก</div>
       <nav class="nav">
         <button class="active" data-page="home">⌂ <span class="navtext"> ภาพรวม</span></button>
+        <button data-page="drug">▤ <span class="navtext"> ข้อมูลยา</span></button>
         <button data-page="assess">☑ <span class="navtext"> แบบประเมิน</span></button>
-        <button data-page="protocol">◧ <span class="navtext"> แนวทางการจัดการผู้ป่วยแพ้ยา</span></button>
+        <button data-page="protocol">◧ <span class="navtext"> แนวทางการออกบัตร</span></button>
         <button data-page="htimeline">▬ <span class="navtext"> Timeline</span></button>
       </nav>
     </div>
@@ -414,10 +417,10 @@
       <section id="home" class="page active">
         <div class="eyebrow">PHARMACY KNOWLEDGE &amp; CLINICAL TOOLS</div>
         <h1 class="heading">Pharmacy Clinical Hub</h1>
-        <p class="sub">ศูนย์รวมแนวทางการจัดการผู้ป่วยแพ้ยาและเครื่องมือประเมินทางคลินิกสำหรับบุคลากรสุขภาพ</p>
+        <p class="sub">ศูนย์รวมข้อมูลยา แนวทางการใช้ยา แนวทางการออกบัตรแพ้ยา และเครื่องมือประเมินทางคลินิกสำหรับบุคลากรสุขภาพ</p>
         <h2 class="section">บริการหลัก</h2>
         <div class="grid home-services">
-          <article class="card"><div class="cardtop"><div class="ico">▤</div><span class="tag">Drug allergy guidance</span></div><h3>แนวทางการจัดการผู้ป่วยแพ้ยา</h3><p>รวมแนวทางประเมินและจัดการผู้ป่วยแพ้ยา การแพ้ข้ามกลุ่ม และเอกสารประกอบ</p><div class="cardfoot"><span>Allergy protocols</span><button class="link" onclick="go('protocol')">เข้าสู่เมนู →</button></div></article>
+          <article class="card"><div class="cardtop"><div class="ico">▤</div><span class="tag">Drug information</span></div><h3>ข้อมูลยาและแนวทางการใช้ยา</h3><p>ค้นหาข้อมูลขนาดยา การปรับขนาดยา อันตรกิริยาระหว่างยา และแนวทางการรักษา</p><div class="cardfoot"><span>Knowledge base</span><button class="link" onclick="go('drug')">เข้าสู่เมนู →</button></div></article>
           <article class="card"><div class="cardtop"><div class="ico">☑</div><span class="tag">Assessment tools</span></div><h3>แบบประเมินทางคลินิก</h3><p>Naranjo, RegiSCAR, EuroSCAR, SJS/TEN, ADR, MALA และ Drug Allergy Timeline</p><div class="cardfoot"><span>7 เครื่องมือ</span><button class="link" onclick="go('assess')">เข้าสู่เมนู →</button></div></article>
         </div>
         <h2 class="section">แบบประเมินที่มีในระบบ</h2>
@@ -432,9 +435,25 @@
         </div>
       </section>
 
+      <section id="drug" class="page">
+        <div class="eyebrow">DRUG INFORMATION</div>
+        <h1 class="heading">ข้อมูลยาและแนวทางการใช้ยา</h1>
+        <p class="sub">เลือกหัวข้อเพื่อเปิดดูแนวทางและเอกสารประกอบ</p>
+        <div class="grid allergy-topic-grid" id="allergyTopicGrid">
+          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('beta-cross')"><div class="topic-card-top"><span class="topic-number">01</span><span class="topic-category">Cross-allergy</span></div><h3>ยาในกลุ่มต่าง ๆ ที่มีโอกาสแพ้ข้ามกัน</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
+          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('anaphylaxis')"><div class="topic-card-top"><span class="topic-number">02</span><span class="topic-category">Emergency</span></div><h3>แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
+          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('nsaid')"><div class="topic-card-top"><span class="topic-number">03</span><span class="topic-category">Drug allergy card</span></div><h3>แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
+          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('anticonvulsant')"><div class="topic-card-top"><span class="topic-number">04</span><span class="topic-category">Patient management</span></div><h3>การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
+          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('sulfonamide')"><div class="topic-card-top"><span class="topic-number">05</span><span class="topic-category">Patient management</span></div><h3>การจัดการผู้ป่วยที่มีประวัติแพ้ยา Sulfonamide</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
+          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('beta-no-history')"><div class="topic-card-top"><span class="topic-number">06</span><span class="topic-category">Drug allergy card</span></div><h3>แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam: ไม่เคยแพ้มาก่อน</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
+          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('beta-history')"><div class="topic-card-top"><span class="topic-number">07</span><span class="topic-category">Drug allergy card</span></div><h3>แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam: เคยแพ้มาก่อน</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
+          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('fluoroquinolones')"><div class="topic-card-top"><span class="topic-number">08</span><span class="topic-category">Patient management</span></div><h3>แนวทางการจัดการผู้ป่วยมีประวัติแพ้ยา กลุ่ม Fluoroquinolones</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
+        </div>
+      </section>
+
       <section id="protocol" class="page">
-        <div class="eyebrow">DRUG ALLERGY MANAGEMENT</div>
-        <h1 class="heading">แนวทางการจัดการผู้ป่วยแพ้ยา</h1>
+        <div class="eyebrow">ALLERGY CARD PROTOCOL</div>
+        <h1 class="heading">แนวทางการออกบัตรแพ้ยา</h1>
         <p class="sub">เลือกหัวข้อที่ต้องการดูรายละเอียดแนวทาง หรือกดเปิดผังต้นไม้ด้านล่าง</p>
         <div class="proto-top-row">
           <div class="proto-card proto-red-solid active-proto" data-proto="nsaid" onclick="showProtocolTab('nsaid')"><h3>NSAIDs</h3><p>แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs</p></div>
@@ -446,6 +465,7 @@
         <div class="proto-bottom-row">
           <div class="proto-card proto-green" data-proto="beta-cross" onclick="showProtocolTab('beta-cross')"><h3>ตารางยาแพ้ข้ามกลุ่ม</h3><p>ยาในกลุ่มต่างๆที่มีโอกาสแพ้ข้าม</p></div>
           <div class="proto-card proto-rose" data-proto="anaphylaxis" onclick="showProtocolTab('anaphylaxis')"><h3>Anaphylaxis 2017</h3><p>แนวทางการรักษาและวินิจฉัยภาวะ anaphylaxis</p></div>
+          <div class="proto-card proto-teal" data-proto="fluoroquinolones" onclick="showProtocolTab('fluoroquinolones')"><h3>Fluoroquinolones</h3><p>แนวทางการจัดการผู้ป่วยมีประวัติแพ้ยา กลุ่ม Fluoroquinolones</p></div>
         </div>
 
         <!-- 1. NSAIDs -->
@@ -956,6 +976,126 @@
                 </li>
               </ol>
               <p style="font-size:14px!important;color:#64748b;margin:8px 0 0">* ความดัน systolic ที่ต่ำในเด็ก คือ &lt; 70 mmHg ในเด็กอายุ 1 เดือน-1 ปี · &lt; 70 mmHg + (2 × อายุ) ในเด็กอายุ 1-10 ปี · &lt; 90 mmHg ในเด็กอายุ 11-17 ปี</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Fluoroquinolones -->
+        <div class="prt" id="proto-fluoroquinolones">
+          <div class="ptitle">
+            <span>แนวทางการจัดการผู้ป่วยมีประวัติแพ้ยา กลุ่ม Fluoroquinolones</span>
+            <span class="pbadge" style="background:#0f766e">Fluoroquinolones</span>
+          </div>
+          <div class="tw" style="border-top:4px solid #14b8a6;padding:22px 20px">
+            <div style="text-align:center;font-weight:700;font-size:21px!important;margin-bottom:16px;color:var(--navy)">
+              แนวทางการจัดการผู้ป่วยมีประวัติแพ้ยา กลุ่ม Fluoroquinolones
+            </div>
+
+            <!-- กล่องข้อความด้านบน -->
+            <div style="border:2px solid #334155;border-radius:10px;padding:12px 16px;background:#f8fafc;margin-bottom:22px;line-height:1.55">
+              <p style="margin:0 0 6px">หากผู้ป่วยแพ้ยาตัวใดตัวหนึ่งในกลุ่ม quinolone แบบ Type I หรือ Ig-E mediated reactionอาการแสดง คือ Angioedema ,Anaphylaxis,Urticaria, bronchospasm, hypotension ควรหลีกเลี่ยงการให้ยาตัวอื่นในกลุ่มนี้เนื่องจากยามีโครงสร้าง Quinolone ring เหมือนกันซึ่งจะเกิดการแพ้ข้ามกันได้</p>
+              <p style="margin:0">- กรณีที่ผู้ป่วยมีความจาเป็นต้องใช้ยา แนะนาให้ทำ skin tests หรือทำ desensitization ภายใต้การดูแลของแพทย์</p>
+            </div>
+
+            <!-- ตาราง 2 ฝั่ง -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px;align-items:start">
+              <!-- ฝั่งซ้าย: ตาราง Generation -->
+              <div>
+                <div style="font-weight:700;margin-bottom:6px;color:var(--ink)">ยากลุ่ม fluoroquinolones</div>
+                <table style="width:100%;border-collapse:collapse;border:1.5px solid #334155;background:#fff">
+                  <thead>
+                    <tr style="background:#f1f5f9">
+                      <th style="border:1px solid #334155;padding:7px 8px;text-align:center">First<br>generation</th>
+                      <th style="border:1px solid #334155;padding:7px 8px;text-align:center">Second<br>generation</th>
+                      <th style="border:1px solid #334155;padding:7px 8px;text-align:center">Third<br>generation</th>
+                      <th style="border:1px solid #334155;padding:7px 8px;text-align:center">Fourth generation</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border:1px solid #334155;padding:8px;vertical-align:top">
+                        - Nalidixic acid<br>
+                        - Cinoxacin
+                      </td>
+                      <td style="border:1px solid #334155;padding:8px;vertical-align:top">
+                        - *Norfloxacin<br>
+                        - *Ciprofloxacin<br>
+                        - *Levofloxacin (cravit<sup>®</sup>)<br>
+                        - *Ofloxacin<br>
+                        - Lomefloxacin
+                      </td>
+                      <td style="border:1px solid #334155;padding:8px;vertical-align:top">
+                        - Sparfloxacin<br>
+                        - Gatifloxacin<br>
+                        - Grepafloxacin
+                      </td>
+                      <td style="border:1px solid #334155;padding:8px;vertical-align:top">
+                        - *Moxifloxacin (avelox<sup>®</sup>)<br>
+                        - Trovafloxacin<br>
+                        - Gemifloxacin
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div style="margin-top:12px;line-height:1.5;color:#1e293b">
+                  *** การเกิด cross allergy ส่วนใหญ่เกิดในการแพ้แบบ immediate type 1 ส่วนการแพ้แบบ delay type 4 ไม่พบรายงานการแพ้ยาข้ามกัน อย่างไรก็ตาม กรณีแพ้แบบ SJS,TEN ไม่ควรใช้ยา ในกลุ่มนั้น
+                </div>
+              </div>
+
+              <!-- ฝั่งขวา: ตาราง ยาที่ / ยาที่ควร / ยาที่แนะนำให้ใช้แทน -->
+              <div>
+                <table style="width:100%;border-collapse:collapse;border:1.5px solid #334155;background:#fff">
+                  <thead>
+                    <tr style="background:#f1f5f9">
+                      <th style="border:1px solid #334155;padding:7px 8px;text-align:center;width:28%">ยาที่</th>
+                      <th style="border:1px solid #334155;padding:7px 8px;text-align:center;width:40%">ยาที่ควร</th>
+                      <th style="border:1px solid #334155;padding:7px 8px;text-align:center;width:32%">ยาที่แนะนำให้ใช้แทน</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="border:1px solid #334155;padding:7px 8px;vertical-align:top">
+                        <div style="font-weight:700;background:#e2e8f0;padding:2px 6px;margin:-7px -8px 6px -8px">First generation</div>
+                        - Nalidixic acid<br>
+                        - Cinoxacin
+                      </td>
+                      <td rowspan="4" style="border:1px solid #334155;padding:10px;vertical-align:top;line-height:1.5">
+                        <p style="margin:0 0 10px">หากผู้ป่วยแพ้ยาตัวใดตัวหนึ่งในกลุ่ม quinolone แบบType I หรือ Ig-E mediated reaction อาการแสดง คือ Angioedema Anaphylaxis, Urticaria, Bronchospasm, Hypotension ควรหลีกเลี่ยงการให้ยาตัวอื่นในกลุ่มเนื่องจากยามีโครงสร้างทางเคมี ( quinolone ring ) เหมือนกัน</p>
+                        <p style="margin:0">- กรณีที่มีความจาเป็นต้องใช้ยา แนะนาให้ทำ skin prick tests หรือ ทำdesensitization ภายใต้การดูแลของแพทย์</p>
+                      </td>
+                      <td rowspan="4" style="border:1px solid #334155;padding:10px;vertical-align:top;line-height:1.5">
+                        กลุ่ม Cephalosporin, Sulfonamides, Amonoglycosides, Penicillins, Carbapenems, Macrolides
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="border:1px solid #334155;padding:7px 8px;vertical-align:top">
+                        <div style="font-weight:700;background:#e2e8f0;padding:2px 6px;margin:-7px -8px 6px -8px">Second generation</div>
+                        - *Norfloxacin<br>
+                        - *Ciprofloxacin<br>
+                        - *Levofloxacin<br>
+                        - *Ofloxacin<br>
+                        - Lomefloxacin
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="border:1px solid #334155;padding:7px 8px;vertical-align:top">
+                        <div style="font-weight:700;background:#e2e8f0;padding:2px 6px;margin:-7px -8px 6px -8px">Third generation</div>
+                        - Sparfloxacin<br>
+                        - Gatifloxacin<br>
+                        - Grepafloxacin
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="border:1px solid #334155;padding:7px 8px;vertical-align:top">
+                        <div style="font-weight:700;background:#e2e8f0;padding:2px 6px;margin:-7px -8px 6px -8px">Fourth generation</div>
+                        - *Moxifloxacin<br>
+                        - Trovafloxacin<br>
+                        - Gemifloxacin
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -2118,6 +2258,14 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
         } catch(e) {
           alert('เบราว์เซอร์ไม่รองรับ กรุณากดดาวน์โหลดเป็น PNG แทนครับ');
         }
+      });
+    };
+  }
+
+  renderInputs();
+})();
+</script>
+</body></html>
       });
     };
   }
