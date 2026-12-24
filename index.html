@@ -1676,7 +1676,7 @@ function renderMonitorCard(rows,theme){
   return `
   <div class="scar-card">
     <div class="scar-head ${theme}">
-      <span>💊 6 · แผนติดตาม (monitor)</span>
+      <span>💊 แผนติดตาม (monitor)</span>
       <span style="font-size:14.5px!important;background:#fff;padding:2px 12px;border-radius:999px;font-weight:600;border:1px solid #cbd5e1">ติ๊กข้อที่ใส่ในแผน</span>
     </div>
     <div style="overflow-x:auto">
@@ -1717,7 +1717,7 @@ function openTool(type){
     h+='</tbody></table></div><div id="naranjoProgress" style="margin-top:8px;font-weight:700;color:var(--muted)">ตอบแล้ว 0/10 ข้อ</div>';
   }else if(type==='regiscar'){
     h=`<div class="scar-card">
-      <div class="scar-head regi"><span>💊 5 · ประเมิน / คะแนน</span><span style="font-size:15px!important">RegiSCAR</span></div>
+      <div class="scar-head regi"><span>💊 ประเมิน / คะแนน</span><span style="font-size:15px!important">RegiSCAR</span></div>
       <div class="scar-body">
         <div class="scar-note regi">
           <strong>ใช้เมื่อ</strong> ผื่นจากยา + สัญญาณระบบอย่างน้อย 1 ข้อ (ไข้, หน้าบวม, ต่อมน้ำเหลืองโต, Eo สูง, ตับ/ไตผิดปกติ) โดยเฉพาะเริ่ม 2–8 สัปดาห์หลังได้ยา<br>
@@ -1731,7 +1731,7 @@ function openTool(type){
     mon=renderMonitorCard(regiscarMonitor,'regi');
   }else if(type==='euroscar'){
     h=`<div class="scar-card">
-      <div class="scar-head euro"><span>💊 5 · ประเมิน / คะแนน</span><span style="font-size:15px!important">EuroSCAR AGEP</span></div>
+      <div class="scar-head euro"><span>💊 ประเมิน / คะแนน</span><span style="font-size:15px!important">EuroSCAR AGEP</span></div>
       <div class="scar-body">
         <div class="scar-note euro"><strong>ใช้เมื่อ</strong> มีตุ่มหนองเล็กจำนวนมากบนผื่นแดง เริ่มเร็วหลังได้ยา</div>
         ${renderScarRows(euroscarItems,'eu','euro')}
@@ -1741,7 +1741,7 @@ function openTool(type){
     mon=renderMonitorCard(euroscarMonitor,'euro');
   }else if(type==='sjsten'){
     h=`<div class="scar-card">
-      <div class="scar-head sjs"><span>💊 5 · ประเมิน / คะแนน</span><span style="font-size:15px!important">SJS/TEN</span></div>
+      <div class="scar-head sjs"><span>💊 ประเมิน / คะแนน</span><span style="font-size:15px!important">SJS/TEN</span></div>
       <div class="scar-body">
         <div class="scar-subhead">SCORTEN</div>
         ${renderScarRows(scortenItems,'sc','sjs')}
