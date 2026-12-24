@@ -370,7 +370,7 @@
   @media(max-width:1050px){.proto-top-row,.proto-bottom-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:600px){.proto-top-row,.proto-bottom-row{grid-template-columns:1fr}}
 
-  /* หน้า Timeline - ปรับให้กว้างพอดีกับฟอร์มตามภาพตัวอย่าง */
+  /* หน้า Timeline */
   .ht-grid{display:grid!important;grid-template-columns:390px 1fr!important;gap:14px!important;align-items:start!important}
   @media(max-width:1024px){.ht-grid{grid-template-columns:1fr!important}}
   .ht-card{background:#fff!important;border:1px solid #e2e8f0!important;border-radius:14px!important;padding:14px!important;margin-bottom:12px!important;box-shadow:0 4px 14px rgba(15,23,42,0.04)!important}
@@ -418,12 +418,137 @@
   .line-drug{width:20px;height:3px;background:#0f172a;display:inline-block}
   .tri-rx{color:#dc2626;font-style:normal}
   .box-lab{width:10px;height:10px;border:2px solid #f43f5e;border-radius:2px;display:inline-block}
-  .ht-svg-scroll{overflow-x:auto;padding:10px 0}
+  .ht-svg-scroll{overflow-x:auto;padding:10px 0;-webkit-overflow-scrolling:touch}
   .ht-lab-tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
   .ht-lab-pill{background:#f0fdfa;border:1px solid #5eead4;color:#0f766e;border-radius:8px;padding:3px 9px;font-size:15px!important;font-weight:700}
   .ht-note-box{border-top:1px solid #e2e8f0;padding-top:10px;font-size:15.5px!important}
   .ht-footer-meta{margin-top:8px;font-size:14.5px!important;color:#64748b;text-align:right}
   @media(max-width:700px){.side{border-right:0!important;border-bottom:1px solid var(--line)!important}.nav{background:#f8fafc;padding:6px!important;border-radius:16px;border:1px solid #e2e8f0}}
+</style>
+
+<!-- ปรับแต่งเพิ่มเติมให้พอดีหน้าจอมือถือ (Mobile Responsive) -->
+<style id="mobile-responsive-fix">
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  @media (max-width: 768px) {
+    body :is(h1, .heading) { font-size: 24px !important; }
+    body :is(h2, .section, .panel h2, .adr-panel h2, .mala-panel h2) { font-size: 20px !important; }
+    body :is(h3, .card h3, .assessment-row h3) { font-size: 18px !important; }
+
+    /* แถบเมนูด้านบนสำหรับมือถือ */
+    .layout { display: block !important; }
+    .side {
+      height: auto !important;
+      position: sticky !important;
+      top: 0;
+      z-index: 50;
+      padding: 8px 10px !important;
+      gap: 8px !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+    }
+    .brand { justify-content: flex-start !important; padding: 0 2px !important; }
+    .brandtext { display: block !important; }
+    .brand b br { display: none; }
+    .brand b { font-size: 16px !important; }
+    .brand small { display: none !important; }
+    .navlabel, .sideinfo { display: none !important; }
+    .nav {
+      display: flex !important;
+      overflow-x: auto;
+      gap: 4px !important;
+      padding: 4px !important;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav button {
+      flex: 0 0 auto;
+      padding: 6px 10px !important;
+      font-size: 14.5px !important;
+      white-space: nowrap;
+    }
+    .navtext { display: inline !important; }
+
+    .top {
+      height: auto !important;
+      min-height: 38px;
+      padding: 6px 12px !important;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .top .pill { font-size: 12.5px !important; padding: 2px 8px !important; }
+    .content { padding: 14px 10px !important; }
+
+    /* ตาราง & กราฟเลื่อนซ้าย-ขวาเฉพาะในกรอบตัวเอง */
+    .adr-table-wrap,
+    .mala-table-wrap,
+    .xw,
+    .tw,
+    .ht-svg-scroll {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    #hpvcCapture {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .hpvc-head-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .hpvc-sheet table {
+      min-width: 680px;
+    }
+
+    /* ฟอร์ม / ปุ่ม / กล่องประเมิน */
+    .adr-drugs { max-width: 100% !important; }
+    .adr-choice {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .adr-options {
+      width: 100%;
+      justify-content: flex-start !important;
+    }
+    .adr-naranjo-table { min-width: 520px !important; }
+    .adr-toolbar .btn,
+    .mala-actions .btn,
+    .mala-btn-blue,
+    .ht-actions button,
+    .hpvc-toolbar .btn {
+      width: 100%;
+      text-align: center;
+    }
+    .scar-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .scar-q { min-width: 0; width: 100%; }
+    .scar-pills {
+      width: 100%;
+      justify-content: flex-start;
+    }
+    .ht-row2 { grid-template-columns: 1fr !important; }
+    .ht-drug-top { flex-wrap: wrap; }
+    .ht-drug-top input { min-width: 100%; }
+    .ht-lab-row { flex-wrap: wrap; }
+    .ht-lab-row input[type="date"],
+    .ht-lab-row input[type="text"] { flex: 1 1 42%; }
+    .scoreline {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .mala-egfr-table th,
+    .mala-egfr-table td {
+      padding: 8px 10px !important;
+      font-size: 15.5px !important;
+    }
+  }
 </style>
 </head><body>
 
@@ -730,7 +855,7 @@
                 แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam - [กรณี <span class="hl-red">เคยแพ้</span> ยากลุ่ม Beta-lactam มาก่อน]
               </div>
 
-              <!-- แถวที่ 1: 2 กล่องบน (ตรงกึ่งกลางคอลัมน์ 1-2 และ 3-4) -->
+              <!-- แถวที่ 1 -->
               <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:center">
                 <div style="grid-column:1 / 3;display:flex;justify-content:center">
                   <div class="bx kq" style="min-width:260px;max-width:340px;text-align:center;background:#fff">
@@ -744,7 +869,7 @@
                 </div>
               </div>
 
-              <!-- เส้นเชื่อมแถว 1 -> แถว 2 (กึ่งกลาง 12.5%, 37.5%, 62.5%, 87.5%) -->
+              <!-- เส้นเชื่อมแถว 1 -> แถว 2 -->
               <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;height:36px">
                 <div style="grid-column:1 / 3;position:relative;height:36px">
                   <div style="position:absolute;left:50%;top:0;height:18px;border-left:2px solid var(--ln)"></div>
@@ -760,7 +885,7 @@
                 </div>
               </div>
 
-              <!-- แถวที่ 2: 4 กล่อง -->
+              <!-- แถวที่ 2 -->
               <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch">
                 <div style="display:flex;justify-content:center">
                   <div class="bx kn ar" style="width:100%;max-width:none;text-align:center;background:#fff"><p>เคยใช้ยาที่มี <strong>R-chain ต่างกันได้</strong></p></div>
@@ -776,7 +901,7 @@
                 </div>
               </div>
 
-              <!-- เส้นเชื่อมแถว 2 -> แถว 3 (ใช้ repeat(4,1fr) เดียวกันทุกแถว) -->
+              <!-- เส้นเชื่อมแถว 2 -> แถว 3 -->
               <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;height:38px">
                 <div style="position:relative;height:38px">
                   <div style="position:absolute;left:50%;top:0;height:38px;border-left:2px solid var(--ln)"></div>
@@ -792,16 +917,14 @@
                 </div>
               </div>
 
-              <!-- แถวที่ 3: 1fr + 2fr + 1fr = repeat(4,1fr) ตรงเป๊ะ! -->
+              <!-- แถวที่ 3 -->
               <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start">
-                <!-- ซ้าย (คอลัมน์ 1) -->
                 <div style="display:flex;justify-content:center">
                   <div class="bx kr ar" style="width:100%;max-width:none;background:#fff">
                     <p><u><strong>หมายเหตุในบัตรแพ้ยาว่า</strong></u><br>เคยใช้ยา X ได้ น่าจะแพ้แบบ <strong>R-chain</strong> ควรหลีกเลี่ยงการใช้ยาที่มี <span class="hl-amber">R-chain เหมือนกัน</span> (ระบุ)</p>
                   </div>
                 </div>
 
-                <!-- กลาง (คอลัมน์ 2–3) -->
                 <div style="grid-column:2 / 4">
                   <div style="display:flex;justify-content:center">
                     <div class="bx kq ar" style="width:100%;max-width:440px;text-align:center;background:#fff">
@@ -838,7 +961,6 @@
                   </div>
                 </div>
 
-                <!-- ขวา (คอลัมน์ 4) -->
                 <div style="display:flex;justify-content:center">
                   <div class="bx kr ar" style="width:100%;max-width:none;background:#fff">
                     <p><u><strong>หมายเหตุในบัตรแพ้ยาว่า</strong></u><br>เคยใช้ยา X ได้ อาจแพ้แบบ <strong>hole molecule</strong> หรือ <strong>R-chain</strong> ควรหลีกเลี่ยงการใช้ยาที่มี <span class="hl-amber">R-chain เหมือนกัน</span> (ระบุ)</p>
@@ -1078,18 +1200,15 @@
               แนวทางการจัดการผู้ป่วยมีประวัติแพ้ยา กลุ่ม Fluoroquinolones
             </div>
 
-            <!-- กล่องข้อความด้านบน -->
             <div style="border:2px solid #334155;border-radius:10px;padding:12px 16px;background:#f8fafc;margin-bottom:22px;line-height:1.55">
               <p style="margin:0 0 6px">หากผู้ป่วยแพ้ยาตัวใดตัวหนึ่งในกลุ่ม quinolone แบบ Type I หรือ Ig-E mediated reactionอาการแสดง คือ Angioedema ,Anaphylaxis,Urticaria, bronchospasm, hypotension ควรหลีกเลี่ยงการให้ยาตัวอื่นในกลุ่มนี้เนื่องจากยามีโครงสร้าง Quinolone ring เหมือนกันซึ่งจะเกิดการแพ้ข้ามกันได้</p>
               <p style="margin:0">- กรณีที่ผู้ป่วยมีความจาเป็นต้องใช้ยา แนะนาให้ทำ skin tests หรือทำ desensitization ภายใต้การดูแลของแพทย์</p>
             </div>
 
-            <!-- ตาราง 2 ฝั่ง -->
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px;align-items:start">
-              <!-- ฝั่งซ้าย: ตาราง Generation -->
-              <div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start">
+              <div style="overflow-x:auto">
                 <div style="font-weight:700;margin-bottom:6px;color:var(--ink)">ยากลุ่ม fluoroquinolones</div>
-                <table style="width:100%;border-collapse:collapse;border:1.5px solid #334155;background:#fff">
+                <table style="width:100%;border-collapse:collapse;border:1.5px solid #334155;background:#fff;min-width:340px">
                   <thead>
                     <tr style="background:#f1f5f9">
                       <th style="border:1px solid #334155;padding:7px 8px;text-align:center">First<br>generation</th>
@@ -1100,27 +1219,10 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <td style="border:1px solid #334155;padding:8px;vertical-align:top">
-                        - Nalidixic acid<br>
-                        - Cinoxacin
-                      </td>
-                      <td style="border:1px solid #334155;padding:8px;vertical-align:top">
-                        - *Norfloxacin<br>
-                        - *Ciprofloxacin<br>
-                        - *Levofloxacin (cravit<sup>®</sup>)<br>
-                        - *Ofloxacin<br>
-                        - Lomefloxacin
-                      </td>
-                      <td style="border:1px solid #334155;padding:8px;vertical-align:top">
-                        - Sparfloxacin<br>
-                        - Gatifloxacin<br>
-                        - Grepafloxacin
-                      </td>
-                      <td style="border:1px solid #334155;padding:8px;vertical-align:top">
-                        - *Moxifloxacin (avelox<sup>®</sup>)<br>
-                        - Trovafloxacin<br>
-                        - Gemifloxacin
-                      </td>
+                      <td style="border:1px solid #334155;padding:8px;vertical-align:top">- Nalidixic acid<br>- Cinoxacin</td>
+                      <td style="border:1px solid #334155;padding:8px;vertical-align:top">- *Norfloxacin<br>- *Ciprofloxacin<br>- *Levofloxacin (cravit<sup>®</sup>)<br>- *Ofloxacin<br>- Lomefloxacin</td>
+                      <td style="border:1px solid #334155;padding:8px;vertical-align:top">- Sparfloxacin<br>- Gatifloxacin<br>- Grepafloxacin</td>
+                      <td style="border:1px solid #334155;padding:8px;vertical-align:top">- *Moxifloxacin (avelox<sup>®</sup>)<br>- Trovafloxacin<br>- Gemifloxacin</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1129,9 +1231,8 @@
                 </div>
               </div>
 
-              <!-- ฝั่งขวา: ตาราง ยาที่ / ยาที่ควร / ยาที่แนะนำให้ใช้แทน -->
-              <div>
-                <table style="width:100%;border-collapse:collapse;border:1.5px solid #334155;background:#fff">
+              <div style="overflow-x:auto">
+                <table style="width:100%;border-collapse:collapse;border:1.5px solid #334155;background:#fff;min-width:340px">
                   <thead>
                     <tr style="background:#f1f5f9">
                       <th style="border:1px solid #334155;padding:7px 8px;text-align:center;width:28%">ยาที่</th>
@@ -1143,8 +1244,7 @@
                     <tr>
                       <td style="border:1px solid #334155;padding:7px 8px;vertical-align:top">
                         <div style="font-weight:700;background:#e2e8f0;padding:2px 6px;margin:-7px -8px 6px -8px">First generation</div>
-                        - Nalidixic acid<br>
-                        - Cinoxacin
+                        - Nalidixic acid<br>- Cinoxacin
                       </td>
                       <td rowspan="4" style="border:1px solid #334155;padding:10px;vertical-align:top;line-height:1.5">
                         <p style="margin:0 0 10px">หากผู้ป่วยแพ้ยาตัวใดตัวหนึ่งในกลุ่ม quinolone แบบType I หรือ Ig-E mediated reaction อาการแสดง คือ Angioedema Anaphylaxis, Urticaria, Bronchospasm, Hypotension ควรหลีกเลี่ยงการให้ยาตัวอื่นในกลุ่มเนื่องจากยามีโครงสร้างทางเคมี ( quinolone ring ) เหมือนกัน</p>
@@ -1157,27 +1257,19 @@
                     <tr>
                       <td style="border:1px solid #334155;padding:7px 8px;vertical-align:top">
                         <div style="font-weight:700;background:#e2e8f0;padding:2px 6px;margin:-7px -8px 6px -8px">Second generation</div>
-                        - *Norfloxacin<br>
-                        - *Ciprofloxacin<br>
-                        - *Levofloxacin<br>
-                        - *Ofloxacin<br>
-                        - Lomefloxacin
+                        - *Norfloxacin<br>- *Ciprofloxacin<br>- *Levofloxacin<br>- *Ofloxacin<br>- Lomefloxacin
                       </td>
                     </tr>
                     <tr>
                       <td style="border:1px solid #334155;padding:7px 8px;vertical-align:top">
                         <div style="font-weight:700;background:#e2e8f0;padding:2px 6px;margin:-7px -8px 6px -8px">Third generation</div>
-                        - Sparfloxacin<br>
-                        - Gatifloxacin<br>
-                        - Grepafloxacin
+                        - Sparfloxacin<br>- Gatifloxacin<br>- Grepafloxacin
                       </td>
                     </tr>
                     <tr>
                       <td style="border:1px solid #334155;padding:7px 8px;vertical-align:top">
                         <div style="font-weight:700;background:#e2e8f0;padding:2px 6px;margin:-7px -8px 6px -8px">Fourth generation</div>
-                        - *Moxifloxacin<br>
-                        - Trovafloxacin<br>
-                        - Gemifloxacin
+                        - *Moxifloxacin<br>- Trovafloxacin<br>- Gemifloxacin
                       </td>
                     </tr>
                   </tbody>
@@ -1480,12 +1572,10 @@
         </div>
 
         <div id="hpvcCapture" class="hpvc-sheet">
-          <!-- แถวเลขที่อ้างอิง -->
           <div style="text-align:right;margin-bottom:4px">
             เลขที่อ้างอิงของแหล่งรายงาน <input type="text" style="width:240px">
           </div>
 
-          <!-- ส่วนหัว 3 ช่อง -->
           <div class="hpvc-head-grid">
             <div class="hpvc-box" style="display:flex;flex-direction:column;gap:3px">
               <div>HPVC No. <input type="text" style="width:140px"></div>
@@ -1514,7 +1604,6 @@
             </div>
           </div>
 
-          <!-- ข้อมูลโรงพยาบาลและผู้ป่วย -->
           <table>
             <tr>
               <td style="width:22%"><strong>โรงพยาบาลมหาสารคาม</strong></td>
@@ -1577,7 +1666,6 @@
             </tr>
           </table>
 
-          <!-- ข้อมูลผลิตภัณฑ์ -->
           <div class="hpvc-sec-bar">ข้อมูลผลิตภัณฑ์</div>
           <table>
             <tr>
@@ -1616,7 +1704,6 @@
             </tr>
           </table>
 
-          <!-- เหตุการณ์ไม่พึงประสงค์ / ADR / Lab -->
           <table style="border-top:0">
             <tr>
               <td style="width:45%">
@@ -1638,7 +1725,6 @@
             </tr>
           </table>
 
-          <!-- ความร้ายแรง / การหยุดยา / Rechallenge / ผลลัพธ์ -->
           <table style="border-top:0">
             <tr>
               <td style="width:27%">
@@ -1707,7 +1793,6 @@
             </tr>
           </table>
 
-          <!-- ส่วนล่าง 2 ช่อง -->
           <table style="border-top:0">
             <tr>
               <td style="width:52%">
@@ -1773,14 +1858,13 @@
         </div>
       </section>
 
-      <!-- หน้า Timeline ที่ปรับปรุงตามภาพตัวอย่าง -->
+      <!-- หน้า Timeline -->
       <section id="htimeline" class="page">
         <div class="eyebrow">CLINICAL ASSESSMENT / TIMELINE</div>
         <h1 class="heading">Drug Allergy Timeline</h1>
         <p class="sub">สร้างเส้นเวลาการเริ่มยา หยุดยา อาการไม่พึงประสงค์จากยา และผลตรวจทางห้องปฏิบัติการ พร้อมบันทึกเป็นรูปภาพ PNG</p>
         <div class="ht-grid">
           <div class="ht-form-col">
-            <!-- 1. ข้อมูลหัวกระดาษ -->
             <div class="ht-card">
               <h3>ข้อมูลหัวกระดาษ</h3>
               <label>ชื่อโรงพยาบาล</label><input id="ht_hosp" value="โรงพยาบาลมหาสารคาม">
@@ -1795,7 +1879,6 @@
               </div>
             </div>
 
-            <!-- 2. บันทึกรายการยา -->
             <div class="ht-card">
               <div class="ht-card-head">
                 <h3>บันทึกรายการยา</h3>
@@ -1804,7 +1887,6 @@
               <div id="ht_drugList"></div>
             </div>
 
-            <!-- 3. บันทึกอาการไม่พึงประสงค์จากยา (ADR) -->
             <div class="ht-card">
               <div class="ht-card-head">
                 <h3>บันทึกอาการไม่พึงประสงค์จากยา (ADR)</h3>
@@ -1813,7 +1895,6 @@
               <div id="ht_rxList"></div>
             </div>
 
-            <!-- 4. บันทึกผลตรวจทางห้องปฏิบัติการ -->
             <div class="ht-card">
               <div class="ht-card-head">
                 <h3>บันทึกผลตรวจทางห้องปฏิบัติการ</h3>
@@ -1836,7 +1917,6 @@
               </datalist>
             </div>
 
-            <!-- 5. ความเห็นเภสัชกร (Pharmacist Note) -->
             <div class="ht-card">
               <div class="ht-card-head"><h3>ความเห็นเภสัชกร (Pharmacist Note)</h3></div>
               <div class="ht-hint-sm">ข้อความในส่วนนี้จะแสดงบริเวณด้านล่างของเอกสารขนาด A4</div>
@@ -2215,8 +2295,10 @@ function updateADRForm(){
  $('adrTypeResult').textContent=adrType||'รอประเมินให้ครบ';$('adrTypeStatus').textContent='ตอบ '+ta+'/3 ข้อ';
  $('adrNaranjoSection').style.display=adrType==='Type B ADR'?'block':'none';
 
- // --- ส่วนที่เพิ่ม: คำนวณและแสดงสรุปผล Naranjo ในหน้า ADR ---
+ // --- คำนวณและแสดงสรุปผล Naranjo พร้อมรายละเอียดแต่ละข้อ ---
  let naranjoText='ไม่ประเมิน (ไม่ใช่ Type B ADR)';
+ let naranjoDetails=[];
+ const labelMap={yes:'ใช่',no:'ไม่ใช่',unknown:'ไม่ทราบ'};
  const naranjoScoresEl=$('adrNaranjoScores');
  if(adrType==='Type B ADR'){
    let nScore=0,nAns=0;
@@ -2224,7 +2306,11 @@ function updateADRForm(){
      const val=adrRadioVal('adrNaranjoQ'+i);
      if(val){
        nAns++;
-       nScore+=item[1][val];
+       const pts=item[1][val];
+       nScore+=pts;
+       naranjoDetails.push(`  ${i+1}. ${item[0]} -> ${labelMap[val]} (${fmtPts(pts)})`);
+     }else{
+       naranjoDetails.push(`  ${i+1}. ${item[0]} -> ยังไม่ตอบ`);
      }
    });
    const nLabel=nScore>=9?'แน่นอน (Definite)':nScore>=5?'น่าจะใช่ (Probable)':nScore>=1?'อาจเป็นไปได้ (Possible)':'ไม่น่าใช่ (Doubtful)';
@@ -2234,7 +2320,7 @@ function updateADRForm(){
        `<div class="adr-summary-chip"><span style="color:#687887">คะแนนรวม Naranjo</span><strong>${nAns?nScore:'—'}</strong></div>`+
        `<div class="adr-summary-chip"><span style="color:#687887">แปลผล</span><strong>${nAns===10?nLabel:(nAns?nLabel+' (ยังไม่ครบ)':'รอประเมิน')}</strong></div>`;
    }
-   naranjoText=nAns?`${nScore} คะแนน (${nLabel}${nAns<10?', ตอบ '+nAns+'/10 ข้อ':''})`:'รอประเมิน';
+   naranjoText=nAns?`${nScore} คะแนน (${nLabel}${nAns<10?', ตอบ '+nAns+'/10 ข้อ':''})\n`+naranjoDetails.join('\n'):'รอประเมิน';
  }else if(naranjoScoresEl){
    naranjoScoresEl.innerHTML='';
  }
@@ -2568,157 +2654,143 @@ async function hpvcDownloadPng(){
     });
     const years = Object.keys(yearGroups).sort((a,b) => Number(a) - Number(b));
 
-    const MIN_GAP = 88;
-    const padL = 185, padR = 65;
-
     let html = '';
-    years.forEach((yBE, pageIdx) => {
-      const pageDates = yearGroups[yBE];
-      const pageDateSet = new Set(pageDates);
-      const minD = new Date(pageDates[0]).getTime();
-      const maxD = new Date(pageDates[pageDates.length - 1]).getTime();
 
-      const neededW = padL + padR + Math.max(0, pageDates.length - 1) * MIN_GAP;
-      const W = Math.max(820, neededW);
-      const usableW = W - padL - padR;
+    years.forEach((yr, yrIdx) => {
+      const yrDates = yearGroups[yr];
+      const padL = 185, padR = 55;
+      const colW = Math.max(92, Math.min(140, Math.floor(620 / Math.max(1, yrDates.length))));
+      const W = Math.max(820, padL + padR + yrDates.length * colW);
+      const xStart = padL + 15;
+      const xEnd = W - padR;
 
-      const xOf = d => {
-        const idx = pageDates.indexOf(d);
+      const xOf = (dateStr) => {
+        const idx = yrDates.indexOf(dateStr);
         if(idx === -1) return null;
-        if(pageDates.length === 1) return padL + usableW / 2;
-        return padL + (idx / (pageDates.length - 1)) * usableW;
+        if(yrDates.length === 1) return (xStart + xEnd) / 2;
+        return xStart + (idx / (yrDates.length - 1)) * (xEnd - xStart);
       };
 
-      const pageDrugs = validDrugs.filter(d => d.periods.some(p => {
-        const s = p.start ? new Date(p.start).getTime() : null;
-        const e = p.ongoing ? Infinity : (p.stop ? new Date(p.stop).getTime() : s);
-        if(s === null && e === null) return false;
-        const pStart = s !== null ? s : -Infinity;
-        const pEnd = e !== null ? e : Infinity;
-        return pStart <= maxD && pEnd >= minD;
+      const yrRxs = validRxs.filter(r => r.date && (new Date(r.date).getFullYear() + 543) == yr);
+      const topOffset = yrRxs.length > 0 ? 112 : 76;
+      const rowH = 54;
+      const drugsInYear = validDrugs.filter(d => d.periods.some(p => {
+        const yS = p.start ? new Date(p.start).getFullYear() + 543 : null;
+        const yE = p.stop ? new Date(p.stop).getFullYear() + 543 : null;
+        return (yS == yr || yE == yr || (yS && yE && yS < yr && yE > yr) || (yS && p.ongoing && yS <= yr));
       }));
+      const labRowH = 44;
+      const H = topOffset + Math.max(1, drugsInYear.length) * rowH + validLabs.filter(l => l.rows.some(r => r.date && (new Date(r.date).getFullYear()+543)==yr)).length * labRowH + 34;
 
-      const pageRxs = validRxs.filter(r => r.date && pageDateSet.has(r.date));
-      const pageLabs = validLabs.filter(l => l.rows.some(r => r.date && pageDateSet.has(r.date)));
-
-      const drugStartY = 62, drugRowH = 44;
-      const drugsEndY = drugStartY + Math.max(1, pageDrugs.length) * drugRowH;
-      const rxBoxY = drugsEndY + (pageRxs.length ? 34 : 10);
-      const labStartY = rxBoxY + (pageRxs.length ? 46 : 22);
-      const labRowH = 38;
-      const H = Math.max(200, labStartY + pageLabs.length * labRowH + 24);
-
-      let out = '';
-
-      out += '<line x1="12" y1="36" x2="'+(W-12)+'" y2="36" stroke="#e2e8f0" stroke-width="1"/>';
-      if(pageLabs.length){
-        out += '<line x1="12" y1="'+(labStartY - 18)+'" x2="'+(W-12)+'" y2="'+(labStartY - 18)+'" stroke="#e2e8f0" stroke-width="1"/>';
+      let s = `<div style="margin-bottom:14px">`;
+      if(years.length > 1 || yrIdx === 0){
+        s += `<div style="display:flex;align-items:center;gap:8px;margin:2px 0 6px 4px"><span style="background:#0f172a;color:#fff;padding:2px 12px;border-radius:999px;font-weight:700;font-size:14.5px">ช่วงปี พ.ศ. ${yr}</span><span style="color:#64748b;font-size:13.5px">(เรียงวันที่ ${yrDates.length} จุด)</span></div>`;
       }
+      s += `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;font-family:'TH SarabunNew',sans-serif">`;
 
-      pageDates.forEach(d => {
-        const x = xOf(d);
-        out += '<text x="'+x+'" y="24" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">'+fmtShortBE(d)+'</text>';
-        out += '<line x1="'+x+'" y1="36" x2="'+x+'" y2="'+(H-14)+'" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>';
+      s += `<line x1="${xStart - 16}" y1="${topOffset}" x2="${xEnd + 24}" y2="${topOffset}" stroke="#1e293b" stroke-width="2"/>`;
+      s += `<polygon points="${xEnd + 24},${topOffset - 5} ${xEnd + 34},${topOffset} ${xEnd + 24},${topOffset + 5}" fill="#1e293b"/>`;
+
+      yrDates.forEach(dt => {
+        const x = xOf(dt);
+        const label = fmtShortBE(dt);
+        s += `<line x1="${x}" y1="${topOffset}" x2="${x}" y2="${H - 18}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,4"/>`;
+        s += `<line x1="${x}" y1="${topOffset - 5}" x2="${x}" y2="${topOffset + 5}" stroke="#1e293b" stroke-width="1.5"/>`;
+        s += `<text x="${x}" y="${topOffset - 10}" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">${esc(label)}</text>`;
       });
 
-      pageDrugs.forEach((d, idx) => {
-        const y = drugStartY + idx * drugRowH;
-        const col = COLOR_MAP[d.color] || '#2563eb';
-        if(idx % 2 === 1){
-          out += '<rect x="12" y="'+(y - 20)+'" width="'+(W - 24)+'" height="'+drugRowH+'" rx="4" fill="#f8fafc"/>';
-        }
-        out += '<text x="20" y="'+(y + 4)+'" text-anchor="start" fill="#0f172a" font-size="14" font-weight="700">'+esc(d.name || 'ไม่ระบุชื่อยา')+'</text>';
-        if(d.periods[0] && d.periods[0].dose){
-          out += '<text x="20" y="'+(y + 18)+'" text-anchor="start" fill="#64748b" font-size="11">'+esc(d.periods[0].dose)+'</text>';
-        }
+      yrRxs.forEach(r => {
+        const x = xOf(r.date);
+        if(x === null) return;
+        const rxTxt = esc(r.name || 'ADR');
+        const boxW = Math.max(76, rxTxt.length * 7.5 + 18);
+        s += `<line x1="${x}" y1="${topOffset - 52}" x2="${x}" y2="${topOffset - 22}" stroke="#dc2626" stroke-width="1.5"/>`;
+        s += `<rect x="${x - boxW/2}" y="${topOffset - 80}" width="${boxW}" height="28" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>`;
+        s += `<text x="${x}" y="${topOffset - 61}" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">${rxTxt}</text>`;
+        s += `<polygon points="${x - 6},${topOffset - 26} ${x + 6},${topOffset - 26} ${x},${topOffset - 17}" fill="#dc2626"/>`;
+        s += `<line x1="${x}" y1="${topOffset}" x2="${x}" y2="${H - 18}" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+      });
+
+      let curY = topOffset + 34;
+      drugsInYear.forEach(d => {
+        const col = COLOR_MAP[d.color] || '#1d4ed8';
+        s += `<text x="12" y="${curY + 4}" font-size="16" font-weight="700" fill="${col}">${esc(d.name || 'ยา')}</text>`;
+        s += `<line x1="${xStart - 16}" y1="${curY}" x2="${xEnd + 16}" y2="${curY}" stroke="#f1f5f9" stroke-width="1"/>`;
 
         d.periods.forEach(p => {
-          if(!p.start && !p.stop) return;
-          const sTime = p.start ? new Date(p.start).getTime() : -Infinity;
-          const eTime = p.ongoing ? Infinity : (p.stop ? new Date(p.stop).getTime() : sTime);
-          if(sTime > maxD || eTime < minD) return;
+          const yS = p.start ? new Date(p.start).getFullYear() + 543 : null;
+          const yE = p.stop ? new Date(p.stop).getFullYear() + 543 : null;
+          if(!(yS == yr || yE == yr || (yS && yE && yS < yr && yE > yr) || (yS && p.ongoing && yS <= yr))) return;
 
-          const startInPage = p.start && pageDateSet.has(p.start);
-          const stopInPage = p.stop && pageDateSet.has(p.stop) && !p.ongoing;
-          const x1 = startInPage ? xOf(p.start) : (p.unknownStart || sTime < minD ? padL - 22 : xOf(pageDates[0]));
-          const x2 = stopInPage ? xOf(p.stop) : (p.ongoing || eTime > maxD ? W - padR + 22 : x1);
+          const startInYr = p.start && yS == yr;
+          const stopInYr = p.stop && yE == yr;
+          let x1 = startInYr ? xOf(p.start) : (xStart - 12);
+          let x2 = stopInYr ? xOf(p.stop) : (xEnd + 14);
+          if(x1 === null) x1 = xStart - 12;
+          if(x2 === null) x2 = xEnd + 14;
+          if(x2 < x1) { const t = x1; x1 = x2; x2 = t; }
 
-          out += '<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="'+col+'" stroke-width="3.5" stroke-linecap="round"/>';
+          s += `<line x1="${x1}" y1="${curY}" x2="${x2}" y2="${curY}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;
 
-          if(!startInPage && (p.unknownStart || sTime < minD)){
-            out += '<polygon points="'+(x1-7)+','+y+' '+(x1+3)+','+(y-5)+' '+(x1+3)+','+(y+5)+'" fill="'+col+'"/>';
-          }else if(startInPage){
-            out += '<circle cx="'+x1+'" cy="'+y+'" r="5.5" fill="#fff" stroke="'+col+'" stroke-width="2.5"/>';
-            if(p.timeFirst){
-              out += '<text x="'+x1+'" y="'+(y-10)+'" text-anchor="middle" fill="#475569" font-size="10.5">'+esc(p.timeFirst)+'</text>';
-            }
+          if(!startInYr || p.unknownStart){
+            s += `<polygon points="${x1 - 7},${curY} ${x1 + 3},${curY - 6} ${x1 + 3},${curY + 6}" fill="${col}"/>`;
+          }else{
+            s += `<circle cx="${x1}" cy="${curY}" r="6" fill="#fff" stroke="${col}" stroke-width="2.5"/>`;
+            if(p.timeFirst) s += `<text x="${x1}" y="${curY + 18}" text-anchor="middle" font-size="12" fill="#475569">${esc(p.timeFirst)}</text>`;
           }
 
-          if(!stopInPage && (p.ongoing || eTime > maxD)){
-            out += '<polygon points="'+(x2+7)+','+y+' '+(x2-3)+','+(y-5)+' '+(x2-3)+','+(y+5)+'" fill="'+col+'"/>';
-          }else if(stopInPage && x2 !== x1){
-            out += '<circle cx="'+x2+'" cy="'+y+'" r="5.5" fill="#fff" stroke="'+col+'" stroke-width="2.5"/>';
-            out += '<circle cx="'+x2+'" cy="'+y+'" r="2.2" fill="'+col+'"/>';
-            if(p.timeLast){
-              out += '<text x="'+x2+'" y="'+(y-10)+'" text-anchor="middle" fill="#475569" font-size="10.5">'+esc(p.timeLast)+'</text>';
-            }
+          if(!stopInYr && p.ongoing){
+            s += `<polygon points="${x2 + 7},${curY} ${x2 - 3},${curY - 6} ${x2 - 3},${curY + 6}" fill="${col}"/>`;
+          }else if(stopInYr){
+            s += `<circle cx="${x2}" cy="${curY}" r="6" fill="#fff" stroke="${col}" stroke-width="2.5"/>`;
+            s += `<circle cx="${x2}" cy="${curY}" r="2.8" fill="${col}"/>`;
+            if(p.timeLast) s += `<text x="${x2}" y="${curY + 18}" text-anchor="middle" font-size="12" fill="#475569">${esc(p.timeLast)}</text>`;
+          }
+
+          if(p.dose){
+            s += `<text x="${(x1 + x2)/2}" y="${curY - 10}" text-anchor="middle" font-size="13.5" font-weight="600" fill="${col}">${esc(p.dose)}</text>`;
           }
         });
+        curY += rowH;
       });
 
-      const rxByDate = {};
-      pageRxs.forEach(r => {
-        if(!rxByDate[r.date]) rxByDate[r.date] = [];
-        rxByDate[r.date].push(r.name || 'ADR');
-      });
-      Object.keys(rxByDate).forEach(dt => {
-        const x = xOf(dt);
-        if(x === null) return;
-        const label = rxByDate[dt].join(', ');
-        out += '<line x1="'+x+'" y1="36" x2="'+x+'" y2="'+(rxBoxY - 12)+'" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>';
-        out += '<polygon points="'+x+','+(rxBoxY-4)+' '+(x-6)+','+(rxBoxY-14)+' '+(x+6)+','+(rxBoxY-14)+'" fill="#dc2626"/>';
-        const bw = Math.min(200, Math.max(88, label.length * 7.8 + 20));
-        out += '<rect x="'+(x - bw/2)+'" y="'+rxBoxY+'" width="'+bw+'" height="26" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>';
-        out += '<text x="'+x+'" y="'+(rxBoxY+17)+'" text-anchor="middle" fill="#b91c1c" font-size="12.5" font-weight="700">'+esc(label)+'</text>';
-      });
-
-      pageLabs.forEach((l, li) => {
-        const y = labStartY + li * labRowH;
-        const refText = (l.unit ? l.unit : '') + (l.unit && l.ref ? ', ' : '') + (l.ref ? 'Ref: '+l.ref : '');
-        out += '<text x="20" y="'+(y + 3)+'" text-anchor="start" fill="#0f172a" font-size="13.5" font-weight="700">'+esc(l.name)+'</text>';
-        if(refText){
-          out += '<text x="20" y="'+(y + 17)+'" text-anchor="start" fill="#64748b" font-size="10.5">('+esc(refText)+')</text>';
-        }
-        l.rows.filter(r => r.date && r.value && pageDateSet.has(r.date)).forEach(r => {
-          const x = xOf(r.date);
-          if(x === null) return;
-          const p = parseRefFlag(r.value, l.ref);
-          const col = p.flag === 'high' ? '#dc2626' : (p.flag === 'low' ? '#2563eb' : '#7c3aed');
-          const bg = p.flag === 'high' ? '#fef2f2' : (p.flag === 'low' ? '#eff6ff' : '#f5f3ff');
-          const bw = Math.max(46, p.text.length * 7.5 + 16);
-          out += '<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+col+'"/>';
-          out += '<rect x="'+(x - bw/2)+'" y="'+(y - 22)+'" width="'+bw+'" height="17" rx="4" fill="'+bg+'" stroke="'+col+'" stroke-width="1"/>';
-          out += '<text x="'+x+'" y="'+(y - 10)+'" text-anchor="middle" fill="'+col+'" font-size="11.5" font-weight="700">'+esc(p.text)+'</text>';
+      const labsInYear = validLabs.filter(l => l.rows.some(r => r.date && (new Date(r.date).getFullYear()+543)==yr));
+      if(labsInYear.length){
+        curY += 4;
+        labsInYear.forEach(l => {
+          s += `<line x1="12" y1="${curY - 18}" x2="${xEnd + 16}" y2="${curY - 18}" stroke="#e2e8f0" stroke-width="1"/>`;
+          s += `<text x="12" y="${curY + 2}" font-size="15.5" font-weight="700" fill="#7c3aed">${esc(l.name)}${l.unit?' <tspan font-weight="400" fill="#64748b" font-size="13">('+esc(l.unit)+')</tspan>':''}</text>`;
+          if(l.ref){
+            s += `<text x="12" y="${curY + 17}" font-size="12" fill="#64748b">Ref: ${esc(l.ref)}</text>`;
+          }
+          l.rows.forEach(row => {
+            if(!row.date || (new Date(row.date).getFullYear()+543)!=yr) return;
+            const x = xOf(row.date);
+            if(x === null) return;
+            const parsed = parseRefFlag(row.value, l.ref);
+            const pillBg = parsed.flag==='high' ? '#fef2f2' : (parsed.flag==='low' ? '#eff6ff' : '#f5f3ff');
+            const pillBd = parsed.flag==='high' ? '#f87171' : (parsed.flag==='low' ? '#60a5fa' : '#c4b5fd');
+            const pillFg = parsed.flag==='high' ? '#b91c1c' : (parsed.flag==='low' ? '#1d4ed8' : '#5b21b6');
+            const wPill = Math.max(44, parsed.text.length * 8 + 14);
+            s += `<rect x="${x - wPill/2}" y="${curY - 12}" width="${wPill}" height="24" rx="6" fill="${pillBg}" stroke="${pillBd}" stroke-width="1.3"/>`;
+            s += `<text x="${x}" y="${curY + 5}" text-anchor="middle" font-size="13.5" font-weight="700" fill="${pillFg}">${esc(parsed.text)}</text>`;
+          });
+          curY += labRowH;
         });
-      });
+      }
 
-      const yearBadge = years.length > 1
-        ? '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;padding:4px 10px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;color:#0f766e;font-weight:700;font-size:15px"><span>ปี พ.ศ. '+yBE+'</span><span>แผ่นที่ '+(pageIdx+1)+' / '+years.length+'</span></div>'
-        : '<div style="text-align:right;color:#64748b;font-size:14px;font-weight:600;margin-bottom:2px">ปี พ.ศ. '+yBE+'</div>';
-
-      html += '<div style="margin-bottom:'+(pageIdx < years.length - 1 ? '18px' : '0')+';padding-bottom:'+(pageIdx < years.length - 1 ? '12px' : '0')+';border-bottom:'+(pageIdx < years.length - 1 ? '2px dashed #cbd5e1' : '0')+'">'+
-              yearBadge +
-              '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" style="display:block;max-width:none">'+out+'</svg>'+
-              '</div>';
+      s += `</svg></div>`;
+      html += s;
     });
 
     scrollBox.innerHTML = html;
   }
 
-  byId('ht_dlPng').onclick=async()=>{const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#ffffff'});const a=document.createElement('a');a.download='drug-allergy-timeline.png';a.href=c.toDataURL('image/png');a.click();};
-  byId('ht_copyImg').onclick=async()=>{const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#ffffff'});c.toBlob(async b=>{if(navigator.clipboard&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);alert('คัดลอกรูปภาพเรียบร้อยแล้ว');}});};
-  if(byId('ht_docDate'))byId('ht_docDate').value=todayISODate();
+  byId('ht_dlPng').onclick=async()=>{const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#fff'});const a=document.createElement('a');a.download='drug-allergy-timeline.png';a.href=c.toDataURL('image/png');a.click();};
+  byId('ht_copyImg').onclick=async()=>{try{const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#fff'});c.toBlob(async b=>{if(navigator.clipboard&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);alert('คัดลอกรูปภาพแล้ว');}});}catch(e){}};
   renderInputs();
 })();
+buildADRForm();
+updateMALA();
 </script>
 </body></html>
