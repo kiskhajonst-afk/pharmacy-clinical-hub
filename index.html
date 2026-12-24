@@ -447,9 +447,8 @@
       <div class="navlabel">เมนูหลัก</div>
       <nav class="nav">
         <button class="active" data-page="home">⌂ <span class="navtext"> ภาพรวม</span></button>
-        <button data-page="drug">▤ <span class="navtext"> ข้อมูลยา</span></button>
         <button data-page="assess">☑ <span class="navtext"> แบบประเมิน</span></button>
-        <button data-page="protocol">◧ <span class="navtext"> แนวทางการออกบัตร</span></button>
+        <button data-page="protocol">◧ <span class="navtext"> แนวทางการจัดการผู้ป่วยแพ้ยา</span></button>
         <button data-page="htimeline">▬ <span class="navtext"> Timeline</span></button>
       </nav>
     </div>
@@ -463,10 +462,10 @@
       <section id="home" class="page active">
         <div class="eyebrow">PHARMACY KNOWLEDGE &amp; CLINICAL TOOLS</div>
         <h1 class="heading">Pharmacy Clinical Hub</h1>
-        <p class="sub">ศูนย์รวมข้อมูลยา แนวทางการใช้ยา แนวทางการออกบัตรแพ้ยา และเครื่องมือประเมินทางคลินิกสำหรับบุคลากรสุขภาพ</p>
+        <p class="sub">ศูนย์รวมแนวทางการจัดการผู้ป่วยแพ้ยาและเครื่องมือประเมินทางคลินิกสำหรับบุคลากรสุขภาพ</p>
         <h2 class="section">บริการหลัก</h2>
         <div class="grid home-services">
-          <article class="card"><div class="cardtop"><div class="ico">▤</div><span class="tag">Drug information</span></div><h3>ข้อมูลยาและแนวทางการใช้ยา</h3><p>ค้นหาข้อมูลขนาดยา การปรับขนาดยา อันตรกิริยาระหว่างยา และแนวทางการรักษา</p><div class="cardfoot"><span>Knowledge base</span><button class="link" onclick="go('drug')">เข้าสู่เมนู →</button></div></article>
+          <article class="card"><div class="cardtop"><div class="ico">▤</div><span class="tag">Drug information</span></div><h3>แนวทางการจัดการผู้ป่วยแพ้ยา</h3><p>รวมแนวทางประเมินและจัดการผู้ป่วยแพ้ยา การแพ้ข้ามกลุ่ม และเอกสารประกอบ</p><div class="cardfoot"><span>Allergy protocols</span><button class="link" onclick="go('protocol')">เข้าสู่เมนู →</button></div></article>
           <article class="card"><div class="cardtop"><div class="ico">☑</div><span class="tag">Assessment tools</span></div><h3>แบบประเมินทางคลินิก</h3><p>Naranjo, RegiSCAR, EuroSCAR, SJS/TEN, ADR, MALA และ Drug Allergy Timeline</p><div class="cardfoot"><span>7 เครื่องมือ</span><button class="link" onclick="go('assess')">เข้าสู่เมนู →</button></div></article>
         </div>
         <h2 class="section">แบบประเมินที่มีในระบบ</h2>
@@ -481,25 +480,9 @@
         </div>
       </section>
 
-      <section id="drug" class="page">
-        <div class="eyebrow">DRUG INFORMATION</div>
-        <h1 class="heading">ข้อมูลยาและแนวทางการใช้ยา</h1>
-        <p class="sub">เลือกหัวข้อเพื่อเปิดดูแนวทางและเอกสารประกอบ</p>
-        <div class="grid allergy-topic-grid" id="allergyTopicGrid">
-          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('beta-cross')"><div class="topic-card-top"><span class="topic-number">01</span><span class="topic-category">Cross-allergy</span></div><h3>ยาในกลุ่มต่าง ๆ ที่มีโอกาสแพ้ข้ามกัน</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
-          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('anaphylaxis')"><div class="topic-card-top"><span class="topic-number">02</span><span class="topic-category">Emergency</span></div><h3>แนวทางการรักษาภาวะ Anaphylaxis เบื้องต้น</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
-          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('nsaid')"><div class="topic-card-top"><span class="topic-number">03</span><span class="topic-category">Drug allergy card</span></div><h3>แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
-          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('anticonvulsant')"><div class="topic-card-top"><span class="topic-number">04</span><span class="topic-category">Patient management</span></div><h3>การจัดการผู้ป่วยที่มีประวัติแพ้ยากันชัก</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
-          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('sulfonamide')"><div class="topic-card-top"><span class="topic-number">05</span><span class="topic-category">Patient management</span></div><h3>การจัดการผู้ป่วยที่มีประวัติแพ้ยา Sulfonamide</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
-          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('beta-no-history')"><div class="topic-card-top"><span class="topic-number">06</span><span class="topic-category">Drug allergy card</span></div><h3>แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam: ไม่เคยแพ้มาก่อน</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
-          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('beta-history')"><div class="topic-card-top"><span class="topic-number">07</span><span class="topic-category">Drug allergy card</span></div><h3>แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam: เคยแพ้มาก่อน</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
-          <div class="card allergy-topic" onclick="openProtocolFromAnywhere('fluoroquinolones')"><div class="topic-card-top"><span class="topic-number">08</span><span class="topic-category">Patient management</span></div><h3>แนวทางการจัดการผู้ป่วยมีประวัติแพ้ยา กลุ่ม Fluoroquinolones</h3><div class="topic-card-bottom"><span>เปิดแนวทาง</span><span class="topic-arrow">→</span></div></div>
-        </div>
-      </section>
-
       <section id="protocol" class="page">
-        <div class="eyebrow">ALLERGY CARD PROTOCOL</div>
-        <h1 class="heading">แนวทางการออกบัตรแพ้ยา</h1>
+        <div class="eyebrow">DRUG ALLERGY MANAGEMENT</div>
+        <h1 class="heading">แนวทางการจัดการผู้ป่วยแพ้ยา</h1>
         <p class="sub">เลือกหัวข้อที่ต้องการดูรายละเอียดแนวทาง หรือกดเปิดผังต้นไม้ด้านล่าง</p>
         <div class="proto-top-row">
           <div class="proto-card proto-red-solid active-proto" data-proto="nsaid" onclick="showProtocolTab('nsaid')"><h3>NSAIDs</h3><p>แนวทางการออกบัตรแพ้ยาแก้ปวด NSAIDs</p></div>
