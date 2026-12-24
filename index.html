@@ -295,7 +295,7 @@
   .adr-options label:has(input[value="unknown"]:checked)::before,.adr-answer-options label:has(input[value="unknown"]:checked)::before,.naranjo-answer-options label:has(input[value="unknown"]:checked)::before{content:"✓"}
   .pts-tag{font-size:14.5px!important;opacity:.9;font-weight:700}
 
-  input[type="date"]{border:1.5px solid #cbd5e1!important;border-radius:10px!important;padding:6px 12px!important;background:#fff!important;color:#1e293b!important;min-height:38px;cursor:pointer}
+  input.be-date{border:1.5px solid #cbd5e1!important;border-radius:10px!important;padding:6px 12px!important;background:#fff!important;color:#1e293b!important;min-height:38px} input.be-date::placeholder{color:#94a3b8;font-size:13px!important}
 
   .home-services .card{position:relative;overflow:hidden;border:1px solid transparent!important;transition:transform .22s ease,box-shadow .22s ease!important}
   .home-services .card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px}
@@ -378,7 +378,7 @@
   .ht-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
   .ht-card-head h3{margin:0!important}
   .ht-card label{display:block;font-size:15px!important;color:#475569;margin:6px 0 3px;font-weight:600}
-  .ht-card input[type="text"],.ht-card input[type="date"],.ht-card input:not([type]),.ht-card select,.ht-card textarea{width:100%;padding:6px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15.5px!important;background:#fff;color:#1e293b}
+  .ht-card input[type="text"],.ht-card input.be-date,.ht-card input:not([type]),.ht-card select,.ht-card textarea{width:100%;padding:6px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:15.5px!important;background:#fff;color:#1e293b}
   .ht-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .ht-sm{background:#fff;color:#1e293b;border:1px solid #cbd5e1;border-radius:8px;padding:4px 12px;font-size:14.5px!important;font-weight:700;white-space:nowrap}
   .ht-sm:hover{background:#f8fafc;border-color:#94a3b8}
@@ -397,7 +397,7 @@
   .ht-del-x{background:#fff;color:#ef4444;border:1px solid #fca5a5;border-radius:8px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
   .ht-del-x:hover{background:#fef2f2}
   .ht-lab-row{display:flex;gap:6px;align-items:center;margin-bottom:6px}
-  .ht-lab-row input[type="date"]{flex:1.15;min-width:0}
+  .ht-lab-row input.be-date{flex:1.15;min-width:0}
   .ht-lab-row input[type="text"]{flex:1;min-width:0}
   .ht-add-row-dashed{width:100%;margin-top:6px;padding:6px 10px;background:#fff;color:#7c3aed;border:1.5px dashed #a78bfa;border-radius:10px;font-weight:700;font-size:15px!important;transition:all .16s ease}
   .ht-add-row-dashed:hover{background:#f5f3ff;border-color:#7c3aed}
@@ -536,7 +536,7 @@
     .ht-drug-top { flex-wrap: wrap; }
     .ht-drug-top input { min-width: 100%; }
     .ht-lab-row { flex-wrap: wrap; }
-    .ht-lab-row input[type="date"],
+    .ht-lab-row input.be-date,
     .ht-lab-row input[type="text"] { flex: 1 1 42%; }
     .scoreline {
       flex-direction: column;
@@ -1316,7 +1316,7 @@
             <p class="sub">กรอกข้อมูลและเลือกคำตอบตามข้อมูลผู้ป่วย</p>
             <div class="field"><label>ยาที่สงสัย (Suspected drug)</label><input id="toolDrug" list="commonDrugPresets" placeholder="เลือกหรือพิมพ์ชื่อยา"></div>
             <div class="field"><label>อาการไม่พึงประสงค์ (Adverse reaction)</label><input id="reaction" placeholder="ระบุอาการหรือปฏิกิริยาที่เกิดขึ้น"></div>
-            <div class="field"><label>วันที่ประเมิน</label><input id="assessDate" type="date"></div>
+            <div class="field"><label>วันที่ประเมิน</label><input id="assessDate" class="be-date" type="text" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" oninput="formatDateEntry(this)" onchange="formatDateEntry(this)"></div>
             <div id="formQuestions"></div>
             <div id="toolMonitorArea"></div>
             <div class="notice" id="toolNotice" style="display:none"></div>
@@ -1347,7 +1347,7 @@
           <section class="adr-panel">
             <h2>ข้อมูลทั่วไป</h2>
             <div class="adr-grid">
-              <div class="adr-field"><label for="adrDate">วันที่ประเมิน</label><input id="adrDate" type="date"></div>
+              <div class="adr-field"><label for="adrDate">วันที่ประเมิน</label><input id="adrDate" class="be-date" type="text" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" oninput="formatDateEntry(this)" onchange="formatDateEntry(this)"></div>
               <div class="adr-field"><label for="adrReaction">อาการไม่พึงประสงค์ (Adverse reaction)</label><input id="adrReaction" placeholder="ระบุอาการหรือปฏิกิริยาที่เกิดขึ้น"></div>
             </div>
             <div class="adr-drugs" style="margin-top:8px"><div class="adr-field"><label for="adrDrug1">ยาที่สงสัย (ประเมินทีละ 1 รายการ)</label><input id="adrDrug1" list="commonDrugPresets" placeholder="เลือกหรือพิมพ์ชื่อยาที่ต้องการประเมิน"></div></div>
@@ -1422,7 +1422,8 @@
               <div class="mala-field"><label for="malaName">ชื่อ</label><input id="malaName" oninput="updateMALA()"></div>
               <div class="mala-field"><label for="malaHNAN">HN / AN</label><input id="malaHNAN" oninput="updateMALA()"></div>
               <div class="mala-field"><label for="malaDemo">อายุ / น้ำหนัก / ส่วนสูง / ตึก</label><input id="malaDemo" oninput="updateMALA()"></div>
-              <div class="mala-field"><label for="malaPMH">โรคประจำตัว / ยาเดิม / วันที่ admit</label><input id="malaPMH" oninput="updateMALA()"></div>
+              <div class="mala-field"><label for="malaPMH">โรคประจำตัว / ยาเดิม</label><input id="malaPMH" oninput="updateMALA()"></div>
+              <div class="mala-field"><label for="malaAdmitDate">วันที่ Admit</label><input id="malaAdmitDate" class="be-date" type="text" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" oninput="formatDateEntry(this);updateMALA()" onchange="formatDateEntry(this);updateMALA()"></div>
             </div>
 
             <div class="mala-section-title">ประเมินผู้ป่วยสงสัย MALA (ถ้ามีครบทั้ง 4 ข้อ = Activate MALA Fast track)</div>
@@ -1580,7 +1581,7 @@
             <div class="hpvc-box" style="display:flex;flex-direction:column;gap:3px">
               <div>HPVC No. <input type="text" style="width:140px"></div>
               <div>ผู้กรอกข้อมูล <input type="text" style="width:130px"></div>
-              <div>วันที่กรอกข้อมูล AE - online <input type="text" style="width:76px"></div>
+              <div>วันที่กรอกข้อมูล AE - online <input type="text" class="be-date" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป" style="width:118px" oninput="formatDateEntry(this)" onchange="formatDateEntry(this)"></div>
               <div style="margin-top:2px">ระดับความสมบูรณ์
                 <span class="hpvc-num" onclick="hpvcSelectScore(this)">0</span>
                 <span class="hpvc-num" onclick="hpvcSelectScore(this)">1</span>
@@ -1609,7 +1610,7 @@
               <td style="width:22%"><strong>โรงพยาบาลมหาสารคาม</strong></td>
               <td style="width:28%"><strong>แผนก/หอผู้ป่วย</strong> <input type="text" style="width:130px"></td>
               <td style="width:22%"><strong>เตียง</strong> <input type="text" style="width:110px"></td>
-              <td style="width:28%"><strong>วันที่รายงาน</strong> <input type="text" style="width:140px" placeholder="ว/ด/ป"></td>
+              <td style="width:28%"><strong>วันที่รายงาน</strong> <input type="text" class="be-date" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" style="width:150px" oninput="formatDateEntry(this)" onchange="formatDateEntry(this)"></td>
             </tr>
             <tr>
               <td>
@@ -1624,7 +1625,7 @@
                 <div><strong>ประเภท</strong></div>
                 <div class="hpvc-opt-col">
                   <label><input type="checkbox">ผู้ป่วยใน</label>
-                  <div><label class="hpvc-opt" style="margin:0"><input type="checkbox">Admit วันที่</label><input type="text" style="width:90px"></div>
+                  <div><label class="hpvc-opt" style="margin:0"><input type="checkbox">Admit วันที่</label><input type="text" class="be-date" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป" style="width:118px" oninput="formatDateEntry(this)" onchange="formatDateEntry(this)"></div>
                   <label><input type="checkbox">ผู้ป่วยนอก</label>
                 </div>
               </td>
@@ -1875,7 +1876,7 @@
               </div>
               <div class="ht-row2">
                 <div><label>จัดทำโดย</label><input id="ht_author" placeholder="ชื่อผู้จัดทำ"></div>
-                <div><label>วันที่จัดทำ</label><input id="ht_docDate" type="date"></div>
+                <div><label>วันที่จัดทำ</label><input id="ht_docDate" class="be-date" type="text" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" oninput="formatDateEntry(this)" onchange="formatDateEntry(this)"></div>
               </div>
             </div>
 
@@ -1961,7 +1962,36 @@
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);let current='naranjo';
-function formatBEDate(value){if(!value)return 'ไม่ระบุ';const v=String(value).trim();let d,m,y;if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(v)){const a=v.split('-').map(Number);y=a[0]+543;m=a[1];d=a[2];}else{return v;}return String(d).padStart(2,'0')+'/'+String(m).padStart(2,'0')+'/'+String(y);}
+function parseDateToISO(value){
+ const v=String(value||'').trim();if(!v)return '';
+ let d,m,y,match;
+ if((match=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))){
+  y=Number(match[1]);m=Number(match[2]);d=Number(match[3]);if(y>=2400)y-=543;
+ }else if((match=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/))){
+  d=Number(match[1]);m=Number(match[2]);y=Number(match[3]);if(y>=2400)y-=543;
+ }else{return '';}
+ if(!Number.isInteger(y)||y<1900||!Number.isInteger(m)||m<1||m>12||!Number.isInteger(d)||d<1)return '';
+ const maxDay=new Date(Date.UTC(y,m,0)).getUTCDate();if(d>maxDay)return '';
+ return String(y).padStart(4,'0')+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+}
+function formatBEDate(value){
+ if(!value)return 'ไม่ระบุ';
+ const iso=parseDateToISO(value);if(!iso)return String(value);
+ const [y,m,d]=iso.split('-').map(Number);
+ return String(d).padStart(2,'0')+'/'+String(m).padStart(2,'0')+'/'+String(y+543);
+}
+function formatDateInput(value){const iso=parseDateToISO(value);return iso?formatBEDate(iso):'';}
+function formatDateEntry(el){
+ if(!el)return;
+ const raw=String(el.value||'').trim();if(!raw)return;
+ const iso=parseDateToISO(raw);
+ if(iso){el.value=formatBEDate(iso);return;}
+ if(/[\/.-]/.test(raw))return;
+ const digits=raw.replace(/\D/g,'').slice(0,8);
+ if(digits.length<=2)el.value=digits;
+ else if(digits.length<=4)el.value=digits.slice(0,2)+'/'+digits.slice(2);
+ else el.value=digits.slice(0,2)+'/'+digits.slice(2,4)+'/'+digits.slice(4);
+}
 function todayISODate(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function go(id){
   const target=$(id);
@@ -2109,7 +2139,7 @@ function openTool(type){
   current=type;
   if($('copyMsg'))$('copyMsg').textContent='';
   if($('copySummaryMsg'))$('copySummaryMsg').textContent='';
-  if($('assessDate') && !$('assessDate').value)$('assessDate').value=todayISODate();
+  if($('assessDate') && !$('assessDate').value)$('assessDate').value=formatBEDate(todayISODate());
   $('toolTitle').textContent={
     naranjo:'Naranjo ADR Probability Scale',
     regiscar:'RegiSCAR Score for DRESS',
@@ -2285,7 +2315,7 @@ function buildADRForm(){
  typeRoot.innerHTML=adrTypeItems.map((q,i)=>'<div class="adr-choice"><span style="flex:1">'+(i+1)+'. '+q+'</span><span class="adr-options"><label><input type="radio" name="adrTypeQ'+i+'" value="yes">ใช่</label><label><input type="radio" name="adrTypeQ'+i+'" value="no">ไม่ใช่</label></span></div>').join('');
  $('adrNaranjoRows').innerHTML=naranjo.map((item,i)=>'<tr><td>'+(i+1)+'. '+item[0]+'</td><td><div class="adr-answer-options"><label><input type="radio" name="adrNaranjoQ'+i+'" value="yes">ใช่ <span class="pts-tag">'+fmtPts(item[1].yes)+'</span></label><label><input type="radio" name="adrNaranjoQ'+i+'" value="no">ไม่ใช่ <span class="pts-tag">'+fmtPts(item[1].no)+'</span></label><label><input type="radio" name="adrNaranjoQ'+i+'" value="unknown">ไม่ทราบ <span class="pts-tag">'+fmtPts(item[1].unknown)+'</span></label></div></td></tr>').join('');
  $('adrPreventQuestions').innerHTML=adrPreventItems.map((q,i)=>'<div class="adr-choice"><span style="flex:1">'+(i+1)+'. '+q+'</span><span class="adr-options"><label><input type="radio" name="adrPrevent'+i+'" value="yes">ใช่</label><label><input type="radio" name="adrPrevent'+i+'" value="no">ไม่ใช่</label></span></div>').join('');
- typeRoot.dataset.ready='1';document.querySelectorAll('#adrAssessment input,#adrAssessment textarea').forEach(el=>{el.addEventListener('input',updateADRForm);el.addEventListener('change',updateADRForm);});if($('adrDate'))$('adrDate').value=todayISODate();updateADRForm();
+ typeRoot.dataset.ready='1';document.querySelectorAll('#adrAssessment input,#adrAssessment textarea').forEach(el=>{el.addEventListener('input',updateADRForm);el.addEventListener('change',updateADRForm);});if($('adrDate'))$('adrDate').value=formatBEDate(todayISODate());updateADRForm();
 }
 function adrRadioVal(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:''}
 function updateADRForm(){
@@ -2381,7 +2411,8 @@ function updateMALA(){
    'แนวทางประเมิน Metformin Associated Lactic Acidosis (MALA)',
    'ชื่อ: '+($('malaName').value||'-')+' | HN/AN: '+($('malaHNAN').value||'-'),
    'ข้อมูลพื้นฐาน: '+($('malaDemo').value||'-'),
-   'โรคประจำตัว/ยาเดิม/admit: '+($('malaPMH').value||'-'),
+   'โรคประจำตัว/ยาเดิม: '+($('malaPMH').value||'-'),
+    'วันที่ Admit: '+formatBEDate($('malaAdmitDate').value),
    'สรุปเกณฑ์ 4 ข้อ: '+pill.textContent,
    '1. ประวัติกินยา Metformin: '+($('malaC1').checked?'ใช่':'ไม่')+' | รับยาจาก: '+($('malaSource').value||'-')+' | ขนาดล่าสุด: '+($('malaDose').value||'-')+' | Scr เดิม: '+($('malaScrPrev').value||'-')+' | CrCl เดิม: '+($('malaCrClPrev').value||'-'),
    '2. อาการ (CC): '+($('malaCC').value||'-'),
@@ -2477,11 +2508,7 @@ async function hpvcDownloadPng(){
 
   const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
-  function fmtShortBE(dateStr){
-    const dt = new Date(dateStr);
-    if(isNaN(dt)) return '';
-    return String(dt.getDate()).padStart(2,'0')+'/'+String(dt.getMonth()+1).padStart(2,'0')+'/'+String((dt.getFullYear()+543)%100).padStart(2,'0');
-  }
+  function fmtShortBE(dateStr){return formatDateInput(dateStr);}
 
   function parseRefFlag(valStr, refStr){
     const v = parseFloat(String(valStr).replace(/,/g,''));
