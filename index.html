@@ -2002,17 +2002,23 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
   byId('ht_saveGraph').onclick=()=>{drawTimeline();};
   ['ht_hosp','ht_ptName','ht_ptHN','ht_ptAN','ht_author','ht_docDate','ht_note'].forEach(id=>byId(id).addEventListener('input',drawTimeline));
 
-    function drawTimeline(){
-    byId('ht_viewHosp').textContent = byId('ht_hosp').value || 'โรงพยาบาลมหาสารคาม';
-    const ptName = byId('ht_ptName').value.trim(), hn = byId('ht_ptHN').value.trim(), an = byId('ht_ptAN').value.trim();
+      function drawTimeline(){
+    const scrollBox = document.querySelector('.ht-svg-scroll');
+    if(!scrollBox) return;
+
+    if(byId('ht_viewHosp')) byId('ht_viewHosp').textContent = byId('ht_hosp').value || 'โรงพยาบาลมหาสารคาม';
+    const ptName = byId('ht_ptName') ? byId('ht_ptName').value.trim() : '';
+    const hn = byId('ht_ptHN') ? byId('ht_ptHN').value.trim() : '';
+    const an = byId('ht_ptAN') ? byId('ht_ptAN').value.trim() : '';
     const metaParts = [];
     if(ptName) metaParts.push('ชื่อ-สกุล: '+ptName);
     if(hn) metaParts.push('HN: '+hn);
     if(an) metaParts.push('AN: '+an);
-    byId('ht_viewPt').textContent = metaParts.join(' | ');
-    byId('ht_viewNote').textContent = byId('ht_note').value || '-';
-    const author = byId('ht_author').value.trim(), docDate = byId('ht_docDate').value;
-    byId('ht_viewFooter').textContent = (author ? 'จัดทำโดย: '+author : '') + (author && docDate ? ' | ' : '') + (docDate ? 'วันที่จัดทำ: '+formatBEDate(docDate) : '');
+    if(byId('ht_viewPt')) byId('ht_viewPt').textContent = metaParts.join(' | ');
+    if(byId('ht_viewNote')) byId('ht_viewNote').textContent = byId('ht_note') ? (byId('ht_note').value || '-') : '-';
+    const author = byId('ht_author') ? byId('ht_author').value.trim() : '';
+    const docDate = byId('ht_docDate') ? byId('ht_docDate').value : '';
+    if(byId('ht_viewFooter')) byId('ht_viewFooter').textContent = (author ? 'จัดทำโดย: '+author : '') + (author && docDate ? ' | ' : '') + (docDate ? 'วันที่จัดทำ: '+formatBEDate(docDate) : '');
 
     if(byId('ht_viewLabs')) byId('ht_viewLabs').innerHTML = '';
 
@@ -2026,14 +2032,11 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
     const validRxs = rxs.filter(r => r.date || r.name);
     const validLabs = labs.filter(l => l.name && l.rows.some(r => r.date || r.value));
 
-    const scrollBox = byId('ht_svg').parentElement;
-
     if(!sortedDates.length){
-      scrollBox.innerHTML = `<svg id="ht_svg" width="820" height="200" viewBox="0 0 820 200"><line x1="175" y1="70" x2="765" y2="70" stroke="#cbd5e1" stroke-width="2"/><text x="410" y="110" text-anchor="middle" fill="#94a3b8" font-size="14">กรอกวันที่เริ่มยา / หยุดยา / อาการแพ้ / ผลแล็บ เพื่อแสดงเส้น Timeline</text></svg>`;
+      scrollBox.innerHTML = '<svg id="ht_svg" width="820" height="200" viewBox="0 0 820 200"><line x1="175" y1="70" x2="765" y2="70" stroke="#cbd5e1" stroke-width="2"/><text x="410" y="110" text-anchor="middle" fill="#94a3b8" font-size="14">กรอกวันที่เริ่มยา / หยุดยา / อาการแพ้ / ผลแล็บ เพื่อแสดงเส้น Timeline</text></svg>';
       return;
     }
 
-    // แยกกลุ่มวันที่อัตโนมัติตามปี พ.ศ. (ถ้ามีหลายปีจะเพิ่มหน้าแยกให้อัตโนมัติ)
     const yearGroups = {};
     sortedDates.forEach(d => {
       const yBE = new Date(d).getFullYear() + 543;
@@ -2042,7 +2045,6 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
     });
     const years = Object.keys(yearGroups).sort((a,b) => Number(a) - Number(b));
 
-    // กำหนดระยะขั้นต่ำระหว่างแต่ละวันที่ไม่ให้ซ้อนกัน
     const MIN_GAP = 88;
     const padL = 185, padR = 65;
 
@@ -2053,7 +2055,6 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
       const minD = new Date(pageDates[0]).getTime();
       const maxD = new Date(pageDates[pageDates.length - 1]).getTime();
 
-      // คำนวณความกว้าง SVG ตามจำนวนวันในหน้านั้น
       const neededW = padL + padR + Math.max(0, pageDates.length - 1) * MIN_GAP;
       const W = Math.max(820, neededW);
       const usableW = W - padL - padR;
@@ -2065,7 +2066,6 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
         return padL + (idx / (pageDates.length - 1)) * usableW;
       };
 
-      // กรองรายการยาที่เกี่ยวข้องกับปีนี้ (หรือคาบเกี่ยวข้ามปีนี้)
       const pageDrugs = validDrugs.filter(d => d.periods.some(p => {
         const s = p.start ? new Date(p.start).getTime() : null;
         const e = p.ongoing ? Infinity : (p.stop ? new Date(p.stop).getTime() : s);
@@ -2087,29 +2087,26 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
 
       let out = '';
 
-      // 1. เส้นคั่นแนวนอน
-      out += `<line x1="12" y1="36" x2="${W-12}" y2="36" stroke="#e2e8f0" stroke-width="1"/>`;
+      out += '<line x1="12" y1="36" x2="'+(W-12)+'" y2="36" stroke="#e2e8f0" stroke-width="1"/>';
       if(pageLabs.length){
-        out += `<line x1="12" y1="${labStartY - 18}" x2="${W-12}" y2="${labStartY - 18}" stroke="#e2e8f0" stroke-width="1"/>`;
+        out += '<line x1="12" y1="'+(labStartY - 18)+'" x2="'+(W-12)+'" y2="'+(labStartY - 18)+'" stroke="#e2e8f0" stroke-width="1"/>';
       }
 
-      // 2. วันที่ทั้งหมดด้านบน + เส้นประแนวตั้ง (เว้นระยะไม่ให้ซ้อนกัน)
       pageDates.forEach(d => {
         const x = xOf(d);
-        out += `<text x="${x}" y="24" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">${fmtShortBE(d)}</text>`;
-        out += `<line x1="${x}" y1="36" x2="${x}" y2="${H-14}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>`;
+        out += '<text x="'+x+'" y="24" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">'+fmtShortBE(d)+'</text>';
+        out += '<line x1="'+x+'" y1="36" x2="'+x+'" y2="'+(H-14)+'" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>';
       });
 
-      // 3. แถวรายการยา
       pageDrugs.forEach((d, idx) => {
         const y = drugStartY + idx * drugRowH;
         const col = COLOR_MAP[d.color] || '#2563eb';
         if(idx % 2 === 1){
-          out += `<rect x="12" y="${y - 20}" width="${W - 24}" height="${drugRowH}" rx="4" fill="#f8fafc"/>`;
+          out += '<rect x="12" y="'+(y - 20)+'" width="'+(W - 24)+'" height="'+drugRowH+'" rx="4" fill="#f8fafc"/>';
         }
-        out += `<text x="20" y="${y + 4}" text-anchor="start" fill="#0f172a" font-size="14" font-weight="700">${esc(d.name || 'ไม่ระบุชื่อยา')}</text>`;
+        out += '<text x="20" y="'+(y + 4)+'" text-anchor="start" fill="#0f172a" font-size="14" font-weight="700">'+esc(d.name || 'ไม่ระบุชื่อยา')+'</text>';
         if(d.periods[0] && d.periods[0].dose){
-          out += `<text x="20" y="${y + 18}" text-anchor="start" fill="#64748b" font-size="11">${esc(d.periods[0].dose)}</text>`;
+          out += '<text x="20" y="'+(y + 18)+'" text-anchor="start" fill="#64748b" font-size="11">'+esc(d.periods[0].dose)+'</text>';
         }
 
         d.periods.forEach(p => {
@@ -2123,43 +2120,39 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
           const x1 = startInPage ? xOf(p.start) : padL;
           const x2 = p.ongoing ? (W - padR) : (stopInPage ? xOf(p.stop) : (eTime > maxD ? W - padR : x1));
 
-          out += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="3"/>`;
+          out += '<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="'+col+'" stroke-width="3"/>';
 
-          // เริ่มยา
           if(p.unknownStart || (!startInPage && sTime < minD)){
-            out += `<text x="${x1 - 4}" y="${y + 5}" text-anchor="end" fill="${col}" font-size="13">◀</text>`;
+            out += '<text x="'+(x1 - 4)+'" y="'+(y + 5)+'" text-anchor="end" fill="'+col+'" font-size="13">◀</text>';
           }else if(startInPage){
-            out += `<circle cx="${x1}" cy="${y}" r="5" fill="#fff" stroke="${col}" stroke-width="2.5"/>`;
+            out += '<circle cx="'+x1+'" cy="'+y+'" r="5" fill="#fff" stroke="'+col+'" stroke-width="2.5"/>';
           }
 
-          // หยุดยา / ใช้ต่อข้ามปี
           if(p.ongoing || (!stopInPage && eTime > maxD)){
-            out += `<text x="${x2 + 4}" y="${y + 5}" text-anchor="start" fill="${col}" font-size="13">▶</text>`;
+            out += '<text x="'+(x2 + 4)+'" y="'+(y + 5)+'" text-anchor="start" fill="'+col+'" font-size="13">▶</text>';
           }else if(stopInPage){
-            out += `<circle cx="${x2}" cy="${y}" r="5.5" fill="#fff" stroke="${col}" stroke-width="2"/>`;
-            out += `<circle cx="${x2}" cy="${y}" r="2.5" fill="${col}"/>`;
+            out += '<circle cx="'+x2+'" cy="'+y+'" r="5.5" fill="#fff" stroke="'+col+'" stroke-width="2"/>';
+            out += '<circle cx="'+x2+'" cy="'+y+'" r="2.5" fill="'+col+'"/>';
           }
         });
       });
 
-      // 4. เส้นอาการแพ้
       pageRxs.forEach(r => {
         const x = xOf(r.date);
         if(x === null) return;
-        const label = `${fmtShortBE(r.date)} · ${r.name || 'อาการแพ้'}`;
+        const label = fmtShortBE(r.date)+' · '+(r.name || 'อาการแพ้');
         const boxW = Math.max(96, label.length * 7.2);
         const safeX = Math.max(boxW / 2 + 8, Math.min(W - boxW / 2 - 8, x));
-        out += `<line x1="${x}" y1="36" x2="${x}" y2="${rxBoxY - 12}" stroke="#ef4444" stroke-width="2"/>`;
-        out += `<polygon points="${x-4.5},${rxBoxY-16} ${x+4.5},${rxBoxY-16} ${x},${rxBoxY-7}" fill="#ef4444"/>`;
-        out += `<rect x="${safeX - boxW/2}" y="${rxBoxY - 4}" width="${boxW}" height="24" rx="5" fill="#fff" stroke="#ef4444" stroke-width="1.5"/>`;
-        out += `<text x="${safeX}" y="${rxBoxY + 12}" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="700">${esc(label)}</text>`;
+        out += '<line x1="'+x+'" y1="36" x2="'+x+'" y2="'+(rxBoxY - 12)+'" stroke="#ef4444" stroke-width="2"/>';
+        out += '<polygon points="'+(x-4.5)+','+(rxBoxY-16)+' '+(x+4.5)+','+(rxBoxY-16)+' '+x+','+(rxBoxY-7)+'" fill="#ef4444"/>';
+        out += '<rect x="'+(safeX - boxW/2)+'" y="'+(rxBoxY - 4)+'" width="'+boxW+'" height="24" rx="5" fill="#fff" stroke="#ef4444" stroke-width="1.5"/>';
+        out += '<text x="'+safeX+'" y="'+(rxBoxY + 12)+'" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="700">'+esc(label)+'</text>';
       });
 
-      // 5. แถวผล Lab
       pageLabs.forEach((l, idx) => {
         const y = labStartY + idx * labRowH + 8;
-        const meta = (l.unit ? ` (${l.unit})` : '') + (l.ref ? ` [${l.ref}]` : '');
-        out += `<text x="20" y="${y + 4}" text-anchor="start" font-size="13.5"><tspan fill="#5b21b6" font-weight="700">${esc(l.name)}</tspan><tspan fill="#64748b" font-size="11.5">${esc(meta)}</tspan></text>`;
+        const meta = (l.unit ? ' ('+l.unit+')' : '') + (l.ref ? ' ['+l.ref+']' : '');
+        out += '<text x="20" y="'+(y + 4)+'" text-anchor="start" font-size="13.5"><tspan fill="#5b21b6" font-weight="700">'+esc(l.name)+'</tspan><tspan fill="#64748b" font-size="11.5">'+esc(meta)+'</tspan></text>';
 
         l.rows.forEach(r => {
           if(!r.date || !r.value || !pageDateSet.has(r.date)) return;
@@ -2168,17 +2161,5 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
           const bw = Math.max(36, res.text.length * 8.5 + 14);
           const bg = res.flag === 'high' ? '#fee2e2' : (res.flag === 'low' ? '#e0f2fe' : '#f3e8ff');
           const fg = res.flag === 'high' ? '#b91c1c' : (res.flag === 'low' ? '#0369a1' : '#6b21a8');
-          out += `<rect x="${x - bw/2}" y="${y - 12}" width="${bw}" height="22" rx="4" fill="${bg}"/>`;
-          out += `<text x="${x}" y="${y + 3}" text-anchor="middle" fill="${fg}" font-size="12" font-weight="700">${esc(res.text)}</text>`;
-        });
-      });
-
-      // หัวกระดาษย่อยเมื่อมีมากกว่า 1 หน้า (แยกตามปี)
-      if(years.length > 1){
-        html += `<div style="margin:${pageIdx > 0 ? '18px' : '4px'} 0 6px;padding:4px 10px;background:#f1f5f9;border-left:4px solid #0f766e;border-radius:4px;font-size:15px;font-weight:700;color:#0f172a">หน้า ${pageIdx + 1}/${years.length} · ปี พ.ศ. ${yBE}</div>`;
-      }
-      html += `<div style="overflow-x:auto;margin-bottom:6px"><svg ${pageIdx === 0 ? 'id="ht_svg"' : ''} width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${out}</svg></div>`;
-    });
-
-    scrollBox.innerHTML = html;
-  }
+          out += '<rect x="'+(x - bw/2)+'" y="'+(y - 12)+'" width="'+bw+'" height="22" rx="4" fill="'+bg+'"/>';
+          out += '<text x="'+x+'" y="'+(y + 3)+
