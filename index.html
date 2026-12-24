@@ -338,8 +338,9 @@
   .ht-pt-meta{text-align:center;color:#475569;font-size:15.5px!important;margin-bottom:10px}
   .ht-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;color:#334155;padding:6px 0 12px;border-bottom:1px solid #e2e8f0}
   .ht-legend span{display:inline-flex;align-items:center;gap:5px;font-size:15px!important}
-  .dot-start{width:9px;height:9px;border-radius:50%;background:#0f172a;display:inline-block}
-  .dot-stop{width:9px;height:9px;border-radius:50%;border:2px solid #0f172a;background:#fff;display:inline-block}
+  .dot-start{width:11px;height:11px;border-radius:50%;border:2px solid #2563eb;background:#fff;display:inline-block}
+  .dot-stop{width:11px;height:11px;border-radius:50%;border:2px solid #2563eb;background:radial-gradient(circle,#2563eb 42%,#fff 46%);display:inline-block}
+  .dot-lab{width:9px;height:9px;border-radius:50%;background:#7c3aed;display:inline-block}
   .line-drug{width:20px;height:3px;background:#0f172a;display:inline-block}
   .tri-rx{color:#dc2626;font-style:normal}
   .box-lab{width:10px;height:10px;border:2px solid #f43f5e;border-radius:2px;display:inline-block}
@@ -656,44 +657,164 @@
           </div>
         </div>
 
-        <!-- 5. Beta-lactam เคยแพ้ -->
+                <!-- 5. Beta-lactam เคยแพ้ -->
         <div class="prt hmode" id="proto-beta-history">
           <div class="ptitle">
             <span class="pbadge" style="background:#ec4899">เคยแพ้มาก่อน</span>
-            <span>แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam - [กรณี <u>เคยแพ้</u> ยากลุ่ม Beta-lactam มาก่อน]</span>
+            <span>แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam - [กรณี<u>เคยแพ้</u>ยากลุ่ม Beta-lactam มาก่อน]</span>
             <button type="button" class="btn" style="margin-left:auto" onclick="this.closest('.prt').classList.toggle('hmode')">สลับมุมมอง แนวนอน / แนวตั้ง</button>
           </div>
           <div class="tw" style="border-top:4px solid #f472b6">
-            <div class="forest">
-              <ul class="tr">
-                <li>
-                  <div class="bx kq kw" style="text-align:center"><p><strong>เคยแพ้ยาที่มี R-chain เหมือนกัน</strong></p></div>
-                  <ul>
-                    <li><div class="bx kn ar" style="text-align:center"><p>เคยใช้ยาที่มี R-chain ต่างกันได้</p></div><ul><li><div class="bx kr ar"><p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>เคยใช้ยา X ได้ น่าจะแพ้แบบ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)</p></div></li></ul></li>
-                    <li>
-                      <div class="bx kn ar" style="text-align:center"><p>ไม่เคยใช้ยาที่มี R-chain ต่างกัน</p></div>
-                      <ul>
-                        <li>
-                          <div class="bx kq kw ar"><p>อาจแพ้แบบ hole molecule, R-chain หรือ Beta-lactam ring</p></div>
-                          <ul>
-                            <li><div class="bx kq ar"><p>แพ้แบบ <strong>SJS, TEN, Anaphylaxis</strong></p></div><ul><li><div class="bx kr ar"><p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม<br><strong><u>ห้ามใช้ยาในกลุ่มนี้</u></strong></p></div></li></ul></li>
-                            <li><div class="bx kq ar"><p>แพ้แบบ Angioedema, urticaria,<br>BP drop, bronchospasm,</p></div><ul><li><div class="bx kr ar"><p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ควรหลีกเลี่ยงการใช้ยากลุ่มนี้ ถ้าจำเป็นต้องใช้ควรทำการ <strong>Desensitization</strong></p></div></li></ul></li>
-                            <li><div class="bx kq ar"><p>แพ้แบบ MP rash<br>หรือแบบอื่น ๆ</p></div><ul><li><div class="bx kr ar"><p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)</p></div></li></ul></li>
-                          </ul>
-                        </li>
-                      </ul>
-                    </li>
-                    <li><div class="bx kn ar" style="text-align:center"><p>ไม่ทราบประวัติการใช้ยา</p></div><ul><li><div class="bx kq kw ar"><p>ใช้เกณฑ์เดียวกับ ไม่เคยใช้ยาที่มี R-chain ต่างกัน (อาจแพ้แบบ hole molecule, R-chain หรือ Beta-lactam ring)</p></div></li></ul></li>
-                  </ul>
-                </li>
-              </ul>
-              <ul class="tr">
-                <li>
-                  <div class="bx kq kw" style="text-align:center"><p><strong>เคยแพ้ยาที่มี R-chain ต่างกัน</strong></p></div>
-                  <ul><li><div class="bx kn ar" style="text-align:center"><p>เคยใช้ยา Beta-lactam บางชนิดได้</p></div><ul><li><div class="bx kr kw ar"><p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>เคยใช้ยา X ได้ อาจแพ้แบบ hole molecule หรือ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)</p></div></li></ul></li></ul>
-                </li>
-              </ul>
+            <div style="min-width:960px;max-width:1100px;margin:0 auto;padding:10px 8px 6px;font-size:16.5px;color:var(--ink)">
+              <!-- หัวข้อบนสุด -->
+              <div style="text-align:center;font-weight:700;font-size:20px;margin-bottom:18px;color:var(--navy)">
+                แนวทางการออกบัตรแพ้ยากลุ่ม Beta-lactam - [กรณี<u>เคยแพ้</u>ยากลุ่ม Beta-lactam มาก่อน]
+              </div>
+
+              <!-- ระดับ 1: เคยแพ้ยาที่มี R-chain เหมือนกัน vs ต่างกัน -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center">
+                <div style="display:flex;justify-content:center">
+                  <div class="bx kq" style="min-width:250px;max-width:300px;text-align:center;background:#fff">
+                    <p><strong>เคยแพ้ยาที่มี R-chain <u>เหมือนกัน</u></strong></p>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:center">
+                  <div class="bx kq" style="min-width:250px;max-width:300px;text-align:center;background:#fff">
+                    <p><strong>เคยแพ้ยาที่มี R-chain <u>ต่างกัน</u></strong></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- เส้นเชื่อมระดับ 1 -> 2 -->
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;height:36px">
+                <!-- ซ้าย: 1 เส้นลงมาแยกเป็น 2 -->
+                <div style="position:relative;height:36px">
+                  <div style="position:absolute;left:50%;top:0;height:18px;border-left:2px solid var(--ln)"></div>
+                  <div style="position:absolute;left:25%;right:25%;top:18px;border-top:2px solid var(--ln)"></div>
+                  <div style="position:absolute;left:25%;top:18px;height:18px;border-left:2px solid var(--ln)"></div>
+                  <div style="position:absolute;left:75%;top:18px;height:18px;border-left:2px solid var(--ln)"></div>
+                </div>
+                <!-- ขวา: 1 เส้นลงมาแยกเป็น 2 -->
+                <div style="position:relative;height:36px">
+                  <div style="position:absolute;left:50%;top:0;height:18px;border-left:2px solid var(--ln)"></div>
+                  <div style="position:absolute;left:25%;right:25%;top:18px;border-top:2px solid var(--ln)"></div>
+                  <div style="position:absolute;left:25%;top:18px;height:18px;border-left:2px solid var(--ln)"></div>
+                  <div style="position:absolute;left:75%;top:18px;height:18px;border-left:2px solid var(--ln)"></div>
+                </div>
+              </div>
+
+              <!-- ระดับ 2: 4 กล่อง -->
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch">
+                <div style="display:flex;justify-content:center">
+                  <div class="bx kn ar" style="width:100%;max-width:240px;text-align:center;background:#fff">
+                    <p>เคยใช้ยาที่มี R-chain ต่างกันได้</p>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:center">
+                  <div class="bx kn ar" style="width:100%;max-width:240px;text-align:center;background:#fff">
+                    <p>ไม่เคยใช้ยาที่มี R-chain ต่างกัน</p>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:center">
+                  <div class="bx kn ar" style="width:100%;max-width:240px;text-align:center;background:#fff">
+                    <p>ไม่ทราบประวัติการใช้ยา Beta-lactam อื่น</p>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:center">
+                  <div class="bx kn ar" style="width:100%;max-width:240px;text-align:center;background:#fff">
+                    <p>เคยใช้ยา Beta-lactam บางชนิดได้</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- เส้นเชื่อมระดับ 2 -> 3 (รวม 2 กล่องกลางเข้าหากล่องเดียว) -->
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;height:38px;position:relative">
+                <!-- คอลัมน์ 1: ตรงลงมา -->
+                <div style="position:relative;height:38px">
+                  <div style="position:absolute;left:50%;top:0;height:38px;border-left:2px solid var(--ln)"></div>
+                </div>
+                <!-- คอลัมน์ 2 & 3: รวมเข้ากลาง -->
+                <div style="grid-column:2 / 4;position:relative;height:38px">
+                  <div style="position:absolute;left:25%;top:0;height:18px;border-left:2px solid var(--ln)"></div>
+                  <div style="position:absolute;left:75%;top:0;height:18px;border-left:2px solid var(--ln)"></div>
+                  <div style="position:absolute;left:25%;right:25%;top:18px;border-top:2px solid var(--ln)"></div>
+                  <div style="position:absolute;left:50%;top:18px;height:20px;border-left:2px solid var(--ln)"></div>
+                </div>
+                <!-- คอลัมน์ 4: ตรงลงมา -->
+                <div style="position:relative;height:38px">
+                  <div style="position:absolute;left:50%;top:0;height:38px;border-left:2px solid var(--ln)"></div>
+                </div>
+              </div>
+
+              <!-- ระดับ 3 & 4 -->
+              <div style="display:grid;grid-template-columns:1fr 2.2fr 1fr;gap:14px;align-items:start">
+                <!-- ซ้ายสุด: หมายเหตุ 1 -->
+                <div style="display:flex;justify-content:center">
+                  <div class="bx kr ar" style="width:100%;max-width:240px;background:#fff">
+                    <p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>เคยใช้ยา X ได้ น่าจะแพ้แบบ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)</p>
+                  </div>
+                </div>
+
+                <!-- ตรงกลาง: กล่องรวม -> 3 อาการ -> 3 หมายเหตุ -->
+                <div>
+                  <div style="display:flex;justify-content:center">
+                    <div class="bx kq ar" style="width:100%;max-width:440px;text-align:center;background:#fff">
+                      <p>อาจแพ้แบบ hole molecule, R-chain หรือ Beta-lactam ring</p>
+                    </div>
+                  </div>
+
+                  <!-- เส้นแยกเป็น 3 กิ่ง -->
+                  <div style="position:relative;height:36px">
+                    <div style="position:absolute;left:50%;top:0;height:18px;border-left:2px solid var(--ln)"></div>
+                    <div style="position:absolute;left:16.66%;right:16.66%;top:18px;border-top:2px solid var(--ln)"></div>
+                    <div style="position:absolute;left:16.66%;top:18px;height:18px;border-left:2px solid var(--ln)"></div>
+                    <div style="position:absolute;left:50%;top:18px;height:18px;border-left:2px solid var(--ln)"></div>
+                    <div style="position:absolute;left:83.33%;top:18px;height:18px;border-left:2px solid var(--ln)"></div>
+                  </div>
+
+                  <!-- 3 อาการ -->
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:stretch">
+                    <div class="bx kq ar" style="width:100%;max-width:none;text-align:center;background:#fff">
+                      <p>แพ้แบบ <strong>SJS, TEN,<br>Anaphylaxis</strong></p>
+                    </div>
+                    <div class="bx kq ar" style="width:100%;max-width:none;text-align:center;background:#fff">
+                      <p>แพ้แบบ Angioedema, urticaria,<br>BP drop, bronchospasm,</p>
+                    </div>
+                    <div class="bx kq ar" style="width:100%;max-width:none;text-align:center;background:#fff">
+                      <p>แพ้แบบ MP rash<br>หรือแบบอื่น ๆ</p>
+                    </div>
+                  </div>
+
+                  <!-- เส้นเชื่อมอาการ -> หมายเหตุ -->
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;height:28px">
+                    <div style="position:relative;height:28px"><div style="position:absolute;left:50%;top:0;height:28px;border-left:2px solid var(--ln)"></div></div>
+                    <div style="position:relative;height:28px"><div style="position:absolute;left:50%;top:0;height:28px;border-left:2px solid var(--ln)"></div></div>
+                    <div style="position:relative;height:28px"><div style="position:absolute;left:50%;top:0;height:28px;border-left:2px solid var(--ln)"></div></div>
+                  </div>
+
+                  <!-- 3 หมายเหตุในบัตรแพ้ยา -->
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:stretch">
+                    <div class="bx kr ar" style="width:100%;max-width:none;text-align:center;background:#fff">
+                      <p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม<br><strong style="font-size:18px"><u>ห้ามใช้ยาในกลุ่มนี้</u></strong></p>
+                    </div>
+                    <div class="bx kr ar" style="width:100%;max-width:none;text-align:center;background:#fff">
+                      <p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ควรหลีกเลี่ยงการใช้ยากลุ่มนี้ ถ้าจำเป็นต้องใช้ควรทำการ <strong>Desensitization</strong></p>
+                    </div>
+                    <div class="bx kr ar" style="width:100%;max-width:none;text-align:center;background:#fff">
+                      <p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>ไม่ทราบประวัติการใช้ยา Beta-lactam ข้ามกลุ่ม ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ขวาสุด: หมายเหตุ 2 -->
+                <div style="display:flex;justify-content:center">
+                  <div class="bx kr ar" style="width:100%;max-width:240px;background:#fff">
+                    <p><u>หมายเหตุในบัตรแพ้ยาว่า</u><br>เคยใช้ยา X ได้ อาจแพ้แบบ hole molecule หรือ R-chain ควรหลีกเลี่ยงการใช้ยาที่มี R-chain เหมือนกัน (ระบุ)</p>
+                  </div>
+                </div>
+              </div>
             </div>
+
             <div class="pnote"><strong>หมายเหตุ :</strong> ประวัติการใช้ยากลุ่ม Beta-lactam ควรพิจารณาระยะเวลาการใช้ยาร่วมด้วย เนื่องจากการได้รับยาในระยะเวลาสั้นๆ อาจยังไม่สามารถกระตุ้นระบบภูมิคุ้มกันของร่างกายให้ทำงานอย่างเต็มที่ ทำให้ผู้ป่วยยังไม่แสดงอาการแพ้ยาชนิดนั้น จึงอาจนำไปสู่การประเมินที่ผิดพลาดได้</div>
           </div>
         </div>
@@ -1276,11 +1397,12 @@
                 <div id="ht_viewPt" class="ht-pt-meta"></div>
                 <div class="ht-legend">
                   <b>หมายเหตุสัญลักษณ์:</b>
-                  <span><i class="dot-start"></i> วันเริ่มยา</span>
-                  <span><i class="dot-stop"></i> วันหยุดยา</span>
-                  <span><i class="line-drug"></i> ช่วงได้รับยา</span>
-                  <span><i class="tri-rx">▼</i> อาการไม่พึงประสงค์จากยา</span>
-                  <span><i class="box-lab"></i> ผลแล็บ</span>
+                  <span><i class="dot-start"></i> เริ่มยา</span>
+                  <span style="color:#0284c7">◀ รายการยาที่ได้รับมาก่อนหน้า</span>
+                  <span><i class="dot-stop"></i> หยุดยา</span>
+                  <span style="color:#0284c7">▶ กำลังใช้ยาอยู่</span>
+                  <span><i class="tri-rx">▼</i> อาการแพ้</span>
+                  <span><i class="dot-lab"></i> ผลแล็บ</span>
                 </div>
                 <div class="ht-svg-scroll"><svg id="ht_svg" width="820" height="220" viewBox="0 0 820 220"></svg></div>
                 <div id="ht_viewLabs" class="ht-lab-tags"></div>
@@ -1746,6 +1868,28 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
 
   const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
+  function fmtShortBE(dateStr){
+    const dt = new Date(dateStr);
+    if(isNaN(dt)) return '';
+    return String(dt.getDate()).padStart(2,'0')+'/'+String(dt.getMonth()+1).padStart(2,'0')+'/'+String((dt.getFullYear()+543)%100).padStart(2,'0');
+  }
+
+  function parseRefFlag(valStr, refStr){
+    const v = parseFloat(String(valStr).replace(/,/g,''));
+    if(isNaN(v) || !refStr) return {text: String(valStr||'-'), flag:''};
+    const r = String(refStr).replace(/,/g,'').trim();
+    let m;
+    if((m = r.match(/^<\s*=?\s*([\d.]+)/))){
+      if(v > parseFloat(m[1])) return {text: v+'↑', flag:'high'};
+    }else if((m = r.match(/^>\s*=?\s*([\d.]+)/))){
+      if(v < parseFloat(m[1])) return {text: v+'↓', flag:'low'};
+    }else if((m = r.match(/([\d.]+)\s*[-–]\s*([\d.]+)/))){
+      if(v > parseFloat(m[2])) return {text: v+'↑', flag:'high'};
+      if(v < parseFloat(m[1])) return {text: v+'↓', flag:'low'};
+    }
+    return {text: String(valStr), flag:'normal'};
+  }
+
   function renderInputs(){
     drugList.innerHTML=drugs.map((d,i)=>`
       <div class="ht-item-box">
@@ -1859,89 +2003,133 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
   ['ht_hosp','ht_ptName','ht_ptHN','ht_ptAN','ht_author','ht_docDate','ht_note'].forEach(id=>byId(id).addEventListener('input',drawTimeline));
 
   function drawTimeline(){
-    byId('ht_viewHosp').textContent=byId('ht_hosp').value||'โรงพยาบาลมหาสารคาม';
-    const ptName=byId('ht_ptName').value.trim(),hn=byId('ht_ptHN').value.trim(),an=byId('ht_ptAN').value.trim();
-    const metaParts=[];
-    if(ptName)metaParts.push('ชื่อ-สกุล: '+ptName);
-    if(hn)metaParts.push('HN: '+hn);
-    if(an)metaParts.push('AN: '+an);
-    byId('ht_viewPt').textContent=metaParts.join(' | ');
-    byId('ht_viewNote').textContent=byId('ht_note').value||'-';
-    const author=byId('ht_author').value.trim(),docDate=byId('ht_docDate').value;
-    byId('ht_viewFooter').textContent=(author?'จัดทำโดย: '+author:'')+(author&&docDate?' | ':'')+(docDate?'วันที่จัดทำ: '+formatBEDate(docDate):'');
+    byId('ht_viewHosp').textContent = byId('ht_hosp').value || 'โรงพยาบาลมหาสารคาม';
+    const ptName = byId('ht_ptName').value.trim(), hn = byId('ht_ptHN').value.trim(), an = byId('ht_ptAN').value.trim();
+    const metaParts = [];
+    if(ptName) metaParts.push('ชื่อ-สกุล: '+ptName);
+    if(hn) metaParts.push('HN: '+hn);
+    if(an) metaParts.push('AN: '+an);
+    byId('ht_viewPt').textContent = metaParts.join(' | ');
+    byId('ht_viewNote').textContent = byId('ht_note').value || '-';
+    const author = byId('ht_author').value.trim(), docDate = byId('ht_docDate').value;
+    byId('ht_viewFooter').textContent = (author ? 'จัดทำโดย: '+author : '') + (author && docDate ? ' | ' : '') + (docDate ? 'วันที่จัดทำ: '+formatBEDate(docDate) : '');
 
-    const labTags=[];
-    labs.forEach(l=>{
-      if(!l.name)return;
-      const validRows=l.rows.filter(r=>r.date||r.value);
-      if(!validRows.length)return;
-      const meta=(l.unit?` ${l.unit}`:'')+(l.ref?` [${l.ref}]`:'');
-      validRows.forEach(r=>{
-        labTags.push(`<span class="ht-lab-pill">${esc(l.name)}: <b>${esc(r.value||'-')}</b>${esc(meta)}${r.date?' ('+formatBEDate(r.date)+')':''}</span>`);
-      });
-    });
-    byId('ht_viewLabs').innerHTML=labTags.join('');
+    if(byId('ht_viewLabs')) byId('ht_viewLabs').innerHTML = '';
 
-    const allDates=[];
-    drugs.forEach(d=>d.periods.forEach(p=>{if(p.start)allDates.push(p.start);if(p.stop)allDates.push(p.stop);}));
-    rxs.forEach(r=>{if(r.date)allDates.push(r.date);});
-    labs.forEach(l=>l.rows.forEach(r=>{if(r.date)allDates.push(r.date);}));
+    const dateSet = new Set();
+    drugs.forEach(d => d.periods.forEach(p => { if(p.start) dateSet.add(p.start); if(p.stop) dateSet.add(p.stop); }));
+    rxs.forEach(r => { if(r.date) dateSet.add(r.date); });
+    labs.forEach(l => l.rows.forEach(r => { if(r.date) dateSet.add(r.date); }));
+    const sortedDates = Array.from(dateSet).sort((a,b) => new Date(a) - new Date(b));
 
-    const svg=byId('ht_svg'),W=820,padL=185,padR=45;
-    const validDrugs=drugs.filter(d=>d.name||d.periods.some(p=>p.start||p.stop||p.dose));
-    const H=Math.max(210,115+validDrugs.length*48);
-    svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const validDrugs = drugs.filter(d => d.name || d.periods.some(p => p.start || p.stop || p.dose));
+    const validRxs = rxs.filter(r => r.date || r.name);
+    const validLabs = labs.filter(l => l.name && l.rows.some(r => r.date || r.value));
 
-    if(!allDates.length){
-      svg.innerHTML=`<line x1="${padL}" y1="70" x2="${W-padR}" y2="70" stroke="#cbd5e1" stroke-width="2"/><text x="${W/2}" y="110" text-anchor="middle" fill="#94a3b8" font-size="14">กรอกวันที่เริ่มยา / หยุดยา / อาการไม่พึงประสงค์จากยา เพื่อแสดงเส้น Timeline</text>`;
+    const W = 820, padL = 175, padR = 55;
+    const drugStartY = 62, drugRowH = 44;
+    const drugsEndY = drugStartY + Math.max(1, validDrugs.length) * drugRowH;
+    const rxBoxY = drugsEndY + (validRxs.length ? 34 : 10);
+    const labStartY = rxBoxY + (validRxs.length ? 46 : 22);
+    const labRowH = 38;
+    const H = Math.max(210, labStartY + validLabs.length * labRowH + 24);
+
+    const svg = byId('ht_svg');
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+    if(!sortedDates.length){
+      svg.innerHTML = `<line x1="${padL}" y1="70" x2="${W-padR}" y2="70" stroke="#cbd5e1" stroke-width="2"/><text x="${W/2}" y="110" text-anchor="middle" fill="#94a3b8" font-size="14">กรอกวันที่เริ่มยา / หยุดยา / อาการแพ้ / ผลแล็บ เพื่อแสดงเส้น Timeline</text>`;
       return;
     }
 
-    const times=allDates.map(d=>new Date(d).getTime());
-    const minT=Math.min(...times),maxT=Math.max(...times),span=Math.max(86400000,maxT-minT);
-    const xOf=d=>padL+((new Date(d).getTime()-minT)/span)*(W-padL-padR);
+    const times = sortedDates.map(d => new Date(d).getTime());
+    const minT = Math.min(...times), maxT = Math.max(...times);
+    const span = Math.max(86400000, maxT - minT);
+    const xOf = d => maxT === minT ? (padL + (W - padL - padR) / 2) : padL + ((new Date(d).getTime() - minT) / span) * (W - padL - padR);
 
-    let out=`<line x1="${padL}" y1="54" x2="${W-padR}" y2="54" stroke="#94a3b8" stroke-width="1.5"/>`;
+    let out = '';
 
-    const fmtShort=t=>{const dt=new Date(t);return String(dt.getDate()).padStart(2,'0')+'/'+String(dt.getMonth()+1).padStart(2,'0')+'/'+(dt.getFullYear()+543);};
-    out+=`<text x="${padL}" y="70" text-anchor="middle" fill="#64748b" font-size="11">${fmtShort(minT)}</text>`;
-    if(maxT>minT)out+=`<text x="${W-padR}" y="70" text-anchor="middle" fill="#64748b" font-size="11">${fmtShort(maxT)}</text>`;
+    // 1. เส้นคั่นแนวนอน
+    out += `<line x1="12" y1="36" x2="${W-12}" y2="36" stroke="#e2e8f0" stroke-width="1"/>`;
+    if(validLabs.length){
+      out += `<line x1="12" y1="${labStartY - 18}" x2="${W-12}" y2="${labStartY - 18}" stroke="#e2e8f0" stroke-width="1"/>`;
+    }
 
-    rxs.forEach(r=>{
-      if(!r.date)return;
-      const x=xOf(r.date);
-      out+=`<line x1="${x}" y1="54" x2="${x}" y2="${H-16}" stroke="#fecaca" stroke-dasharray="4 4"/>`;
-      out+=`<text x="${x}" y="48" text-anchor="middle" fill="#dc2626" font-size="14">▼</text>`;
-      out+=`<text x="${x}" y="30" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="bold">${esc(r.name||'อาการไม่พึงประสงค์จากยา')}</text>`;
+    // 2. วันที่ทั้งหมดด้านบน + เส้นประแนวตั้ง
+    sortedDates.forEach(d => {
+      const x = xOf(d);
+      out += `<text x="${x}" y="24" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">${fmtShortBE(d)}</text>`;
+      out += `<line x1="${x}" y1="36" x2="${x}" y2="${H-14}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>`;
     });
 
-    validDrugs.forEach((d,idx)=>{
-      const y=96+idx*48;
-      const col=COLOR_MAP[d.color]||'#1d4ed8';
-      const doseTxt=(d.periods[0]&&d.periods[0].dose)?` (${d.periods[0].dose})`:'';
-      out+=`<text x="${padL-12}" y="${y+4}" text-anchor="end" fill="#0f172a" font-size="12.5" font-weight="700">${esc(d.name||'ไม่ระบุชื่อยา')}</text>`;
-      if(doseTxt)out+=`<text x="${padL-12}" y="${y+18}" text-anchor="end" fill="#64748b" font-size="10.5">${esc(d.periods[0].dose)}</text>`;
-      out+=`<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#f1f5f9" stroke-width="1"/>`;
+    // 3. แถวรายการยา
+    validDrugs.forEach((d, idx) => {
+      const y = drugStartY + idx * drugRowH;
+      const col = COLOR_MAP[d.color] || '#2563eb';
+      if(idx % 2 === 1){
+        out += `<rect x="12" y="${y - 20}" width="${W - 24}" height="${drugRowH}" rx="4" fill="#f8fafc"/>`;
+      }
+      out += `<text x="20" y="${y + 4}" text-anchor="start" fill="#0f172a" font-size="14" font-weight="700">${esc(d.name || 'ไม่ระบุชื่อยา')}</text>`;
+      if(d.periods[0] && d.periods[0].dose){
+        out += `<text x="20" y="${y + 18}" text-anchor="start" fill="#64748b" font-size="11">${esc(d.periods[0].dose)}</text>`;
+      }
 
-      d.periods.forEach(p=>{
-        if(!p.start&&!p.stop)return;
-        const x1=p.start?xOf(p.start):padL;
-        const x2=p.ongoing?(W-padR):(p.stop?xOf(p.stop):x1);
-        out+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="3.5"/>`;
+      d.periods.forEach(p => {
+        if(!p.start && !p.stop) return;
+        const x1 = p.start ? xOf(p.start) : padL;
+        const x2 = p.ongoing ? (W - padR) : (p.stop ? xOf(p.stop) : x1);
+        out += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="3"/>`;
+
+        // เริ่มยา = จุดกลมโปร่งไม่มีสี
         if(p.unknownStart){
-          out+=`<text x="${x1-2}" y="${y+4}" text-anchor="end" fill="${col}" font-size="12">◀</text>`;
+          out += `<text x="${x1 - 3}" y="${y + 5}" text-anchor="end" fill="${col}" font-size="13">◀</text>`;
         }else if(p.start){
-          out+=`<circle cx="${x1}" cy="${y}" r="4.5" fill="${col}"/>`;
+          out += `<circle cx="${x1}" cy="${y}" r="5" fill="#fff" stroke="${col}" stroke-width="2.5"/>`;
         }
+
+        // หยุดยา = จุดกลมมีจุดสีด้านใน
         if(p.ongoing){
-          out+=`<text x="${x2+2}" y="${y+4}" text-anchor="start" fill="${col}" font-size="12">▶</text>`;
+          out += `<text x="${x2 + 3}" y="${y + 5}" text-anchor="start" fill="${col}" font-size="13">▶</text>`;
         }else if(p.stop){
-          out+=`<circle cx="${x2}" cy="${y}" r="4.5" fill="#fff" stroke="${col}" stroke-width="2.5"/>`;
+          out += `<circle cx="${x2}" cy="${y}" r="5.5" fill="#fff" stroke="${col}" stroke-width="2"/>`;
+          out += `<circle cx="${x2}" cy="${y}" r="2.5" fill="${col}"/>`;
         }
       });
     });
 
-    svg.innerHTML=out;
+    // 4. เส้นอาการแพ้ (แสดงแค่วันที่ · อาการ ไม่มี R1)
+    validRxs.forEach(r => {
+      if(!r.date) return;
+      const x = xOf(r.date);
+      const label = `${fmtShortBE(r.date)} · ${r.name || 'อาการแพ้'}`;
+      const boxW = Math.max(96, label.length * 7.2);
+      out += `<line x1="${x}" y1="36" x2="${x}" y2="${rxBoxY - 12}" stroke="#ef4444" stroke-width="2"/>`;
+      out += `<polygon points="${x-4.5},${rxBoxY-16} ${x+4.5},${rxBoxY-16} ${x},${rxBoxY-7}" fill="#ef4444"/>`;
+      out += `<rect x="${x - boxW/2}" y="${rxBoxY - 4}" width="${boxW}" height="24" rx="5" fill="#fff" stroke="#ef4444" stroke-width="1.5"/>`;
+      out += `<text x="${x}" y="${rxBoxY + 12}" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="700">${esc(label)}</text>`;
+    });
+
+    // 5. แถวผล Lab ตรงกับวันที่
+    validLabs.forEach((l, idx) => {
+      const y = labStartY + idx * labRowH + 8;
+      const meta = (l.unit ? ` (${l.unit})` : '') + (l.ref ? ` [${l.ref}]` : '');
+      out += `<text x="20" y="${y + 4}" text-anchor="start" font-size="13.5"><tspan fill="#5b21b6" font-weight="700">${esc(l.name)}</tspan><tspan fill="#64748b" font-size="11.5">${esc(meta)}</tspan></text>`;
+
+      l.rows.forEach(r => {
+        if(!r.date || !r.value) return;
+        const x = xOf(r.date);
+        const res = parseRefFlag(r.value, l.ref);
+        const bw = Math.max(36, res.text.length * 8.5 + 14);
+        const bg = res.flag === 'high' ? '#fee2e2' : (res.flag === 'low' ? '#e0f2fe' : '#f3e8ff');
+        const fg = res.flag === 'high' ? '#b91c1c' : (res.flag === 'low' ? '#0369a1' : '#6b21a8');
+        out += `<rect x="${x - bw/2}" y="${y - 12}" width="${bw}" height="22" rx="4" fill="${bg}"/>`;
+        out += `<text x="${x}" y="${y + 3}" text-anchor="middle" fill="${fg}" font-size="12" font-weight="700">${esc(res.text)}</text>`;
+      });
+    });
+
+    svg.innerHTML = out;
   }
 
   byId('ht_dlPng').onclick=async()=>{const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#ffffff'});const a=document.createElement('a');a.download='drug-allergy-timeline.png';a.href=c.toDataURL('image/png');a.click();};
