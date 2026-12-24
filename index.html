@@ -159,7 +159,7 @@
 .ana-blue{background:#dbeafe;border-bottom:1px solid #bfdbfe}
 .ana-green{background:#dcfce7;border-bottom:1px solid #bbf7d0}
 .ana-lavender{background:#f1f5f9;border-bottom:1px solid #e2e8f0}
- /* เน้นคำสำคัญในแนวทางการออกบัตรแพ้ยา */
+/* เน้นคำสำคัญในแนวทางการออกบัตรแพ้ยา */
 .prt .bx strong, .prt .pnote strong {
   font-weight: 800 !important;
   color: #0f172a;
@@ -205,6 +205,29 @@
   color: #6b21a8 !important;
   font-weight: 800 !important;
 }
+
+/* ===== แบบรายงาน HPVC (ตามแบบฟอร์มกระดาษ) ===== */
+.hpvc-sheet{background:#fff;border:2px solid #1e293b;color:#000;padding:12px 14px;max-width:1100px;margin:0 auto;font-size:15px!important;line-height:1.3!important}
+.hpvc-sheet *{color:#000;font-size:14.5px!important;line-height:1.25!important}
+.hpvc-sheet input[type="text"],.hpvc-sheet input[type="date"],.hpvc-sheet textarea{border:0;border-bottom:1px dotted #475569;border-radius:0!important;padding:1px 4px!important;background:transparent!important;min-height:22px!important;outline:none}
+.hpvc-sheet input[type="text"]:focus,.hpvc-sheet textarea:focus{background:#fefce8!important;border-bottom-color:#0284c7}
+.hpvc-sheet input[type="checkbox"],.hpvc-sheet input[type="radio"]{width:14px!important;height:14px!important;vertical-align:middle;margin:0 3px 0 0;cursor:pointer;accent-color:#0f172a}
+.hpvc-sheet table{width:100%;border-collapse:collapse;border:1.5px solid #000}
+.hpvc-sheet th,.hpvc-sheet td{border:1px solid #000;padding:4px 6px;vertical-align:top}
+.hpvc-head-grid{display:grid;grid-template-columns:230px 1fr 165px;gap:8px;align-items:stretch;margin-bottom:6px}
+.hpvc-box{border:1.5px solid #000;padding:5px 8px}
+.hpvc-title{text-align:center;display:flex;flex-direction:column;justify-content:center}
+.hpvc-title h2{font-size:22px!important;font-weight:800!important;margin:0!important;line-height:1.15!important}
+.hpvc-sec-bar{background:#cbd5e1;border:1.5px solid #000;border-bottom:0;text-align:center;font-weight:800;padding:3px 6px;margin-top:6px}
+.hpvc-opt{display:inline-flex;align-items:center;gap:2px;margin-right:8px;white-space:nowrap;cursor:pointer}
+.hpvc-opt-col{display:flex;flex-direction:column;gap:2px}
+.hpvc-opt-col label{display:flex;align-items:flex-start;gap:4px;cursor:pointer}
+.hpvc-sub{padding-left:16px;display:flex;flex-direction:column;gap:2px}
+.hpvc-w100{width:100%}
+.hpvc-num{display:inline-block;padding:0 5px;cursor:pointer;border-radius:4px;font-weight:700}
+.hpvc-num.sel{background:#0f172a;color:#fff!important}
+.hpvc-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+@media print{.side,.top,.hpvc-toolbar,.footer,.eyebrow,.heading,.sub{display:none!important}.content{padding:0!important}.hpvc-sheet{border:0;max-width:none;padding:0}}
 </style>
 
 <!-- ธีม Minimal Pastel + ปรับขนาดตัวอักษรให้พอดีกับจอ MacBook -->
@@ -310,6 +333,9 @@
   .home-assessment-strip>.card:nth-child(7){background:linear-gradient(180deg,#fff1f2 0%,#fff 55%)!important;border-color:#fecdd3!important}
   .home-assessment-strip>.card:nth-child(7)::before{background:#e11d48}
   .home-assessment-strip>.card:nth-child(7) .ico{background:#e11d48!important;color:#fff!important}
+  .home-assessment-strip>.card:nth-child(8){background:linear-gradient(180deg,#eff6ff 0%,#fff 55%)!important;border-color:#bfdbfe!important}
+  .home-assessment-strip>.card:nth-child(8)::before{background:#2563eb}
+  .home-assessment-strip>.card:nth-child(8) .ico{background:#2563eb!important;color:#fff!important}
   .home-assessment-strip .card .link{padding:3px 10px;border-radius:999px;background:rgba(13,148,136,0.08);transition:all .18s ease}
   .home-assessment-strip .card:hover .link{background:#0d9488;color:#fff!important}
 
@@ -466,7 +492,7 @@
         <h2 class="section">บริการหลัก</h2>
         <div class="grid home-services">
           <article class="card"><div class="cardtop"><div class="ico">▤</div><span class="tag">Drug information</span></div><h3>แนวทางการจัดการผู้ป่วยแพ้ยา</h3><p>รวมแนวทางประเมินและจัดการผู้ป่วยแพ้ยา การแพ้ข้ามกลุ่ม และเอกสารประกอบ</p><div class="cardfoot"><span>Allergy protocols</span><button class="link" onclick="go('protocol')">เข้าสู่เมนู →</button></div></article>
-          <article class="card"><div class="cardtop"><div class="ico">☑</div><span class="tag">Assessment tools</span></div><h3>แบบประเมินทางคลินิก</h3><p>Naranjo, RegiSCAR, EuroSCAR, SJS/TEN, ADR, MALA และ Drug Allergy Timeline</p><div class="cardfoot"><span>7 เครื่องมือ</span><button class="link" onclick="go('assess')">เข้าสู่เมนู →</button></div></article>
+          <article class="card"><div class="cardtop"><div class="ico">☑</div><span class="tag">Assessment tools</span></div><h3>แบบประเมินทางคลินิก</h3><p>Naranjo, RegiSCAR, EuroSCAR, SJS/TEN, ADR, MALA, แบบรายงาน HPVC และ Drug Allergy Timeline</p><div class="cardfoot"><span>8 เครื่องมือ</span><button class="link" onclick="go('assess')">เข้าสู่เมนู →</button></div></article>
         </div>
         <h2 class="section">แบบประเมินที่มีในระบบ</h2>
         <div class="home-assessment-strip" aria-label="รายการแบบประเมิน เลื่อนซ้ายหรือขวาเพื่อดูเพิ่มเติม">
@@ -477,6 +503,7 @@
           <article class="card"><div class="ico">▤</div><h3>แบบประเมิน Adverse Drug Reaction (ADR)</h3><p>จำแนก Type A/B, ประเมิน Naranjo, Preventability และความรุนแรงของ ADR</p><div class="cardfoot"><span>ADR assessment</span><button class="link" onclick="openADRAssessment()">เปิด →</button></div></article>
           <article class="card"><div class="ico">＋</div><h3>Metformin Associated Lactic Acidosis (MALA)</h3><p>ประเมินผู้ป่วยสงสัย MALA ทบทวนสาเหตุ และแนวทางการใช้ Metformin</p><div class="cardfoot"><span>MALA assessment</span><button class="link" onclick="openMALAAssessment()">เปิด →</button></div></article>
           <article class="card"><div class="ico">▬</div><h3>Drug Allergy Timeline</h3><p>สร้างเส้นเวลาการเริ่มยา หยุดยา อาการไม่พึงประสงค์จากยา และผลแล็บ</p><div class="cardfoot"><span>Timeline PNG</span><button class="link" onclick="go('htimeline')">เปิด →</button></div></article>
+          <article class="card"><div class="ico">▤</div><h3>แบบรายงาน HPVC</h3><p>แบบรายงานเหตุการณ์ไม่พึงประสงค์จากการใช้ผลิตภัณฑ์สุขภาพ (รพ.มหาสารคาม)</p><div class="cardfoot"><span>HPVC Form</span><button class="link" onclick="go('hpvcForm')">เปิด →</button></div></article>
         </div>
       </section>
 
@@ -690,7 +717,7 @@
           </div>
         </div>
 
-                <!-- 5. Beta-lactam เคยแพ้ -->
+        <!-- 5. Beta-lactam เคยแพ้ -->
         <div class="prt hmode" id="proto-beta-history">
           <div class="ptitle">
             <span class="pbadge" style="background:#ec4899">เคยแพ้มาก่อน</span>
@@ -1182,6 +1209,7 @@
           <div class="assessment-row"><div><h3>SJS/TEN (SCORTEN &amp; ALDEN)</h3><p>ประเมินความรุนแรง (SCORTEN 7 ข้อ) และยาที่เป็นสาเหตุ (ALDEN 6 ข้อ) + แผนติดตาม</p></div><button class="btn primary" onclick="openTool('sjsten')">เริ่มประเมิน</button></div>
           <div class="assessment-row"><div><h3>แบบประเมิน Adverse Drug Reaction (ADR)</h3><p>จำแนก Type A/B, Naranjo, Preventability และ NCC MERP</p></div><button class="btn primary" onclick="openADRAssessment()">เริ่มประเมิน</button></div>
           <div class="assessment-row"><div><h3>แนวทางการประเมิน Metformin Associated Lactic Acidosis (MALA)</h3><p>ประเมินผู้ป่วยสงสัย MALA, ทบทวนสาเหตุ และแนวทางการปรับขนาด Metformin ตาม eGFR</p></div><button class="btn primary" onclick="openMALAAssessment()">เริ่มประเมิน</button></div>
+          <div class="assessment-row"><div><h3>แบบรายงานเหตุการณ์ไม่พึงประสงค์จากการใช้ผลิตภัณฑ์สุขภาพ (HPVC)</h3><p>แบบฟอร์มรายงาน HPVC โรงพยาบาลมหาสารคาม กรอกข้อมูล พิมพ์ PDF หรือบันทึกเป็น PNG ได้</p></div><button class="btn primary" onclick="go('hpvcForm')">เริ่มกรอก</button></div>
         </div>
       </section>
 
@@ -1438,6 +1466,313 @@
         </div>
       </section>
 
+      <!-- หน้า แบบรายงานเหตุการณ์ไม่พึงประสงค์จากการใช้ผลิตภัณฑ์สุขภาพ (HPVC) -->
+      <section id="hpvcForm" class="page">
+        <button class="btn" onclick="go('assess')" style="margin-bottom:10px">← กลับไปแบบประเมิน</button>
+        <div class="eyebrow">HPVC ADVERSE EVENT REPORT</div>
+        <h1 class="heading">แบบรายงานเหตุการณ์ไม่พึงประสงค์จากการใช้ผลิตภัณฑ์สุขภาพ</h1>
+        <p class="sub">รูปแบบตรงตามเอกสารโรงพยาบาลมหาสารคาม สามารถกรอกข้อมูล พิมพ์เป็น PDF หรือบันทึกเป็นรูปภาพ PNG ได้</p>
+        <div class="hpvc-toolbar">
+          <button type="button" class="btn primary" onclick="window.print()">🖨 พิมพ์ / บันทึก PDF</button>
+          <button type="button" class="btn teal" onclick="hpvcDownloadPng()">⬇ ดาวน์โหลด PNG</button>
+          <button type="button" class="btn" onclick="hpvcAddProductRow()">+ เพิ่มแถวผลิตภัณฑ์</button>
+          <button type="button" class="btn" onclick="hpvcReset()">ล้างข้อมูล</button>
+        </div>
+
+        <div id="hpvcCapture" class="hpvc-sheet">
+          <!-- แถวเลขที่อ้างอิง -->
+          <div style="text-align:right;margin-bottom:4px">
+            เลขที่อ้างอิงของแหล่งรายงาน <input type="text" style="width:240px">
+          </div>
+
+          <!-- ส่วนหัว 3 ช่อง -->
+          <div class="hpvc-head-grid">
+            <div class="hpvc-box" style="display:flex;flex-direction:column;gap:3px">
+              <div>HPVC No. <input type="text" style="width:140px"></div>
+              <div>ผู้กรอกข้อมูล <input type="text" style="width:130px"></div>
+              <div>วันที่กรอกข้อมูล AE - online <input type="text" style="width:76px"></div>
+              <div style="margin-top:2px">ระดับความสมบูรณ์
+                <span class="hpvc-num" onclick="hpvcSelectScore(this)">0</span>
+                <span class="hpvc-num" onclick="hpvcSelectScore(this)">1</span>
+                <span class="hpvc-num" onclick="hpvcSelectScore(this)">2</span>
+                <span class="hpvc-num" onclick="hpvcSelectScore(this)">3</span>
+              </div>
+            </div>
+            <div class="hpvc-title">
+              <h2>แบบรายงานเหตุการณ์ไม่พึงประสงค์จากการใช้ผลิตภัณฑ์สุขภาพ</h2>
+              <div style="margin:3px 0 6px">(ข้อมูลทั้งหมดจะเก็บเป็นความลับของทางราชการโดยเฉพาะ)</div>
+              <div>
+                <strong>ชนิดรายงาน</strong>&nbsp;
+                <label class="hpvc-opt"><input type="checkbox">Spontaneous Reporting</label>
+                <label class="hpvc-opt"><input type="checkbox">Intensive Monitoring</label>
+                <label class="hpvc-opt"><input type="checkbox">Clinical Trial</label>
+              </div>
+            </div>
+            <div class="hpvc-box" style="display:flex;flex-direction:column;justify-content:center;gap:6px">
+              <label class="hpvc-opt"><input type="checkbox">Initial</label>
+              <div><label class="hpvc-opt" style="margin-right:2px"><input type="checkbox">Follow up ครั้งที่</label><input type="text" style="width:40px"></div>
+            </div>
+          </div>
+
+          <!-- ข้อมูลโรงพยาบาลและผู้ป่วย -->
+          <table>
+            <tr>
+              <td style="width:22%"><strong>โรงพยาบาลมหาสารคาม</strong></td>
+              <td style="width:28%"><strong>แผนก/หอผู้ป่วย</strong> <input type="text" style="width:130px"></td>
+              <td style="width:22%"><strong>เตียง</strong> <input type="text" style="width:110px"></td>
+              <td style="width:28%"><strong>วันที่รายงาน</strong> <input type="text" style="width:140px" placeholder="ว/ด/ป"></td>
+            </tr>
+            <tr>
+              <td>
+                <div><strong>เลขที่ผู้ป่วย</strong></div>
+                <div class="hpvc-opt-col">
+                  <div><label class="hpvc-opt" style="margin:0"><input type="checkbox">HN</label><input type="text" style="width:110px"></div>
+                  <div><label class="hpvc-opt" style="margin:0"><input type="checkbox">AN</label><input type="text" style="width:110px"></div>
+                </div>
+                <div style="margin-top:4px">เลขประจำตัวประชาชน (13 หลัก)<br><input type="text" class="hpvc-w100" maxlength="13"></div>
+              </td>
+              <td>
+                <div><strong>ประเภท</strong></div>
+                <div class="hpvc-opt-col">
+                  <label><input type="checkbox">ผู้ป่วยใน</label>
+                  <div><label class="hpvc-opt" style="margin:0"><input type="checkbox">Admit วันที่</label><input type="text" style="width:90px"></div>
+                  <label><input type="checkbox">ผู้ป่วยนอก</label>
+                </div>
+              </td>
+              <td>
+                <div style="display:flex;gap:8px">
+                  <div style="flex:1">
+                    <div><strong>เชื้อชาติ</strong></div>
+                    <div class="hpvc-opt-col">
+                      <label><input type="checkbox">ไทย</label>
+                      <label><input type="checkbox">อื่นๆ</label>
+                      <div>(ระบุ)<input type="text" style="width:72px"></div>
+                    </div>
+                  </div>
+                  <div style="flex:1;border-left:1px solid #000;padding-left:6px">
+                    <div><strong>อายุ</strong><br><input type="text" style="width:65px"></div>
+                    <div style="margin-top:12px"><strong>น้ำหนัก</strong><br><input type="text" style="width:65px"></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div><strong>เคยมีประวัติการแพ้ผลิตภัณฑ์หรือไม่</strong></div>
+                <div>
+                  <label class="hpvc-opt"><input type="checkbox">ไม่มี</label>
+                  <label class="hpvc-opt"><input type="checkbox">มี (ระบุชื่อผลิตภัณฑ์และเหตุการณ์ไม่พึงประสงค์)</label>
+                  <input type="text" class="hpvc-w100">
+                </div>
+                <div style="margin-top:6px"><strong>โรคประจำตัว/ภาวะอื่นๆ ของผู้ป่วย ที่เกี่ยวข้อง (โปรดระบุ ICD code กรณีทราบ)</strong><br><textarea rows="2" class="hpvc-w100"></textarea></div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>คำนำหน้า/ชื่อ/นามสกุล</strong><br><input type="text" class="hpvc-w100"></td>
+              <td><strong>เพศ</strong><br><label class="hpvc-opt"><input type="checkbox">ชาย</label><label class="hpvc-opt"><input type="checkbox">หญิง</label></td>
+              <td colspan="2">
+                <div style="display:flex;gap:10px;align-items:center">
+                  <div style="flex:1.4"><strong>ที่อยู่</strong> <input type="text" style="width:82%"></div>
+                  <div style="flex:1"><strong>เบอร์โทรศัพท์</strong> <input type="text" style="width:62%"></div>
+                </div>
+              </td>
+            </tr>
+          </table>
+
+          <!-- ข้อมูลผลิตภัณฑ์ -->
+          <div class="hpvc-sec-bar">ข้อมูลผลิตภัณฑ์</div>
+          <table>
+            <tr>
+              <td colspan="8" style="background:#f8fafc">
+                <strong>ประเภท</strong>&nbsp;&nbsp;
+                <label class="hpvc-opt"><input type="checkbox">ยา / วัตถุเสพติด</label>
+                <label class="hpvc-opt"><input type="checkbox">ยาใหม่ (SMP)</label>
+                <label class="hpvc-opt"><input type="checkbox">อาหาร</label>
+                <label class="hpvc-opt"><input type="checkbox">เครื่องสำอาง</label>
+                <label class="hpvc-opt"><input type="checkbox">เครื่องมือแพทย์</label>
+                <label class="hpvc-opt"><input type="checkbox">วัตถุอันตรายด้านสาธารณสุข</label>
+                <label class="hpvc-opt"><input type="checkbox">วัคซีน</label>
+              </td>
+            </tr>
+            <tr style="background:#e2e8f0;text-align:center;font-weight:700">
+              <th style="width:27%">ผลิตภัณฑ์สุขภาพ (ชื่อสามัญ / ความแรง)<br><span style="font-weight:400">(ระบุชื่อการค้า/ผู้ผลิต/Lot no./Exp. Date)</span></th>
+              <th style="width:4%">*S,<br>O,<br>I</th>
+              <th style="width:14%">ขนาดที่ได้รับ/วิธีใช้/ความถี่</th>
+              <th style="width:9%">ว/ด/ป/เวลา<br>เริ่มใช้</th>
+              <th style="width:9%">ว/ด/ป/เวลา<br>เกิดอาการ</th>
+              <th style="width:9%">ว/ด/ป/เวลา<br>หยุดใช้</th>
+              <th style="width:19%">โรคหรือสาเหตุที่ใช้<br>ผลิตภัณฑ์สุขภาพ<br><span style="font-weight:400">(ระบุ ICD code กรณีทราบ)</span></th>
+              <th style="width:9%">** แหล่งที่<br>ได้รับ<br><span style="font-weight:400">(1 หรือ 2)</span></th>
+            </tr>
+            <tbody id="hpvcProdBody">
+              <tr><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100" style="text-align:center"></td><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100"></td><td><input type="text" class="hpvc-w100"></td><td><input type="text" class="hpvc-w100"></td><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100" style="text-align:center"></td></tr>
+              <tr><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100" style="text-align:center"></td><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100"></td><td><input type="text" class="hpvc-w100"></td><td><input type="text" class="hpvc-w100"></td><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100" style="text-align:center"></td></tr>
+              <tr><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100" style="text-align:center"></td><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100"></td><td><input type="text" class="hpvc-w100"></td><td><input type="text" class="hpvc-w100"></td><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100" style="text-align:center"></td></tr>
+              <tr><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100" style="text-align:center"></td><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100"></td><td><input type="text" class="hpvc-w100"></td><td><input type="text" class="hpvc-w100"></td><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100" style="text-align:center"></td></tr>
+            </tbody>
+            <tr>
+              <td colspan="8" style="background:#f8fafc;line-height:1.35!important">
+                *S = Suspected product หมายถึง ผลิตภัณฑ์สุขภาพที่สงสัย, O = Other product หมายถึง ผลิตภัณฑ์สุขภาพที่ใช้ร่วม, I = Product interaction หมายถึงผลิตภัณฑ์สุขภาพที่เกิดปฏิกิริยาต่อกัน<br>
+                ** แหล่งที่มา : 1 = ในโรงพยาบาล, 2 = แหล่งอื่นๆ ให้ระบุดังนี้ 2.1 โรงพยาบาลอื่น 2.2 คลินิก 2.3 ร้านยา 2.4 สถานีอนามัย 2.5 ร้านขายของชำ 2.6 อื่นๆ <input type="text" style="width:180px">
+              </td>
+            </tr>
+          </table>
+
+          <!-- เหตุการณ์ไม่พึงประสงค์ / ADR / Lab -->
+          <table style="border-top:0">
+            <tr>
+              <td style="width:45%">
+                <strong>เหตุการณ์ไม่พึงประสงค์ที่พบ (บรรยายลักษณะที่พบ และ/หรือ ศัพท์วิชาการ)</strong>
+                <textarea rows="3" class="hpvc-w100"></textarea>
+                <div style="margin-top:4px"><strong>การรักษาอาการไม่พึงประสงค์</strong> <input type="text" style="width:65%"></div>
+              </td>
+              <td style="width:20%">
+                <div style="text-align:center;font-weight:700;margin-bottom:4px">เฉพาะกรณี ADR</div>
+                <div class="hpvc-opt-col">
+                  <label><input type="checkbox"><span>Labeled (มีข้อมูลระบุในฉลากยา)</span></label>
+                  <label><input type="checkbox"><span>Non-labeled (ไม่มีข้อมูลระบุในฉลากยาภาษาไทย)</span></label>
+                </div>
+              </td>
+              <td style="width:35%">
+                <strong>ค่าความผิดปกติทางห้องปฏิบัติการและ/หรือผลการตรวจร่างกาย</strong>
+                <textarea rows="4" class="hpvc-w100"></textarea>
+              </td>
+            </tr>
+          </table>
+
+          <!-- ความร้ายแรง / การหยุดยา / Rechallenge / ผลลัพธ์ -->
+          <table style="border-top:0">
+            <tr>
+              <td style="width:27%">
+                <div style="text-align:center;font-weight:700">ความร้ายแรง</div>
+                <div class="hpvc-opt-col">
+                  <label><input type="checkbox">ไม่ร้ายแรง</label>
+                  <label><input type="checkbox">ร้ายแรง คือ (เลือกตอบเพียงข้อเดียว)</label>
+                  <div class="hpvc-sub">
+                    <div><label class="hpvc-opt" style="margin:0"><input type="radio" name="hpvc_sev">เสียชีวิต (ระบุ ว/ด/ป)</label><input type="text" style="width:70px"></div>
+                    <label><input type="radio" name="hpvc_sev">อันตรายถึงชีวิต</label>
+                    <label><input type="radio" name="hpvc_sev">เลือกข้อใดข้อหนึ่ง</label>
+                    <div class="hpvc-sub">
+                      <span>△ ต้องเข้ารับการรักษาใน โรงพยาบาล</span>
+                      <span>△ ทำให้เพิ่มระยะเวลาในการรักษานานขึ้น</span>
+                    </div>
+                    <label><input type="radio" name="hpvc_sev">ความพิการถาวร/ไร้ความสามารถ</label>
+                    <label><input type="radio" name="hpvc_sev">ความผิดปกติแต่กำเนิด/ทารกวิรูป</label>
+                    <label><input type="radio" name="hpvc_sev"><span>Medication significant อาจทำให้เกิดอันตรายแก่ผู้ป่วยได้เช่น Hepatitis เป็นต้น</span></label>
+                    <div><label class="hpvc-opt" style="margin:0"><input type="radio" name="hpvc_sev">อื่นๆ (ระบุ)</label><input type="text" style="width:110px"></div>
+                  </div>
+                </div>
+              </td>
+              <td style="width:24%">
+                <div class="hpvc-opt-col">
+                  <label><input type="checkbox">หยุดใช้ผลิตภัณฑ์สุขภาพที่สงสัย</label>
+                  <div class="hpvc-sub">
+                    <label><input type="radio" name="hpvc_dechal">อาการดีขึ้นอย่างชัดเจน</label>
+                    <label><input type="radio" name="hpvc_dechal">อาการไม่ดีขึ้น</label>
+                    <label><input type="radio" name="hpvc_dechal">ไม่ทราบ</label>
+                  </div>
+                  <div style="margin-top:8px"><label><input type="checkbox">ใช้ผลิตภัณฑ์สุขภาพที่สงสัย</label></div>
+                  <div class="hpvc-sub">
+                    <label><input type="radio" name="hpvc_cont">ใช้ต่อไปขนาดเดิม</label>
+                    <label><input type="radio" name="hpvc_cont">ใช้ต่อแต่ลดขนาดลง</label>
+                    <label><input type="radio" name="hpvc_cont">เปลี่ยนวิธีการบริหารยา</label>
+                  </div>
+                </div>
+              </td>
+              <td style="width:24%">
+                <div class="hpvc-opt-col">
+                  <label><input type="checkbox"><span>ใช้ผลิตภัณฑ์สุขภาพที่สงสัยซ้ำ โดยเจตนาหรือไม่เจตนา</span></label>
+                  <div class="hpvc-sub">
+                    <label><input type="radio" name="hpvc_rechal">เกิดอาการเดิมซ้ำขึ้นอีก</label>
+                    <label><input type="radio" name="hpvc_rechal">ไม่เกิดอาการอีก</label>
+                    <label><input type="radio" name="hpvc_rechal">ไม่ทราบ</label>
+                  </div>
+                  <div style="margin-top:12px"><label><input type="checkbox"><span>ไม่มีการใช้ผลิตภัณฑ์สุขภาพที่สงสัยซ้ำ</span></label></div>
+                </div>
+              </td>
+              <td style="width:25%">
+                <div style="text-align:center;font-weight:700">ผลลัพธ์</div>
+                <div class="hpvc-opt-col">
+                  <label><input type="checkbox">หายเป็นปกติโดยไม่มีร่องรอยเดิม</label>
+                  <label><input type="checkbox">หายโดยมีร่องรอยเดิม</label>
+                  <label><input type="checkbox">อาการดีขึ้นแต่ยังไม่หาย</label>
+                  <label><input type="checkbox">ยังมีอาการอยู่</label>
+                  <label><input type="checkbox">เสียชีวิต (เลือกตอบเพียงข้อเดียว)</label>
+                  <div class="hpvc-sub">
+                    <label><input type="radio" name="hpvc_death">เนื่องจากเหตุการณ์ไม่พึงประสงค์</label>
+                    <label><input type="radio" name="hpvc_death">เนื่องจากอาจเกี่ยวข้องกับผลิตภัณฑ์สุขภาพ</label>
+                    <div><label class="hpvc-opt" style="margin:0;white-space:normal"><input type="radio" name="hpvc_death"><span>เนื่องจากสาเหตุอื่นที่ไม่เกี่ยวข้องกับผลิตภัณฑ์สุขภาพ (ระบุสาเหตุ)</span></label><input type="text" class="hpvc-w100"></div>
+                  </div>
+                  <div style="margin-top:6px"><label><input type="checkbox">ไม่สามารถติดตามผลได้</label></div>
+                </div>
+              </td>
+            </tr>
+          </table>
+
+          <!-- ส่วนล่าง 2 ช่อง -->
+          <table style="border-top:0">
+            <tr>
+              <td style="width:52%">
+                <div style="text-align:center;font-weight:700;margin-bottom:4px">ข้อมูลผู้รายงานแหล่งที่เกิดเหตุการณ์ และแหล่งที่ส่งรายงาน</div>
+                <div style="display:flex;flex-direction:column;gap:4px">
+                  <div>
+                    <strong>ผู้แจ้งหรือผู้คัดกรอง</strong>
+                    <label class="hpvc-opt"><input type="checkbox">แพทย์</label>
+                    <label class="hpvc-opt"><input type="checkbox">เภสัชกร</label>
+                    <label class="hpvc-opt"><input type="checkbox">พยาบาล</label>
+                    <label class="hpvc-opt"><input type="checkbox">ผู้ป่วย</label>
+                    <label class="hpvc-opt"><input type="checkbox">อื่นๆ</label>
+                  </div>
+                  <div>ชื่อผู้วินิจฉัยอาการ <input type="text" style="width:72%"></div>
+                  <div>
+                    เป็น
+                    <label class="hpvc-opt"><input type="checkbox">แพทย์</label>
+                    <label class="hpvc-opt"><input type="checkbox">เภสัชกร</label>
+                    <label class="hpvc-opt"><input type="checkbox">พยาบาล</label>
+                    <label class="hpvc-opt"><input type="checkbox">อื่นๆ (ระบุ)</label><input type="text" style="width:110px">
+                  </div>
+                  <div>ชื่อผู้ประเมิน/บันทึกรายงาน (ผู้รายงาน) <input type="text" style="width:56%"></div>
+                  <div>
+                    เป็น
+                    <label class="hpvc-opt"><input type="checkbox">แพทย์</label>
+                    <label class="hpvc-opt"><input type="checkbox">เภสัชกร</label>
+                    <label class="hpvc-opt"><input type="checkbox">พยาบาล</label>
+                    <label class="hpvc-opt"><input type="checkbox">อื่นๆ (ระบุ)</label><input type="text" style="width:110px">
+                  </div>
+                  <div>วัน เดือน ปี ที่รายงาน <input type="text" style="width:70%"></div>
+                  <div style="margin-top:4px">แหล่งที่เกิดเหตุการณ์/แหล่งที่ส่งรายงาน <strong>โรงพยาบาลมหาสารคาม จังหวัดมหาสารคาม</strong><br>โทร. 043 - 711750</div>
+                </div>
+              </td>
+              <td style="width:48%">
+                <div style="text-align:center;font-weight:700;margin-bottom:4px">สาเหตุการเกิด</div>
+                <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:6px">
+                  <div class="hpvc-opt-col">
+                    <label><input type="checkbox"><span>Product reaction (ADR/vaccine reaction)</span></label>
+                    <div style="padding-left:14px">
+                      <div>ระบุระดับความน่าจะเป็น</div>
+                      <label><input type="radio" name="hpvc_prob">ใช่แน่นอน (Certain)</label>
+                      <label><input type="radio" name="hpvc_prob">น่าจะใช่ (Probable)</label>
+                      <label><input type="radio" name="hpvc_prob">อาจจะใช่ (Possible)</label>
+                      <label><input type="radio" name="hpvc_prob">ไม่น่าใช่ (Unlikely)</label>
+                      <label><input type="radio" name="hpvc_prob"><span>ไม่สามารถระบุระดับ (Unclassified) (ระบุเหตุผล)</span></label>
+                      <input type="text" class="hpvc-w100">
+                    </div>
+                  </div>
+                  <div class="hpvc-opt-col">
+                    <label><input type="checkbox">ความคลาดเคลื่อนทางยา</label>
+                    <label><input type="checkbox">ความคลาดเคลื่อนด้านบริหารจัดการ</label>
+                    <label><input type="checkbox">เหตุการณ์อื่นที่เกิดร่วมกัน (coincident)</label>
+                    <label><input type="checkbox">ความบกพร่องของผลิตภัณฑ์สุขภาพ</label>
+                    <label><input type="checkbox">อุบัติเหตุ</label>
+                    <label><input type="checkbox">ฆ่าตัวตาย</label>
+                    <label><input type="checkbox">ใช้ในทางที่ผิด</label>
+                    <div><label class="hpvc-opt" style="margin:0"><input type="checkbox">อื่นๆ (ระบุ)</label><input type="text" style="width:110px"></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
       <!-- หน้า Timeline ที่ปรับปรุงตามภาพตัวอย่าง -->
       <section id="htimeline" class="page">
         <div class="eyebrow">CLINICAL ASSESSMENT / TIMELINE</div>
@@ -1555,7 +1890,7 @@ function go(id){
   target.classList.add('active');
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
   const crumb=$('crumb');
-  if(crumb)crumb.textContent=({home:'ภาพรวม',drug:'ข้อมูลยา',assess:'แบบประเมิน',protocol:'แนวทางการออกบัตร',tool:'กำลังประเมิน',adrAssessment:'ADR assessment',malaAssessment:'MALA assessment',htimeline:'Timeline',allergyTopicDetail:'แนวทางการแพ้ยา'})[id]||id;
+  if(crumb)crumb.textContent=({home:'ภาพรวม',drug:'ข้อมูลยา',assess:'แบบประเมิน',protocol:'แนวทางการออกบัตร',tool:'กำลังประเมิน',adrAssessment:'ADR assessment',malaAssessment:'MALA assessment',htimeline:'Timeline',hpvcForm:'แบบรายงาน HPVC',allergyTopicDetail:'แนวทางการแพ้ยา'})[id]||id;
   window.scrollTo(0,0);
 }
 window.go=go;
@@ -1939,6 +2274,33 @@ function updateMALA(){
 async function copyMALAReport(){try{await navigator.clipboard.writeText($('malaReport').textContent);$('malaCopyStatus').textContent='คัดลอกสรุปการประเมิน MALA แล้ว';setTimeout(()=>$('malaCopyStatus').textContent='',2500);}catch(e){}}
 function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaAssessment select').forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value='';});updateMALA();}
 
+/* ฟังก์ชันสำหรับหน้าแบบรายงาน HPVC */
+function hpvcSelectScore(el){
+  el.parentElement.querySelectorAll('.hpvc-num').forEach(n=>n.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function hpvcAddProductRow(){
+  const tb=$('hpvcProdBody');
+  if(!tb)return;
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100" style="text-align:center"></td><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100"></td><td><input type="text" class="hpvc-w100"></td><td><input type="text" class="hpvc-w100"></td><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100" style="text-align:center"></td>';
+  tb.appendChild(tr);
+}
+function hpvcReset(){
+  document.querySelectorAll('#hpvcCapture input,#hpvcCapture textarea').forEach(el=>{
+    if(el.type==='checkbox'||el.type==='radio')el.checked=false;
+    else el.value='';
+  });
+  document.querySelectorAll('#hpvcCapture .hpvc-num').forEach(n=>n.classList.remove('sel'));
+}
+async function hpvcDownloadPng(){
+  const c=await html2canvas($('hpvcCapture'),{scale:2,backgroundColor:'#ffffff'});
+  const a=document.createElement('a');
+  a.download='hpvc-report.png';
+  a.href=c.toDataURL('image/png');
+  a.click();
+}
+
 /* Timeline */
 (function(){
   const byId=id=>document.getElementById(id);
@@ -2254,82 +2616,70 @@ function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaA
 
           if(p.ongoing || (!stopInPage && eTime > maxD)){
             out += '<text x="'+(x2 + 4)+'" y="'+(y + 5)+'" text-anchor="start" fill="'+col+'" font-size="13">▶</text>';
-          }else if(stopInPage){
-            out += '<circle cx="'+x2+'" cy="'+y+'" r="5.5" fill="#fff" stroke="'+col+'" stroke-width="2"/>';
-            out += '<circle cx="'+x2+'" cy="'+y+'" r="2.5" fill="'+col+'"/>';
+          }else if(stopInPage && p.stop !== p.start){
+            out += '<circle cx="'+x2+'" cy="'+y+'" r="5" fill="#fff" stroke="'+col+'" stroke-width="2.5"/>';
+            out += '<circle cx="'+x2+'" cy="'+y+'" r="2.2" fill="'+col+'"/>';
+          }
+
+          if(startInPage && p.timeFirst){
+            out += '<text x="'+x1+'" y="'+(y - 10)+'" text-anchor="middle" fill="#475569" font-size="10">'+esc(p.timeFirst)+'</text>';
+          }
+          if(stopInPage && !p.ongoing && p.timeLast){
+            out += '<text x="'+x2+'" y="'+(y + 18)+'" text-anchor="middle" fill="#475569" font-size="10">'+esc(p.timeLast)+'</text>';
           }
         });
       });
 
-      pageRxs.forEach(r => {
-        const x = xOf(r.date);
-        if(x === null) return;
-        const label = fmtShortBE(r.date)+' · '+(r.name || 'อาการแพ้');
-        const boxW = Math.max(96, label.length * 7.2);
-        const safeX = Math.max(boxW / 2 + 8, Math.min(W - boxW / 2 - 8, x));
-        out += '<line x1="'+x+'" y1="36" x2="'+x+'" y2="'+(rxBoxY - 12)+'" stroke="#ef4444" stroke-width="2"/>';
-        out += '<polygon points="'+(x-4.5)+','+(rxBoxY-16)+' '+(x+4.5)+','+(rxBoxY-16)+' '+x+','+(rxBoxY-7)+'" fill="#ef4444"/>';
-        out += '<rect x="'+(safeX - boxW/2)+'" y="'+(rxBoxY - 4)+'" width="'+boxW+'" height="24" rx="5" fill="#fff" stroke="#ef4444" stroke-width="1.5"/>';
-        out += '<text x="'+safeX+'" y="'+(rxBoxY + 12)+'" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="700">'+esc(label)+'</text>';
-      });
+      if(pageRxs.length){
+        out += '<text x="20" y="'+(rxBoxY + 4)+'" text-anchor="start" fill="#dc2626" font-size="13" font-weight="700">อาการไม่พึงประสงค์</text>';
+        pageRxs.forEach(r => {
+          const rx = xOf(r.date);
+          if(rx === null) return;
+          const label = r.name || 'อาการแพ้';
+          out += '<polygon points="'+rx+','+(rxBoxY + 12)+' '+(rx - 6)+','+(rxBoxY + 2)+' '+(rx + 6)+','+(rxBoxY + 2)+'" fill="#dc2626"/>';
+          out += '<line x1="'+rx+'" y1="36" x2="'+rx+'" y2="'+(rxBoxY + 2)+'" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.55"/>';
+          const tw = Math.max(70, Math.min(200, label.length * 7.8 + 18));
+          const bx = Math.max(padL - 30, Math.min(W - tw - 12, rx - tw / 2));
+          out += '<rect x="'+bx+'" y="'+(rxBoxY + 15)+'" width="'+tw+'" height="22" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>';
+          out += '<text x="'+(bx + tw / 2)+'" y="'+(rxBoxY + 30)+'" text-anchor="middle" fill="#991b1b" font-size="11.5" font-weight="700">'+esc(label)+'</text>';
+        });
+      }
 
-      pageLabs.forEach((l, idx) => {
-        const y = labStartY + idx * labRowH + 8;
-        const meta = (l.unit ? ' ('+l.unit+')' : '') + (l.ref ? ' ['+l.ref+']' : '');
-        out += '<text x="20" y="'+(y + 4)+'" text-anchor="start" font-size="13.5"><tspan fill="#5b21b6" font-weight="700">'+esc(l.name)+'</tspan><tspan fill="#64748b" font-size="11.5">'+esc(meta)+'</tspan></text>';
-
-        l.rows.forEach(r => {
-          if(!r.date || !r.value || !pageDateSet.has(r.date)) return;
-          const x = xOf(r.date);
-          const res = parseRefFlag(r.value, l.ref);
-          const bw = Math.max(36, res.text.length * 8.5 + 14);
-          const bg = res.flag === 'high' ? '#fee2e2' : (res.flag === 'low' ? '#e0f2fe' : '#f3e8ff');
-          const fg = res.flag === 'high' ? '#b91c1c' : (res.flag === 'low' ? '#0369a1' : '#6b21a8');
-          out += '<rect x="'+(x - bw/2)+'" y="'+(y - 12)+'" width="'+bw+'" height="22" rx="4" fill="'+bg+'"/>';
-          out += '<text x="'+x+'" y="'+(y + 3)+'" text-anchor="middle" fill="'+fg+'" font-size="12" font-weight="700">'+esc(res.text)+'</text>';
+      pageLabs.forEach((l, li) => {
+        const ly = labStartY + li * labRowH;
+        const unitRef = [l.unit, l.ref ? '('+l.ref+')' : ''].filter(Boolean).join(' ');
+        out += '<text x="20" y="'+(ly + 4)+'" text-anchor="start" fill="#5b21b6" font-size="13" font-weight="700">'+esc(l.name)+'</text>';
+        if(unitRef){
+          out += '<text x="20" y="'+(ly + 17)+'" text-anchor="start" fill="#64748b" font-size="10.5">'+esc(unitRef)+'</text>';
+        }
+        l.rows.forEach(row => {
+          if(!row.date || !pageDateSet.has(row.date)) return;
+          const lx = xOf(row.date);
+          if(lx === null) return;
+          const pf = parseRefFlag(row.value, l.ref);
+          const color = pf.flag === 'high' ? '#dc2626' : (pf.flag === 'low' ? '#0284c7' : '#059669');
+          out += '<circle cx="'+lx+'" cy="'+ly+'" r="4" fill="'+color+'"/>';
+          out += '<text x="'+lx+'" y="'+(ly + 17)+'" text-anchor="middle" fill="'+color+'" font-size="12" font-weight="700">'+esc(pf.text)+'</text>';
         });
       });
 
-      if(years.length > 1){
-        html += '<div style="margin:'+(pageIdx > 0 ? '18px' : '4px')+' 0 6px;padding:4px 10px;background:#f1f5f9;border-left:4px solid #0f766e;border-radius:4px;font-size:15px;font-weight:700;color:#0f172a">หน้า '+(pageIdx + 1)+'/'+years.length+' · ปี พ.ศ. '+yBE+'</div>';
-      }
-      html += '<div style="overflow-x:auto;margin-bottom:6px"><svg '+(pageIdx === 0 ? 'id="ht_svg"' : '')+' width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+out+'</svg></div>';
+      const titleBar = years.length > 1 ? '<div style="font-weight:700;color:#1e3a4c;margin:10px 0 4px;padding:3px 10px;background:#f0fdfa;border-left:4px solid #0d9488;border-radius:4px;display:inline-block">ปี พ.ศ. '+yBE+' (หน้าที่ '+(pageIdx+1)+'/'+years.length+')</div>' : '';
+      html += '<div style="overflow-x:auto;margin-bottom:8px">'+titleBar+'<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+out+'</svg></div>';
     });
 
     scrollBox.innerHTML = html;
   }
 
-  if(byId('ht_dlPng')){
-    byId('ht_dlPng').onclick = async () => {
-      const c = await html2canvas(byId('ht_captureArea'), {scale: 2, backgroundColor: '#ffffff'});
-      const a = document.createElement('a');
-      a.download = 'drug-allergy-timeline.png';
-      a.href = c.toDataURL('image/png');
-      a.click();
-    };
-  }
-  if(byId('ht_copyImg')){
-    byId('ht_copyImg').onclick = async () => {
-      const c = await html2canvas(byId('ht_captureArea'), {scale: 2, backgroundColor: '#ffffff'});
-      c.toBlob(async b => {
-        try {
-          await navigator.clipboard.write([new ClipboardItem({'image/png': b})]);
-          alert('Copy รูปภาพเรียบร้อยแล้วครับ');
-        } catch(e) {
-          alert('เบราว์เซอร์ไม่รองรับ กรุณากดดาวน์โหลดเป็น PNG แทนครับ');
-        }
-      });
-    };
-  }
-
-  renderInputs();
-})();
-</script>
-</body></html>
-      });
-    };
-  }
-
+  byId('ht_dlPng').onclick=async()=>{
+    const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#ffffff'});
+    const a=document.createElement('a');a.download='drug-allergy-timeline.png';a.href=c.toDataURL('image/png');a.click();
+  };
+  byId('ht_copyImg').onclick=async()=>{
+    try{
+      const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#ffffff'});
+      c.toBlob(async b=>{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);alert('คัดลอกรูปภาพแล้ว');});
+    }catch(e){alert('คัดลอกไม่สำเร็จ กรุณากดดาวน์โหลด PNG แทน');}
+  };
   renderInputs();
 })();
 </script>
