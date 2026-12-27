@@ -2175,7 +2175,7 @@
         </div>
       </section>
 
-      <!-- 1. หน้าคำนวณ Fentanyl -->
+     <!-- 1. หน้าคำนวณ Fentanyl -->
       <section id="fentanylPage" class="page">
         <button class="btn" onclick="go('assess')" style="margin-bottom:10px">← กลับไปแบบประเมิน</button>
         <div class="eyebrow">CLINICAL CALCULATOR / HIGH ALERT DRUG</div>
@@ -2278,12 +2278,21 @@
                 <div id="fverdict" class="fz-verdict">ใส่น้ำหนักผู้ป่วยเพื่อเริ่มคำนวณ</div>
                 <div id="ftiles" class="fz-res-grid"></div>
                 <ul id="falert" class="fz-alerts"></ul>
-                <button type="button" class="fz-copy-btn" onclick="copyFentanyl()">Copy ผลคำนวณ</button>
-                <div id="fcopyMsg" style="color:var(--teal);font-weight:700;margin-top:6px;text-align:center"></div>
               </div>
             </div>
           </div>
         </div>
+
+        <section class="adr-panel" style="margin-top:14px">
+          <h2>ข้อความสรุปสำหรับ HIS</h2>
+          <div id="fentanylReport" class="adr-note-preview">กรอกข้อมูลเพื่อสร้างข้อความสรุป</div>
+          <div class="adr-toolbar">
+            <button class="btn primary" type="button" onclick="copyFentanylHIS()">คัดลอกข้อความสำหรับ HIS</button>
+            <button class="btn teal" type="button" onclick="copyFentanylSummary()">คัดลอกผลสรุปการประเมิน</button>
+            <button class="btn" type="button" onclick="resetFentanylForm()">ล้างแบบประเมิน</button>
+            <span id="fcopyMsg" style="color:var(--teal);align-self:center;font-weight:700"></span>
+          </div>
+        </section>
       </section>
 
       <!-- 2. หน้า Heparin OD -->
@@ -2325,6 +2334,17 @@
             </div>
           </div>
         </div>
+
+        <section class="adr-panel" style="margin-top:14px">
+          <h2>ข้อความสรุปสำหรับ HIS</h2>
+          <div id="heparinReport" class="adr-note-preview">กรอกข้อมูลเพื่อสร้างข้อความสรุป</div>
+          <div class="adr-toolbar">
+            <button class="btn primary" type="button" onclick="copyHeparinHIS()">คัดลอกข้อความสำหรับ HIS</button>
+            <button class="btn teal" type="button" onclick="copyHeparinSummary()">คัดลอกผลสรุปการประเมิน</button>
+            <button class="btn" type="button" onclick="resetHeparinForm()">ล้างแบบประเมิน</button>
+            <span id="hcopyMsg" style="color:var(--teal);align-self:center;font-weight:700"></span>
+          </div>
+        </section>
       </section>
 
       <!-- 3. หน้า Paracetamol OD -->
@@ -2339,9 +2359,9 @@
             <div class="fz-card">
               <div class="fz-head para"><span>💊 1 · นึกถึง Paracetamol OD เมื่อ</span><span class="fz-badge">ติ๊กข้อที่พบ</span></div>
               <div style="padding:4px 0">
-                <label class="fz-ck"><input type="checkbox"><span>กินครั้งเดียว ≥ 150 mg/kg หรือ ≥ 7.5–10 g</span></label>
-                <label class="fz-ck"><input type="checkbox"><span>ระดับยาอยู่เหนือเส้น treatment line 150 ใน nomogram</span></label>
-                <label class="fz-ck"><input type="checkbox"><span>ALT สูงร่วมกับมีประวัติได้ paracetamol</span></label>
+                <label class="fz-ck"><input type="checkbox" id="p_c1" onchange="calcPara()"><span>กินครั้งเดียว ≥ 150 mg/kg หรือ ≥ 7.5–10 g</span></label>
+                <label class="fz-ck"><input type="checkbox" id="p_c2" onchange="calcPara()"><span>ระดับยาอยู่เหนือเส้น treatment line 150 ใน nomogram</span></label>
+                <label class="fz-ck"><input type="checkbox" id="p_c3" onchange="calcPara()"><span>ALT สูงร่วมกับมีประวัติได้ paracetamol</span></label>
               </div>
             </div>
 
@@ -2379,8 +2399,18 @@
             </div>
           </div>
         </div>
-      </section>
 
+        <section class="adr-panel" style="margin-top:14px">
+          <h2>ข้อความสรุปสำหรับ HIS</h2>
+          <div id="paraReport" class="adr-note-preview">กรอกข้อมูลเพื่อสร้างข้อความสรุป</div>
+          <div class="adr-toolbar">
+            <button class="btn primary" type="button" onclick="copyParaHIS()">คัดลอกข้อความสำหรับ HIS</button>
+            <button class="btn teal" type="button" onclick="copyParaSummary()">คัดลอกผลสรุปการประเมิน</button>
+            <button class="btn" type="button" onclick="resetParaForm()">ล้างแบบประเมิน</button>
+            <span id="pcopyMsg" style="color:var(--teal);align-self:center;font-weight:700"></span>
+          </div>
+        </section>
+      </section>
       <div class="footer"><span>Pharmacy Clinical Hub · Integrated prototype v0.6</span><span>เพื่อการศึกษาและพัฒนาต้นแบบ</span></div>
     </div>
   </main>
