@@ -559,197 +559,7 @@
 .ht-lab-row .be-date-wrap{flex:1.15;min-width:0}
 .hpvc-sheet .be-date-wrap{vertical-align:middle}
 @media print{.be-date-picker-icon,.be-date-native{display:none!important}.be-date-wrap{display:inline}}
-</style>
-<style id="beautiful-upgrade-css">
-  /* อัปเกรดหน้าแนวทางการจัดการผู้ป่วยแพ้ยาให้ดูละมุนและทันสมัยขึ้น */
-  .proto-card {
-    border-radius: 18px !important;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
-    border-width: 1.5px !important;
-    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease !important;
-  }
-  .proto-card:hover {
-    transform: translateY(-4px) !important;
-    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1) !important;
-  }
-  .proto-card.active-proto {
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18) !important;
-    border-width: 2px !important;
-  }
-
-  /* สไตล์สำหรับ Fentanyl Calculator, Heparin OD และ Paracetamol OD */
-  .fz-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 16px;
-    align-items: start;
-  }
-  @media (max-width: 960px) {
-    .fz-layout { grid-template-columns: 1fr; }
-  }
-  .fz-card {
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    overflow: hidden;
-    margin-bottom: 14px;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
-  }
-  .fz-head {
-    padding: 12px 16px;
-    background: #ecfeff;
-    border-bottom: 1px solid #cffafe;
-    color: #0e7490;
-    font-weight: 800;
-    font-size: 20px !important;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .fz-head.hep { background: #fdf2f8; border-bottom-color: #fbcfe8; color: #be185d; }
-  .fz-head.para { background: #fff7ed; border-bottom-color: #fed7aa; color: #c2410c; }
-  .fz-badge {
-    font-size: 13.5px !important;
-    font-weight: 600;
-    color: #475569;
-    background: #fff;
-    border: 1px solid #cbd5e1;
-    padding: 2px 10px;
-    border-radius: 999px;
-  }
-  .fz-body { padding: 14px 16px; }
-  .fz-grid2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  @media (max-width: 560px) {
-    .fz-grid2 { grid-template-columns: 1fr; }
-  }
-  .fz-field label {
-    display: block;
-    font-weight: 700;
-    color: #334155;
-    margin-bottom: 4px;
-  }
-  .fz-field input, .fz-field select {
-    width: 100%;
-    padding: 7px 11px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 10px;
-    background: #fff;
-    color: #0f172a;
-    transition: border-color .15s ease, box-shadow .15s ease;
-  }
-  .fz-field input:focus, .fz-field select:focus {
-    outline: none;
-    border-color: #0891b2;
-    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
-  }
-  .fz-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 6px 0 8px;
-  }
-  .fz-chips button {
-    border: 1.5px solid #99f6e4;
-    background: #f0fdfa;
-    color: #0f766e;
-    border-radius: 999px;
-    padding: 5px 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all .16s ease;
-  }
-  .fz-chips button[aria-pressed="true"] {
-    background: #0e7490;
-    border-color: #0e7490;
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(14, 116, 144, 0.25);
-  }
-  .fz-ck {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 9px 12px;
-    border-bottom: 1px solid #f1f5f9;
-    cursor: pointer;
-  }
-  .fz-ck:last-child { border-bottom: 0; }
-  .fz-ck input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    margin-top: 3px;
-    accent-color: #0e7490;
-    flex-shrink: 0;
-  }
-  .fz-ck small { display: block; color: #64748b; font-size: 14.5px !important; }
-  .fz-res-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .fz-tile {
-    border: 1px solid #e2e8f0;
-    border-left: 4px solid #0e7490;
-    border-radius: 12px;
-    padding: 10px 12px;
-    background: #f8fafc;
-  }
-  .fz-tile.red { border-left-color: #dc2626; background: #fef2f2; }
-  .fz-tile.amber { border-left-color: #d97706; background: #fffbeb; }
-  .fz-tile.green { border-left-color: #059669; background: #f0fdf4; }
-  .fz-tile.blue { border-left-color: #2563eb; background: #eff6ff; }
-  .fz-tile small { display: block; color: #64748b; font-size: 14px !important; }
-  .fz-tile b { display: block; font-size: 20px !important; color: #0f172a; margin: 2px 0; }
-  .fz-alerts {
-    list-style: none;
-    margin: 8px 0 12px;
-    padding: 0;
-    display: grid;
-    gap: 6px;
-  }
-  .fz-alerts li {
-    padding: 7px 12px;
-    border-radius: 10px;
-    background: #fffbeb;
-    border: 1px solid #fde68a;
-    color: #92400e;
-    font-weight: 600;
-  }
-  .fz-alerts li.danger {
-    background: #fef2f2;
-    border-color: #fecaca;
-    color: #991b1b;
-  }
-  .fz-verdict {
-    padding: 10px 14px;
-    border-radius: 12px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    background: #ecfeff;
-    color: #0e7490;
-    border: 1px solid #a5f3fc;
-  }
-  .fz-verdict.danger { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
-  .fz-verdict.warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
-  .fz-copy-btn {
-    width: 100%;
-    padding: 10px 16px;
-    border: 0;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
-    color: #fff;
-    font-weight: 700;
-    font-size: 18px !important;
-    cursor: pointer;
-    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
-  }
-</style>
-</head><body>
+</style></head><body>
 
 <!-- รายการยาแนะนำสำหรับทุกช่อง "ยาที่สงสัย" และ Timeline -->
 <datalist id="commonDrugPresets">
@@ -1443,7 +1253,7 @@
                     <tr>
                       <td style="border:1px solid #334155;padding:7px 8px;vertical-align:top">
                         <div style="font-weight:700;background:#e2e8f0;padding:2px 6px;margin:-7px -8px 6px -8px">First generation</div>
-                        - Nalidixic acid<br>- Cinoxacin
+- Nalidixic acid<br>- Cinoxacin
                       </td>
                       <td rowspan="4" style="border:1px solid #334155;padding:10px;vertical-align:top;line-height:1.5">
                         <p style="margin:0 0 10px">หากผู้ป่วยแพ้ยาตัวใดตัวหนึ่งในกลุ่ม quinolone แบบType I หรือ Ig-E mediated reaction อาการแสดง คือ Angioedema Anaphylaxis, Urticaria, Bronchospasm, Hypotension ควรหลีกเลี่ยงการให้ยาตัวอื่นในกลุ่มเนื่องจากยามีโครงสร้างทางเคมี ( quinolone ring ) เหมือนกัน</p>
@@ -1456,19 +1266,19 @@
                     <tr>
                       <td style="border:1px solid #334155;padding:7px 8px;vertical-align:top">
                         <div style="font-weight:700;background:#e2e8f0;padding:2px 6px;margin:-7px -8px 6px -8px">Second generation</div>
-                        - *Norfloxacin<br>- *Ciprofloxacin<br>- *Levofloxacin<br>- *Ofloxacin<br>- Lomefloxacin
+- *Norfloxacin<br>- *Ciprofloxacin<br>- *Levofloxacin<br>- *Ofloxacin<br>- Lomefloxacin
                       </td>
                     </tr>
                     <tr>
                       <td style="border:1px solid #334155;padding:7px 8px;vertical-align:top">
                         <div style="font-weight:700;background:#e2e8f0;padding:2px 6px;margin:-7px -8px 6px -8px">Third generation</div>
-                        - Sparfloxacin<br>- Gatifloxacin<br>- Grepafloxacin
+- Sparfloxacin<br>- Gatifloxacin<br>- Grepafloxacin
                       </td>
                     </tr>
                     <tr>
                       <td style="border:1px solid #334155;padding:7px 8px;vertical-align:top">
                         <div style="font-weight:700;background:#e2e8f0;padding:2px 6px;margin:-7px -8px 6px -8px">Fourth generation</div>
-                        - *Moxifloxacin<br>- Trovafloxacin<br>- Gemifloxacin
+- *Moxifloxacin<br>- Trovafloxacin<br>- Gemifloxacin
                       </td>
                     </tr>
                   </tbody>
@@ -2831,243 +2641,197 @@ async function hpvcDownloadPng(){
         <div class="ht-hint-sm">เมื่อเลือกจากรายการที่ระบบแนะนำ ระบบจะเติมหน่วยและค่าอ้างอิงให้อัตโนมัติ</div>
         <div class="ht-row2">
           <div><label>หน่วยวัด</label><input type="text" placeholder="เช่น U/L" value="${esc(l.unit)}" oninput="htUpdateLab(${i},'unit',this.value)"></div>
-          <div><label>ค่าอ้างอิงปกติ</label><input type="text" placeholder="เช่น <40" value="${esc(l.ref)}" oninput="htUpdateLab(${i},'ref',this.value)"></div>
+          <div><label>ค่าอ้างอิงปกติ (ถ้ามี)</label><input type="text" placeholder="เช่น <40" value="${esc(l.ref)}" oninput="htUpdateLab(${i},'ref',this.value)"></div>
         </div>
-        <div class="ht-period-box">
-          <label style="margin-top:0">ผลตรวจรายวัน * <span style="font-weight:400;color:#64748b">(บันทึกได้หลายวัน)</span></label>
-          ${l.rows.map((row,ri)=>`
-            <div class="ht-lab-row">
-              <input type="text" class="be-date ht-date" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" value="${esc(formatDateInput(row.date))}" oninput="formatDateEntry(this);htUpdateLabRow(${i},${ri},'date',this.value)" onchange="formatDateEntry(this)">
-              <input type="text" placeholder="เช่น 1.5" value="${esc(row.value)}" oninput="htUpdateLabRow(${i},${ri},'value',this.value)">
-              <button type="button" class="ht-del-x" title="ลบแถว" onclick="htDelLabRow(${i},${ri})">✕</button>
-            </div>
-          `).join('')}
-          <button type="button" class="ht-add-row-dashed" onclick="htAddLabRow(${i})">+ เพิ่มแถว</button>
-        </div>
+        <div style="margin-top:8px;font-weight:700;font-size:14.5px!important;color:#334155;margin-bottom:4px">ข้อมูลวันที่ตรวจและค่าผลตรวจ</div>
+        ${l.rows.map((row,ri)=>`
+          <div class="ht-lab-row">
+            <input type="text" class="be-date ht-date" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" value="${esc(formatDateInput(row.date))}" oninput="formatDateEntry(this);htUpdateLabRow(${i},${ri},'date',this.value)" onchange="formatDateEntry(this)">
+            <input type="text" placeholder="ค่าผลตรวจ" value="${esc(row.value)}" oninput="htUpdateLabRow(${i},${ri},'value',this.value)">
+            <button type="button" class="ht-del-x" title="ลบแถว" onclick="htDelLabRow(${i},${ri})">✕</button>
+          </div>
+        `).join('')}
+        <button type="button" class="ht-add-row-dashed" onclick="htAddLabRow(${i})">+ เพิ่มแถวข้อมูลผลแล็บ</button>
       </div>`).join('');
-
-    drawTimeline();
   }
 
-  window.htUpdateDrug=(i,k,v)=>{drugs[i][k]=v;drawTimeline();};
-  window.htDelDrug=i=>{drugs.splice(i,1);renderInputs();};
-  window.htAddDrugPeriod=i=>{drugs[i].periods.push({dose:'',start:'',stop:'',timeFirst:'',timeLast:'',unknownStart:false,ongoing:false});renderInputs();};
-  window.htDelDrugPeriod=(i,pi)=>{drugs[i].periods.splice(pi,1);renderInputs();};
-  window.htUpdatePeriod=(i,pi,k,v)=>{drugs[i].periods[pi][k]=(k==='start'||k==='stop')?parseDateToISO(v):v;drawTimeline();};
+  window.htUpdateDrug=(i,k,v)=>{drugs[i][k]=v;renderSVG();};
+  window.htUpdatePeriod=(i,pi,k,v)=>{drugs[i].periods[pi][k]=v;renderSVG();};
+  window.htAddDrugPeriod=(i)=>{drugs[i].periods.push({dose:'',start:'',stop:'',timeFirst:'',timeLast:'',unknownStart:false,ongoing:false});renderInputs();renderSVG();};
+  window.htDelDrugPeriod=(i,pi)=>{drugs[i].periods.splice(pi,1);renderInputs();renderSVG();};
+  window.htDelDrug=i=>{drugs.splice(i,1);renderInputs();renderSVG();};
 
-  window.htUpdateRx=(i,k,v)=>{rxs[i][k]=k==='date'?parseDateToISO(v):v;drawTimeline();};
-  window.htDelRx=i=>{rxs.splice(i,1);renderInputs();};
+  window.htUpdateRx=(i,k,v)=>{rxs[i][k]=v;renderSVG();};
+  window.htDelRx=i=>{rxs.splice(i,1);renderInputs();renderSVG();};
 
-  window.htUpdateLab=(i,k,v)=>{labs[i][k]=v;drawTimeline();};
+  window.htUpdateLab=(i,k,v)=>{labs[i][k]=v;renderSVG();};
   window.htUpdateLabName=(i,v)=>{
     labs[i].name=v;
-    const key=Object.keys(LAB_DEFAULTS).find(k=>k.toLowerCase()===v.trim().toLowerCase());
-    if(key){
-      labs[i].unit=LAB_DEFAULTS[key].unit;
-      labs[i].ref=LAB_DEFAULTS[key].ref;
+    const def=LAB_DEFAULTS[v.trim()];
+    if(def){
+      labs[i].unit=def.unit;
+      labs[i].ref=def.ref;
       renderInputs();
-      return;
     }
-    drawTimeline();
+    renderSVG();
   };
-  window.htDelLab=i=>{labs.splice(i,1);renderInputs();};
-  window.htAddLabRow=i=>{labs[i].rows.push({date:'',value:''});renderInputs();};
-  window.htDelLabRow=(i,ri)=>{
-    if(labs[i].rows.length>1)labs[i].rows.splice(ri,1);
-    else labs[i].rows=[{date:'',value:''}];
-    renderInputs();
-  };
-  window.htUpdateLabRow=(i,ri,k,v)=>{labs[i].rows[ri][k]=k==='date'?parseDateToISO(v):v;drawTimeline();};
+  window.htUpdateLabRow=(i,ri,k,v)=>{labs[i].rows[ri][k]=v;renderSVG();};
+  window.htAddLabRow=i=>{labs[i].rows.push({date:'',value:''});renderInputs();renderSVG();};
+  window.htDelLabRow=(i,ri)=>{labs[i].rows.splice(ri,1);if(!labs[i].rows.length)labs[i].rows.push({date:'',value:''});renderInputs();renderSVG();};
+  window.htDelLab=i=>{labs.splice(i,1);renderInputs();renderSVG();};
 
-  byId('ht_addDrug').onclick=()=>{drugs.push({name:'',color:'blue',periods:[{dose:'',start:'',stop:'',timeFirst:'',timeLast:'',unknownStart:false,ongoing:false}]});renderInputs();};
-  byId('ht_addRx').onclick=()=>{rxs.push({name:'',date:''});renderInputs();};
-  byId('ht_addLab').onclick=()=>{labs.push({name:'',unit:'',ref:'',rows:[{date:'',value:''}]});renderInputs();};
-  byId('ht_saveGraph').onclick=()=>{drawTimeline();};
-  ['ht_hosp','ht_ptName','ht_ptHN','ht_ptAN','ht_author','ht_docDate','ht_note'].forEach(id=>byId(id).addEventListener('input',drawTimeline));
+  byId('ht_addDrug').onclick=()=>{drugs.push({name:'',color:'blue',periods:[{dose:'',start:'',stop:'',timeFirst:'',timeLast:'',unknownStart:false,ongoing:false}]});renderInputs();renderSVG();};
+  byId('ht_addRx').onclick=()=>{rxs.push({name:'',date:''});renderInputs();renderSVG();};
+  byId('ht_addLab').onclick=()=>{labs.push({name:'',unit:'',ref:'',rows:[{date:'',value:''}]});renderInputs();renderSVG();};
+  if(byId('ht_saveGraph'))byId('ht_saveGraph').onclick=()=>{renderSVG();byId('ht_captureArea').scrollIntoView({behavior:'smooth',block:'nearest'});};
+  ['ht_hosp','ht_ptName','ht_ptHN','ht_ptAN','ht_author','ht_docDate','ht_note'].forEach(id=>{if(byId(id))byId(id).oninput=renderSVG;});
 
-  function drawTimeline(){
-    const scrollBox = document.querySelector('.ht-svg-scroll');
-    if(!scrollBox) return;
+  function renderSVG(){
+    byId('ht_viewHosp').textContent=byId('ht_hosp').value||'โรงพยาบาลมหาสารคาม';
+    byId('ht_viewPt').textContent=`ผู้ป่วย: ${byId('ht_ptName').value||'-'}  |  HN: ${byId('ht_ptHN').value||'-'}  |  AN: ${byId('ht_ptAN').value||'-'}`;
+    byId('ht_viewNote').textContent=byId('ht_note').value||'-';
+    byId('ht_viewFooter').textContent=`จัดทำโดย: ${byId('ht_author').value||'-'}  |  วันที่จัดทำ: ${formatBEDate(byId('ht_docDate').value)}`;
 
-    if(byId('ht_viewHosp')) byId('ht_viewHosp').textContent = byId('ht_hosp').value || 'โรงพยาบาลมหาสารคาม';
-    const ptName = byId('ht_ptName') ? byId('ht_ptName').value.trim() : '';
-    const hn = byId('ht_ptHN') ? byId('ht_ptHN').value.trim() : '';
-    const an = byId('ht_ptAN') ? byId('ht_ptAN').value.trim() : '';
-    const metaParts = [];
-    if(ptName) metaParts.push('ชื่อ-สกุล: '+ptName);
-    if(hn) metaParts.push('HN: '+hn);
-    if(an) metaParts.push('AN: '+an);
-    if(byId('ht_viewPt')) byId('ht_viewPt').textContent = metaParts.join(' | ');
-    if(byId('ht_viewNote')) byId('ht_viewNote').textContent = byId('ht_note') ? (byId('ht_note').value || '-') : '-';
-    const author = byId('ht_author') ? byId('ht_author').value.trim() : '';
-    const docDate = byId('ht_docDate') ? byId('ht_docDate').value : '';
-    if(byId('ht_viewFooter')) byId('ht_viewFooter').textContent = (author ? 'จัดทำโดย: '+author : '') + (author && docDate ? ' | ' : '') + (docDate ? 'วันที่จัดทำ: '+formatBEDate(docDate) : '');
+    const allDates=[];
+    drugs.forEach(d=>d.periods.forEach(p=>{const s=parseDateToISO(p.start),e=parseDateToISO(p.stop);if(s)allDates.push(s);if(e)allDates.push(e);}));
+    rxs.forEach(r=>{const rd=parseDateToISO(r.date);if(rd)allDates.push(rd);});
+    labs.forEach(l=>l.rows.forEach(r=>{const ld=parseDateToISO(r.date);if(ld)allDates.push(ld);}));
 
-    if(byId('ht_viewLabs')) byId('ht_viewLabs').innerHTML = '';
+    const validDates=[...new Set(allDates)].sort();
+    const minT=validDates.length?new Date(validDates[0]).getTime():Date.now()-86400000*7;
+    const maxT=validDates.length?new Date(validDates[validDates.length-1]).getTime():Date.now();
+    const span=Math.max(maxT-minT,86400000*2);
 
-    const dateSet = new Set();
-    drugs.forEach(d => d.periods.forEach(p => { if(p.start) dateSet.add(p.start); if(p.stop) dateSet.add(p.stop); }));
-    rxs.forEach(r => { if(r.date) dateSet.add(r.date); });
-    labs.forEach(l => l.rows.forEach(r => { if(r.date) dateSet.add(r.date); }));
-    const sortedDates = Array.from(dateSet).filter(d=>parseDateToISO(d)).sort((a,b) => a.localeCompare(b));
+    const W=840,left=195,right=W-36,plotW=right-left;
+    const xOf=ds=>{
+      const iso=parseDateToISO(ds);
+      if(!iso)return left;
+      const t=new Date(iso).getTime();
+      return left + ((t-minT)/span)*plotW;
+    };
 
-    const validDrugs = drugs.filter(d => d.name || d.periods.some(p => p.start || p.stop || p.dose));
-    const validRxs = rxs.filter(r => r.date || r.name);
-    const validLabs = labs.filter(l => l.name && l.rows.some(r => r.date || r.value));
+    const rowH=44;
+    const activeDrugs=drugs.filter(d=>d.name.trim()||d.periods.some(p=>p.start||p.stop||p.unknownStart||p.ongoing));
+    const activeLabs=labs.filter(l=>l.name.trim() && l.rows.some(r=>r.date||r.value));
+    const drugStartY=82;
+    const drugEndY=drugStartY + Math.max(activeDrugs.length,1)*rowH;
+    const labStartY=drugEndY + (activeLabs.length?28:10);
+    const labEndY=labStartY + activeLabs.length*38;
+    const axisY=labEndY + 18;
+    const totalH=axisY + 48;
 
-    if(!sortedDates.length){
-      scrollBox.innerHTML = '<svg id="ht_svg" width="820" height="200" viewBox="0 0 820 200"><line x1="175" y1="70" x2="765" y2="70" stroke="#cbd5e1" stroke-width="2"/><text x="410" y="110" text-anchor="middle" fill="#94a3b8" font-size="14">กรอกวันที่เริ่มยา / หยุดยา / อาการแพ้ / ผลแล็บ เพื่อแสดงเส้น Timeline</text></svg>';
-      return;
-    }
+    let s=`<defs><style>.lbl{font-family:'TH SarabunNew',sans-serif;fill:#1e293b}.sm{font-size:13px;fill:#475569}.md{font-size:15.5px;font-weight:700}.rx{font-size:14.5px;fill:#dc2626;font-weight:700}</style></defs>`;
 
-    const yearGroups = {};
-    sortedDates.forEach(d => {
-      const yBE = Number(d.slice(0,4)) + 543;
-      if(!yearGroups[yBE]) yearGroups[yBE] = [];
-      yearGroups[yBE].push(d);
-    });
-    const years = Object.keys(yearGroups).sort((a,b) => Number(a) - Number(b));
-
-    let html = '';
-
-    years.forEach((yr, yrIdx) => {
-      const yrDates = yearGroups[yr];
-      const padL = 185, padR = 55;
-      const colW = Math.max(92, Math.min(140, Math.floor(620 / Math.max(1, yrDates.length))));
-      const W = Math.max(820, padL + padR + yrDates.length * colW);
-      const xStart = padL + 15;
-      const xEnd = W - padR;
-
-      const xOf = (dateStr) => {
-        const idx = yrDates.indexOf(dateStr);
-        if(idx === -1) return null;
-        if(yrDates.length === 1) return (xStart + xEnd) / 2;
-        return xStart + (idx / (yrDates.length - 1)) * (xEnd - xStart);
-      };
-
-      const yrRxs = validRxs.filter(r => r.date && (Number(r.date.slice(0,4)) + 543) == yr);
-      const topOffset = 76;
-      const rowH = 54;
-      const drugsInYear = validDrugs.filter(d => d.periods.some(p => {
-        const yS = p.start ? Number(p.start.slice(0,4)) + 543 : null;
-        const yE = p.stop ? Number(p.stop.slice(0,4)) + 543 : null;
-        return (yS == yr || yE == yr || (yS && yE && yS < yr && yE > yr) || (yS && p.ongoing && yS <= yr));
-      }));
-      const labRowH = 44;
-      const labsInYear = validLabs.filter(l => l.rows.some(r => r.date && (Number(r.date.slice(0,4))+543)==yr));
-      const H = topOffset + Math.max(1, drugsInYear.length) * rowH + labsInYear.length * labRowH + (yrRxs.length ? 105 : 34);
-
-      let s = `<div style="margin-bottom:14px">`;
-      if(years.length > 1 || yrIdx === 0){
-        s += `<div style="display:flex;align-items:center;gap:8px;margin:2px 0 6px 4px"><span style="background:#0f172a;color:#fff;padding:2px 12px;border-radius:999px;font-weight:700;font-size:14.5px">ช่วงปี พ.ศ. ${yr}</span><span style="color:#64748b;font-size:13.5px">(เรียงวันที่ ${yrDates.length} จุด)</span></div>`;
-      }
-      s += `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;font-family:'TH SarabunNew',sans-serif">`;
-
-      s += `<line x1="${xStart - 16}" y1="${topOffset}" x2="${xEnd + 24}" y2="${topOffset}" stroke="#1e293b" stroke-width="2"/>`;
-      s += `<polygon points="${xEnd + 24},${topOffset - 5} ${xEnd + 34},${topOffset} ${xEnd + 24},${topOffset + 5}" fill="#1e293b"/>`;
-
-      yrDates.forEach(dt => {
-        const x = xOf(dt);
-        const label = fmtShortBE(dt);
-        s += `<line x1="${x}" y1="${topOffset}" x2="${x}" y2="${H - 18}" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,4"/>`;
-        s += `<line x1="${x}" y1="${topOffset - 5}" x2="${x}" y2="${topOffset + 5}" stroke="#1e293b" stroke-width="1.5"/>`;
-        s += `<text x="${x}" y="${topOffset - 10}" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">${esc(label)}</text>`;
-      });
-
-      let curY = topOffset + 34;
-      drugsInYear.forEach(d => {
-        const col = COLOR_MAP[d.color] || '#1d4ed8';
-        s += `<text x="12" y="${curY + 4}" font-size="16" font-weight="700" fill="${col}">${esc(d.name || 'ยา')}</text>`;
-        s += `<line x1="${xStart - 16}" y1="${curY}" x2="${xEnd + 16}" y2="${curY}" stroke="#f1f5f9" stroke-width="1"/>`;
-
-        d.periods.forEach(p => {
-          const yS = p.start ? Number(p.start.slice(0,4)) + 543 : null;
-          const yE = p.stop ? Number(p.stop.slice(0,4)) + 543 : null;
-          if(!(yS == yr || yE == yr || (yS && yE && yS < yr && yE > yr) || (yS && p.ongoing && yS <= yr))) return;
-
-          const startInYr = p.start && yS == yr;
-          const stopInYr = p.stop && yE == yr;
-          let x1 = startInYr ? xOf(p.start) : (xStart - 12);
-          let x2 = stopInYr ? xOf(p.stop) : (xEnd + 14);
-          if(x1 === null) x1 = xStart - 12;
-          if(x2 === null) x2 = xEnd + 14;
-          if(x2 < x1) { const t = x1; x1 = x2; x2 = t; }
-
-          s += `<line x1="${x1}" y1="${curY}" x2="${x2}" y2="${curY}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;
-
-          if(!startInYr || p.unknownStart){
-            s += `<polygon points="${x1 - 7},${curY} ${x1 + 3},${curY - 6} ${x1 + 3},${curY + 6}" fill="${col}"/>`;
-          }else{
-            s += `<circle cx="${x1}" cy="${curY}" r="6" fill="#fff" stroke="${col}" stroke-width="2.5"/>`;
-            if(p.timeFirst) s += `<text x="${x1}" y="${curY + 18}" text-anchor="middle" font-size="12" fill="#475569">${esc(p.timeFirst)}</text>`;
-          }
-
-          if(!stopInYr && p.ongoing){
-            s += `<polygon points="${x2 + 7},${curY} ${x2 - 3},${curY - 6} ${x2 - 3},${curY + 6}" fill="${col}"/>`;
-          }else if(stopInYr){
-            s += `<circle cx="${x2}" cy="${curY}" r="6" fill="#fff" stroke="${col}" stroke-width="2.5"/>`;
-            s += `<circle cx="${x2}" cy="${curY}" r="2.8" fill="${col}"/>`;
-            if(p.timeLast) s += `<text x="${x2}" y="${curY + 18}" text-anchor="middle" font-size="12" fill="#475569">${esc(p.timeLast)}</text>`;
-          }
-
-          if(p.dose){
-            s += `<text x="${(x1 + x2)/2}" y="${curY - 10}" text-anchor="middle" font-size="13.5" font-weight="600" fill="${col}">${esc(p.dose)}</text>`;
-          }
-        });
-        curY += rowH;
-      });
-
-      if(labsInYear.length){
-        curY += 4;
-        labsInYear.forEach(l => {
-          s += `<line x1="12" y1="${curY - 18}" x2="${xEnd + 16}" y2="${curY - 18}" stroke="#e2e8f0" stroke-width="1"/>`;
-          s += `<text x="12" y="${curY + 2}" font-size="15.5" font-weight="700" fill="#7c3aed">${esc(l.name)}${l.unit?' <tspan font-weight="400" fill="#64748b" font-size="13">('+esc(l.unit)+')</tspan>':''}</text>`;
-          if(l.ref){
-            s += `<text x="12" y="${curY + 17}" font-size="12" fill="#64748b">Ref: ${esc(l.ref)}</text>`;
-          }
-          l.rows.forEach(row => {
-            if(!row.date || (Number(row.date.slice(0,4))+543)!=yr) return;
-            const x = xOf(row.date);
-            if(x === null) return;
-            const parsed = parseRefFlag(row.value, l.ref);
-            const pillBg = parsed.flag==='high' ? '#fef2f2' : (parsed.flag==='low' ? '#eff6ff' : '#f5f3ff');
-            const pillBd = parsed.flag==='high' ? '#f87171' : (parsed.flag==='low' ? '#60a5fa' : '#c4b5fd');
-            const pillFg = parsed.flag==='high' ? '#b91c1c' : (parsed.flag==='low' ? '#1d4ed8' : '#5b21b6');
-            const wPill = Math.max(44, parsed.text.length * 8 + 14);
-            s += `<rect x="${x - wPill/2}" y="${curY - 12}" width="${wPill}" height="24" rx="6" fill="${pillBg}" stroke="${pillBd}" stroke-width="1.3"/>`;
-            s += `<text x="${x}" y="${curY + 5}" text-anchor="middle" font-size="13.5" font-weight="700" fill="${pillFg}">${esc(parsed.text)}</text>`;
-          });
-          curY += labRowH;
-        });
-      }
-
-      if(yrRxs.length){
-        const rxMarkerY = curY + 10;
-        const rxBoxY = rxMarkerY + 12;
-        yrRxs.forEach(r => {
-          const x = xOf(r.date);
-          if(x === null) return;
-          const rxTxt = esc(r.name || 'ADR');
-          const boxW = Math.max(76, rxTxt.length * 7.5 + 18);
-          s += `<line x1="${x}" y1="${topOffset + 4}" x2="${x}" y2="${rxMarkerY - 7}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>`;
-          s += `<polygon points="${x - 6},${rxMarkerY - 7} ${x + 6},${rxMarkerY - 7} ${x},${rxMarkerY + 2}" fill="#dc2626"/>`;
-          s += `<rect x="${x - boxW/2}" y="${rxBoxY}" width="${boxW}" height="28" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>`;
-          s += `<text x="${x}" y="${rxBoxY + 18}" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">${rxTxt}</text>`;
-        });
-      }
-
-      s += `</svg></div>`;
-      html += s;
+    validDates.forEach(ds=>{
+      const x=xOf(ds);
+      s+=`<line x1="${x}" y1="${drugStartY-26}" x2="${x}" y2="${axisY}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
     });
 
-    scrollBox.innerHTML = html;
+    const activeRxs=rxs.filter(r=>r.name.trim()||r.date);
+    activeRxs.forEach(r=>{
+      if(!r.date)return;
+      const x=xOf(r.date);
+      s+=`<line x1="${x}" y1="48" x2="${x}" y2="${axisY}" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+      s+=`<text x="${x}" y="22" text-anchor="middle" class="lbl rx">${esc(r.name||'ADR')}</text>`;
+      s+=`<text x="${x}" y="37" text-anchor="middle" class="lbl sm" style="fill:#b91c1c">${fmtShortBE(r.date)}</text>`;
+      s+=`<polygon points="${x-6},42 ${x+6},42 ${x},52" fill="#dc2626"/>`;
+    });
+
+    activeDrugs.forEach((d,idx)=>{
+      const y=drugStartY + idx*rowH + 14;
+      const col=COLOR_MAP[d.color]||'#1d4ed8';
+      s+=`<text x="${left-12}" y="${y+5}" text-anchor="end" class="lbl md" style="fill:${col}">${esc(d.name||'ไม่ระบุชื่อยา')}</text>`;
+      s+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#f1f5f9" stroke-width="1"/>`;
+
+      d.periods.forEach(p=>{
+        const x1=p.unknownStart ? left-8 : (p.start ? xOf(p.start) : left);
+        const x2=p.ongoing ? right+8 : (p.stop ? xOf(p.stop) : (p.start ? xOf(p.start) : left+40));
+        const sx=Math.min(x1,x2), ex=Math.max(x1,x2);
+
+        s+=`<line x1="${sx}" y1="${y}" x2="${ex}" y2="${y}" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/>`;
+
+        if(p.dose){
+          s+=`<text x="${(sx+ex)/2}" y="${y-8}" text-anchor="middle" class="lbl sm" style="fill:#334155">${esc(p.dose)}</text>`;
+        }
+
+        if(p.unknownStart){
+          s+=`<polygon points="${sx-6},${y} ${sx+3},${y-5} ${sx+3},${y+5}" fill="${col}"/>`;
+        }else if(p.start){
+          s+=`<circle cx="${sx}" cy="${y}" r="5.5" fill="#fff" stroke="${col}" stroke-width="2.5"/>`;
+          if(p.timeFirst) s+=`<text x="${sx}" y="${y+16}" text-anchor="middle" class="lbl sm" style="font-size:11.5px;fill:#64748b">${esc(p.timeFirst)}</text>`;
+        }
+
+        if(p.ongoing){
+          s+=`<polygon points="${ex+6},${y} ${ex-3},${y-5} ${ex-3},${y+5}" fill="${col}"/>`;
+        }else if(p.stop){
+          s+=`<circle cx="${ex}" cy="${y}" r="5.5" fill="#fff" stroke="${col}" stroke-width="2.5"/>`;
+          s+=`<circle cx="${ex}" cy="${y}" r="2.2" fill="${col}"/>`;
+          if(p.timeLast) s+=`<text x="${ex}" y="${y+16}" text-anchor="middle" class="lbl sm" style="font-size:11.5px;fill:#64748b">${esc(p.timeLast)}</text>`;
+        }
+      });
+    });
+
+    if(!activeDrugs.length){
+      s+=`<text x="${(left+right)/2}" y="${drugStartY+18}" text-anchor="middle" class="lbl sm" style="fill:#94a3b8">เพิ่มรายการยาทางด้านซ้ายเพื่อแสดงกราฟ Timeline</text>`;
+    }
+
+    if(activeLabs.length){
+      s+=`<line x1="16" y1="${labStartY-12}" x2="${right}" y2="${labStartY-12}" stroke="#cbd5e1" stroke-dasharray="4,4"/>`;
+      activeLabs.forEach((l,li)=>{
+        const ly=labStartY + li*38 + 14;
+        s+=`<text x="${left-12}" y="${ly+4}" text-anchor="end" class="lbl md" style="fill:#6d28d9">${esc(l.name)}${l.unit?` (${esc(l.unit)})`:''}</text>`;
+        l.rows.forEach(row=>{
+          if(!row.date && !row.value)return;
+          const x=row.date?xOf(row.date):left;
+          const pf=parseRefFlag(row.value,l.ref);
+          const fcol=pf.flag==='high'||pf.flag==='low'?'#dc2626':'#7c3aed';
+          s+=`<circle cx="${x}" cy="${ly}" r="4.5" fill="${fcol}"/>`;
+          s+=`<text x="${x}" y="${ly-8}" text-anchor="middle" class="lbl sm" style="font-weight:700;fill:${fcol}">${esc(pf.text)}</text>`;
+        });
+      });
+    }
+
+    s+=`<line x1="${left-8}" y1="${axisY}" x2="${right+8}" y2="${axisY}" stroke="#334155" stroke-width="2"/>`;
+    validDates.forEach(ds=>{
+      const x=xOf(ds);
+      s+=`<line x1="${x}" y1="${axisY-4}" x2="${x}" y2="${axisY+5}" stroke="#334155" stroke-width="1.5"/>`;
+      s+=`<text x="${x}" y="${axisY+22}" text-anchor="middle" class="lbl sm" style="font-weight:700">${fmtShortBE(ds)}</text>`;
+    });
+
+    const svg=byId('ht_svg');
+    svg.setAttribute('width',W);
+    svg.setAttribute('height',totalH);
+    svg.setAttribute('viewBox',`0 0 ${W} ${totalH}`);
+    svg.innerHTML=s;
+
+    const tags=[];
+    activeLabs.forEach(l=>{
+      l.rows.forEach(row=>{
+        if(!row.date && !row.value)return;
+        const pf=parseRefFlag(row.value,l.ref);
+        tags.push(`<span class="ht-lab-pill">${esc(l.name)}: ${esc(pf.text)}${l.unit?' '+esc(l.unit):''}${row.date?' ('+fmtShortBE(row.date)+')':''}</span>`);
+      });
+    });
+    byId('ht_viewLabs').innerHTML=tags.join('');
   }
 
-  byId('ht_dlPng').onclick=async()=>{const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#fff'});const a=document.createElement('a');a.download='drug-allergy-timeline.png';a.href=c.toDataURL('image/png');a.click();};
-  byId('ht_copyImg').onclick=async()=>{try{const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#fff'});c.toBlob(async b=>{if(navigator.clipboard&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);alert('คัดลอกรูปภาพแล้ว');}});}catch(e){}};
   renderInputs();
+  renderSVG();
+
+  byId('ht_dlPng').onclick=async()=>{
+    const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#ffffff'});
+    const a=document.createElement('a');
+    a.download='drug-allergy-timeline.png';
+    a.href=c.toDataURL('image/png');
+    a.click();
+  };
+  byId('ht_copyImg').onclick=async()=>{
+    const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#ffffff'});
+    c.toBlob(async blob=>{
+      try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);alert('คัดลอกรูปภาพแล้ว');}
+      catch(e){alert('เบราว์เซอร์ไม่รองรับการคัดลอกรูปภาพโดยตรง กรุณากดดาวน์โหลด PNG');}
+    });
+  };
 })();
-buildADRForm();
-updateMALA();
 </script>
 </body></html>
