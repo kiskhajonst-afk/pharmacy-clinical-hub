@@ -559,7 +559,198 @@
 .ht-lab-row .be-date-wrap{flex:1.15;min-width:0}
 .hpvc-sheet .be-date-wrap{vertical-align:middle}
 @media print{.be-date-picker-icon,.be-date-native{display:none!important}.be-date-wrap{display:inline}}
-</style></head><body>
+</style>
+
+<style id="beautiful-upgrade-css">
+  /* อัปเกรดหน้าแนวทางการจัดการผู้ป่วยแพ้ยาให้ดูละมุนและทันสมัยขึ้น */
+  .proto-card {
+    border-radius: 18px !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
+    border-width: 1.5px !important;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease !important;
+  }
+  .proto-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1) !important;
+  }
+  .proto-card.active-proto {
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18) !important;
+    border-width: 2px !important;
+  }
+
+  /* สไตล์สำหรับ Fentanyl Calculator, Heparin OD และ Paracetamol OD */
+  .fz-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .fz-layout { grid-template-columns: 1fr; }
+  }
+  .fz-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+  }
+  .fz-head {
+    padding: 12px 16px;
+    background: #ecfeff;
+    border-bottom: 1px solid #cffafe;
+    color: #0e7490;
+    font-weight: 800;
+    font-size: 20px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .fz-head.hep { background: #fdf2f8; border-bottom-color: #fbcfe8; color: #be185d; }
+  .fz-head.para { background: #fff7ed; border-bottom-color: #fed7aa; color: #c2410c; }
+  .fz-badge {
+    font-size: 13.5px !important;
+    font-weight: 600;
+    color: #475569;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .fz-body { padding: 14px 16px; }
+  .fz-grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .fz-grid2 { grid-template-columns: 1fr; }
+  }
+  .fz-field label {
+    display: block;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+  .fz-field input, .fz-field select {
+    width: 100%;
+    padding: 7px 11px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #0f172a;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .fz-field input:focus, .fz-field select:focus {
+    outline: none;
+    border-color: #0891b2;
+    box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+  }
+  .fz-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 6px 0 8px;
+  }
+  .fz-chips button {
+    border: 1.5px solid #99f6e4;
+    background: #f0fdfa;
+    color: #0f766e;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .16s ease;
+  }
+  .fz-chips button[aria-pressed="true"] {
+    background: #0e7490;
+    border-color: #0e7490;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(14, 116, 144, 0.25);
+  }
+  .fz-ck {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+  }
+  .fz-ck:last-child { border-bottom: 0; }
+  .fz-ck input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: #0e7490;
+    flex-shrink: 0;
+  }
+  .fz-ck small { display: block; color: #64748b; font-size: 14.5px !important; }
+  .fz-res-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .fz-tile {
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0e7490;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+  }
+  .fz-tile.red { border-left-color: #dc2626; background: #fef2f2; }
+  .fz-tile.amber { border-left-color: #d97706; background: #fffbeb; }
+  .fz-tile.green { border-left-color: #059669; background: #f0fdf4; }
+  .fz-tile.blue { border-left-color: #2563eb; background: #eff6ff; }
+  .fz-tile small { display: block; color: #64748b; font-size: 14px !important; }
+  .fz-tile b { display: block; font-size: 20px !important; color: #0f172a; margin: 2px 0; }
+  .fz-alerts {
+    list-style: none;
+    margin: 8px 0 12px;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .fz-alerts li {
+    padding: 7px 12px;
+    border-radius: 10px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    font-weight: 600;
+  }
+  .fz-alerts li.danger {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+  }
+  .fz-verdict {
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    background: #ecfeff;
+    color: #0e7490;
+    border: 1px solid #a5f3fc;
+  }
+  .fz-verdict.danger { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+  .fz-verdict.warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+  .fz-copy-btn {
+    width: 100%;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+    color: #fff;
+    font-weight: 700;
+    font-size: 18px !important;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+  }
+</style>
+</head><body>
 
 <!-- รายการยาแนะนำสำหรับทุกช่อง "ยาที่สงสัย" และ Timeline -->
 <datalist id="commonDrugPresets">
@@ -626,7 +817,7 @@
         <h2 class="section">บริการหลัก</h2>
         <div class="grid home-services">
           <article class="card"><div class="cardtop"><div class="ico">▤</div><span class="tag">Drug information</span></div><h3>แนวทางการจัดการผู้ป่วยแพ้ยา</h3><p>รวมแนวทางประเมินและจัดการผู้ป่วยแพ้ยา การแพ้ข้ามกลุ่ม และเอกสารประกอบ</p><div class="cardfoot"><span>Allergy protocols</span><button class="link" onclick="go('protocol')">เข้าสู่เมนู →</button></div></article>
-          <article class="card"><div class="cardtop"><div class="ico">☑</div><span class="tag">Assessment tools</span></div><h3>แบบประเมินทางคลินิก</h3><p>Naranjo, RegiSCAR, EuroSCAR, SJS/TEN, ADR, MALA, แบบรายงาน HPVC และ Drug Allergy Timeline</p><div class="cardfoot"><span>8 เครื่องมือ</span><button class="link" onclick="go('assess')">เข้าสู่เมนู →</button></div></article>
+          <article class="card"><div class="cardtop"><div class="ico">☑</div><span class="tag">Assessment tools</span></div><h3>แบบประเมินทางคลินิก</h3><p>Naranjo, RegiSCAR, EuroSCAR, SJS/TEN, ADR, MALA, แบบรายงาน HPVC และ Drug Allergy Timeline</p><div class="cardfoot"><span>11 เครื่องมือ</span><button class="link" onclick="go('assess')">เข้าสู่เมนู →</button></div></article>
         </div>
         <h2 class="section">แบบประเมินที่มีในระบบ</h2>
         <div class="home-assessment-strip" aria-label="รายการแบบประเมิน เลื่อนซ้ายหรือขวาเพื่อดูเพิ่มเติม">
@@ -1311,6 +1502,27 @@
           <div class="assessment-row"><div><h3>แบบประเมิน Adverse Drug Reaction (ADR)</h3><p>จำแนก Type A/B, Naranjo, Preventability และ NCC MERP</p></div><button class="btn primary" onclick="openADRAssessment()">เริ่มประเมิน</button></div>
           <div class="assessment-row"><div><h3>แนวทางการประเมิน Metformin Associated Lactic Acidosis (MALA)</h3><p>ประเมินผู้ป่วยสงสัย MALA, ทบทวนสาเหตุ และแนวทางการปรับขนาด Metformin ตาม eGFR</p></div><button class="btn primary" onclick="openMALAAssessment()">เริ่มประเมิน</button></div>
           <div class="assessment-row"><div><h3>แบบรายงานเหตุการณ์ไม่พึงประสงค์จากการใช้ผลิตภัณฑ์สุขภาพ (HPVC)</h3><p>แบบฟอร์มรายงาน HPVC โรงพยาบาลมหาสารคาม กรอกข้อมูล พิมพ์ PDF หรือบันทึกเป็น PNG ได้</p></div><button class="btn primary" onclick="go('hpvcForm')">เริ่มกรอก</button></div>
+          <div class="assessment-row">
+            <div>
+              <h3>Fentanyl Calculator &amp; Chest wall rigidity</h3>
+              <p>คำนวณขนาด fentanyl (TBW/IBW/AdjBW), ความเข้มข้น infusion, ตรวจสอบคำสั่ง/ปั๊ม และประเมินปัจจัยเสี่ยง</p>
+            </div>
+            <button class="btn primary" onclick="go('fentanylPage')">เริ่มประเมิน</button>
+          </div>
+          <div class="assessment-row">
+            <div>
+              <h3>Heparin OD (UFH / Enoxaparin)</h3>
+              <p>ประเมินภาวะได้รับ UFH / Enoxaparin เกินขนาด และคำนวณขนาด Protamine sulfate</p>
+            </div>
+            <button class="btn primary" onclick="go('heparinODPage')">เริ่มประเมิน</button>
+          </div>
+          <div class="assessment-row">
+            <div>
+              <h3>Paracetamol OD</h3>
+              <p>ประเมินปริมาณที่กิน (≥ 150 mg/kg), เทียบเส้น treatment line 150 ใน nomogram และคำนวณ NAC 21 ชม.</p>
+            </div>
+            <button class="btn primary" onclick="go('paraODPage')">เริ่มประเมิน</button>
+          </div>
         </div>
       </section>
 
@@ -1963,6 +2175,212 @@
         </div>
       </section>
 
+      <!-- 1. หน้าคำนวณ Fentanyl -->
+      <section id="fentanylPage" class="page">
+        <button class="btn" onclick="go('assess')" style="margin-bottom:10px">← กลับไปแบบประเมิน</button>
+        <div class="eyebrow">CLINICAL CALCULATOR / HIGH ALERT DRUG</div>
+        <h1 class="heading">Fentanyl Calculator &amp; Chest wall rigidity</h1>
+        <p class="sub">คำนวณขนาด fentanyl สำหรับผู้ใหญ่ ตรวจสอบคำสั่ง/ปั๊ม และประเมินความเสี่ยงกดการหายใจ</p>
+
+        <div class="fz-layout">
+          <div>
+            <div class="fz-card">
+              <div class="fz-head"><span>💊 ผู้ป่วย</span></div>
+              <div class="fz-body">
+                <div class="fz-grid2">
+                  <div class="fz-field"><label for="fw">น้ำหนักจริง (kg)</label><input id="fw" inputmode="decimal" oninput="calcFentanyl()"></div>
+                  <div class="fz-field"><label for="fa">อายุ (ปี)</label><input id="fa" inputmode="numeric" oninput="calcFentanyl()"></div>
+                  <div class="fz-field"><label for="fh">ส่วนสูง (cm) <small style="font-weight:400;color:#64748b">ไว้คิด IBW</small></label><input id="fh" inputmode="decimal" oninput="calcFentanyl()"></div>
+                  <div class="fz-field"><label for="fs">เพศ</label><select id="fs" onchange="calcFentanyl()"><option value="m">ชาย</option><option value="f">หญิง</option></select></div>
+                </div>
+                <div style="margin-top:10px;font-weight:700;color:#475569">น้ำหนักที่ใช้คำนวณ</div>
+                <div class="fz-chips" id="fwb">
+                  <button type="button" data-v="tbw" aria-pressed="true" onclick="setFwb(this)">น้ำหนักจริง</button>
+                  <button type="button" data-v="ibw" aria-pressed="false" onclick="setFwb(this)">IBW</button>
+                  <button type="button" data-v="adj" aria-pressed="false" onclick="setFwb(this)">Adjusted BW</button>
+                </div>
+                <div id="fwInfo" style="color:#64748b;font-size:15px!important"></div>
+              </div>
+            </div>
+
+            <div class="fz-card">
+              <div class="fz-head"><span>💊 ข้อบ่งใช้</span></div>
+              <div class="fz-body">
+                <div class="fz-chips" id="find">
+                  <button type="button" data-v="bolus" aria-pressed="true" onclick="setFind(this)">ระงับปวด IV bolus</button>
+                  <button type="button" data-v="sed" aria-pressed="false" onclick="setFind(this)">Procedural sedation</button>
+                  <button type="button" data-v="icu" aria-pressed="false" onclick="setFind(this)">ICU analgesia/sedation</button>
+                  <button type="button" data-v="ward" aria-pressed="false" onclick="setFind(this)">Infusion ระงับปวด (ward)</button>
+                </div>
+                <div id="findInfo" style="color:#64748b;font-size:15px!important"></div>
+              </div>
+            </div>
+
+            <div class="fz-card">
+              <div class="fz-head"><span>💊 ความเข้มข้นยา infusion</span></div>
+              <div class="fz-body">
+                <div class="fz-chips" id="fcon">
+                  <button type="button" data-v="10" aria-pressed="true" onclick="setFcon(this)">10 mcg/mL (500 mcg ใน 50 mL)</button>
+                  <button type="button" data-v="20" aria-pressed="false" onclick="setFcon(this)">20 mcg/mL (1,000 mcg ใน 50 mL)</button>
+                  <button type="button" data-v="50" aria-pressed="false" onclick="setFcon(this)">50 mcg/mL (ไม่เจือจาง)</button>
+                  <button type="button" data-v="custom" aria-pressed="false" onclick="setFcon(this)">กำหนดเอง</button>
+                </div>
+                <div class="fz-grid2" id="fcust" style="display:none;margin-top:8px">
+                  <div class="fz-field"><label for="fcm">fentanyl รวม (mcg)</label><input id="fcm" inputmode="decimal" oninput="calcFentanyl()"></div>
+                  <div class="fz-field"><label for="fcv">ปริมาตรรวม (mL)</label><input id="fcv" inputmode="decimal" oninput="calcFentanyl()"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fz-card">
+              <div class="fz-head"><span>💊 ปัจจัยผู้ป่วย / สัญญาณชีพ</span><span class="fz-badge">ใช้ประเมินความเหมาะสม</span></div>
+              <div style="padding:4px 0">
+                <label class="fz-ck"><input type="checkbox" id="fr_naive" onchange="calcFentanyl()"><span>ไม่เคยได้ opioid มาก่อน (opioid-naive)</span></label>
+                <label class="fz-ck"><input type="checkbox" id="fr_tol" onchange="calcFentanyl()"><span>ได้ opioid ประจำอยู่แล้ว (opioid-tolerant)<small>อาจต้องขนาดสูงกว่าช่วงปกติ</small></span></label>
+                <label class="fz-ck"><input type="checkbox" id="fr_cns" onchange="calcFentanyl()"><span>ได้ยากดการหายใจร่วม<small>benzodiazepine, propofol, opioid อื่น, gabapentinoid, antihistamine ง่วง</small></span></label>
+                <label class="fz-ck"><input type="checkbox" id="fr_lung" onchange="calcFentanyl()"><span>โรคปอด / OSA / ภาวะหายใจล้มเหลว</span></label>
+                <label class="fz-ck"><input type="checkbox" id="fr_liver" onchange="calcFentanyl()"><span>ตับบกพร่องรุนแรง</span></label>
+                <label class="fz-ck"><input type="checkbox" id="fr_kid" onchange="calcFentanyl()"><span>ไตวายรุนแรง (CrCl &lt; 30 / ฟอกไต)</span></label>
+                <label class="fz-ck"><input type="checkbox" id="fr_cyp" onchange="calcFentanyl()"><span>ได้ยายับยั้ง CYP3A4<small>clarithromycin, erythromycin, fluconazole, itraconazole, ritonavir, diltiazem, verapamil</small></span></label>
+                <label class="fz-ck"><input type="checkbox" id="fr_ivent" onchange="calcFentanyl()"><span>ใส่ท่อช่วยหายใจ / อยู่ใน ICU ที่ติดตามใกล้ชิด<small>ความเสี่ยงกดการหายใจจัดการได้ดีกว่า</small></span></label>
+              </div>
+              <div class="fz-body" style="border-top:1px solid #f1f5f9">
+                <div class="fz-grid2">
+                  <div class="fz-field"><label for="frr">RR (ครั้ง/นาที)</label><input id="frr" inputmode="numeric" oninput="calcFentanyl()"></div>
+                  <div class="fz-field"><label for="fspo2">SpO2 (%)</label><input id="fspo2" inputmode="numeric" oninput="calcFentanyl()"></div>
+                  <div class="fz-field"><label for="fposs">ระดับความง่วง (POSS)</label>
+                    <select id="fposs" onchange="calcFentanyl()">
+                      <option value="">—</option><option value="1">1 ตื่นดี</option><option value="2">2 ง่วงเล็กน้อย ปลุกตื่นง่าย</option><option value="3">3 ง่วงบ่อย หลับขณะคุย</option><option value="4">4 หลับลึก ปลุกยาก</option><option value="S">S หลับปกติ ปลุกตื่นง่าย</option>
+                    </select>
+                  </div>
+                  <div class="fz-field"><label for="f24">fentanyl สะสม 24 ชม. (mcg)</label><input id="f24" inputmode="decimal" oninput="calcFentanyl()"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fz-card">
+              <div class="fz-head"><span>💊 ตรวจสอบคำสั่ง / ปั๊มที่ตั้งอยู่</span></div>
+              <div class="fz-body">
+                <div class="fz-grid2">
+                  <div class="fz-field"><label for="fob">Bolus ที่สั่ง (mcg)</label><input id="fob" inputmode="decimal" oninput="calcFentanyl()"></div>
+                  <div class="fz-field"><label for="fpush">ฉีด bolus นาน (นาที)</label><input id="fpush" inputmode="decimal" oninput="calcFentanyl()"></div>
+                  <div class="fz-field"><label for="frate">ปั๊มตั้งไว้ (mL/hr)</label><input id="frate" inputmode="decimal" oninput="calcFentanyl()"></div>
+                  <div class="fz-field"><label for="ford">หรือ สั่ง infusion (mcg/hr)</label><input id="ford" inputmode="decimal" oninput="calcFentanyl()"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="fz-card" style="position:sticky;top:16px">
+              <div class="fz-head"><span>💊 ผลคำนวณ</span><span class="fz-badge">ผู้ใหญ่ · ตรวจทานกับแพทย์ก่อนใช้</span></div>
+              <div class="fz-body">
+                <div id="fverdict" class="fz-verdict">ใส่น้ำหนักผู้ป่วยเพื่อเริ่มคำนวณ</div>
+                <div id="ftiles" class="fz-res-grid"></div>
+                <ul id="falert" class="fz-alerts"></ul>
+                <button type="button" class="fz-copy-btn" onclick="copyFentanyl()">Copy ผลคำนวณ</button>
+                <div id="fcopyMsg" style="color:var(--teal);font-weight:700;margin-top:6px;text-align:center"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. หน้า Heparin OD -->
+      <section id="heparinODPage" class="page">
+        <button class="btn" onclick="go('assess')" style="margin-bottom:10px">← กลับไปแบบประเมิน</button>
+        <div class="eyebrow">ANTIDOTE CALCULATOR / ANTICOAGULANT</div>
+        <h1 class="heading">Heparin OD (UFH / Enoxaparin)</h1>
+        <p class="sub">คำนวณขนาด Protamine sulfate เบื้องต้น · ฉีด IV ช้าไม่เกิน 5 mg/นาที สูงสุดไม่เกิน 50 mg ต่อครั้ง</p>
+
+        <div class="fz-layout">
+          <div>
+            <div class="fz-card">
+              <div class="fz-head hep"><span>💊 ข้อมูลยาและผลตรวจ</span></div>
+              <div class="fz-body">
+                <div class="fz-grid2">
+                  <div class="fz-field"><label for="h_ufh">UFH infusion (units/hr)</label><input id="h_ufh" inputmode="decimal" oninput="calcHeparin()"></div>
+                  <div class="fz-field"><label for="h_bolus">UFH bolus ล่าสุด (units)</label><input id="h_bolus" inputmode="decimal" oninput="calcHeparin()"></div>
+                  <div class="fz-field"><label for="h_bmin">bolus ผ่านมา (นาที)</label><input id="h_bmin" inputmode="decimal" oninput="calcHeparin()"></div>
+                  <div class="fz-field"><label for="h_enox">Enoxaparin ครั้งล่าสุด (mg)</label><input id="h_enox" inputmode="decimal" oninput="calcHeparin()"></div>
+                  <div class="fz-field"><label for="h_ehr">enoxaparin ผ่านมา (ชั่วโมง)</label><input id="h_ehr" inputmode="decimal" oninput="calcHeparin()"></div>
+                  <div class="fz-field"><label for="h_aptt">aPTT (sec)</label><input id="h_aptt" inputmode="decimal" oninput="calcHeparin()"></div>
+                  <div class="fz-field"><label for="h_plt">Platelet</label><input id="h_plt" inputmode="numeric" oninput="calcHeparin()"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="fz-card">
+              <div class="fz-head hep"><span>💊 ผลคำนวณ Protamine</span></div>
+              <div class="fz-body">
+                <div id="h_tiles" class="fz-res-grid"></div>
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;line-height:1.5">
+                  <b>การติดตาม:</b><br>
+- aPTT: 5–15 นาทีหลัง protamine<br>
+- Hb/Hct: ทุก 6–12 ชม.<br>
+- <b>ข้อควรระวัง:</b> ฉีด IV ช้าไม่เกิน 5 mg/นาที และไม่เกิน 50 mg ต่อครั้ง
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. หน้า Paracetamol OD -->
+      <section id="paraODPage" class="page">
+        <button class="btn" onclick="go('assess')" style="margin-bottom:10px">← กลับไปแบบประเมิน</button>
+        <div class="eyebrow">TOXICOLOGY / NOMOGRAM &amp; NAC</div>
+        <h1 class="heading">Paracetamol OD</h1>
+        <p class="sub">ประเมินความเสี่ยงพิษต่อตับจาก Paracetamol, เทียบเส้น Rumack-Matthew (150 mcg/mL ที่ 4 ชม.) และคำนวณ NAC 21 ชม.</p>
+
+        <div class="fz-layout">
+          <div>
+            <div class="fz-card">
+              <div class="fz-head para"><span>💊 1 · นึกถึง Paracetamol OD เมื่อ</span><span class="fz-badge">ติ๊กข้อที่พบ</span></div>
+              <div style="padding:4px 0">
+                <label class="fz-ck"><input type="checkbox"><span>กินครั้งเดียว ≥ 150 mg/kg หรือ ≥ 7.5–10 g</span></label>
+                <label class="fz-ck"><input type="checkbox"><span>ระดับยาอยู่เหนือเส้น treatment line 150 ใน nomogram</span></label>
+                <label class="fz-ck"><input type="checkbox"><span>ALT สูงร่วมกับมีประวัติได้ paracetamol</span></label>
+              </div>
+            </div>
+
+            <div class="fz-card">
+              <div class="fz-head para"><span>💊 2 · ข้อมูลและผลตรวจ</span></div>
+              <div class="fz-body">
+                <div class="fz-grid2">
+                  <div class="fz-field"><label for="p_wt">น้ำหนัก (kg)</label><input id="p_wt" inputmode="decimal" oninput="calcPara()"></div>
+                  <div class="fz-field"><label for="p_amt">ปริมาณที่กิน (mg)</label><input id="p_amt" inputmode="decimal" oninput="calcPara()"></div>
+                  <div class="fz-field"><label for="p_hr">เจาะระดับยาที่ชั่วโมงหลังกิน</label><input id="p_hr" inputmode="decimal" oninput="calcPara()"></div>
+                  <div class="fz-field"><label for="p_lvl">ระดับ paracetamol (mcg/mL)</label><input id="p_lvl" inputmode="decimal" oninput="calcPara()"></div>
+                  <div class="fz-field"><label for="p_alt">ALT</label><input id="p_alt" inputmode="decimal" oninput="calcPara()"></div>
+                  <div class="fz-field"><label for="p_inr">INR</label><input id="p_inr" inputmode="decimal" oninput="calcPara()"></div>
+                  <div class="fz-field"><label for="p_cr">Cr (mg/dL)</label><input id="p_cr" inputmode="decimal" oninput="calcPara()"></div>
+                  <div class="fz-field"><label for="p_ph">pH</label><input id="p_ph" inputmode="decimal" oninput="calcPara()"></div>
+                </div>
+                <label class="fz-ck" style="margin-top:8px"><input type="checkbox" id="p_enc" onchange="calcPara()"><span>Encephalopathy grade III–IV</span></label>
+                <label class="fz-ck"><input type="checkbox" id="p_stag" onchange="calcPara()"><span>กินหลายครั้ง / ไม่ทราบเวลา</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="fz-card">
+              <div class="fz-head para"><span>💊 ผลประเมินและขนาดยา NAC</span></div>
+              <div class="fz-body">
+                <div id="p_tiles" class="fz-res-grid"></div>
+                <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 12px;line-height:1.5;color:#9a3412">
+                  <b>การติดตาม &amp; คำแนะนำ:</b><br>
+- ALT/AST, INR, Cr ทุก 12–24 ชม.<br>
+- ระดับ paracetamol + ALT ก่อนจบ NAC ถุงสุดท้าย (&lt; 10 mcg/mL)<br>
+- ให้ NAC เร็วที่สุด · ปรึกษาศูนย์พิษวิทยารามาธิบดี โทร <b>1367</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div class="footer"><span>Pharmacy Clinical Hub · Integrated prototype v0.6</span><span>เพื่อการศึกษาและพัฒนาต้นแบบ</span></div>
     </div>
   </main>
@@ -2323,8 +2741,8 @@ function recalc(){
       const el=getCheckedRadio('sc'+i);
       if(el){scAns++;const v=Number(el.value);scScore+=v;scDet.push(`${i+1}. ${item.q}: ${el.dataset.label} (${fmtPts(v)})`);}
     });
-    const mort=scScore<=1?'3.2%':scScore===2?'12.1%':scScore===3?'35.3%':scScore===4?'58.3%':'90.0%';
-    const scLabel=`อัตราตายคาดการณ์ ~${mort}`;
+    const mort=scScore<=1?'3.2%':scScore===2?'12.1%':scScore===3?'35.3%':scScore===4?'58.3%':'90%';
+    const scLabel=`อัตราเสียชีวิตโดยประมาณ ${mort}`;
     if($('scSum'))$('scSum').textContent=scScore;
     if($('scCnt'))$('scCnt').textContent=`ตอบแล้ว ${scAns}/7`;
     if($('scBadge')){$('scBadge').textContent=scAns?scLabel:'รอตอบ';$('scBadge').classList.toggle('done',scAns>0);}
@@ -2339,499 +2757,543 @@ function recalc(){
     if($('alCnt'))$('alCnt').textContent=`ตอบแล้ว ${alAns}/6`;
     if($('alBadge')){$('alBadge').textContent=alAns?alLabel:'รอตอบ';$('alBadge').classList.toggle('done',alAns>0);}
 
-    $('total').textContent=(scAns||alAns)?`SCORTEN ${scScore} | ALDEN ${alScore}`:'—';
-    $('interpret').textContent=(scAns||alAns)?`${scAns?scLabel:'SCORTEN รอตอบ'} · ${alAns?alLabel:'ALDEN รอตอบ'}`:'ยังไม่ได้ประเมิน';
-    $('output').textContent=`SJS/TEN Assessment (SCORTEN & ALDEN)\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\n\n[SCORTEN] คะแนน: ${scScore}/7 (${scAns?scLabel:'รอตอบ'})\n${scDet.length?scDet.join('\n'):'-'}\n\n[ALDEN] คะแนน: ${alScore} (${alAns?alLabel:'รอตอบ'})\n${alDet.length?alDet.join('\n'):'-'}`+(mons.length?'\n\nแผนติดตาม (Monitor):\n'+mons.join('\n'):'');
+    $('total').textContent=(scAns||alAns)?`S:${scScore} / A:${alScore}`:'—';
+    $('interpret').textContent=(scAns||alAns)?`${scLabel} · ALDEN: ${alLabel}`:'ยังไม่ได้ประเมิน';
+    $('output').textContent=`SJS/TEN Assessment (SCORTEN & ALDEN)\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\n\n[SCORTEN]: ${scScore} (${scAns?scLabel:'ยังไม่ประเมิน'})\n`+(scDet.join('\n')||'-')+`\n\n[ALDEN]: ${alScore} (${alAns?alLabel:'ยังไม่ประเมิน'})\n`+(alDet.join('\n')||'-')+(mons.length?'\n\nแผนติดตาม (Monitor):\n'+mons.join('\n'):'');
   }
 }
-window.recalc=recalc;
 
-async function copyOutput(){
-  try{
-    await navigator.clipboard.writeText($('output').textContent);
-    $('copyMsg').textContent='✓ คัดลอกข้อความสำหรับ HIS เรียบร้อยแล้ว';
-    setTimeout(()=>$('copyMsg').textContent='',2500);
-  }catch(e){}
+function copyTextWithFeedback(text,msgId){
+  const done=()=>{if($(msgId)){$(msgId).textContent='คัดลอกข้อความเรียบร้อยแล้ว';setTimeout(()=>{if($(msgId))$(msgId).textContent='';},2200);}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();});
+  }else{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}
 }
-async function copyToolSummary(){
-  const txt=`ผลสรุป ${$('toolTitle').textContent} | ยา: ${($('toolDrug')&&$('toolDrug').value)||'ไม่ระบุ'} | คะแนน: ${$('total').textContent} | แปลผล: ${$('interpret').textContent}`;
-  try{
-    await navigator.clipboard.writeText(txt);
-    $('copySummaryMsg').textContent='✓ คัดลอกผลสรุปเรียบร้อยแล้ว';
-    setTimeout(()=>$('copySummaryMsg').textContent='',2500);
-  }catch(e){}
+function copyOutput(){copyTextWithFeedback($('output').textContent,'copyMsg');}
+window.copyOutput=copyOutput;
+function copyToolSummary(){
+  const drug=($('toolDrug')&&$('toolDrug').value.trim())||'ไม่ระบุ';
+  const rx=($('reaction')&&$('reaction').value.trim())||'ไม่ระบุ';
+  const dt=formatBEDate($('assessDate')?$('assessDate').value:'');
+  const txt=`${$('toolTitle').textContent}\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\nคะแนน: ${$('total').textContent} (${$('interpret').textContent})`;
+  copyTextWithFeedback(txt,'copySummaryMsg');
 }
+window.copyToolSummary=copyToolSummary;
 
-/* ADR */
-const adrTypeItems=['ADR ที่เกิดขึ้นสามารถอธิบายได้ด้วยฤทธิ์ทางเภสัชวิทยาใช่หรือไม่','ADR ที่เกิดขึ้นมีความสัมพันธ์กับขนาดยาใช่หรือไม่','ADR ที่เกิดขึ้นจัดการได้โดยการปรับลดขนาดยาใช่หรือไม่'];
-const adrPreventItems=['ยาที่สงสัยไม่เหมาะสมต่อโรค/เงื่อนไขของผู้ป่วย (ME)','ขนาดใช้ วิธีการให้ยา หรือความถี่ไม่เหมาะสม (ME)','ไม่มีการติดตามและการตรวจทางห้องปฏิบัติการที่เหมาะสม','ผู้ป่วยไม่ได้ให้ความร่วมมือกับแผนการรักษาด้วยยา','ผู้ป่วยมีประวัติแพ้ยาหรือเคยเกิดปฏิกิริยาต่อยามาก่อน (ME)','ปฏิกิริยานี้มีส่วนเกี่ยวข้องกับอันตรกิริยาของยา (ME)','มีการบันทึกการตรวจระดับยาหรือผลตรวจที่บ่งบอกความเป็นพิษ'];
-function buildADRForm(){
- const typeRoot=$('adrTypeQuestions');
- if(!typeRoot)return;
- if(typeRoot.dataset.ready==='1'){updateADRForm();return;}
- typeRoot.innerHTML=adrTypeItems.map((q,i)=>'<div class="adr-choice"><span style="flex:1">'+(i+1)+'. '+q+'</span><span class="adr-options"><label><input type="radio" name="adrTypeQ'+i+'" value="yes">ใช่</label><label><input type="radio" name="adrTypeQ'+i+'" value="no">ไม่ใช่</label></span></div>').join('');
- $('adrNaranjoRows').innerHTML=naranjo.map((item,i)=>'<tr><td>'+(i+1)+'. '+item[0]+'</td><td><div class="adr-answer-options"><label><input type="radio" name="adrNaranjoQ'+i+'" value="yes">ใช่ <span class="pts-tag">'+fmtPts(item[1].yes)+'</span></label><label><input type="radio" name="adrNaranjoQ'+i+'" value="no">ไม่ใช่ <span class="pts-tag">'+fmtPts(item[1].no)+'</span></label><label><input type="radio" name="adrNaranjoQ'+i+'" value="unknown">ไม่ทราบ <span class="pts-tag">'+fmtPts(item[1].unknown)+'</span></label></div></td></tr>').join('');
- $('adrPreventQuestions').innerHTML=adrPreventItems.map((q,i)=>'<div class="adr-choice"><span style="flex:1">'+(i+1)+'. '+q+'</span><span class="adr-options"><label><input type="radio" name="adrPrevent'+i+'" value="yes">ใช่</label><label><input type="radio" name="adrPrevent'+i+'" value="no">ไม่ใช่</label></span></div>').join('');
- typeRoot.dataset.ready='1';document.querySelectorAll('#adrAssessment input,#adrAssessment textarea').forEach(el=>{el.addEventListener('input',updateADRForm);el.addEventListener('change',updateADRForm);});if($('adrDate'))$('adrDate').value=formatBEDate(todayISODate());updateADRForm();
+/* ADR Assessment */
+let adrBuilt=false;
+const adrTypeQs=[
+  '1. เป็นอาการไม่พึงประสงค์ที่อธิบายได้จากฤทธิ์ทางเภสัชวิทยาของยาหรือไม่?',
+  '2. เป็นอาการที่สัมพันธ์กับขนาดยา (dose-dependent) หรือไม่?',
+  '3. เป็นอาการที่คาดการณ์ได้ (predictable) และพบบ่อยหรือไม่?'
+];
+const adrPreventQs=[
+  '1. ยาที่ใช้ไม่เหมาะสมกับภาวะทางคลินิกของผู้ป่วยหรือไม่?',
+  '2. ขนาดยา วิถีทาง หรือความถี่ไม่เหมาะสมกับอายุ/น้ำหนัก/โรคหรือไม่?',
+  '3. ไม่มีการติดตามระดับยาหรือการตรวจทางห้องปฏิบัติการที่จำเป็นหรือไม่?',
+  '4. ผู้ป่วยมีประวัติแพ้ยาหรือเกิด ADR จากยานี้มาก่อนหรือไม่?',
+  '5. เกิดอันตรกิริยาระหว่างยาที่มีนัยสำคัญทางคลินิกหรือไม่?',
+  '6. พบระดับยาในเลือดสูงกว่าระดับการรักษา (toxic concentration) หรือไม่?',
+  '7. ผู้ป่วยไม่ให้ความร่วมมือในการใช้ยา (non-adherence) หรือไม่?'
+];
+function buildADR(){
+  if(adrBuilt)return;adrBuilt=true;
+  if($('adrDate') && !$('adrDate').value)$('adrDate').value=formatBEDate(todayISODate());
+  $('adrTypeQuestions').innerHTML=adrTypeQs.map((q,i)=>`<div class="adr-choice"><span style="flex:1">${q}</span><div class="adr-options"><label><input type="radio" name="adrT${i}" value="yes" onchange="updateADR()">ใช่</label><label><input type="radio" name="adrT${i}" value="no" onchange="updateADR()">ไม่ใช่</label><label><input type="radio" name="adrT${i}" value="unknown" onchange="updateADR()">ไม่ทราบ</label></div></div>`).join('');
+  $('adrNaranjoRows').innerHTML=naranjo.map((q,i)=>`<tr><td>${i+1}. ${q[0]}</td><td><div class="adr-options"><label><input type="radio" name="adrN${i}" value="yes" onchange="updateADR()">ใช่ <span class="pts-tag">${fmtPts(q[1].yes)}</span></label><label><input type="radio" name="adrN${i}" value="no" onchange="updateADR()">ไม่ใช่ <span class="pts-tag">${fmtPts(q[1].no)}</span></label><label><input type="radio" name="adrN${i}" value="unknown" onchange="updateADR()">ไม่ทราบ <span class="pts-tag">${fmtPts(q[1].unknown)}</span></label></div></td></tr>`).join('');
+  $('adrPreventQuestions').innerHTML=adrPreventQs.map((q,i)=>`<div class="adr-choice"><span style="flex:1">${q}</span><div class="adr-options"><label><input type="radio" name="adrP${i}" value="yes" onchange="updateADR()">ใช่</label><label><input type="radio" name="adrP${i}" value="no" onchange="updateADR()">ไม่ใช่</label></div></div>`).join('');
+  ['adrReaction','adrDrug1','adrMedicationErrorDetail','adrRepeatDrug','adrCrossPrevious','adrCrossCurrent','adrScareDrug','adrDI'].forEach(id=>{if($(id))$(id).addEventListener('input',updateADR);});
+  if($('adrDate'))$('adrDate').addEventListener('input',updateADR);
+  document.querySelectorAll('input[name="adrMedicationError"],input[name="adrMEType"],input[name="adrSeverity"],input[name="adrRepeatReason"]').forEach(el=>el.addEventListener('change',updateADR));
 }
-function adrRadioVal(name){const el=document.querySelector('input[name="'+name+'"]:checked');return el?el.value:''}
-function updateADRForm(){
- if(!$('adrAssessment'))return;
- const tv=adrTypeItems.map((_,i)=>adrRadioVal('adrTypeQ'+i)),ta=tv.filter(Boolean).length,tc=ta===3,ty=tv.filter(v=>v==='yes').length;
- const adrType=tc?(ty>0?'Type A ADR':'Type B ADR'):'';
- $('adrTypeResult').textContent=adrType||'รอประเมินให้ครบ';$('adrTypeStatus').textContent='ตอบ '+ta+'/3 ข้อ';
- $('adrNaranjoSection').style.display=adrType==='Type B ADR'?'block':'none';
-
- // --- คำนวณและแสดงสรุปผล Naranjo พร้อมรายละเอียดแต่ละข้อ ---
- let naranjoText='ไม่ประเมิน (ไม่ใช่ Type B ADR)';
- let naranjoDetails=[];
- const labelMap={yes:'ใช่',no:'ไม่ใช่',unknown:'ไม่ทราบ'};
- const naranjoScoresEl=$('adrNaranjoScores');
- if(adrType==='Type B ADR'){
-   let nScore=0,nAns=0;
-   naranjo.forEach((item,i)=>{
-     const val=adrRadioVal('adrNaranjoQ'+i);
-     if(val){
-       nAns++;
-       const pts=item[1][val];
-       nScore+=pts;
-       naranjoDetails.push(`  ${i+1}. ${item[0]} -> ${labelMap[val]} (${fmtPts(pts)})`);
-     }else{
-       naranjoDetails.push(`  ${i+1}. ${item[0]} -> ยังไม่ตอบ`);
-     }
-   });
-   const nLabel=nScore>=9?'แน่นอน (Definite)':nScore>=5?'น่าจะใช่ (Probable)':nScore>=1?'อาจเป็นไปได้ (Possible)':'ไม่น่าใช่ (Doubtful)';
-   if(naranjoScoresEl){
-     naranjoScoresEl.innerHTML=
-       `<div class="adr-summary-chip"><span style="color:#687887">ตอบแล้ว</span><strong>${nAns}/10 ข้อ</strong></div>`+
-       `<div class="adr-summary-chip"><span style="color:#687887">คะแนนรวม Naranjo</span><strong>${nAns?nScore:'—'}</strong></div>`+
-       `<div class="adr-summary-chip"><span style="color:#687887">แปลผล</span><strong>${nAns===10?nLabel:(nAns?nLabel+' (ยังไม่ครบ)':'รอประเมิน')}</strong></div>`;
-   }
-   naranjoText=nAns?`${nScore} คะแนน (${nLabel}${nAns<10?', ตอบ '+nAns+'/10 ข้อ':''})\n`+naranjoDetails.join('\n'):'รอประเมิน';
- }else if(naranjoScoresEl){
-   naranjoScoresEl.innerHTML='';
- }
- // --------------------------------------------------------
-
- const pv=adrPreventItems.map((_,i)=>adrRadioVal('adrPrevent'+i)),pa=pv.filter(Boolean).length;
- const preventText=pv.includes('yes')?'Preventable ADR':(pa===7?'Non-Preventable ADR':'รอประเมินให้ครบ');
- $('adrPreventResult').textContent=preventText;
- $('adrPreventStatus').textContent='ตอบ '+pa+'/7 ข้อ';
- const sev=adrRadioVal('adrSeverity');$('adrHarmLevel').textContent=sev||'ยังไม่ระบุ';$('adrSeverityStatus').textContent=sev?'Category '+sev:'รอเลือก Category';
-
- $('adrReport').textContent=[
-   `แบบประเมิน ADR`,
-   `วันที่: ${formatBEDate($('adrDate').value)}`,
-   `ยา: ${$('adrDrug1').value||'ไม่ระบุ'}`,
-   `อาการ: ${$('adrReaction').value||'ไม่ระบุ'}`,
-   `ประเภท: ${adrType||'ยังไม่สรุป'}`,
-   `Naranjo: ${naranjoText}`,
-   `Preventability: ${preventText}`,
-   `Severity: ${sev||'ยังไม่ระบุ'}`
- ].join('\n');
-}
-function openADRAssessment(){buildADRForm();go('adrAssessment');}
+function openADRAssessment(){buildADR();go('adrAssessment');updateADR();}
 window.openADRAssessment=openADRAssessment;
-async function copyADRReport(){try{await navigator.clipboard.writeText($('adrReport').textContent);$('adrCopyStatus').textContent='คัดลอกแล้ว';}catch(e){}}
-async function copyADRSummary(){await copyADRReport();}
-function resetADRForm(){document.querySelectorAll('#adrAssessment input').forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=false;else el.value='';});updateADRForm();}
-
-/* MALA */
-function openMALAAssessment(){updateMALA();go('malaAssessment')}
-window.openMALAAssessment=openMALAAssessment;
-function updateMALA(){
- if(!$('malaHCO3'))return;
- const h=parseFloat($('malaHCO3').value),p=parseFloat($('malaPH').value);
- if((!isNaN(h)&&h<15)||(!isNaN(p)&&p<7.2)){$('malaC4').checked=true;}
- const cnt=[$('malaC1').checked,$('malaC2').checked,$('malaC3').checked,$('malaC4').checked].filter(Boolean).length;
- const pill=$('malaSummaryCount');
- if(cnt===4){pill.textContent='ติ๊กแล้ว 4/4 ข้อ = Activate MALA Fast track';pill.classList.add('ready');}
- else{pill.textContent='ติ๊กแล้ว '+cnt+'/4 ข้อ';pill.classList.remove('ready');}
- const causes=[];
- if($('malaCause1').checked) causes.push('ผู้ป่วยรับประทานยาไม่ถูกต้องตามแพทย์สั่ง ('+($('malaCause1Dose').value||'ไม่ระบุขนาด')+')');
- if($('malaCause2').checked){
-   const fs=[];
-   if($('malaF_DKA').checked) fs.push('DKA');
-   if($('malaF_Shock').checked) fs.push('ช็อก/ชัก (Lactate สูง)');
-   if($('malaF_Starve').checked) fs.push('อดอาหาร/ติดเชื้อ/มีไข้สูง/ไทรอยด์เป็นพิษ');
-   if($('malaF_Acid').checked) fs.push('ได้รับกรด');
-   causes.push('มีปัจจัยส่งเสริม Metabolic acidosis อื่นๆ: '+(fs.join(', ')||'-'));
- }
- if($('malaCause3').checked) causes.push('Medication error ('+($('malaCause3Detail').value||'-')+')');
- if($('malaCause4').checked) causes.push('หาสาเหตุไม่ได้');
- const acts=[];
- if($('malaAct1').checked) acts.push('1. ลง pharmacist Note');
- if($('malaAct2').checked) acts.push('2. Advice ผู้ป่วย ออกบัตรเตือนเรื่องยา');
- if($('malaAct3').checked) acts.push('3. ลงประวัติในคอมพิวเตอร์');
-
- $('malaReport').textContent=[
-   'แนวทางประเมิน Metformin Associated Lactic Acidosis (MALA)',
-   'ชื่อ: '+($('malaName').value||'-')+' | HN/AN: '+($('malaHNAN').value||'-'),
-   'ข้อมูลพื้นฐาน: '+($('malaDemo').value||'-'),
-   'โรคประจำตัว/ยาเดิม: '+($('malaPMH').value||'-'),
-    'วันที่ Admit: '+formatBEDate($('malaAdmitDate').value),
-   'สรุปเกณฑ์ 4 ข้อ: '+pill.textContent,
-   '1. ประวัติกินยา Metformin: '+($('malaC1').checked?'ใช่':'ไม่')+' | รับยาจาก: '+($('malaSource').value||'-')+' | ขนาดล่าสุด: '+($('malaDose').value||'-')+' | Scr เดิม: '+($('malaScrPrev').value||'-')+' | CrCl เดิม: '+($('malaCrClPrev').value||'-'),
-   '2. อาการ (CC): '+($('malaCC').value||'-'),
-   '3. การติดเชื้อ: '+($('malaC3').checked?'ไม่มีลักษณะชัดเจน':'-')+' | CBC: '+($('malaCBC').value||'-')+' | ATB: '+($('malaATB').value||'-'),
-   '4. Lab: HCO3='+($('malaHCO3').value||'-')+' | pH='+($('malaPH').value||'-')+' | BUN/Scr='+($('malaBUNScr').value||'-')+' | Lactate/Ketone='+($('malaLactateKetone').value||'-')+' | LFT='+($('malaLFT').value||'-')+' | Ca/Mg/PO4/Na='+($('malaElec').value||'-'),
-   '5. Hemodialysis: '+($('malaHD').value||'-'),
-   'การจัดการหลังเกิด MALA: off Metformin = '+($('malaOff').value||'-')+' | ยา HM: '+($('malaHM').value||'-'),
-   'สาเหตุ: '+(causes.length?causes.join('; '):'-'),
-   'การจัดการเภสัชกร: '+(acts.length?acts.join(', '):'-'),
-   'เภสัชกร: '+($('malaPharmacist').value||'-')
- ].join('\n');
+function updateADR(){
+  const dt=formatBEDate($('adrDate')?$('adrDate').value:'');
+  const rx=($('adrReaction')&&$('adrReaction').value.trim())||'ไม่ระบุ';
+  const drug=($('adrDrug1')&&$('adrDrug1').value.trim())||'ไม่ระบุ';
+  if($('adrDrugHead1'))$('adrDrugHead1').textContent=drug==='ไม่ระบุ'?'คำตอบของยาที่สงสัย':drug;
+  let tYes=0,tNo=0,tAns=0;
+  adrTypeQs.forEach((_,i)=>{const el=getCheckedRadio('adrT'+i);if(el){tAns++;if(el.value==='yes')tYes++;if(el.value==='no')tNo++;}});
+  const typeTxt=tAns<3?'รอประเมิน':tYes>=2?'Type A (Augmented)':'Type B (Bizarre)';
+  $('adrTypeResult').textContent=typeTxt;
+  $('adrTypeStatus').textContent=`ตอบ ${tAns}/3 ข้อ`;
+  const isB=(tAns===3&&tYes<2);
+  $('adrNaranjoSection').style.display=isB?'block':'none';
+  let nScore=0,nAns=0;
+  naranjo.forEach((q,i)=>{const el=getCheckedRadio('adrN'+i);if(el){nAns++;nScore+=q[1][el.value];}});
+  const nLabel=nScore>=9?'Definite':nScore>=5?'Probable':nScore>=1?'Possible':'Doubtful';
+  $('adrNaranjoScores').innerHTML=isB?`<div class="adr-summary-chip"><span>คะแนน Naranjo</span><strong>${nAns?nScore:'—'}</strong></div><div class="adr-summary-chip"><span>การแปลผล</span><strong>${nAns?nLabel:'รอตอบ'}</strong></div><div class="adr-summary-chip"><span>ตอบแล้ว</span><strong>${nAns}/10 ข้อ</strong></div>`:'';
+  let pYes=0,pAns=0;
+  adrPreventQs.forEach((_,i)=>{const el=getCheckedRadio('adrP'+i);if(el){pAns++;if(el.value==='yes')pYes++;}});
+  const pTxt=pAns===0?'รอประเมิน':pYes>0?'Preventable ADE':'Non-preventable ADE';
+  $('adrPreventResult').textContent=pTxt;
+  $('adrPreventResult').className='adr-status '+(pYes>0?'warn':pAns>0?'good':'');
+  $('adrPreventStatus').textContent=`ตอบ ${pAns}/7 ข้อ`;
+  const sevEl=getCheckedRadio('adrSeverity');const sev=sevEl?sevEl.value:'';
+  const harmMap={A:'ไม่มีอันตราย (Circumstance)',B:'ไม่ถึงผู้ป่วย',C:'ถึงผู้ป่วย ไม่มีอันตราย',D:'ต้องติดตามเพิ่มเติม',E:'อันตรายชั่วคราว ต้องรักษา',F:'นอน รพ. นานขึ้น',G:'พิการถาวร',H:'ช่วยชีวิต',I:'เสียชีวิต'};
+  $('adrHarmLevel').textContent=sev?`Category ${sev} — ${harmMap[sev]||''}`:'ยังไม่ระบุ';
+  $('adrSeverityStatus').textContent=sev?`Category ${sev}`:'รอเลือก Category';
+  const meEl=getCheckedRadio('adrMedicationError');const meTxt=meEl?meEl.value.toUpperCase():'ไม่ระบุ';
+  const meTypes=Array.from(document.querySelectorAll('input[name="adrMEType"]:checked')).map(x=>x.value).join(', ');
+  $('adrReport').textContent=`แบบประเมิน Adverse Drug Reaction (ADR)\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\n\n1. ADR Type: ${typeTxt}`+(isB?`\n2. Naranjo Score: ${nScore} (${nLabel}) [ตอบ ${nAns}/10]`:'')+`\n3. Preventability: ${pTxt} [ตอบ ${pAns}/7]\n4. Medication Error: ${meTxt}${meTypes?' ('+meTypes+')':''}\n5. NCC MERP Severity: ${sev||'ยังไม่ระบุ'}`;
 }
-async function copyMALAReport(){try{await navigator.clipboard.writeText($('malaReport').textContent);$('malaCopyStatus').textContent='คัดลอกสรุปการประเมิน MALA แล้ว';setTimeout(()=>$('malaCopyStatus').textContent='',2500);}catch(e){}}
-function resetMALAForm(){document.querySelectorAll('#malaAssessment input,#malaAssessment select').forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value='';});updateMALA();}
+function copyADRReport(){copyTextWithFeedback($('adrReport').textContent,'adrCopyStatus');}
+function copyADRSummary(){copyTextWithFeedback($('adrReport').textContent,'adrCopyStatus');}
+function resetADRForm(){
+  document.querySelectorAll('#adrAssessment input[type="radio"],#adrAssessment input[type="checkbox"]').forEach(el=>el.checked=false);
+  document.querySelectorAll('#adrAssessment input[type="text"],#adrAssessment textarea').forEach(el=>el.value='');
+  if($('adrDate'))$('adrDate').value=formatBEDate(todayISODate());
+  updateADR();
+}
 
-/* ฟังก์ชันสำหรับหน้าแบบรายงาน HPVC */
+/* MALA Assessment */
+function openMALAAssessment(){
+  if($('malaAdmitDate') && !$('malaAdmitDate').value)$('malaAdmitDate').value=formatBEDate(todayISODate());
+  go('malaAssessment');
+  updateMALA();
+}
+window.openMALAAssessment=openMALAAssessment;
+function val(id){return ($(id)&&$(id).value.trim())||'';}
+function chk(id){return !!($(id)&&$(id).checked);}
+function updateMALA(){
+  const c=[chk('malaC1'),chk('malaC2'),chk('malaC3'),chk('malaC4')].filter(Boolean).length;
+  const pill=$('malaSummaryCount');
+  if(pill){
+    pill.textContent=`ติ๊กแล้ว ${c}/4 ข้อ`+(c===4?' (Activate MALA Fast track!)':'');
+    pill.classList.toggle('ready',c===4);
+  }
+  const factors=[];
+  if(chk('malaF_DKA'))factors.push('DKA');
+  if(chk('malaF_Shock'))factors.push('ช็อก/ชัก (Lactate สูง)');
+  if(chk('malaF_Starve'))factors.push('อดอาหาร/ติดเชื้อ/มีไข้สูง/ไทรอยด์เป็นพิษ');
+  if(chk('malaF_Acid'))factors.push('ได้รับกรด (กรดบอริก/alcohol/salicylate)');
+  const causes=[];
+  if(chk('malaCause1'))causes.push(`รับประทานยาไม่ถูกต้องตามแพทย์สั่ง (${val('malaCause1Dose')||'-'})`);
+  if(chk('malaCause2')||factors.length)causes.push(`มีปัจจัยส่งเสริม Metabolic acidosis อื่นๆ: ${factors.join(', ')||'-'}`);
+  if(chk('malaCause3'))causes.push(`Medication error: ${val('malaCause3Detail')||'-'}`);
+  if(chk('malaCause4'))causes.push('หาสาเหตุไม่ได้');
+  const acts=[];
+  if(chk('malaAct1'))acts.push('ลง pharmacist Note');
+  if(chk('malaAct2'))acts.push('Advice ผู้ป่วย ออกบัตรเตือนเรื่องยา');
+  if(chk('malaAct3'))acts.push('ลงประวัติในคอมพิวเตอร์');
+
+  $('malaReport').textContent=
+`แนวทางประเมิน Metformin Associated Lactic Acidosis (MALA)
+ชื่อ: ${val('malaName')||'-'} | HN/AN: ${val('malaHNAN')||'-'}
+อายุ/น้ำหนัก/ส่วนสูง/ตึก: ${val('malaDemo')||'-'}
+โรคประจำตัว/ยาเดิม: ${val('malaPMH')||'-'}
+วันที่ Admit: ${formatBEDate(val('malaAdmitDate'))}
+
+[เกณฑ์สงสัย MALA: ${c}/4 ข้อ${c===4?' — Activate MALA Fast track':''}]
+1. ประวัติกินยา Metformin: ${chk('malaC1')?'ใช่':'ไม่ใช่'} | รับยาจาก: ${val('malaSource')||'-'} | ขนาดล่าสุด: ${val('malaDose')||'-'} | Scr เดิม: ${val('malaScrPrev')||'-'} | CrCl เดิม: ${val('malaCrClPrev')||'-'}
+2. หอบเหนื่อย/ท้องเสีย/อาเจียน/ซึม: ${chk('malaC2')?'ใช่':'ไม่ใช่'} | CC: ${val('malaCC')||'-'}
+3. ไม่มีลักษณะติดเชื้อชัดเจน: ${chk('malaC3')?'ใช่':'ไม่ใช่'} | CBC: ${val('malaCBC')||'-'} | ATB: ${val('malaATB')||'-'}
+4. HCO3 < 15 หรือ pH < 7.2: ${chk('malaC4')?'ใช่':'ไม่ใช่'} | HCO3: ${val('malaHCO3')||'-'} | pH: ${val('malaPH')||'-'} | BUN/Scr: ${val('malaBUNScr')||'-'} | Lactate/Ketone: ${val('malaLactateKetone')||'-'} | LFT: ${val('malaLFT')||'-'} | Elec: ${val('malaElec')||'-'}
+5. การทำ Hemodialysis: ${val('malaHD')||'-'}
+
+[การจัดการหลังเกิด MALA]
+- การ off Metformin: ${val('malaOff')||'-'}
+- ยา HM: ${val('malaHM')||'-'}
+
+[สาเหตุการเกิด MALA]
+${causes.length?causes.map(x=>'- '+x).join('\n'):'- ยังไม่ระบุ'}
+
+[การดำเนินการของเภสัชกร]
+${acts.length?acts.map(x=>'- '+x).join('\n'):'- ยังไม่ระบุ'}
+เภสัชกร: ${val('malaPharmacist')||'-'}`;
+}
+function copyMALAReport(){copyTextWithFeedback($('malaReport').textContent,'malaCopyStatus');}
+function resetMALAForm(){
+  document.querySelectorAll('#malaAssessment input[type="checkbox"]').forEach(el=>el.checked=false);
+  document.querySelectorAll('#malaAssessment input[type="text"],#malaAssessment select').forEach(el=>el.value='');
+  if($('malaAdmitDate'))$('malaAdmitDate').value=formatBEDate(todayISODate());
+  updateMALA();
+}
+
+/* ===== HPVC Form Functions ===== */
 function hpvcSelectScore(el){
   el.parentElement.querySelectorAll('.hpvc-num').forEach(n=>n.classList.remove('sel'));
   el.classList.add('sel');
 }
+window.hpvcSelectScore=hpvcSelectScore;
 function hpvcAddProductRow(){
-  const tb=$('hpvcProdBody');
-  if(!tb)return;
   const tr=document.createElement('tr');
   tr.innerHTML='<td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100" style="text-align:center"></td><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100"></td><td><input type="text" class="hpvc-w100"></td><td><input type="text" class="hpvc-w100"></td><td><textarea rows="2" class="hpvc-w100"></textarea></td><td><input type="text" class="hpvc-w100" style="text-align:center"></td>';
-  tb.appendChild(tr);
+  $('hpvcProdBody').appendChild(tr);
 }
+window.hpvcAddProductRow=hpvcAddProductRow;
 function hpvcReset(){
-  document.querySelectorAll('#hpvcCapture input,#hpvcCapture textarea').forEach(el=>{
-    if(el.type==='checkbox'||el.type==='radio')el.checked=false;
-    else el.value='';
-  });
+  if(!confirm('ล้างข้อมูลทั้งหมดในแบบรายงาน HPVC หรือไม่?'))return;
+  document.querySelectorAll('#hpvcCapture input[type="text"],#hpvcCapture textarea').forEach(el=>el.value='');
+  document.querySelectorAll('#hpvcCapture input[type="checkbox"],#hpvcCapture input[type="radio"]').forEach(el=>el.checked=false);
   document.querySelectorAll('#hpvcCapture .hpvc-num').forEach(n=>n.classList.remove('sel'));
 }
-async function hpvcDownloadPng(){
-  const c=await html2canvas($('hpvcCapture'),{scale:2,backgroundColor:'#ffffff'});
-  const a=document.createElement('a');
-  a.download='hpvc-report.png';
-  a.href=c.toDataURL('image/png');
-  a.click();
+window.hpvcReset=hpvcReset;
+function hpvcDownloadPng(){
+  if(typeof html2canvas==='undefined'){alert('ไม่สามารถโหลดตัวสร้างรูปภาพได้ กรุณาเชื่อมต่ออินเทอร์เน็ต หรือใช้ปุ่ม พิมพ์ / บันทึก PDF');return;}
+  html2canvas($('hpvcCapture'),{scale:2,backgroundColor:'#ffffff'}).then(canvas=>{
+    const a=document.createElement('a');
+    a.download='HPVC_Report.png';
+    a.href=canvas.toDataURL('image/png');
+    a.click();
+  });
+}
+window.hpvcDownloadPng=hpvcDownloadPng;
+
+/* ===== Timeline Module ===== */
+const htState={
+  drugs:[
+    {name:'Amoxicillin/Clavulanate (Augmentin®)',route:'PO',periods:[{start:'',end:'',prev:false,cont:false}]},
+    {name:'Ceftriaxone',route:'IV',periods:[{start:'',end:'',prev:false,cont:false}]}
+  ],
+  rx:[{date:'',label:'MP rash'}],
+  labs:[{date:'',name:'Eosinophil',val:''}]
+};
+function htRenderForm(){
+  $('ht_drugList').innerHTML=htState.drugs.map((d,i)=>`
+    <div class="ht-item-box">
+      <div class="ht-drug-top">
+        <input list="commonDrugPresets" placeholder="ชื่อยา" value="${d.name||''}" oninput="htState.drugs[${i}].name=this.value">
+        <select onchange="htState.drugs[${i}].route=this.value">
+          <option ${d.route==='PO'?'selected':''}>PO</option>
+          <option ${d.route==='IV'?'selected':''}>IV</option>
+          <option ${d.route==='IM'?'selected':''}>IM</option>
+          <option ${d.route==='SC'?'selected':''}>SC</option>
+          <option ${d.route==='Topical'?'selected':''}>Topical</option>
+        </select>
+        <button type="button" class="ht-del" onclick="htState.drugs.splice(${i},1);htRenderForm()">ลบยา</button>
+      </div>
+      ${d.periods.map((p,pi)=>`
+        <div class="ht-period-box">
+          <div class="ht-period-head"><span>ช่วงเวลาที่ ${pi+1}</span>${d.periods.length>1?`<button type="button" class="ht-del" style="padding:2px 8px" onclick="htState.drugs[${i}].periods.splice(${pi},1);htRenderForm()">ลบช่วง</button>`:''}</div>
+          <div class="ht-row2">
+            <div><label>เริ่มยา</label><input class="be-date" type="text" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" value="${formatDateInput(p.start)}" oninput="formatDateEntry(this);htState.drugs[${i}].periods[${pi}].start=parseDateToISO(this.value)" onchange="formatDateEntry(this);htState.drugs[${i}].periods[${pi}].start=parseDateToISO(this.value)"></div>
+            <div><label>หยุดยา</label><input class="be-date" type="text" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" value="${formatDateInput(p.end)}" oninput="formatDateEntry(this);htState.drugs[${i}].periods[${pi}].end=parseDateToISO(this.value)" onchange="formatDateEntry(this);htState.drugs[${i}].periods[${pi}].end=parseDateToISO(this.value)"></div>
+          </div>
+          <div class="ht-chk-group">
+            <label class="ht-chk-label"><input type="checkbox" ${p.prev?'checked':''} onchange="htState.drugs[${i}].periods[${pi}].prev=this.checked"> ได้รับมาก่อนหน้า (แสดงหัวลูกศร ◀)</label>
+            <label class="ht-chk-label"><input type="checkbox" ${p.cont?'checked':''} onchange="htState.drugs[${i}].periods[${pi}].cont=this.checked"> กำลังใช้ยาอยู่ (แสดงหัวลูกศร ▶)</label>
+          </div>
+        </div>`).join('')}
+      <button type="button" class="ht-sm" style="width:100%;margin-top:8px" onclick="htState.drugs[${i}].periods.push({start:'',end:'',prev:false,cont:false});htRenderForm()">+ เพิ่มช่วงเวลา (Re-exposure)</button>
+    </div>`).join('');
+
+  $('ht_rxList').innerHTML=htState.rx.map((r,i)=>`
+    <div class="ht-item-box">
+      <div class="ht-lab-row">
+        <input class="be-date" type="text" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" value="${formatDateInput(r.date)}" oninput="formatDateEntry(this);htState.rx[${i}].date=parseDateToISO(this.value)" onchange="formatDateEntry(this);htState.rx[${i}].date=parseDateToISO(this.value)">
+        <input type="text" placeholder="อาการแพ้ เช่น MP rash" value="${r.label||''}" oninput="htState.rx[${i}].label=this.value">
+        <button type="button" class="ht-del-x" onclick="htState.rx.splice(${i},1);htRenderForm()">×</button>
+      </div>
+    </div>`).join('');
+
+  $('ht_labList').innerHTML=htState.labs.map((l,i)=>`
+    <div class="ht-item-box">
+      <div class="ht-lab-row">
+        <input class="be-date" type="text" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" value="${formatDateInput(l.date)}" oninput="formatDateEntry(this);htState.labs[${i}].date=parseDateToISO(this.value)" onchange="formatDateEntry(this);htState.labs[${i}].date=parseDateToISO(this.value)">
+        <input type="text" list="ht_labPresets" placeholder="ชื่อแล็บ" value="${l.name||''}" oninput="htState.labs[${i}].name=this.value">
+        <input type="text" placeholder="ค่า" value="${l.val||''}" oninput="htState.labs[${i}].val=this.value">
+        <button type="button" class="ht-del-x" onclick="htState.labs.splice(${i},1);htRenderForm()">×</button>
+      </div>
+    </div>`).join('');
+  initBEDatePickers($('htimeline'));
 }
 
-/* Timeline */
-(function(){
-  const byId=id=>document.getElementById(id);
-  const drugList=byId('ht_drugList'),rxList=byId('ht_rxList'),labList=byId('ht_labList');
-  if(!drugList)return;
+function htDraw(){
+  $('ht_viewHosp').textContent=$('ht_hosp').value||'โรงพยาบาลมหาสารคาม';
+  const pt=[];
+  if($('ht_ptName').value)pt.push('ชื่อผู้ป่วย: '+$('ht_ptName').value);
+  if($('ht_ptHN').value)pt.push('HN: '+$('ht_ptHN').value);
+  if($('ht_ptAN').value)pt.push('AN: '+$('ht_ptAN').value);
+  $('ht_viewPt').textContent=pt.join('  |  ');
+  $('ht_viewNote').textContent=$('ht_note').value||'-';
+  $('ht_viewFooter').textContent=($('ht_author').value?'จัดทำโดย: '+$('ht_author').value:'')+($('ht_docDate').value?'  |  วันที่จัดทำ: '+formatBEDate($('ht_docDate').value):'');
 
-  const COLOR_MAP={
-    blue:'#1d4ed8',
-    teal:'#0f766e',
-    orange:'#ea580c',
-    purple:'#7c3aed',
-    red:'#dc2626',
-    slate:'#0f172a'
-  };
+  const dates=[];
+  htState.drugs.forEach(d=>d.periods.forEach(p=>{if(p.start)dates.push(p.start);if(p.end)dates.push(p.end);}));
+  htState.rx.forEach(r=>{if(r.date)dates.push(r.date);});
+  htState.labs.forEach(l=>{if(l.date)dates.push(l.date);});
+  dates.sort();
 
-  const LAB_DEFAULTS={
-    'AST':{unit:'U/L',ref:'<40'},
-    'ALT':{unit:'U/L',ref:'<41'},
-    'ALP':{unit:'U/L',ref:'40-129'},
-    'Total Bilirubin':{unit:'mg/dL',ref:'<1.2'},
-    'Eosinophil':{unit:'%',ref:'1-6'},
-    'WBC':{unit:'cells/mm³',ref:'4,500-11,000'},
-    'Neutrophil':{unit:'cells/mm³',ref:'1,500-7,500'},
-    'Atypical lymphocyte':{unit:'%',ref:'0'},
-    'Cr':{unit:'mg/dL',ref:'0.6-1.2'},
-    'BUN':{unit:'mg/dL',ref:'7-20'},
-    'HCO3':{unit:'mmol/L',ref:'22-28'},
-    'Glucose':{unit:'mg/dL',ref:'70-100'}
-  };
+  const svg=$('ht_svg');
+  const W=820,left=230,right=40,plotW=W-left-right;
+  const rowH=40,topY=56;
+  const H=Math.max(200,topY+htState.drugs.length*rowH+60);
+  svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
 
-  let drugs=[
-    {
-      name:'',
-      color:'blue',
-      periods:[
-        {dose:'',start:'',stop:'',timeFirst:'',timeLast:'',unknownStart:false,ongoing:false}
-      ]
-    }
-  ];
-  let rxs=[
-    {name:'',date:''}
-  ];
-  let labs=[
-    {
-      name:'AST',
-      unit:'U/L',
-      ref:'<40',
-      rows:[{date:'',value:''}]
-    }
-  ];
+  let minT=0,maxT=1;
+  if(dates.length){
+    minT=new Date(dates[0]).getTime();
+    maxT=new Date(dates[dates.length-1]).getTime();
+    if(minT===maxT){maxT=minT+86400000;}
+  }
+  const xOf=ds=>left+((new Date(ds).getTime()-minT)/(maxT-minT))*plotW;
 
-  const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-
-  function fmtShortBE(dateStr){return formatDateInput(dateStr);}
-
-  function parseRefFlag(valStr, refStr){
-    const v = parseFloat(String(valStr).replace(/,/g,''));
-    if(isNaN(v) || !refStr) return {text: String(valStr||'-'), flag:''};
-    const r = String(refStr).replace(/,/g,'').trim();
-    let m;
-    if((m = r.match(/^<\s*=?\s*([\d.]+)/))){
-      if(v > parseFloat(m[1])) return {text: v+'↑', flag:'high'};
-    }else if((m = r.match(/^>\s*=?\s*([\d.]+)/))){
-      if(v < parseFloat(m[1])) return {text: v+'↓', flag:'low'};
-    }else if((m = r.match(/([\d.]+)\s*[-–]\s*([\d.]+)/))){
-      if(v > parseFloat(m[2])) return {text: v+'↑', flag:'high'};
-      if(v < parseFloat(m[1])) return {text: v+'↓', flag:'low'};
-    }
-    return {text: String(valStr), flag:'normal'};
+  let out=`<rect width="${W}" height="${H}" fill="#fff"/>`;
+  out+=`<line x1="${left}" y1="${topY-16}" x2="${W-right}" y2="${topY-16}" stroke="#cbd5e1" stroke-width="2"/>`;
+  if(dates.length){
+    const uniq=[...new Set(dates)];
+    uniq.slice(0,8).forEach(d=>{
+      const x=xOf(d);
+      const lbl=formatBEDate(d);
+      out+=`<line x1="${x}" y1="${topY-16}" x2="${x}" y2="${H-34}" stroke="#f1f5f9" stroke-width="1"/>`;
+      out+=`<text x="${x}" y="${topY-24}" text-anchor="middle" font-size="13" fill="#475569" font-family="TH SarabunNew,sans-serif">${lbl}</text>`;
+    });
   }
 
-  function renderInputs(){
-    drugList.innerHTML=drugs.map((d,i)=>`
-      <div class="ht-item-box">
-        <label style="margin-top:0">ชื่อยาและขนาดยา *</label>
-        <div class="ht-drug-top">
-          <input list="commonDrugPresets" placeholder="ชื่อยา เช่น Amoxicillin" value="${esc(d.name)}" oninput="htUpdateDrug(${i},'name',this.value)">
-          <select onchange="htUpdateDrug(${i},'color',this.value)">
-            <option value="blue" ${d.color==='blue'?'selected':''}>น้ำเงิน</option>
-            <option value="teal" ${d.color==='teal'?'selected':''}>เขียว</option>
-            <option value="orange" ${d.color==='orange'?'selected':''}>ส้ม</option>
-            <option value="purple" ${d.color==='purple'?'selected':''}>ม่วง</option>
-            <option value="red" ${d.color==='red'?'selected':''}>แดง</option>
-            <option value="slate" ${d.color==='slate'?'selected':''}>ดำ</option>
-          </select>
-          <button type="button" class="ht-sm" onclick="htAddDrugPeriod(${i})">+ ช่วง</button>
-        </div>
-        <button type="button" class="ht-del" onclick="htDelDrug(${i})" style="margin-bottom:4px">ลบ</button>
+  htState.drugs.forEach((d,i)=>{
+    const y=topY+i*rowH+20;
+    out+=`<text x="12" y="${y+5}" font-size="16" font-weight="700" fill="#0f172a" font-family="TH SarabunNew,sans-serif">${(d.name||'ไม่ระบุชื่อยา').slice(0,28)} (${d.route})</text>`;
+    out+=`<line x1="${left}" y1="${y}" x2="${W-right}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="4 4"/>`;
+    d.periods.forEach(p=>{
+      if(!p.start&&!p.end)return;
+      const x1=p.start?xOf(p.start):left;
+      const x2=p.end?xOf(p.end):(p.cont?W-right:x1);
+      out+=`<line x1="${x1}" y1="${y}" x2="${Math.max(x1,x2)}" y2="${y}" stroke="#0f172a" stroke-width="3.5"/>`;
+      if(p.prev)out+=`<text x="${x1-10}" y="${y+5}" font-size="14" fill="#0284c7">◀</text>`;
+      if(p.cont)out+=`<text x="${Math.max(x1,x2)+4}" y="${y+5}" font-size="14" fill="#0284c7">▶</text>`;
+      if(p.start)out+=`<circle cx="${x1}" cy="${y}" r="5.5" fill="#fff" stroke="#2563eb" stroke-width="2.5"/>`;
+      if(p.end)out+=`<circle cx="${x2}" cy="${y}" r="5.5" fill="#2563eb" stroke="#2563eb" stroke-width="2.5"/>`;
+    });
+  });
 
-        ${d.periods.map((p,pi)=>`
-          <div class="ht-period-box">
-            ${d.periods.length>1?`<div class="ht-period-head"><span>ช่วงที่ ${pi+1}</span><button type="button" class="ht-del" style="padding:2px 8px" onclick="htDelDrugPeriod(${i},${pi})">ลบช่วง</button></div>`:''}
-            <label>ขนาดยา / วิธีใช้ (ถ้ามี)</label>
-            <input type="text" placeholder="เช่น 1 g IV ทุก 24 ชั่วโมง" value="${esc(p.dose)}" oninput="htUpdatePeriod(${i},${pi},'dose',this.value)">
-            <div class="ht-row2">
-              <div><label>วันที่เริ่มใช้ยา *</label><input type="text" class="be-date ht-date" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" value="${esc(formatDateInput(p.start))}" oninput="formatDateEntry(this);htUpdatePeriod(${i},${pi},'start',this.value)" onchange="formatDateEntry(this)"></div>
-              <div><label>วันที่หยุดยา *</label><input type="text" class="be-date ht-date" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" value="${esc(formatDateInput(p.stop))}" oninput="formatDateEntry(this);htUpdatePeriod(${i},${pi},'stop',this.value)" onchange="formatDateEntry(this)"></div>
-            </div>
-            <div class="ht-row2">
-              <div><label>เวลาที่ได้รับยาครั้งแรก (ถ้ามี)</label><input type="text" placeholder="เช่น 08:00 น." value="${esc(p.timeFirst)}" oninput="htUpdatePeriod(${i},${pi},'timeFirst',this.value)"></div>
-              <div><label>เวลาที่ได้รับยาครั้งสุดท้าย (ถ้ามี)</label><input type="text" placeholder="เช่น 18:00 น." value="${esc(p.timeLast)}" oninput="htUpdatePeriod(${i},${pi},'timeLast',this.value)"></div>
-            </div>
-            <div class="ht-chk-group">
-              <label class="ht-chk-label"><input type="checkbox" ${p.unknownStart?'checked':''} onchange="htUpdatePeriod(${i},${pi},'unknownStart',this.checked)"> ไม่ทราบวันที่เริ่มใช้ยา สำหรับยาเดิมที่ผู้ป่วยใช้มาก่อนหน้า (◀)</label>
-              <label class="ht-chk-label"><input type="checkbox" ${p.ongoing?'checked':''} onchange="htUpdatePeriod(${i},${pi},'ongoing',this.checked)"> ยังใช้ยาอยู่ในปัจจุบัน (▶)</label>
-            </div>
-          </div>
-        `).join('')}
-      </div>`).join('');
+  htState.rx.forEach(r=>{
+    if(!r.date)return;
+    const x=xOf(r.date);
+    out+=`<line x1="${x}" y1="${topY-12}" x2="${x}" y2="${H-34}" stroke="#ef4444" stroke-dasharray="3 3" stroke-width="1.5"/>`;
+    out+=`<text x="${x}" y="${topY-4}" text-anchor="middle" font-size="14" fill="#dc2626">▼</text>`;
+    out+=`<text x="${x}" y="${H-14}" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626" font-family="TH SarabunNew,sans-serif">${r.label||'ADR'}</text>`;
+  });
 
-    rxList.innerHTML=rxs.map((r,i)=>`
-      <div class="ht-item-box">
-        <label style="margin-top:0">ลักษณะอาการไม่พึงประสงค์ที่ตรวจพบ *</label>
-        <input type="text" placeholder="ระบุอาการที่ตรวจพบ เช่น Maculopapular rash" value="${esc(r.name)}" oninput="htUpdateRx(${i},'name',this.value)">
-        <label>วันที่เริ่มปรากฏอาการ *</label>
-        <input type="text" class="be-date ht-date" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" value="${esc(formatDateInput(r.date))}" oninput="formatDateEntry(this);htUpdateRx(${i},'date',this.value)" onchange="formatDateEntry(this)">
-        <div style="margin-top:8px"><button type="button" class="ht-del" onclick="htDelRx(${i})">ลบ</button></div>
-      </div>`).join('');
+  const labTags=[];
+  htState.labs.forEach(l=>{
+    if(l.name||l.val)labTags.push(`<span class="ht-lab-pill">${l.date?formatBEDate(l.date)+' ':''}${l.name}: ${l.val}</span>`);
+    if(l.date){
+      const x=xOf(l.date);
+      out+=`<circle cx="${x}" cy="${topY-16}" r="4.5" fill="#7c3aed"/>`;
+    }
+  });
+  $('ht_viewLabs').innerHTML=labTags.join('');
+  svg.innerHTML=out;
+}
 
-    labList.innerHTML=labs.map((l,i)=>`
-      <div class="ht-item-box">
-        <label style="margin-top:0">ชื่อรายการตรวจ *</label>
-        <div class="ht-drug-top">
-          <input list="ht_labPresets" placeholder="เช่น AST" value="${esc(l.name)}" oninput="htUpdateLabName(${i},this.value)">
-          <button type="button" class="ht-del" onclick="htDelLab(${i})">ลบ</button>
-        </div>
-        <div class="ht-hint-sm">เมื่อเลือกจากรายการที่ระบบแนะนำ ระบบจะเติมหน่วยและค่าอ้างอิงให้อัตโนมัติ</div>
-        <div class="ht-row2">
-          <div><label>หน่วยวัด</label><input type="text" placeholder="เช่น U/L" value="${esc(l.unit)}" oninput="htUpdateLab(${i},'unit',this.value)"></div>
-          <div><label>ค่าอ้างอิงปกติ (ถ้ามี)</label><input type="text" placeholder="เช่น <40" value="${esc(l.ref)}" oninput="htUpdateLab(${i},'ref',this.value)"></div>
-        </div>
-        <div style="margin-top:8px;font-weight:700;font-size:14.5px!important;color:#334155;margin-bottom:4px">ข้อมูลวันที่ตรวจและค่าผลตรวจ</div>
-        ${l.rows.map((row,ri)=>`
-          <div class="ht-lab-row">
-            <input type="text" class="be-date ht-date" inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" value="${esc(formatDateInput(row.date))}" oninput="formatDateEntry(this);htUpdateLabRow(${i},${ri},'date',this.value)" onchange="formatDateEntry(this)">
-            <input type="text" placeholder="ค่าผลตรวจ" value="${esc(row.value)}" oninput="htUpdateLabRow(${i},${ri},'value',this.value)">
-            <button type="button" class="ht-del-x" title="ลบแถว" onclick="htDelLabRow(${i},${ri})">✕</button>
-          </div>
-        `).join('')}
-        <button type="button" class="ht-add-row-dashed" onclick="htAddLabRow(${i})">+ เพิ่มแถวข้อมูลผลแล็บ</button>
-      </div>`).join('');
+if($('ht_addDrug'))$('ht_addDrug').onclick=()=>{htState.drugs.push({name:'',route:'PO',periods:[{start:'',end:'',prev:false,cont:false}]});htRenderForm();};
+if($('ht_addRx'))$('ht_addRx').onclick=()=>{htState.rx.push({date:'',label:''});htRenderForm();};
+if($('ht_addLab'))$('ht_addLab').onclick=()=>{htState.labs.push({date:'',name:'',val:''});htRenderForm();};
+if($('ht_saveGraph'))$('ht_saveGraph').onclick=htDraw;
+if($('ht_dlPng'))$('ht_dlPng').onclick=()=>{
+  if(typeof html2canvas==='undefined'){alert('ไม่สามารถโหลดตัวสร้างรูปภาพได้');return;}
+  html2canvas($('ht_captureArea'),{scale:2,backgroundColor:'#ffffff'}).then(c=>{
+    const a=document.createElement('a');a.download='Drug_Allergy_Timeline.png';a.href=c.toDataURL('image/png');a.click();
+  });
+};
+if($('ht_copyImg'))$('ht_copyImg').onclick=()=>{
+  if(typeof html2canvas==='undefined'){alert('ไม่สามารถโหลดตัวสร้างรูปภาพได้');return;}
+  html2canvas($('ht_captureArea'),{scale:2,backgroundColor:'#ffffff'}).then(c=>{
+    c.toBlob(b=>{
+      if(navigator.clipboard&&window.ClipboardItem){
+        navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(()=>alert('คัดลอกรูปภาพแล้ว'));
+      }else{alert('เบราว์เซอร์นี้ไม่รองรับการคัดลอกรูปภาพ กรุณากดดาวน์โหลดเป็น PNG แทน');}
+    });
+  });
+};
+if($('ht_docDate') && !$('ht_docDate').value)$('ht_docDate').value=formatBEDate(todayISODate());
+htRenderForm();
+htDraw();
+
+/* ===== 1. Fentanyl Calculator ===== */
+let fwbVal = 'tbw', findVal = 'bolus', fconVal = '10';
+let lastFentanylText = '';
+
+function setFwb(btn){
+  fwbVal = btn.dataset.v;
+  document.querySelectorAll('#fwb button').forEach(b=>b.setAttribute('aria-pressed', b===btn?'true':'false'));
+  calcFentanyl();
+}
+function setFind(btn){
+  findVal = btn.dataset.v;
+  document.querySelectorAll('#find button').forEach(b=>b.setAttribute('aria-pressed', b===btn?'true':'false'));
+  calcFentanyl();
+}
+function setFcon(btn){
+  fconVal = btn.dataset.v;
+  document.querySelectorAll('#fcon button').forEach(b=>b.setAttribute('aria-pressed', b===btn?'true':'false'));
+  $('fcust').style.display = fconVal==='custom' ? 'grid' : 'none';
+  calcFentanyl();
+}
+function fNum(id){
+  const v = parseFloat(($(id)?.value || '').replace(/,/g,''));
+  return Number.isFinite(v) ? v : null;
+}
+function calcFentanyl(){
+  const wt = fNum('fw'), age = fNum('fa'), ht = fNum('fh'), sex = $('fs').value;
+  let ibw = null, adj = null;
+  if(ht && ht > 100){
+    const hIn = ht / 2.54;
+    ibw = (sex==='m' ? 50 : 45.5) + 2.3 * (hIn - 60);
+    if(wt) adj = ibw + 0.4 * (wt - ibw);
+  }
+  let usedW = wt;
+  if(fwbVal==='ibw' && ibw) usedW = ibw;
+  if(fwbVal==='adj' && adj) usedW = adj;
+
+  $('fwInfo').textContent = (ibw ? `IBW: ${ibw.toFixed(1)} kg` : 'ใส่ส่วนสูงเพื่อคำนวณ IBW')
+    + (adj ? ` | AdjBW: ${adj.toFixed(1)} kg` : '')
+    + (usedW ? ` | ใช้คำนวณ: ${usedW.toFixed(1)} kg` : '');
+
+  const conc = fconVal==='custom'
+    ? ((fNum('fcm') && fNum('fcv')) ? (fNum('fcm')/fNum('fcv')) : null)
+    : Number(fconVal);
+
+  const infoMap = {
+    bolus: 'ระงับปวด IV bolus: 0.5–1 mcg/kg (ผู้ใหญ่ทั่วไป 25–100 mcg) ฉีดช้า 1–2 นาที',
+    sed: 'Procedural sedation: 0.5–1 mcg/kg (ลดขนาดลงในผู้สูงอายุ/ได้ยาร่วม) ฉีดช้า 1–2 นาที',
+    icu: 'ICU analgesia/sedation: Bolus 0.5–1 mcg/kg ตามด้วย infusion 0.5–2 mcg/kg/hr (หรือ 25–100 mcg/hr)',
+    ward: 'Infusion ระงับปวด (ward): เริ่มต่ำ 10–25 mcg/hr (0.2–0.5 mcg/kg/hr) และติดตาม POSS/RR ใกล้ชิด'
+  };
+  $('findInfo').textContent = infoMap[findVal] || '';
+
+  if(!usedW){
+    $('fverdict').textContent = 'ใส่น้ำหนักผู้ป่วยเพื่อเริ่มคำนวณ';
+    $('fverdict').className = 'fz-verdict';
+    $('ftiles').innerHTML = '';
+    $('falert').innerHTML = '';
+    return;
   }
 
-  window.htUpdateDrug=(i,k,v)=>{drugs[i][k]=v;renderSVG();};
-  window.htUpdatePeriod=(i,pi,k,v)=>{drugs[i].periods[pi][k]=v;renderSVG();};
-  window.htAddDrugPeriod=(i)=>{drugs[i].periods.push({dose:'',start:'',stop:'',timeFirst:'',timeLast:'',unknownStart:false,ongoing:false});renderInputs();renderSVG();};
-  window.htDelDrugPeriod=(i,pi)=>{drugs[i].periods.splice(pi,1);renderInputs();renderSVG();};
-  window.htDelDrug=i=>{drugs.splice(i,1);renderInputs();renderSVG();};
+  let lo = 0.5 * usedW, hi = 1.0 * usedW;
+  if(findVal==='icu'){ lo = 0.5 * usedW; hi = 2.0 * usedW; }
+  if(findVal==='ward'){ lo = 0.2 * usedW; hi = 0.5 * usedW; }
 
-  window.htUpdateRx=(i,k,v)=>{rxs[i][k]=v;renderSVG();};
-  window.htDelRx=i=>{rxs.splice(i,1);renderInputs();renderSVG();};
+  const unit = (findVal==='icu'||findVal==='ward') ? 'mcg/hr' : 'mcg';
+  const rateLo = conc ? (lo / conc).toFixed(2) : '-';
+  const rateHi = conc ? (hi / conc).toFixed(2) : '-';
 
-  window.htUpdateLab=(i,k,v)=>{labs[i][k]=v;renderSVG();};
-  window.htUpdateLabName=(i,v)=>{
-    labs[i].name=v;
-    const def=LAB_DEFAULTS[v.trim()];
-    if(def){
-      labs[i].unit=def.unit;
-      labs[i].ref=def.ref;
-      renderInputs();
-    }
-    renderSVG();
-  };
-  window.htUpdateLabRow=(i,ri,k,v)=>{labs[i].rows[ri][k]=v;renderSVG();};
-  window.htAddLabRow=i=>{labs[i].rows.push({date:'',value:''});renderInputs();renderSVG();};
-  window.htDelLabRow=(i,ri)=>{labs[i].rows.splice(ri,1);if(!labs[i].rows.length)labs[i].rows.push({date:'',value:''});renderInputs();renderSVG();};
-  window.htDelLab=i=>{labs.splice(i,1);renderInputs();renderSVG();};
+  let tiles = `
+    <div class="fz-tile">
+      <small>ช่วงขนาดแนะนำ (${findVal.toUpperCase()})</small>
+      <b>${lo.toFixed(0)}–${hi.toFixed(0)} ${unit}</b>
+      <small>${conc ? `อัตรา: ${rateLo}–${rateHi} mL/hr` : 'กรุณาระบุความเข้มข้น'}</small>
+    </div>
+    <div class="fz-tile blue">
+      <small>ความเข้มข้นที่ใช้</small>
+      <b>${conc ? conc.toFixed(1) : '-'} mcg/mL</b>
+      <small>น้ำหนักที่ใช้: ${usedW.toFixed(1)} kg</small>
+    </div>`;
 
-  byId('ht_addDrug').onclick=()=>{drugs.push({name:'',color:'blue',periods:[{dose:'',start:'',stop:'',timeFirst:'',timeLast:'',unknownStart:false,ongoing:false}]});renderInputs();renderSVG();};
-  byId('ht_addRx').onclick=()=>{rxs.push({name:'',date:''});renderInputs();renderSVG();};
-  byId('ht_addLab').onclick=()=>{labs.push({name:'',unit:'',ref:'',rows:[{date:'',value:''}]});renderInputs();renderSVG();};
-  if(byId('ht_saveGraph'))byId('ht_saveGraph').onclick=()=>{renderSVG();byId('ht_captureArea').scrollIntoView({behavior:'smooth',block:'nearest'});};
-  ['ht_hosp','ht_ptName','ht_ptHN','ht_ptAN','ht_author','ht_docDate','ht_note'].forEach(id=>{if(byId(id))byId(id).oninput=renderSVG;});
+  const alerts = [];
+  const ob = fNum('fob'), push = fNum('fpush'), rate = fNum('frate'), ord = fNum('ford');
+  const rr = fNum('frr'), spo2 = fNum('fspo2'), poss = $('fposs').value;
+  let danger = false;
 
-  function renderSVG(){
-    byId('ht_viewHosp').textContent=byId('ht_hosp').value||'โรงพยาบาลมหาสารคาม';
-    byId('ht_viewPt').textContent=`ผู้ป่วย: ${byId('ht_ptName').value||'-'}  |  HN: ${byId('ht_ptHN').value||'-'}  |  AN: ${byId('ht_ptAN').value||'-'}`;
-    byId('ht_viewNote').textContent=byId('ht_note').value||'-';
-    byId('ht_viewFooter').textContent=`จัดทำโดย: ${byId('ht_author').value||'-'}  |  วันที่จัดทำ: ${formatBEDate(byId('ht_docDate').value)}`;
+  if(ob){
+    tiles += `<div class="fz-tile amber"><small>Bolus ที่สั่ง</small><b>${ob} mcg</b><small>${(ob/usedW).toFixed(2)} mcg/kg</small></div>`;
+    if(ob/usedW > 1.5){ alerts.push({t:`⚠️ Bolus สูงกว่า 1.5 mcg/kg (${(ob/usedW).toFixed(2)} mcg/kg) เสี่ยงกดการหายใจ / chest wall rigidity`, d:true}); danger=true; }
+  }
+  if(push && push < 1){
+    alerts.push({t:'⚠️ ฉีด bolus เร็วกว่า 1 นาที เสี่ยงเกิด Chest wall rigidity สูง', d:true}); danger=true;
+  }
+  const actualMcgHr = ord ? ord : (rate && conc ? rate * conc : null);
+  if(actualMcgHr){
+    tiles += `<div class="fz-tile green"><small>Infusion ปัจจุบัน</small><b>${actualMcgHr.toFixed(1)} mcg/hr</b><small>${(actualMcgHr/usedW).toFixed(2)} mcg/kg/hr</small></div>`;
+  }
+  if(rr && rr < 12){ alerts.push({t:`🚨 RR ต่ำ (${rr} ครั้ง/นาที) เสี่ยงกดการหายใจ`, d:true}); danger=true; }
+  if(spo2 && spo2 < 92){ alerts.push({t:`🚨 SpO2 ต่ำ (${spo2}%)`, d:true}); danger=true; }
+  if(poss==='3' || poss==='4'){ alerts.push({t:`🚨 ระดับความง่วง POSS ${poss} ควรพิจารณาลด/หยุดยาและติดตามใกล้ชิด`, d:true}); danger=true; }
+  if($('fr_cns').checked) alerts.push({t:'ได้ยากดการหายใจร่วม (benzodiazepine/propofol/opioid อื่น)', d:false});
+  if($('fr_lung').checked) alerts.push({t:'มีโรคปอด/OSA/ภาวะหายใจล้มเหลว', d:false});
+  if($('fr_cyp').checked) alerts.push({t:'ได้ยายับยั้ง CYP3A4 อาจเพิ่มระดับ fentanyl', d:false});
+  if(age && age >= 65) alerts.push({t:'ผู้สูงอายุ ≥ 65 ปี พิจารณาลดขนาดเริ่มต้น 25–50%', d:false});
 
-    const allDates=[];
-    drugs.forEach(d=>d.periods.forEach(p=>{const s=parseDateToISO(p.start),e=parseDateToISO(p.stop);if(s)allDates.push(s);if(e)allDates.push(e);}));
-    rxs.forEach(r=>{const rd=parseDateToISO(r.date);if(rd)allDates.push(rd);});
-    labs.forEach(l=>l.rows.forEach(r=>{const ld=parseDateToISO(r.date);if(ld)allDates.push(ld);}));
+  $('fverdict').textContent = danger ? 'พบความเสี่ยงสำคัญ — ตรวจสอบขนาดยาและสัญญาณชีพทันที' : 'คำนวณเรียบร้อย — โปรดตรวจทานกับแพทย์ก่อนบริหารยา';
+  $('fverdict').className = 'fz-verdict ' + (danger ? 'danger' : (alerts.length ? 'warn' : ''));
+  $('ftiles').innerHTML = tiles;
+  $('falert').innerHTML = alerts.map(a=>`<li class="${a.d?'danger':''}">${a.t}</li>`).join('');
 
-    const validDates=[...new Set(allDates)].sort();
-    const minT=validDates.length?new Date(validDates[0]).getTime():Date.now()-86400000*7;
-    const maxT=validDates.length?new Date(validDates[validDates.length-1]).getTime():Date.now();
-    const span=Math.max(maxT-minT,86400000*2);
+  lastFentanylText = `Fentanyl Calculation (${findVal.toUpperCase()})\nน้ำหนักที่ใช้: ${usedW.toFixed(1)} kg (${fwbVal.toUpperCase()})\nความเข้มข้น: ${conc?conc.toFixed(1):'-'} mcg/mL\nขนาดแนะนำ: ${lo.toFixed(0)}–${hi.toFixed(0)} ${unit}`+(actualMcgHr?`\nInfusion ปัจจุบัน: ${actualMcgHr.toFixed(1)} mcg/hr (${(actualMcgHr/usedW).toFixed(2)} mcg/kg/hr)`:'')+(alerts.length?'\nข้อควรระวัง:\n- '+alerts.map(x=>x.t).join('\n- '):'');
+}
+function copyFentanyl(){
+  if(!lastFentanylText) return;
+  copyTextWithFeedback(lastFentanylText, 'fcopyMsg');
+}
 
-    const W=840,left=195,right=W-36,plotW=right-left;
-    const xOf=ds=>{
-      const iso=parseDateToISO(ds);
-      if(!iso)return left;
-      const t=new Date(iso).getTime();
-      return left + ((t-minT)/span)*plotW;
-    };
+/* ===== 2. Heparin OD ===== */
+function calcHeparin(){
+  const ufh = fNum('h_ufh')||0, bolus = fNum('h_bolus')||0, bmin = fNum('h_bmin')||0;
+  const enox = fNum('h_enox')||0, ehr = fNum('h_ehr')||0;
+  let ufhProt = 0, enoxProt = 0;
 
-    const rowH=44;
-    const activeDrugs=drugs.filter(d=>d.name.trim()||d.periods.some(p=>p.start||p.stop||p.unknownStart||p.ongoing));
-    const activeLabs=labs.filter(l=>l.name.trim() && l.rows.some(r=>r.date||r.value));
-    const drugStartY=82;
-    const drugEndY=drugStartY + Math.max(activeDrugs.length,1)*rowH;
-    const labStartY=drugEndY + (activeLabs.length?28:10);
-    const labEndY=labStartY + activeLabs.length*38;
-    const axisY=labEndY + 18;
-    const totalH=axisY + 48;
+  if(bolus > 0){
+    const factor = bmin<=30 ? 1.0 : bmin<=60 ? 0.5 : bmin<=120 ? 0.375 : 0.25;
+    ufhProt += (bolus / 100) * factor;
+  }
+  if(ufh > 0){
+    ufhProt += (ufh * 2.5) / 100;
+  }
+  if(enox > 0){
+    if(ehr <= 8) enoxProt = enox * 1.0;
+    else if(ehr <= 12) enoxProt = enox * 0.5;
+    else enoxProt = 0;
+  }
+  const ufhCapped = Math.min(ufhProt, 50);
+  const enoxCapped = Math.min(enoxProt, 50);
 
-    let s=`<defs><style>.lbl{font-family:'TH SarabunNew',sans-serif;fill:#1e293b}.sm{font-size:13px;fill:#475569}.md{font-size:15.5px;font-weight:700}.rx{font-size:14.5px;fill:#dc2626;font-weight:700}</style></defs>`;
+  $('h_tiles').innerHTML = `
+    <div class="fz-tile">
+      <small>Protamine สำหรับ UFH</small>
+      <b>${ufhProt>0 ? ufhCapped.toFixed(1)+' mg' : '—'}</b>
+      <small>${ufhProt>50 ? `(คำนวณได้ ${ufhProt.toFixed(1)} mg · จำกัด ≤ 50 mg/ครั้ง)` : '1 mg ต่อ UFH 100 units'}</small>
+    </div>
+    <div class="fz-tile amber">
+      <small>Protamine สำหรับ Enoxaparin</small>
+      <b>${enox>0 ? (ehr>12?'ไม่แนะนำ':enoxCapped.toFixed(1)+' mg') : '—'}</b>
+      <small>${ehr<=8?'≤ 8 ชม.: 1 mg/1 mg enoxaparin':ehr<=12?'8–12 ชม.: 0.5 mg/1 mg enoxaparin':'> 12 ชม.: มักไม่ต้องให้'}</small>
+    </div>`;
+}
 
-    validDates.forEach(ds=>{
-      const x=xOf(ds);
-      s+=`<line x1="${x}" y1="${drugStartY-26}" x2="${x}" y2="${axisY}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
-    });
-
-    const activeRxs=rxs.filter(r=>r.name.trim()||r.date);
-    activeRxs.forEach(r=>{
-      if(!r.date)return;
-      const x=xOf(r.date);
-      s+=`<line x1="${x}" y1="48" x2="${x}" y2="${axisY}" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3"/>`;
-      s+=`<text x="${x}" y="22" text-anchor="middle" class="lbl rx">${esc(r.name||'ADR')}</text>`;
-      s+=`<text x="${x}" y="37" text-anchor="middle" class="lbl sm" style="fill:#b91c1c">${fmtShortBE(r.date)}</text>`;
-      s+=`<polygon points="${x-6},42 ${x+6},42 ${x},52" fill="#dc2626"/>`;
-    });
-
-    activeDrugs.forEach((d,idx)=>{
-      const y=drugStartY + idx*rowH + 14;
-      const col=COLOR_MAP[d.color]||'#1d4ed8';
-      s+=`<text x="${left-12}" y="${y+5}" text-anchor="end" class="lbl md" style="fill:${col}">${esc(d.name||'ไม่ระบุชื่อยา')}</text>`;
-      s+=`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#f1f5f9" stroke-width="1"/>`;
-
-      d.periods.forEach(p=>{
-        const x1=p.unknownStart ? left-8 : (p.start ? xOf(p.start) : left);
-        const x2=p.ongoing ? right+8 : (p.stop ? xOf(p.stop) : (p.start ? xOf(p.start) : left+40));
-        const sx=Math.min(x1,x2), ex=Math.max(x1,x2);
-
-        s+=`<line x1="${sx}" y1="${y}" x2="${ex}" y2="${y}" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/>`;
-
-        if(p.dose){
-          s+=`<text x="${(sx+ex)/2}" y="${y-8}" text-anchor="middle" class="lbl sm" style="fill:#334155">${esc(p.dose)}</text>`;
-        }
-
-        if(p.unknownStart){
-          s+=`<polygon points="${sx-6},${y} ${sx+3},${y-5} ${sx+3},${y+5}" fill="${col}"/>`;
-        }else if(p.start){
-          s+=`<circle cx="${sx}" cy="${y}" r="5.5" fill="#fff" stroke="${col}" stroke-width="2.5"/>`;
-          if(p.timeFirst) s+=`<text x="${sx}" y="${y+16}" text-anchor="middle" class="lbl sm" style="font-size:11.5px;fill:#64748b">${esc(p.timeFirst)}</text>`;
-        }
-
-        if(p.ongoing){
-          s+=`<polygon points="${ex+6},${y} ${ex-3},${y-5} ${ex-3},${y+5}" fill="${col}"/>`;
-        }else if(p.stop){
-          s+=`<circle cx="${ex}" cy="${y}" r="5.5" fill="#fff" stroke="${col}" stroke-width="2.5"/>`;
-          s+=`<circle cx="${ex}" cy="${y}" r="2.2" fill="${col}"/>`;
-          if(p.timeLast) s+=`<text x="${ex}" y="${y+16}" text-anchor="middle" class="lbl sm" style="font-size:11.5px;fill:#64748b">${esc(p.timeLast)}</text>`;
-        }
-      });
-    });
-
-    if(!activeDrugs.length){
-      s+=`<text x="${(left+right)/2}" y="${drugStartY+18}" text-anchor="middle" class="lbl sm" style="fill:#94a3b8">เพิ่มรายการยาทางด้านซ้ายเพื่อแสดงกราฟ Timeline</text>`;
-    }
-
-    if(activeLabs.length){
-      s+=`<line x1="16" y1="${labStartY-12}" x2="${right}" y2="${labStartY-12}" stroke="#cbd5e1" stroke-dasharray="4,4"/>`;
-      activeLabs.forEach((l,li)=>{
-        const ly=labStartY + li*38 + 14;
-        s+=`<text x="${left-12}" y="${ly+4}" text-anchor="end" class="lbl md" style="fill:#6d28d9">${esc(l.name)}${l.unit?` (${esc(l.unit)})`:''}</text>`;
-        l.rows.forEach(row=>{
-          if(!row.date && !row.value)return;
-          const x=row.date?xOf(row.date):left;
-          const pf=parseRefFlag(row.value,l.ref);
-          const fcol=pf.flag==='high'||pf.flag==='low'?'#dc2626':'#7c3aed';
-          s+=`<circle cx="${x}" cy="${ly}" r="4.5" fill="${fcol}"/>`;
-          s+=`<text x="${x}" y="${ly-8}" text-anchor="middle" class="lbl sm" style="font-weight:700;fill:${fcol}">${esc(pf.text)}</text>`;
-        });
-      });
-    }
-
-    s+=`<line x1="${left-8}" y1="${axisY}" x2="${right+8}" y2="${axisY}" stroke="#334155" stroke-width="2"/>`;
-    validDates.forEach(ds=>{
-      const x=xOf(ds);
-      s+=`<line x1="${x}" y1="${axisY-4}" x2="${x}" y2="${axisY+5}" stroke="#334155" stroke-width="1.5"/>`;
-      s+=`<text x="${x}" y="${axisY+22}" text-anchor="middle" class="lbl sm" style="font-weight:700">${fmtShortBE(ds)}</text>`;
-    });
-
-    const svg=byId('ht_svg');
-    svg.setAttribute('width',W);
-    svg.setAttribute('height',totalH);
-    svg.setAttribute('viewBox',`0 0 ${W} ${totalH}`);
-    svg.innerHTML=s;
-
-    const tags=[];
-    activeLabs.forEach(l=>{
-      l.rows.forEach(row=>{
-        if(!row.date && !row.value)return;
-        const pf=parseRefFlag(row.value,l.ref);
-        tags.push(`<span class="ht-lab-pill">${esc(l.name)}: ${esc(pf.text)}${l.unit?' '+esc(l.unit):''}${row.date?' ('+fmtShortBE(row.date)+')':''}</span>`);
-      });
-    });
-    byId('ht_viewLabs').innerHTML=tags.join('');
+/* ===== 3. Paracetamol OD ===== */
+function calcPara(){
+  const wt = fNum('p_wt'), amt = fNum('p_amt'), hr = fNum('p_hr'), lvl = fNum('p_lvl');
+  const mgKg = (wt && amt) ? (amt / wt) : null;
+  let line150 = null, aboveLine = false;
+  if(hr && hr >= 4 && hr <= 24){
+    line150 = 150 * Math.pow(0.5, (hr - 4) / 4);
+    if(lvl && lvl >= line150) aboveLine = true;
   }
 
-  renderInputs();
-  renderSVG();
+  let nac1='—', nac2='—', nac3='—';
+  if(wt){
+    const w = Math.min(wt, 110);
+    nac1 = `${(w * 150).toFixed(0)} mg ใน D5W 200 mL (1 ชม.)`;
+    nac2 = `${(w * 50).toFixed(0)} mg ใน D5W 500 mL (4 ชม.)`;
+    nac3 = `${(w * 100).toFixed(0)} mg ใน D5W 1,000 mL (16 ชม.)`;
+  }
 
-  byId('ht_dlPng').onclick=async()=>{
-    const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#ffffff'});
-    const a=document.createElement('a');
-    a.download='drug-allergy-timeline.png';
-    a.href=c.toDataURL('image/png');
-    a.click();
-  };
-  byId('ht_copyImg').onclick=async()=>{
-    const c=await html2canvas(byId('ht_captureArea'),{scale:2,backgroundColor:'#ffffff'});
-    c.toBlob(async blob=>{
-      try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);alert('คัดลอกรูปภาพแล้ว');}
-      catch(e){alert('เบราว์เซอร์ไม่รองรับการคัดลอกรูปภาพโดยตรง กรุณากดดาวน์โหลด PNG');}
-    });
-  };
-})();
+  $('p_tiles').innerHTML = `
+    <div class="fz-tile ${mgKg>=150?'red':'green'}">
+      <small>ปริมาณที่กิน</small>
+      <b>${mgKg ? mgKg.toFixed(1)+' mg/kg' : '—'}</b>
+      <small>${mgKg ? (mgKg>=150?'≥ 150 mg/kg (เสี่ยงพิษต่อตับ)':'< 150 mg/kg') : 'ใส่น้ำหนักและปริมาณยา'}</small>
+    </div>
+    <div class="fz-tile ${aboveLine?'red':'blue'}">
+      <small>เทียบเส้น Nomogram (150 ที่ 4 ชม.)</small>
+      <b>${line150 ? line150.toFixed(1)+' mcg/mL' : '—'}</b>
+      <small>${lvl && line150 ? (aboveLine?'เหนือเส้น — พิจารณาให้ NAC ทันที':'ใต้เส้น 150') : 'ใส่ชั่วโมงและระดับยา (4–24 ชม.)'}</small>
+    </div>
+    <div class="fz-tile amber" style="grid-column:1/-1">
+      <small>ขนาดยา IV NAC (21 ชั่วโมง · max weight 110 kg)</small>
+      <div style="margin-top:4px;font-weight:700;color:#0f172a;line-height:1.5">
+        ถุงที่ 1 (150 mg/kg): ${nac1}<br>
+        ถุงที่ 2 (50 mg/kg): ${nac2}<br>
+        ถุงที่ 3 (100 mg/kg): ${nac3}
+      </div>
+    </div>`;
+}
+
+// เรียกคำนวณเริ่มต้นเมื่อโหลดหน้า
+calcFentanyl();
+calcHeparin();
+calcPara();
 </script>
 </body></html>
