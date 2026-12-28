@@ -3222,19 +3222,6 @@ function htDraw() {
   if ($('ht_viewNote')) $('ht_viewNote').textContent = $('ht_note')?.value || '-';
   if ($('ht_viewFooter')) $('ht_viewFooter').textContent = `จัดทำโดย: ${$('ht_author')?.value || '-'} | วันที่จัดทำ: ${formatBEDate($('ht_docDate')?.value)}`;
 
-  // แท็กสรุปผลแล็บด้านล่างกราฟ
-  if ($('ht_viewLabs')) {
-    const pills = [];
-    htState.labs.forEach(lab => {
-      (lab.entries || []).forEach(e => {
-        if (lab.name || e.val) {
-          pills.push(`<span class="ht-lab-pill">${e.date ? e.date + ' ' : ''}${lab.name || 'Lab'}: ${e.val || '-'}</span>`);
-        }
-      });
-    });
-    $('ht_viewLabs').innerHTML = pills.join('');
-  }
-
   const svg = $('ht_svg');
   if (!svg) return;
 
