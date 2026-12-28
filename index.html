@@ -2683,7 +2683,7 @@ const euroscarItems=[
   {group:"Course (ลำดับการดำเนินโรค)",q:"Resolution (ผื่นหายภายใน ≤15 วัน)",hint:"ประเมินระยะเวลาจนผื่น/ตุ่มหนองหาย · หากยังติดตามไม่ครบ ให้เลือก “ยังประเมินไม่ได้” ซึ่งจะไม่นำไปแปลผลคะแนน",opts:[{l:"ใช่ (≤15 วัน)",v:0},{l:"ไม่ใช่ (>15 วัน)",v:-4},{l:"ยังประเมินไม่ได้",v:0,unknown:true,scoreLabel:"ไม่คิดคะแนน"}]},
   {group:"Course (ลำดับการดำเนินโรค)",q:"Fever (ไข้ ≥38°C)",hint:"ใช้ไข้ที่วัดได้ระหว่างการดำเนินโรค · อุณหภูมิ ≥38.0°C ได้ +1 คะแนน",opts:[{l:"ใช่ (≥38°C)",v:1},{l:"ไม่ใช่ (<38°C)",v:0}]},
   {group:"Course (ลำดับการดำเนินโรค)",q:"Neutrophils (ANC ≥7,000/mm³)",hint:"ใช้ absolute neutrophil count (ANC) ไม่ใช่เปอร์เซ็นต์ neutrophil เพียงอย่างเดียว · ANC = WBC × %Neutrophil ÷ 100",opts:[{l:"ใช่ (≥7,000/mm³)",v:1},{l:"ไม่ใช่ (<7,000/mm³)",v:0}]},
-  {group:"Histology (ผลตรวจชิ้นเนื้อ)",q:"Histopathology (ลักษณะทางพยาธิวิทยา)",hint:"เลือกตามรายงาน skin biopsy โดยควรเก็บชิ้นเนื้อจากตุ่มหนอง · Papillary dermal edema = บวมของชั้น papillary dermis; spongiform = การรวมตัวของ neutrophils ใน epidermis เป็นลักษณะคล้ายฟองน้ำ",opts:[{l:"Other disease (สนับสนุนโรคอื่น)",v:-10},{l:"Not representative / No histology",v:0},{l:"Exocytosis of neutrophils",v:1},{l:"Non-spongiform/NOS + papillary edema หรือ spongiform/NOS without papillary edema",v:2},{l:"Spongiform subcorneal/intraepidermal pustules + papillary edema",v:3}]}
+  {group:"Histology (ผลตรวจชิ้นเนื้อ)",q:"Histopathology (ลักษณะทางพยาธิวิทยา)",hint:"เลือกตามรายงาน skin biopsy โดยควรเก็บชิ้นเนื้อจากตุ่มหนอง · NOS = not otherwise specified (ไม่ได้ระบุ subtype ชัดเจน) · Papillary dermal edema = บวมของชั้น papillary dermis; spongiform = การรวมตัวของ neutrophils ใน epidermis เป็นลักษณะคล้ายฟองน้ำ",opts:[{l:"Other disease (สนับสนุนโรคอื่น)",v:-10},{l:"Not representative / No histology",v:0},{l:"Exocytosis of neutrophils",v:1},{l:"Non-spongiform/NOS + papillary edema หรือ spongiform/NOS without papillary edema",v:2},{l:"Spongiform subcorneal/intraepidermal pustules + papillary edema",v:3}]}
 ];
 const euroscarMonitor=[
   ["ตุ่มหนอง ผื่น","ทุกวัน","ตุ่มยุบใน 4–10 วัน"],
@@ -2795,7 +2795,7 @@ function openTool(type){
         <div class="scar-note euro">
           <strong>วัตถุประสงค์:</strong> ประเมินความแน่นอนของการวินิจฉัย AGEP ไม่ใช่การระบุว่ายาตัวใดเป็นสาเหตุ<br>
           <strong>การเลือก Morphology:</strong> Typical = ลักษณะตามแบบ AGEP; Compatible = ไม่ typical แต่ไม่ชวนคิดถึงโรคอื่น; Insufficient = ประเมินรอยโรคไม่ได้ เช่น ระยะโรคล่วงไปหรือภาพไม่ชัด<br>
-          <strong>การคิดคะแนน:</strong> ต้องประเมินครบ 10 หัวข้อจึงแปลผลได้ หากข้อมูลยังไม่มีให้เว้นไว้; “ยังประเมินไม่ได้” ในหัวข้อ Resolution จะไม่นำมาคิดคะแนนและยังไม่แปลผล
+          <strong>การคิดคะแนน:</strong> ต้องประเมินครบ 10 หัวข้อจึงแปลผลได้ หากข้อมูลยังไม่มีให้เว้นไว้; “ยังประเมินไม่ได้” ในหัวข้อ Resolution จะไม่นำมาคิดคะแนนและยังไม่แปลผล<br><strong>อ้างอิง:</strong> Sidoroff et al. (2001); Tetart et al. (2024).
         </div>
         ${renderScarRows(euroscarItems,'eu','euro')}
       </div>
