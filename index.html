@@ -2257,6 +2257,8 @@
               <div class="ht-actions">
                 <button type="button" class="ht-btn-primary" id="ht_dlPng">ดาวน์โหลดเป็นรูปภาพ (PNG)</button>
                 <button type="button" class="ht-btn-dark" id="ht_copyImg">Copy รูปภาพ</button>
+                <button type="button" class="ht-btn-dark" id="ht_copyImg">Copy รูปภาพ</button>
+<button type="button" class="ht-del" id="ht_clearAll" style="padding:8px 14px;border-radius:10px;">🗑 ล้างข้อมูล Timeline</button>
               </div>
               <div id="ht_captureArea" class="ht-capture">
                 <h2 id="ht_viewHosp" class="ht-hosp-title">โรงพยาบาลมหาสารคาม</h2>
@@ -3501,8 +3503,89 @@ if ($('ht_copyImg')) $('ht_copyImg').onclick = async () => {
   c.toBlob(blob => { if (blob) navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(() => alert('คัดลอกรูปภาพ Timeline เรียบร้อยแล้ว')); });
 };
 
+/* ===== ระบบบันทึกหน้า Timeline อัตโนมัติ (localStorage) ===== */
+const HT_STORAGE_KEY = 'pch_timeline_saved_v1';
+
+function htSaveToStorage() {
+  try {
+    const data = {
+      hosp: $('ht_hosp')?.value || '',
+      ptName: $('ht_ptName')?.value || '',
+      ptHN: $('ht_ptHN')?.value || '',
+      ptAN: $('ht_ptAN')?.value || '',
+      author: $('ht_author')?.value || '',
+      docDate: $('ht_docDate')?.value || '',
+      note: $('ht_note')?.value || '',
+      drugs: htState.drugs,
+      rxs: htState.rxs,
+      labs: htState.labs
+    };
+    localStorage.setItem(HT_STORAGE_KEY, JSON.stringify(data));
+  } catch (e) {
+    console.warn('Cannot save timeline to localStorage', e);
+  }
+}
+
+function htLoadFromStorage() {
+  try {
+    const raw = localStorage.getItem(HT_STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data.hosp !== undefined && $('ht_hosp')) $('ht_hosp').value = data.hosp;
+    if (data.ptName !== undefined && $('ht_ptName')) $('ht_ptName').value = data.ptName;
+    if (data.ptHN !== undefined && $('ht_ptHN')) $('ht_ptHN').value = data.ptHN;
+    if (data.ptAN !== undefined && $('ht_ptAN')) $('ht_ptAN').value = data.ptAN;
+    if (data.author !== undefined && $('ht_author')) $('ht_author').value = data.author;
+    if (data.docDate !== undefined && $('ht_docDate')) $('ht_docDate').value = data.docDate;
+    if (data.note !== undefined && $('ht_note')) $('ht_note').value = data.note;
+    if (Array.isArray(data.drugs)) htState.drugs = data.drugs;
+    if (Array.isArray(data.rxs)) htState.rxs = data.rxs;
+    if (Array.isArray(data.labs)) htState.labs = data.labs;
+  } catch (e) {
+    console.warn('Cannot load timeline from localStorage', e);
+  }
+}
+
+function htClearAll() {
+  if (!confirm('ต้องการล้างข้อมูลในหน้า Timeline ทั้งหมดใช่หรือไม่?')) return;
+  localStorage.removeItem(HT_STORAGE_KEY);
+
+  if ($('ht_hosp')) $('ht_hosp').value = 'โรงพยาบาลมหาสารคาม';
+  if ($('ht_ptName')) $('ht_ptName').value = '';
+  if ($('ht_ptHN')) $('ht_ptHN').value = '';
+  if ($('ht_ptAN')) $('ht_ptAN').value = '';
+  if ($('ht_author')) $('ht_author').value = '';
+  if ($('ht_docDate')) $('ht_docDate').value = '';
+  if ($('ht_note')) $('ht_note').value = '';
+
+  htState.drugs = [{ name: '', dose: '', periods: [{ start: '', stop: '', ongoing: false, prior: false }] }];
+  htState.rxs = [{ name: '', date: '' }];
+  htState.labs = [{ name: '', entries: [{ date: '', val: '' }] }];
+
+  htRenderForm();
+  htDraw();
+}
+
+if ($('ht_clearAll')) $('ht_clearAll').onclick = htClearAll;
+
+// บันทึกอัตโนมัติเมื่อพิมพ์/แก้ไขข้อมูลในหน้า Timeline
+const htSection = $('htimeline');
+if (htSection) {
+  htSection.addEventListener('input', htSaveToStorage);
+  htSection.addEventListener('change', htSaveToStorage);
+}
+
+// บันทึกอัตโนมัติทุกครั้งที่มีการวาดกราฟใหม่ (เช่น กดเพิ่ม/ลบยา)
+const _origHtDraw = htDraw;
+htDraw = function () {
+  _origHtDraw();
+  htSaveToStorage();
+};
+
+// โหลดข้อมูลเดิมกลับมาเมื่อเปิดหน้าเว็บ
+htLoadFromStorage();
 htRenderForm();
-htDraw();
+_origHtDraw();
 /* ===== 1. Fentanyl Calculator ===== */
 let fwbVal = 'tbw', findVal = 'bolus', fconVal = '10';
 let lastFentanylText = '';
