@@ -3243,53 +3243,126 @@ function htDraw() {
   const maxTs = sortedDates.length ? toTs(sortedDates[sortedDates.length - 1]) : 1;
   const span = Math.max(1, maxTs - minTs);
 
-  const svgW = 860;
-  const leftX = 290, rightX = 820, width = rightX - leftX;
+  const svgW = 920;
+  const leftX = 270, rightX = 860, width = rightX - leftX;
   const getX = (be) => {
     const t = toTs(be);
     if (!Number.isFinite(t) || sortedDates.length <= 1) return leftX;
     return leftX + ((t - minTs) / span) * width;
   };
 
-  // จัดตำแหน่งวันที่ไม่ให้ทับซ้อนกัน
-  const labelSlots = [];
-  const labelYLevels = [42, 26, 12];
+  // 1) จัดชั้นวันที่ด้านบนแบบขยายได้ไม่จำกัด (ไม่ทับกันแน่นอน)
+  const dateSlots = [];
+  const dateLevelsUsed = [];
   sortedDates.forEach(d => {
     const x = getX(d);
+    const estW = 78;
     let level = 0;
-    for (let l = 0; l < labelYLevels.length; l++) {
-      const clash = labelSlots.some(s => s.level === l && Math.abs(s.x - x) < 76);
-      if (!clash) { level = l; break; }
-      level = l;
+    while (true) {
+      const clash = dateSlots.some(s => s.level === level && Math.abs(s.x - x) < estW);
+      if (!clash) break;
+      level++;
     }
-    labelSlots.push({ d, x, level, y: labelYLevels[level] });
+    dateSlots.push({ d, x, level });
+    if (!dateLevelsUsed.includes(level)) dateLevelsUsed.push(level);
   });
+  const maxDateLevel = Math.max(0, ...dateLevelsUsed);
+  const topOffset = 46 + (maxDateLevel * 18);
 
-  // คำนวณความสูงแยกโซน: ยา -> ADR ป้ายด้านล่าง -> แถวผล LAB
+  // 2) คำนวณพื้นที่รายการยา
   const drugRows = Math.max(1, htState.drugs.length);
-  const topOffset = 68;
   const rowH = 56;
   const drugsEndY = topOffset + drugRows * rowH;
 
-  const hasRxs = htState.rxs.some(r => parseDateToISO(r.date));
-  const rxBadgeY = drugsEndY + 26;
-  const rxSectionEndY = hasRxs ? drugsEndY + 56 : drugsEndY + 12;
+  // 3) จัดชั้นป้ายอาการไม่พึงประสงค์ (ADR) คนละระดับถ้าชนกัน
+  const activeRxs = htState.rxs
+    .filter(r => parseDateToISO(r.date))
+    .sort((a, b) => toTs(a.date) - toTs(b.date));
 
-  const activeLabs = htState.labs.filter(l => l.name || (l.entries || []).some(e => parseDateToISO(e.date) && e.val));
-  const labRowH = 44;
-  const labSectionStartY = rxSectionEndY + 14;
-  const totalH = labSectionStartY + (activeLabs.length * labRowH) + 20;
+  const rxPlaced = [];
+  const rxGapY = 10;
+  const rxBaseY = drugsEndY + 28;
+  activeRxs.forEach(r => {
+    const x = getX(r.date);
+    const badgeText = `${r.date} · ${r.name || 'ADR'}`;
+    const lines = wrapSvgText(badgeText, 26);
+    const longest = Math.max(...lines.map(l => l.length), 10);
+    const boxW = Math.min(220, Math.max(110, longest * 6.5 + 16));
+    const boxH = lines.length * 14 + 10;
 
+    let boxX = x - boxW / 2;
+    if (boxX + boxW > svgW - 10) boxX = svgW - 10 - boxW;
+    if (boxX < 10) boxX = 10;
+
+    let level = 0;
+    while (true) {
+      const clash = rxPlaced.some(p =>
+        p.level === level && !(boxX + boxW + 8 < p.boxX || boxX > p.boxX + p.boxW + 8)
+      );
+      if (!clash) break;
+      level++;
+    }
+    rxPlaced.push({ r, x, lines, boxX, boxW, boxH, level });
+  });
+
+  // คำนวณพิกัด Y จริงของแต่ละชั้น ADR
+  const rxLevelHeights = [];
+  rxPlaced.forEach(p => {
+    rxLevelHeights[p.level] = Math.max(rxLevelHeights[p.level] || 0, p.boxH);
+  });
+  const rxLevelY = [];
+  let curRxY = rxBaseY;
+  for (let l = 0; l < rxLevelHeights.length; l++) {
+    rxLevelY[l] = curRxY;
+    curRxY += (rxLevelHeights[l] || 30) + rxGapY;
+  }
+  const rxSectionEndY = rxPlaced.length > 0 ? curRxY + 12 : drugsEndY + 16;
+
+  // 4) คำนวณพื้นที่ผล LAB (จัดกล่องกระชับ + สลับชั้นถ้าตัวเลขชนกัน)
+  const activeLabs = htState.labs.filter(l => l.name || (l.entries || []).some(e => parseDateToISO(e.date) && String(e.val || '').trim() !== ''));
+  const labLayouts = [];
+  let curLabY = rxSectionEndY + 26;
+
+  activeLabs.forEach(lab => {
+    const pts = (lab.entries || [])
+      .filter(e => parseDateToISO(e.date) && String(e.val || '').trim() !== '')
+      .sort((a, b) => toTs(a.date) - toTs(b.date));
+
+    const placedPts = [];
+    let maxPtLevel = 0;
+    pts.forEach(pt => {
+      const px = getX(pt.date);
+      const valStr = String(pt.val).trim();
+      const vw = Math.max(24, valStr.length * 7.2 + 8); // กล่องกระชับพอดีตัวเลข
+      let level = 0;
+      while (true) {
+        const clash = placedPts.some(o =>
+          o.level === level && !(px + vw / 2 + 4 < o.px - o.vw / 2 || px - vw / 2 > o.px + o.vw / 2 + 4)
+        );
+        if (!clash) break;
+        level++;
+      }
+      if (level > maxPtLevel) maxPtLevel = level;
+      placedPts.push({ px, vw, valStr, level });
+    });
+
+    const rowHeight = Math.max(38, (maxPtLevel + 1) * 24 + 14);
+    labLayouts.push({ lab, y: curLabY, placedPts, rowHeight });
+    curLabY += rowHeight;
+  });
+
+  const totalH = curLabY + 20;
   svg.setAttribute('width', svgW);
   svg.setAttribute('height', totalH);
   svg.setAttribute('viewBox', `0 0 ${svgW} ${totalH}`);
 
-  let s = `<line x1="${leftX}" y1="${topOffset - 12}" x2="${rightX}" y2="${topOffset - 12}" stroke="#94a3b8" stroke-width="2"/>`;
+  let s = `<line x1="${leftX}" y1="${topOffset - 10}" x2="${rightX}" y2="${topOffset - 10}" stroke="#94a3b8" stroke-width="2"/>`;
 
-  // วาดเส้นประวันที่แนวตั้งลงมาถึงท้ายกราฟ
-  labelSlots.forEach(item => {
-    s += `<line x1="${item.x}" y1="${topOffset - 12}" x2="${item.x}" y2="${totalH - 12}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>`;
-    s += `<text x="${item.x}" y="${item.y}" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">${item.d}</text>`;
+  // วาดเส้นประวันที่และตัวเลขวันที่ (แบบขั้นบันไดไม่ทับกัน)
+  dateSlots.forEach(item => {
+    const dy = (topOffset - 18) - (item.level * 17);
+    s += `<line x1="${item.x}" y1="${topOffset - 10}" x2="${item.x}" y2="${totalH - 12}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>`;
+    s += `<text x="${item.x}" y="${dy}" font-size="11" font-weight="600" fill="#334155" text-anchor="middle">${item.d}</text>`;
   });
 
   // วาดรายการยา
@@ -3328,66 +3401,45 @@ function htDraw() {
     });
   });
 
-// วาดอาการไม่พึงประสงค์ (ADR): ตัด R1/R2 ออก + กันป้ายล้นขอบขวา
-  const activeRxs = htState.rxs.filter(r => parseDateToISO(r.date));
-  activeRxs.forEach((r) => {
-    const x = getX(r.date);
-    const arrowTipY = rxBadgeY - 22;
-    s += `<line x1="${x}" y1="${topOffset - 12}" x2="${x}" y2="${arrowTipY}" stroke="#ef4444" stroke-width="2"/>`;
-    s += `<polygon points="${x - 5},${arrowTipY - 4} ${x + 5},${arrowTipY - 4} ${x},${arrowTipY + 4}" fill="#ef4444"/>`;
-
-    // ตัด R1 / R2 ออก เหลือเฉพาะ วันที่ · อาการ
-    const badgeText = `${r.date} · ${r.name || 'ADR'}`;
-    const lines = wrapSvgText(badgeText, 28);
-    const longest = Math.max(...lines.map(l => l.length), 12);
-    const boxW = Math.min(240, Math.max(110, longest * 6.8 + 20));
-    const boxH = lines.length * 15 + 10;
-
-    // ขยับกล่องไม่ให้ล้นขอบซ้าย-ขวาของกระดาษ
-    let boxX = x - boxW / 2;
-    if (boxX + boxW > svgW - 10) boxX = svgW - 10 - boxW;
-    if (boxX < 10) boxX = 10;
-
-    s += `<rect x="${boxX}" y="${arrowTipY + 8}" width="${boxW}" height="${boxH}" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>`;
-    lines.forEach((ln, li) => {
-      s += `<text x="${boxX + boxW / 2}" y="${arrowTipY + 23 + li * 15}" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">${ln}</text>`;
+  // วาดเส้นสีแดง + ป้ายอาการ ADR คนละระดับ
+  rxPlaced.forEach(p => {
+    const boxY = rxLevelY[p.level];
+    const arrowTipY = boxY - 6;
+    s += `<line x1="${p.x}" y1="${topOffset - 10}" x2="${p.x}" y2="${arrowTipY}" stroke="#ef4444" stroke-width="1.8"/>`;
+    s += `<polygon points="${p.x - 4.5},${arrowTipY - 4} ${p.x + 4.5},${arrowTipY - 4} ${p.x},${arrowTipY + 2}" fill="#ef4444"/>`;
+    s += `<rect x="${p.boxX}" y="${boxY}" width="${p.boxW}" height="${p.boxH}" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.3"/>`;
+    p.lines.forEach((ln, li) => {
+      s += `<text x="${p.boxX + p.boxW / 2}" y="${boxY + 15 + li * 14}" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">${ln}</text>`;
     });
   });
 
   // เส้นคั่นโซนผล LAB ด้านล่าง
-  if (activeLabs.length > 0) {
+  if (labLayouts.length > 0) {
     s += `<line x1="16" y1="${rxSectionEndY}" x2="${rightX}" y2="${rxSectionEndY}" stroke="#cbd5e1" stroke-width="1"/>`;
   }
 
-  // วาดแถวผล LAB ด้านล่างให้ตรงตามแกนวันที่จริง
-  activeLabs.forEach((lab, li) => {
-    const ly = labSectionStartY + 18 + li * labRowH;
-    s += `<text x="${leftX - 16}" y="${ly + 4}" font-size="12.5" font-weight="700" fill="#5b21b6" text-anchor="end">${lab.name || 'LAB'}</text>`;
+  // วาดแถวผล LAB (กล่องกระชับ + แยกชั้นไม่ทับกัน)
+  labLayouts.forEach(({ lab, y, placedPts }) => {
+    s += `<text x="${leftX - 16}" y="${y + 4}" font-size="12.5" font-weight="700" fill="#5b21b6" text-anchor="end">${lab.name || 'LAB'}</text>`;
 
-    const pts = (lab.entries || [])
-      .filter(e => parseDateToISO(e.date) && String(e.val || '').trim() !== '')
-      .sort((a, b) => toTs(a.date) - toTs(b.date));
-
-    // เส้นประสีม่วงเชื่อมจุดผลแล็บ
-    if (pts.length > 1) {
-      const lx1 = getX(pts[0].date);
-      const lx2 = getX(pts[pts.length - 1].date);
-      s += `<line x1="${lx1}" y1="${ly}" x2="${lx2}" y2="${ly}" stroke="#a78bfa" stroke-width="2" stroke-dasharray="4 4"/>`;
+    if (placedPts.length > 1) {
+      const lx1 = placedPts[0].px;
+      const lx2 = placedPts[placedPts.length - 1].px;
+      s += `<line x1="${lx1}" y1="${y}" x2="${lx2}" y2="${y}" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="4 4"/>`;
     }
 
-    // กล่องค่าตัวเลขผลแล็บวางตรงวันจริง
-    pts.forEach(pt => {
-      const px = getX(pt.date);
-      const valStr = String(pt.val).trim();
-      const vw = Math.max(38, valStr.length * 8.5 + 14);
-      s += `<rect x="${px - vw / 2}" y="${ly - 12}" width="${vw}" height="24" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>`;
-      s += `<text x="${px}" y="${ly + 4}" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">${valStr}</text>`;
+    placedPts.forEach(pt => {
+      const py = y + (pt.level * 22);
+      if (pt.level > 0) {
+        s += `<line x1="${pt.px}" y1="${y}" x2="${pt.px}" y2="${py - 9}" stroke="#93c5fd" stroke-width="1"/>`;
+      }
+      s += `<rect x="${pt.px - pt.vw / 2}" y="${py - 10}" width="${pt.vw}" height="20" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>`;
+      s += `<text x="${pt.px}" y="${py + 4}" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">${pt.valStr}</text>`;
     });
   });
 
   svg.innerHTML = s;
 }
-
 if ($('ht_addDrug')) $('ht_addDrug').onclick = () => {
   htState.drugs.push({ name: '', dose: '', periods: [{ start: '', stop: '', ongoing: false, prior: false }] });
   htRenderForm(); htDraw();
