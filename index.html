@@ -3028,7 +3028,7 @@ function hpvcDownloadPng(){
 }
 window.hpvcDownloadPng=hpvcDownloadPng;
 
-/* ===== Drug Allergy Timeline (อัปเดต: ขนาดยา + แล็บหลายวัน + กันวันที่ทับซ้อน) ===== */
+/* ===== Drug Allergy Timeline (อัปเดต: กันชื่อยาโดนบัง + เพิ่มได้หลายช่วงเวลา) ===== */
 const htState = {
   drugs: [
     {
@@ -3047,12 +3047,12 @@ const htState = {
 };
 
 function htRenderForm() {
-  // 1) รายการยา (ตัด PO/IV ออก ใช้ช่องขนาดยาแทน)
+  // 1) รายการยา (รองรับหลายช่วงเวลา + ช่องขนาดยา)
   const dWrap = $('ht_drugList');
   if (dWrap) {
     dWrap.innerHTML = htState.drugs.map((d, i) => `
       <div class="ht-item-box">
-        <div class="ht-drug-top" style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
+        <div class="ht-drug-top" style="display:flex;gap:6px;align-items:center;margin-bottom:8px">
           <input list="commonDrugPresets" value="${d.name || ''}" placeholder="ชื่อยา เช่น Amoxicillin" style="flex:1.2"
             oninput="htState.drugs[${i}].name=this.value">
           <input value="${d.dose || ''}" placeholder="ขนาดยา เช่น 1 g IV ทุก 24 ชม." style="flex:1.4"
@@ -3060,8 +3060,12 @@ function htRenderForm() {
           <button type="button" class="ht-del-x" title="ลบยา"
             onclick="htState.drugs.splice(${i},1);htRenderForm();htDraw()">×</button>
         </div>
-        ${d.periods.map((p, j) => `
-          <div class="ht-period-box">
+        ${(d.periods || []).map((p, j) => `
+          <div class="ht-period-box" style="border-top:1px dashed #cbd5e1;padding-top:8px;margin-top:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <span style="font-size:13.5px;font-weight:700;color:#475569">ช่วงเวลาที่ ${j + 1}</span>
+              ${d.periods.length > 1 ? `<button type="button" style="font-size:12px;color:#ef4444;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:2px 8px;cursor:pointer" onclick="htState.drugs[${i}].periods.splice(${j},1);htRenderForm();htDraw()">ลบช่วง</button>` : ''}
+            </div>
             <div class="ht-row2">
               <div><label>เริ่มยา</label><input class="be-date" value="${p.start || ''}" placeholder="วว/ดด/ปปปป"
                 oninput="formatDateEntry(this);htState.drugs[${i}].periods[${j}].start=this.value"></div>
@@ -3076,6 +3080,8 @@ function htRenderForm() {
             </div>
           </div>
         `).join('')}
+        <button type="button" class="ht-btn-add-row" style="margin-top:8px"
+          onclick="htState.drugs[${i}].periods.push({start:'',stop:'',ongoing:false,prior:false});htRenderForm();htDraw()">+ เพิ่มช่วงเวลาการให้ยา</button>
       </div>
     `).join('');
   }
@@ -3134,6 +3140,32 @@ function htRenderForm() {
   initBEDatePickers(document.getElementById('htimeline'));
 }
 
+// ฟังก์ชันช่วยตัดข้อความชื่อยาที่ยาวเกินความกว้าง (กันทับเส้นกราฟ)
+function wrapSvgText(text, maxChars) {
+  const str = String(text || '').trim();
+  if (!str) return [];
+  const words = str.split(' ');
+  const lines = [];
+  let cur = '';
+  words.forEach(w => {
+    if ((cur + ' ' + w).trim().length <= maxChars) {
+      cur = (cur + ' ' + w).trim();
+    } else {
+      if (cur) lines.push(cur);
+      if (w.length > maxChars) {
+        for (let i = 0; i < w.length; i += maxChars) {
+          lines.push(w.slice(i, i + maxChars));
+        }
+        cur = '';
+      } else {
+        cur = w;
+      }
+    }
+  });
+  if (cur) lines.push(cur);
+  return lines;
+}
+
 function htDraw() {
   if ($('ht_viewHosp')) $('ht_viewHosp').textContent = $('ht_hosp')?.value || 'โรงพยาบาลมหาสารคาม';
   if ($('ht_viewPt')) $('ht_viewPt').textContent = `ผู้ป่วย: ${$('ht_ptName')?.value || '-'} | HN: ${$('ht_ptHN')?.value || '-'} | AN: ${$('ht_ptAN')?.value || '-'}`;
@@ -3162,7 +3194,7 @@ function htDraw() {
     const iso = parseDateToISO(be);
     return iso ? new Date(iso + 'T00:00:00Z').getTime() : NaN;
   };
-  htState.drugs.forEach(d => d.periods.forEach(p => {
+  htState.drugs.forEach(d => (d.periods || []).forEach(p => {
     if (parseDateToISO(p.start)) dateSet.add(p.start);
     if (parseDateToISO(p.stop)) dateSet.add(p.stop);
   }));
@@ -3174,7 +3206,9 @@ function htDraw() {
   const maxTs = sortedDates.length ? toTs(sortedDates[sortedDates.length - 1]) : 1;
   const span = Math.max(1, maxTs - minTs);
 
-  const leftX = 230, rightX = 780, width = rightX - leftX;
+  // ขยายพื้นที่ฝั่งซ้ายเป็น 290 เพื่อให้ชื่อยาและขนาดยาไม่ชนเส้นกราฟ
+  const svgW = 860;
+  const leftX = 290, rightX = 820, width = rightX - leftX;
   const getX = (be) => {
     const t = toTs(be);
     if (!Number.isFinite(t) || sortedDates.length <= 1) return leftX;
@@ -3197,10 +3231,11 @@ function htDraw() {
 
   const rows = Math.max(1, htState.drugs.length);
   const topOffset = 68;
-  const rowH = 48;
+  const rowH = 56; // เพิ่มความสูงแถวรองรับชื่อยา + ขนาดยา 2 บรรทัด
   const h = topOffset + rows * rowH + 24;
+  svg.setAttribute('width', svgW);
   svg.setAttribute('height', h);
-  svg.setAttribute('viewBox', `0 0 820 ${h}`);
+  svg.setAttribute('viewBox', `0 0 ${svgW} ${h}`);
 
   let s = `<line x1="${leftX}" y1="${topOffset - 12}" x2="${rightX}" y2="${topOffset - 12}" stroke="#94a3b8" stroke-width="2"/>`;
 
@@ -3210,13 +3245,26 @@ function htDraw() {
     s += `<text x="${item.x}" y="${item.y}" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">${item.d}</text>`;
   });
 
-  // วาดรายการยา + ขนาดยา
+  // วาดรายการยา (แยกชื่อยาและขนาดยาคนละบรรทัด กันโดนบัง)
   htState.drugs.forEach((d, i) => {
-    const y = topOffset + 22 + i * rowH;
-    const drugTitle = (d.name || 'ยา ' + (i + 1)) + (d.dose ? ` (${d.dose})` : '');
-    s += `<text x="10" y="${y + 4}" font-size="13.5" font-weight="700" fill="#0f172a">${drugTitle}</text>`;
+    const y = topOffset + 28 + i * rowH;
+    const nameLines = wrapSvgText(d.name || 'ยา ' + (i + 1), 32);
+    const doseLines = d.dose ? wrapSvgText(d.dose, 36) : [];
+    const totalLines = nameLines.length + doseLines.length;
+    let textY = y - ((totalLines - 1) * 7.5);
+
+    nameLines.forEach(line => {
+      s += `<text x="${leftX - 16}" y="${textY}" font-size="13" font-weight="700" fill="#0f172a" text-anchor="end">${line}</text>`;
+      textY += 15;
+    });
+    doseLines.forEach(line => {
+      s += `<text x="${leftX - 16}" y="${textY}" font-size="11.5" font-weight="500" fill="#475569" text-anchor="end">${line}</text>`;
+      textY += 14;
+    });
+
     s += `<line x1="${leftX}" y1="${y}" x2="${rightX}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>`;
-    d.periods.forEach(p => {
+
+    (d.periods || []).forEach(p => {
       const x1 = parseDateToISO(p.start) ? getX(p.start) : leftX;
       const x2 = parseDateToISO(p.stop) ? getX(p.stop) : (p.ongoing ? rightX : x1);
       s += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#0f172a" stroke-width="3.5"/>`;
@@ -3279,7 +3327,6 @@ if ($('ht_copyImg')) $('ht_copyImg').onclick = async () => {
 
 htRenderForm();
 htDraw();
-
 /* ===== 1. Fentanyl Calculator ===== */
 let fwbVal = 'tbw', findVal = 'bolus', fconVal = '10';
 let lastFentanylText = '';
