@@ -3005,9 +3005,9 @@ function updateADR(){
   const meEl=getCheckedRadio('adrMedicationError');const meTxt=meEl?meEl.value.toUpperCase():'ไม่ระบุ';
   const meTypes=Array.from(document.querySelectorAll('input[name="adrMEType"]:checked')).map(x=>x.value).join(', ');
   const answerText={yes:'ใช่',no:'ไม่ใช่',unknown:'ไม่ทราบ'};
-  const typeDetails=adrTypeQs.map((q,i)=>{const el=getCheckedRadio('adrT'+i);return `   ${q} ${el?answerText[el.value]:'ยังไม่ตอบ'}`;}).join('\\n');
-  const nDetails=naranjo.map((q,i)=>{const el=getCheckedRadio('adrN'+i);return `   ${i+1}. ${q[0]}: ${el?answerText[el.value]+' ('+fmtPts(q[1][el.value])+')':'ยังไม่ตอบ'}`;}).join('\\n');
-  const pDetails=adrPreventQs.map((q,i)=>{const el=getCheckedRadio('adrP'+i);return `   ${q} ${el?answerText[el.value]:'ยังไม่ตอบ'}`;}).join('\\n');
+  const typeDetails=adrTypeQs.map((q,i)=>{const el=getCheckedRadio('adrT'+i);return `   ${q} ${el?answerText[el.value]:'ยังไม่ตอบ'}`;}).join('\n');
+  const nDetails=naranjo.map((q,i)=>{const el=getCheckedRadio('adrN'+i);return `   ${i+1}. ${q[0]}: ${el?answerText[el.value]+' ('+fmtPts(q[1][el.value])+')':'ยังไม่ตอบ'}`;}).join('\n');
+  const pDetails=adrPreventQs.map((q,i)=>{const el=getCheckedRadio('adrP'+i);return `   ${q} ${el?answerText[el.value]:'ยังไม่ตอบ'}`;}).join('\n');
   const sevDescription=sev?`Category ${sev} — ${harmMap[sev]||''}`:'ยังไม่ระบุ';
   const repeatReason=getCheckedRadio('adrRepeatReason');
   $('adrReport').textContent=`แบบประเมิน Adverse Drug Reaction (ADR)
@@ -3017,9 +3017,9 @@ function updateADR(){
 
 1. ADR Type: ${typeTxt} (ตอบ ${tAns}/3 ข้อ)
 รายละเอียดรายข้อ:
-${typeDetails}`+(isB?`\\n2. Naranjo ADR Probability Scale: ${nScore} คะแนน (${nLabel}) [ตอบ ${nAns}/10 ข้อ]
+${typeDetails}`+(isB?`\n2. Naranjo ADR Probability Scale: ${nScore} คะแนน (${nLabel}) [ตอบ ${nAns}/10 ข้อ]
 รายละเอียดรายข้อ:
-${nDetails}`:'')+`\\n3. Preventability (Schumock & Thornton): ${pTxt} [ตอบ ${pAns}/7 ข้อ]
+${nDetails}`:'')+`\n3. Preventability (Schumock & Thornton): ${pTxt} [ตอบ ${pAns}/7 ข้อ]
 รายละเอียดรายข้อ:
 ${pDetails}
 4. Medication Error: ${meTxt}
