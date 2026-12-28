@@ -3424,13 +3424,17 @@ function htDraw() {
             s += `<circle cx="${x1}" cy="${y}" r="5.5" fill="#fff" stroke="#2563eb" stroke-width="2.5"/>`;
           }
         }
-        // จุดสิ้นสุด (ถ้าไม่ล้นไปแผ่นถัดไป)
+       // จุดสิ้นสุด (ถ้าเป็นแผ่นสุดท้าย หรือไม่ได้ล้นไปแผ่นถัดไป ให้แสดงหัวลูกศร ▶ หรือจุดหยุด ●)
+        const isLastPage = pageIdx === chunks.length - 1;
         if (!endsAfter) {
           if (p.ongoing) {
             s += `<polygon points="${x2 + 8},${y} ${x2 - 2},${y - 6} ${x2 - 2},${y + 6}" fill="#0284c7"/>`;
           } else {
             s += `<circle cx="${x2}" cy="${y}" r="5.5" fill="#2563eb"/>`;
           }
+        } else if (p.ongoing && isLastPage) {
+          s += `<polygon points="${x2 + 8},${y} ${x2 - 2},${y - 6} ${x2 - 2},${y + 6}" fill="#0284c7"/>`;
+        }
         }
       });
     });
