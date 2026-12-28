@@ -2937,7 +2937,7 @@ function copyToolSummary(){
 window.copyToolSummary=copyToolSummary;
 
 /* ADR Assessment */
-let adrBuilt=false;
+let adrBuilt=false,adrSummaryText='';
 const adrTypeQs=[
   '1. เป็นอาการไม่พึงประสงค์ที่อธิบายได้จากฤทธิ์ทางเภสัชวิทยาของยาหรือไม่?',
   '2. เป็นอาการที่สัมพันธ์กับขนาดยา (dose-dependent) หรือไม่?',
@@ -2961,18 +2961,36 @@ function buildADR(){
   ['adrReaction','adrDrug1','adrMedicationErrorDetail','adrRepeatDrug','adrCrossPrevious','adrCrossCurrent','adrScareDrug','adrDI'].forEach(id=>{if($(id))$(id).addEventListener('input',updateADR);});
   if($('adrDate'))$('adrDate').addEventListener('input',updateADR);
   document.querySelectorAll('input[name="adrMedicationError"],input[name="adrMEType"],input[name="adrSeverity"],input[name="adrRepeatReason"]').forEach(el=>el.addEventListener('change',updateADR));
-  // Tap an already-selected radio again to clear it, including on touch screens.
-  document.querySelectorAll('#adrAssessment input[type="radio"]').forEach(el=>{
-    el.addEventListener('pointerdown',()=>{el.dataset.wasChecked=el.checked?'1':'0';});
-    el.addEventListener('click',ev=>{
-      if(el.dataset.wasChecked==='1'){
+  // Radio deselection: track the selected state from the containing label,
+  // then clear it after the browser's native label/input click processing.
+  const adrRoot=$('adrAssessment');
+  if(adrRoot){
+    const findAdrRadio=target=>{
+      if(!target || !target.closest) return null;
+      if(target.matches && target.matches('input[type="radio"]')) return target;
+      const label=target.closest('label');
+      return label?label.querySelector('input[type="radio"]'):null;
+    };
+    const rememberAdrRadio=ev=>{
+      const radio=findAdrRadio(ev.target);
+      if(radio) radio.dataset.wasCheckedBeforeClick=radio.checked?'1':'0';
+    };
+    adrRoot.addEventListener('pointerdown',rememberAdrRadio,true);
+    adrRoot.addEventListener('mousedown',rememberAdrRadio,true);
+    adrRoot.addEventListener('keydown',ev=>{
+      if(ev.key===' ' || ev.key==='Enter') rememberAdrRadio(ev);
+    },true);
+    adrRoot.addEventListener('click',ev=>{
+      const radio=findAdrRadio(ev.target);
+      if(!radio) return;
+      const wasChecked=radio.dataset.wasCheckedBeforeClick==='1';
+      delete radio.dataset.wasCheckedBeforeClick;
+      if(wasChecked){
         ev.preventDefault();
-        el.checked=false;
-        el.dataset.wasChecked='0';
-        updateADR();
+        setTimeout(()=>{radio.checked=false;updateADR();},0);
       }
-    });
-  });
+    },true);
+  }
 }
 function openADRAssessment(){buildADR();go('adrAssessment');updateADR();}
 window.openADRAssessment=openADRAssessment;
@@ -3010,6 +3028,15 @@ function updateADR(){
   const pDetails=adrPreventQs.map((q,i)=>{const el=getCheckedRadio('adrP'+i);return `   ${q} ${el?answerText[el.value]:'ยังไม่ตอบ'}`;}).join('\n');
   const sevDescription=sev?`Category ${sev} — ${harmMap[sev]||''}`:'ยังไม่ระบุ';
   const repeatReason=getCheckedRadio('adrRepeatReason');
+  adrSummaryText=`สรุปผลการประเมิน Adverse Drug Reaction (ADR)
+วันที่ประเมิน: ${dt}
+ยาที่สงสัย: ${drug}
+อาการ: ${rx}
+ADR Type: ${typeTxt}
+`+(isB?`Naranjo: ${nAns?nScore+' คะแนน ('+nLabel+')':'ยังไม่ประเมิน'} [ตอบ ${nAns}/10 ข้อ]
+`:'')+`Preventability: ${pTxt} [ตอบ ${pAns}/7 ข้อ]
+Medication Error: ${meTxt}${meTypes?' ('+meTypes+')':''}
+NCC MERP Severity: ${sevDescription}`;
   $('adrReport').textContent=`แบบประเมิน Adverse Drug Reaction (ADR)
 วันที่ประเมิน: ${dt}
 ยาที่สงสัย: ${drug}
@@ -3032,7 +3059,7 @@ ${pDetails}
 ADR จาก DI: ${val('adrDI')||'ไม่ระบุ'}`;
 }
 function copyADRReport(){copyTextWithFeedback($('adrReport').textContent,'adrCopyStatus');}
-function copyADRSummary(){copyTextWithFeedback($('adrReport').textContent,'adrCopyStatus');}
+function copyADRSummary(){copyTextWithFeedback(adrSummaryText||'ยังไม่มีผลสรุปการประเมิน','adrCopyStatus');}
 function resetADRForm(){
   document.querySelectorAll('#adrAssessment input[type="radio"],#adrAssessment input[type="checkbox"]').forEach(el=>el.checked=false);
   document.querySelectorAll('#adrAssessment input[type="text"],#adrAssessment textarea').forEach(el=>el.value='');
