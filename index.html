@@ -1602,7 +1602,7 @@
         <div class="assessment-list">
           <div class="assessment-row"><div><h3>Naranjo ADR Probability Scale</h3><p>ประเมินความสัมพันธ์ระหว่างยากับอาการไม่พึงประสงค์ · 10 ข้อ</p></div><button class="btn primary" onclick="openTool('naranjo')">เริ่มประเมิน</button></div>
           <div class="assessment-row"><div><h3>RegiSCAR Score for DRESS</h3><p>ประเมิน DRESS (Drug Reaction with Eosinophilia and Systemic Symptoms) · 10 ข้อ + แผนติดตาม</p></div><button class="btn primary" onclick="openTool('regiscar')">เริ่มประเมิน</button></div>
-          <div class="assessment-row"><div><h3>EuroSCAR Score for AGEP</h3><p>ประเมิน AGEP (Acute Generalized Exanthematous Pustulosis) · 9 ข้อ + แผนติดตาม</p></div><button class="btn primary" onclick="openTool('euroscar')">เริ่มประเมิน</button></div>
+          <div class="assessment-row"><div><h3>EuroSCAR Score for AGEP</h3><p>ประเมิน AGEP (Acute Generalized Exanthematous Pustulosis) · 10 ข้อ + แผนติดตาม</p></div><button class="btn primary" onclick="openTool('euroscar')">เริ่มประเมิน</button></div>
           <div class="assessment-row"><div><h3>SJS/TEN (SCORTEN &amp; ALDEN)</h3><p>ประเมินความรุนแรง (SCORTEN 7 ข้อ) และยาที่เป็นสาเหตุ (ALDEN 6 ข้อ) + แผนติดตาม</p></div><button class="btn primary" onclick="openTool('sjsten')">เริ่มประเมิน</button></div>
           <div class="assessment-row"><div><h3>แบบประเมิน Adverse Drug Reaction (ADR)</h3><p>จำแนก Type A/B, Naranjo, Preventability และ NCC MERP</p></div><button class="btn primary" onclick="openADRAssessment()">เริ่มประเมิน</button></div>
           <div class="assessment-row"><div><h3>แนวทางการประเมิน Metformin Associated Lactic Acidosis (MALA)</h3><p>ประเมินผู้ป่วยสงสัย MALA, ทบทวนสาเหตุ และแนวทางการปรับขนาด Metformin ตาม eGFR</p></div><button class="btn primary" onclick="openMALAAssessment()">เริ่มประเมิน</button></div>
@@ -2674,15 +2674,16 @@ const regiscarMonitor=[
 ];
 
 const euroscarItems=[
-  {q:"ตุ่มหนอง",opts:[{l:"ลักษณะทั่วไป",v:2},{l:"เข้าได้",v:1},{l:"ไม่ชัด",v:0}]},
-  {q:"ผื่นแดง",opts:[{l:"ลักษณะทั่วไป",v:2},{l:"เข้าได้",v:1},{l:"ไม่ชัด",v:0}]},
-  {q:"การกระจาย (ซอกพับ/ลำตัว/หน้า)",opts:[{l:"ลักษณะทั่วไป",v:2},{l:"เข้าได้",v:1},{l:"ไม่ชัด",v:0}]},
-  {q:"ผิวลอกหลังตุ่มหนอง",opts:[{l:"มี",v:1},{l:"ไม่มี/ยังไม่ถึง",v:0}]},
-  {q:"แผลเยื่อบุ",opts:[{l:"มี",v:-2},{l:"ไม่มี",v:0}]},
-  {q:"เริ่มเร็ว ≤ 10 วันหลังได้ยา",opts:[{l:"ใช่",v:0},{l:"ไม่ใช่",v:-2}]},
-  {q:"หายภายใน ≤ 15 วัน",opts:[{l:"ใช่/ยังประเมินไม่ได้",v:0},{l:"ไม่ใช่",v:-4}]},
-  {q:"ไข้ ≥ 38°C",opts:[{l:"ใช่",v:1},{l:"ไม่ใช่",v:0}]},
-  {q:"Neutrophil ≥ 7,000/mm³",opts:[{l:"ใช่",v:1},{l:"ไม่ใช่",v:0}]}
+  {group:"Morphology (ลักษณะทางผิวหนัง)",q:"Pustules (ตุ่มหนอง)",hint:"Typical: ตุ่มหนองขนาดเล็กคล้ายจุดเข็ม (pinpoint) จำนวนมาก ไม่สัมพันธ์กับรูขุมขน (non-follicular) มักเป็น sterile pustules · Compatible: ไม่ typical แต่ไม่ชวนคิดถึงโรคอื่น · Insufficient: ประเมินไม่ได้ เช่น ระยะโรคล่วงไปหรือภาพไม่ชัด",opts:[{l:"Typical",v:2},{l:"Compatible",v:1},{l:"Insufficient",v:0}]},
+  {group:"Morphology (ลักษณะทางผิวหนัง)",q:"Erythema (ผื่นแดง)",hint:"Typical: ผื่นแดงเฉียบพลัน กระจายกว้าง มักมีลักษณะบวม และมีตุ่มหนองกระจายบนพื้นผื่น · Compatible: ไม่ typical แต่ยังเข้าได้กับ AGEP · Insufficient: ประเมินลักษณะไม่ได้",opts:[{l:"Typical",v:2},{l:"Compatible",v:1},{l:"Insufficient",v:0}]},
+  {group:"Morphology (ลักษณะทางผิวหนัง)",q:"Distribution/pattern (การกระจายของผื่น)",hint:"Typical: ผื่นเด่นบริเวณซอกพับขนาดใหญ่ (large skin folds) · Compatible: การกระจายยังเข้าได้แต่ไม่ typical · Insufficient: ไม่มีข้อมูล/ประเมินรูปแบบไม่ได้",opts:[{l:"Typical",v:2},{l:"Compatible",v:1},{l:"Insufficient",v:0}]},
+  {group:"Morphology (ลักษณะทางผิวหนัง)",q:"Post-pustular desquamation (ผิวลอกหลังตุ่มหนอง)",hint:"ประเมินช่วงฟื้นตัวว่ามีผิวลอกเป็นขุยหลังตุ่มหนองยุบหรือไม่ · No/insufficient ได้ 0 คะแนน",opts:[{l:"มี (Yes)",v:1},{l:"ไม่มี/ประเมินไม่ได้ (No/insufficient)",v:0}]},
+  {group:"Course (ลำดับการดำเนินโรค)",q:"Mucosal involvement (เยื่อบุมีรอยโรค)",hint:"ประเมินเยื่อบุ เช่น ช่องปาก ตา หรืออวัยวะเพศ · พบ involvement ให้ −2 คะแนน",opts:[{l:"มี (Yes)",v:-2},{l:"ไม่มี (No)",v:0}]},
+  {group:"Course (ลำดับการดำเนินโรค)",q:"Acute onset (เริ่มอาการภายใน ≤10 วัน)",hint:"นับจากเริ่มยาที่สงสัยถึงเริ่มผื่น · เริ่มภายใน ≤10 วัน = 0 คะแนน; เริ่มหลัง >10 วัน = −2 คะแนน",opts:[{l:"ใช่ (≤10 วัน)",v:0},{l:"ไม่ใช่ (>10 วัน)",v:-2}]},
+  {group:"Course (ลำดับการดำเนินโรค)",q:"Resolution (ผื่นหายภายใน ≤15 วัน)",hint:"ประเมินระยะเวลาจนผื่น/ตุ่มหนองหาย · หากยังติดตามไม่ครบ ให้เลือก “ยังประเมินไม่ได้” ซึ่งจะไม่นำไปแปลผลคะแนน",opts:[{l:"ใช่ (≤15 วัน)",v:0},{l:"ไม่ใช่ (>15 วัน)",v:-4},{l:"ยังประเมินไม่ได้",v:0,unknown:true,scoreLabel:"ไม่คิดคะแนน"}]},
+  {group:"Course (ลำดับการดำเนินโรค)",q:"Fever (ไข้ ≥38°C)",hint:"ใช้ไข้ที่วัดได้ระหว่างการดำเนินโรค · อุณหภูมิ ≥38.0°C ได้ +1 คะแนน",opts:[{l:"ใช่ (≥38°C)",v:1},{l:"ไม่ใช่ (<38°C)",v:0}]},
+  {group:"Course (ลำดับการดำเนินโรค)",q:"Neutrophils (ANC ≥7,000/mm³)",hint:"ใช้ absolute neutrophil count (ANC) ไม่ใช่เปอร์เซ็นต์ neutrophil เพียงอย่างเดียว · ANC = WBC × %Neutrophil ÷ 100",opts:[{l:"ใช่ (≥7,000/mm³)",v:1},{l:"ไม่ใช่ (<7,000/mm³)",v:0}]},
+  {group:"Histology (ผลตรวจชิ้นเนื้อ)",q:"Histopathology (ลักษณะทางพยาธิวิทยา)",hint:"เลือกตามรายงาน skin biopsy โดยควรเก็บชิ้นเนื้อจากตุ่มหนอง · Papillary dermal edema = บวมของชั้น papillary dermis; spongiform = การรวมตัวของ neutrophils ใน epidermis เป็นลักษณะคล้ายฟองน้ำ",opts:[{l:"Other disease (สนับสนุนโรคอื่น)",v:-10},{l:"Not representative / No histology",v:0},{l:"Exocytosis of neutrophils",v:1},{l:"Non-spongiform/NOS + papillary edema หรือ spongiform/NOS without papillary edema",v:2},{l:"Spongiform subcorneal/intraepidermal pustules + papillary edema",v:3}]}
 ];
 const euroscarMonitor=[
   ["ตุ่มหนอง ผื่น","ทุกวัน","ตุ่มยุบใน 4–10 วัน"],
@@ -2718,13 +2719,14 @@ function fmtPts(v){return v>0?'+'+v:String(v);}
 
 function renderScarRows(items,prefix,theme){
   return items.map((item,i)=>`
+    ${item.group && (i===0 || items[i-1].group!==item.group) ? `<div class="scar-subhead">${item.group}</div>` : ''}
     <div class="scar-row">
       <div class="scar-q">
         <span class="scar-num ${theme}">${i+1}</span>
         <div class="scar-qtext">${item.q}${item.hint?`<span class="scar-qhint">${item.hint}</span>`:''}</div>
       </div>
       <div class="scar-pills ${theme}">
-        ${item.opts.map((o,j)=>`<label><input type="radio" name="${prefix}${i}" value="${o.v}" data-label="${o.l}" onchange="recalc()">${o.l} <span class="pts-tag">${fmtPts(o.v)}</span></label>`).join('')}
+        ${item.opts.map((o,j)=>`<label><input type="radio" name="${prefix}${i}" value="${o.v}" data-label="${o.l}" data-unknown="${o.unknown?'true':'false'}" onchange="recalc()">${o.l} <span class="pts-tag">${o.scoreLabel!==undefined?o.scoreLabel:fmtPts(o.v)}</span></label>`).join('')}
       </div>
     </div>`).join('');
 }
@@ -2790,10 +2792,14 @@ function openTool(type){
     h=`<div class="scar-card">
       <div class="scar-head euro"><span>💊 ประเมิน / คะแนน</span><span style="font-size:15px!important">EuroSCAR AGEP</span></div>
       <div class="scar-body">
-        <div class="scar-note euro"><strong>ใช้เมื่อ</strong> มีตุ่มหนองเล็กจำนวนมากบนผื่นแดง เริ่มเร็วหลังได้ยา</div>
+        <div class="scar-note euro">
+          <strong>วัตถุประสงค์:</strong> ประเมินความแน่นอนของการวินิจฉัย AGEP ไม่ใช่การระบุว่ายาตัวใดเป็นสาเหตุ<br>
+          <strong>การเลือก Morphology:</strong> Typical = ลักษณะตามแบบ AGEP; Compatible = ไม่ typical แต่ไม่ชวนคิดถึงโรคอื่น; Insufficient = ประเมินรอยโรคไม่ได้ เช่น ระยะโรคล่วงไปหรือภาพไม่ชัด<br>
+          <strong>การคิดคะแนน:</strong> ต้องประเมินครบ 10 หัวข้อจึงแปลผลได้ หากข้อมูลยังไม่มีให้เว้นไว้; “ยังประเมินไม่ได้” ในหัวข้อ Resolution จะไม่นำมาคิดคะแนนและยังไม่แปลผล
+        </div>
         ${renderScarRows(euroscarItems,'eu','euro')}
       </div>
-      <div class="scar-scorebar"><div><b>รวม <span id="euSum">0</span></b> &nbsp; <span id="euCnt" style="color:#64748b">ตอบแล้ว 0/9</span></div><span id="euBadge" class="scar-status-pill">รอตอบ</span></div>
+      <div class="scar-scorebar"><div><b>คะแนน <span id="euSum">—</span></b> &nbsp; <span id="euCnt" style="color:#64748b">ตอบแล้ว 0/10</span></div><span id="euBadge" class="scar-status-pill">รอตอบ</span></div>
     </div>`;
     mon=renderMonitorCard(euroscarMonitor,'euro');
   }else if(type==='sjsten'){
@@ -2860,18 +2866,30 @@ function recalc(){
     $('interpret').textContent=ans?label:'ยังไม่ได้ประเมิน';
     $('output').textContent=`RegiSCAR Score for DRESS\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\nคะแนนรวม: ${score} (${ans?label:'ยังไม่ประเมิน'})\n\n`+(details.length?details.join('\n'):'-')+(mons.length?'\n\nแผนติดตาม (Monitor):\n'+mons.join('\n'):'');
   }else if(current==='euroscar'){
-    let score=0,ans=0,details=[];
+    let score=0,ans=0,details=[],hasUnknown=false;
     euroscarItems.forEach((item,i)=>{
       const el=getCheckedRadio('eu'+i);
-      if(el){ans++;const v=Number(el.value);score+=v;details.push(`${i+1}. ${item.q}: ${el.dataset.label} (${fmtPts(v)})`);}
+      if(el){
+        ans++;
+        const v=Number(el.value);
+        if(el.dataset.unknown==='true'){
+          hasUnknown=true;
+          details.push(`${i+1}. ${item.q}: ${el.dataset.label} (ยังไม่คิดคะแนน)`);
+        }else{
+          score+=v;
+          details.push(`${i+1}. ${item.q}: ${el.dataset.label} (${fmtPts(v)})`);
+        }
+      }
     });
+    const complete=ans===euroscarItems.length && !hasUnknown;
     const label=score<=0?'No AGEP (≤ 0)':score<=4?'Possible (1–4)':score<=7?'Probable (5–7)':'Definite (8–12)';
-    if($('euSum'))$('euSum').textContent=score;
-    if($('euCnt'))$('euCnt').textContent=`ตอบแล้ว ${ans}/9`;
-    if($('euBadge')){$('euBadge').textContent=ans?label:'รอตอบ';$('euBadge').classList.toggle('done',ans>0);}
+    const status=complete?label:(hasUnknown?'รอข้อมูล Resolution · ยังไม่แปลผล':`กรอกให้ครบ (${ans}/${euroscarItems.length}) · ยังไม่แปลผล`);
+    if($('euSum'))$('euSum').textContent=ans?score:'—';
+    if($('euCnt'))$('euCnt').textContent=`ตอบแล้ว ${ans}/${euroscarItems.length}${hasUnknown?' · Resolution ยังไม่ทราบ':''}`;
+    if($('euBadge')){$('euBadge').textContent=ans?status:'รอตอบ';$('euBadge').classList.toggle('done',complete);}
     $('total').textContent=ans?score:'—';
-    $('interpret').textContent=ans?label:'ยังไม่ได้ประเมิน';
-    $('output').textContent=`EuroSCAR Score for AGEP\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\nคะแนนรวม: ${score} (${ans?label:'ยังไม่ประเมิน'})\n\n`+(details.length?details.join('\n'):'-')+(mons.length?'\n\nแผนติดตาม (Monitor):\n'+mons.join('\n'):'');
+    $('interpret').textContent=complete?label:(ans?status:'ยังไม่ได้ประเมิน');
+    $('output').textContent=`EuroSCAR Score for AGEP\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\nคะแนนรวม: ${complete?score:score+' (คะแนนระหว่างประเมิน; ยังไม่แปลผล)'}\nผลแปลคะแนน: ${complete?label:status}\n\n`+(details.length?details.join('\n'):'ยังไม่ได้ตอบแบบประเมิน')+(mons.length?'\n\nแผนติดตาม (Monitor):\n'+mons.join('\n'):'');
   }else if(current==='sjsten'){
     let scScore=0,scAns=0,scDet=[];
     scortenItems.forEach((item,i)=>{
