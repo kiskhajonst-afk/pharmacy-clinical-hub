@@ -2680,7 +2680,7 @@ const euroscarItems=[
   {group:"Morphology (ลักษณะทางผิวหนัง)",q:"Post-pustular desquamation (ผิวลอกหลังตุ่มหนอง)",hint:"ประเมินช่วงฟื้นตัวว่ามีผิวลอกเป็นขุยหลังตุ่มหนองยุบหรือไม่ · No/insufficient ได้ 0 คะแนน",opts:[{l:"มี (Yes)",v:1},{l:"ไม่มี/ประเมินไม่ได้ (No/insufficient)",v:0}]},
   {group:"Course (ลำดับการดำเนินโรค)",q:"Mucosal involvement (เยื่อบุมีรอยโรค)",hint:"ประเมินเยื่อบุ เช่น ช่องปาก ตา หรืออวัยวะเพศ · พบ involvement ให้ −2 คะแนน",opts:[{l:"มี (Yes)",v:-2},{l:"ไม่มี (No)",v:0}]},
   {group:"Course (ลำดับการดำเนินโรค)",q:"Acute onset (เริ่มอาการภายใน ≤10 วัน)",hint:"นับจากเริ่มยาที่สงสัยถึงเริ่มผื่น · เริ่มภายใน ≤10 วัน = 0 คะแนน; เริ่มหลัง >10 วัน = −2 คะแนน",opts:[{l:"ใช่ (≤10 วัน)",v:0},{l:"ไม่ใช่ (>10 วัน)",v:-2}]},
-  {group:"Course (ลำดับการดำเนินโรค)",q:"Resolution (ผื่นหายภายใน ≤15 วัน)",hint:"ประเมินระยะเวลาจนผื่น/ตุ่มหนองหาย · หากยังติดตามไม่ครบ ให้เลือก “ยังประเมินไม่ได้” ซึ่งจะไม่นำไปแปลผลคะแนน",opts:[{l:"ใช่ (≤15 วัน)",v:0},{l:"ไม่ใช่ (>15 วัน)",v:-4},{l:"ยังประเมินไม่ได้",v:0,unknown:true,scoreLabel:"ไม่คิดคะแนน"}]},
+  {group:"Course (ลำดับการดำเนินโรค)",q:"Resolution (การหายของผื่น)",hint:"ประเมินจาก course ที่ทราบ ณ วันที่ประเมิน ไม่ต้องรอครบ 15 วันเพื่อเริ่มแปลผล · หากผื่นยังไม่หายและยังไม่เกิน 15 วัน ให้เลือก “ยังไม่หาย/ติดตามต่อ” ได้ 0 คะแนนชั่วคราว และปรับคะแนนเมื่อทราบผลสุดท้าย",opts:[{l:"ผื่นหายภายใน ≤15 วัน",v:0},{l:"ผื่นไม่หายภายใน 15 วัน",v:-4},{l:"ผื่นยังไม่หายและยังไม่ครบ 15 วัน (ติดตามต่อ)",v:0,pending:true,scoreLabel:"0 คะแนนชั่วคราว"}]},
   {group:"Course (ลำดับการดำเนินโรค)",q:"Fever (ไข้ ≥38°C)",hint:"ใช้ไข้ที่วัดได้ระหว่างการดำเนินโรค · อุณหภูมิ ≥38.0°C ได้ +1 คะแนน",opts:[{l:"ใช่ (≥38°C)",v:1},{l:"ไม่ใช่ (<38°C)",v:0}]},
   {group:"Course (ลำดับการดำเนินโรค)",q:"Neutrophils (ANC ≥7,000/mm³)",hint:"ใช้ absolute neutrophil count (ANC) ไม่ใช่เปอร์เซ็นต์ neutrophil เพียงอย่างเดียว · ANC = WBC × %Neutrophil ÷ 100",opts:[{l:"ใช่ (≥7,000/mm³)",v:1},{l:"ไม่ใช่ (<7,000/mm³)",v:0}]},
   {group:"Histology (ผลตรวจชิ้นเนื้อ)",q:"Histopathology (ลักษณะทางพยาธิวิทยา)",hint:"เลือกตามรายงาน skin biopsy โดยควรเก็บชิ้นเนื้อจากตุ่มหนอง · NOS = not otherwise specified (ไม่ได้ระบุ subtype ชัดเจน) · Papillary dermal edema = บวมของชั้น papillary dermis; spongiform = การรวมตัวของ neutrophils ใน epidermis เป็นลักษณะคล้ายฟองน้ำ",opts:[{l:"Other disease (สนับสนุนโรคอื่น)",v:-10},{l:"Not representative / No histology",v:0},{l:"Exocytosis of neutrophils",v:1},{l:"Non-spongiform/NOS + papillary edema หรือ spongiform/NOS without papillary edema",v:2},{l:"Spongiform subcorneal/intraepidermal pustules + papillary edema",v:3}]}
@@ -2866,30 +2866,31 @@ function recalc(){
     $('interpret').textContent=ans?label:'ยังไม่ได้ประเมิน';
     $('output').textContent=`RegiSCAR Score for DRESS\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\nคะแนนรวม: ${score} (${ans?label:'ยังไม่ประเมิน'})\n\n`+(details.length?details.join('\n'):'-')+(mons.length?'\n\nแผนติดตาม (Monitor):\n'+mons.join('\n'):'');
   }else if(current==='euroscar'){
-    let score=0,ans=0,details=[],hasUnknown=false;
+    let score=0,ans=0,details=[],hasPending=false;
     euroscarItems.forEach((item,i)=>{
       const el=getCheckedRadio('eu'+i);
       if(el){
         ans++;
         const v=Number(el.value);
-        if(el.dataset.unknown==='true'){
-          hasUnknown=true;
-          details.push(`${i+1}. ${item.q}: ${el.dataset.label} (ยังไม่คิดคะแนน)`);
+        if(el.dataset.pending==='true'){
+          hasPending=true;
+          score+=v;
+          details.push(`${i+1}. ${item.q}: ${el.dataset.label} (0 คะแนนชั่วคราว; ติดตามผล)`);
         }else{
           score+=v;
           details.push(`${i+1}. ${item.q}: ${el.dataset.label} (${fmtPts(v)})`);
         }
       }
     });
-    const complete=ans===euroscarItems.length && !hasUnknown;
+    const complete=ans===euroscarItems.length;
     const label=score<=0?'No AGEP (≤ 0)':score<=4?'Possible (1–4)':score<=7?'Probable (5–7)':'Definite (8–12)';
-    const status=complete?label:(hasUnknown?'รอข้อมูล Resolution · ยังไม่แปลผล':`กรอกให้ครบ (${ans}/${euroscarItems.length}) · ยังไม่แปลผล`);
+    const status=complete?(hasPending?`${label} · ประเมินเบื้องต้น (ติดตาม Resolution)`:label):`กรอกให้ครบ (${ans}/${euroscarItems.length}) · ยังไม่แปลผล`;
     if($('euSum'))$('euSum').textContent=ans?score:'—';
-    if($('euCnt'))$('euCnt').textContent=`ตอบแล้ว ${ans}/${euroscarItems.length}${hasUnknown?' · Resolution ยังไม่ทราบ':''}`;
+    if($('euCnt'))$('euCnt').textContent=`ตอบแล้ว ${ans}/${euroscarItems.length}${hasPending?' · Resolution ติดตามต่อ':''}`;
     if($('euBadge')){$('euBadge').textContent=ans?status:'รอตอบ';$('euBadge').classList.toggle('done',complete);}
     $('total').textContent=ans?score:'—';
     $('interpret').textContent=complete?label:(ans?status:'ยังไม่ได้ประเมิน');
-    $('output').textContent=`EuroSCAR Score for AGEP\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\nคะแนนรวม: ${complete?score:score+' (คะแนนระหว่างประเมิน; ยังไม่แปลผล)'}\nผลแปลคะแนน: ${complete?label:status}\n\n`+(details.length?details.join('\n'):'ยังไม่ได้ตอบแบบประเมิน')+(mons.length?'\n\nแผนติดตาม (Monitor):\n'+mons.join('\n'):'');
+    $('output').textContent=`EuroSCAR Score for AGEP\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\nคะแนนรวม: ${complete?score:score+' (คะแนนระหว่างประเมิน; ยังไม่แปลผล)'}\nผลแปลคะแนน: ${complete?status:status}\n\n`+(details.length?details.join('\n'):'ยังไม่ได้ตอบแบบประเมิน')+(mons.length?'\n\nแผนติดตาม (Monitor):\n'+mons.join('\n'):'');
   }else if(current==='sjsten'){
     let scScore=0,scAns=0,scDet=[];
     scortenItems.forEach((item,i)=>{
