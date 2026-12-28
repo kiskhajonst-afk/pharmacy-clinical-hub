@@ -2961,6 +2961,18 @@ function buildADR(){
   ['adrReaction','adrDrug1','adrMedicationErrorDetail','adrRepeatDrug','adrCrossPrevious','adrCrossCurrent','adrScareDrug','adrDI'].forEach(id=>{if($(id))$(id).addEventListener('input',updateADR);});
   if($('adrDate'))$('adrDate').addEventListener('input',updateADR);
   document.querySelectorAll('input[name="adrMedicationError"],input[name="adrMEType"],input[name="adrSeverity"],input[name="adrRepeatReason"]').forEach(el=>el.addEventListener('change',updateADR));
+  // Tap an already-selected radio again to clear it, including on touch screens.
+  document.querySelectorAll('#adrAssessment input[type="radio"]').forEach(el=>{
+    el.addEventListener('pointerdown',()=>{el.dataset.wasChecked=el.checked?'1':'0';});
+    el.addEventListener('click',ev=>{
+      if(el.dataset.wasChecked==='1'){
+        ev.preventDefault();
+        el.checked=false;
+        el.dataset.wasChecked='0';
+        updateADR();
+      }
+    });
+  });
 }
 function openADRAssessment(){buildADR();go('adrAssessment');updateADR();}
 window.openADRAssessment=openADRAssessment;
@@ -2992,7 +3004,32 @@ function updateADR(){
   $('adrSeverityStatus').textContent=sev?`Category ${sev}`:'รอเลือก Category';
   const meEl=getCheckedRadio('adrMedicationError');const meTxt=meEl?meEl.value.toUpperCase():'ไม่ระบุ';
   const meTypes=Array.from(document.querySelectorAll('input[name="adrMEType"]:checked')).map(x=>x.value).join(', ');
-  $('adrReport').textContent=`แบบประเมิน Adverse Drug Reaction (ADR)\nวันที่ประเมิน: ${dt}\nยาที่สงสัย: ${drug}\nอาการ: ${rx}\n\n1. ADR Type: ${typeTxt}`+(isB?`\n2. Naranjo Score: ${nScore} (${nLabel}) [ตอบ ${nAns}/10]`:'')+`\n3. Preventability: ${pTxt} [ตอบ ${pAns}/7]\n4. Medication Error: ${meTxt}${meTypes?' ('+meTypes+')':''}\n5. NCC MERP Severity: ${sev||'ยังไม่ระบุ'}`;
+  const answerText={yes:'ใช่',no:'ไม่ใช่',unknown:'ไม่ทราบ'};
+  const typeDetails=adrTypeQs.map((q,i)=>{const el=getCheckedRadio('adrT'+i);return `   ${q} ${el?answerText[el.value]:'ยังไม่ตอบ'}`;}).join('\\n');
+  const nDetails=naranjo.map((q,i)=>{const el=getCheckedRadio('adrN'+i);return `   ${i+1}. ${q[0]}: ${el?answerText[el.value]+' ('+fmtPts(q[1][el.value])+')':'ยังไม่ตอบ'}`;}).join('\\n');
+  const pDetails=adrPreventQs.map((q,i)=>{const el=getCheckedRadio('adrP'+i);return `   ${q} ${el?answerText[el.value]:'ยังไม่ตอบ'}`;}).join('\\n');
+  const sevDescription=sev?`Category ${sev} — ${harmMap[sev]||''}`:'ยังไม่ระบุ';
+  const repeatReason=getCheckedRadio('adrRepeatReason');
+  $('adrReport').textContent=`แบบประเมิน Adverse Drug Reaction (ADR)
+วันที่ประเมิน: ${dt}
+ยาที่สงสัย: ${drug}
+อาการ: ${rx}
+
+1. ADR Type: ${typeTxt} (ตอบ ${tAns}/3 ข้อ)
+รายละเอียดรายข้อ:
+${typeDetails}`+(isB?`\\n2. Naranjo ADR Probability Scale: ${nScore} คะแนน (${nLabel}) [ตอบ ${nAns}/10 ข้อ]
+รายละเอียดรายข้อ:
+${nDetails}`:'')+`\\n3. Preventability (Schumock & Thornton): ${pTxt} [ตอบ ${pAns}/7 ข้อ]
+รายละเอียดรายข้อ:
+${pDetails}
+4. Medication Error: ${meTxt}
+รายละเอียด Medication Error: ${val('adrMedicationErrorDetail')||'ไม่ระบุ'}
+ชนิด Medication Error: ${meTypes||'ไม่ระบุ'}
+5. NCC MERP Severity Category: ${sevDescription}
+6. การแพ้ยาซ้ำ: ${val('adrRepeatDrug')||'ไม่ระบุ'}; สาเหตุ: ${repeatReason?repeatReason.value:'ไม่ระบุ'}
+7. การแพ้ยาในกลุ่มเดียวกัน: ยาเดิม ${val('adrCrossPrevious')||'ไม่ระบุ'}; ยาครั้งนี้ ${val('adrCrossCurrent')||'ไม่ระบุ'}
+8. เฝ้าระวัง SJS/TEN: ${val('adrScareDrug')||'ไม่ระบุ'}
+ADR จาก DI: ${val('adrDI')||'ไม่ระบุ'}`;
 }
 function copyADRReport(){copyTextWithFeedback($('adrReport').textContent,'adrCopyStatus');}
 function copyADRSummary(){copyTextWithFeedback($('adrReport').textContent,'adrCopyStatus');}
