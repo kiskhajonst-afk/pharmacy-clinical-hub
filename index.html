@@ -4130,7 +4130,8 @@ calcPara();
     const scr=grab(/(?:SCr|serum\s+creatinine|creatinine)\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
     const bsa=grab(/(?:BSA|body\s+surface\s+area|พื้นที่ผื่น)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*%/i);
     const wbc=grab(/(?:WBC|white\s+blood\s+cell)\s*[:=]?\s*([\d,]+(?:\.\d+)?)/i);
-    if(neut===null&&neutPct!==null&&wbc!==null){const wbcAbs=wbc<100?wbc*1000:wbc;neut=wbcAbs*neutPct/100;}\n    return {t,low,age,sex,comorb,drug,start,onset,stop,resolve,temp,aec,eosPct,neut,neutPct,alt,ast,scr,bsa,wbc};
+    if(neut===null&&neutPct!==null&&wbc!==null){const wbcAbs=wbc<100?wbc*1000:wbc;neut=wbcAbs*neutPct/100;}
+    return {t,low,age,sex,comorb,drug,start,onset,stop,resolve,temp,aec,eosPct,neut,neutPct,alt,ast,scr,bsa,wbc};
   }
   function autoPrefill(p){
     if(!val('adrxAge'))$x('adrxAge').value=[p.age?p.age+' ปี':'',p.sex].filter(Boolean).join(' ');
