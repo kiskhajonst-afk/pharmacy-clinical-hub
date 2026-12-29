@@ -4568,6 +4568,8 @@ calcPara();
     adrxImages.forEach(im=>URL.revokeObjectURL(im.url));adrxImages=[];renderImages();update();
     if($x('adrxChatPromptPreview'))$x('adrxChatPromptPreview').value='';
     if($x('adrxAiOutput'))$x('adrxAiOutput').value='';
+    if($x('adrxActionPlan'))$x('adrxActionPlan').value='';
+    if($x('adrxActionPlanStatus'))$x('adrxActionPlanStatus').textContent='ล้าง Action plan แล้ว';
     if($x('adrxPharmacistNote'))$x('adrxPharmacistNote').value='';
     if($x('adrxPharmacistNoteStatus'))$x('adrxPharmacistNoteStatus').textContent='ล้างร่าง Pharmacist Note แล้ว';
     if($x('adrxAiStatus'))$x('adrxAiStatus').textContent='ล้างข้อมูลเคสและผลวิเคราะห์แล้ว';
@@ -4617,7 +4619,7 @@ const buildADRChatPrompt=()=>`บทบาท:
 คุณเป็นผู้ช่วยสกัดและจัดโครงสร้างข้อมูลทางคลินิกสำหรับเภสัชกรที่ประเมิน Adverse Drug Reaction (ADR) ในโรงพยาบาลไทย
 
 วัตถุประสงค์:
-อ่านข้อความเวชระเบียน/ข้อมูลทางคลินิกและตรวจภาพที่ผู้ใช้แนบ (ถ้ามี) แล้วสกัดข้อเท็จจริงให้อยู่ใน JSON ตาม schema ด้านล่าง เพื่อให้เว็บแอปนำไปเติมแบบประเมิน และร่าง Pharmacist Note ภาษาไทยในรูปแบบ SOAP ที่มีการวิเคราะห์เชิงคลินิกอย่างเป็นเหตุเป็นผล ในมุมมองของเภสัชกรผู้เชี่ยวชาญด้าน Adverse Drug Reaction (ADR) พร้อมเชื่อมโยงหลักฐานของเคสกับแนวทางเวชปฏิบัติ/หลักฐานทางการแพทย์ที่เชื่อถือได้ โดยไม่วินิจฉัยหรือสั่งการรักษาแทนทีมผู้รักษา
+อ่านข้อความเวชระเบียน/ข้อมูลทางคลินิกและตรวจภาพที่ผู้ใช้แนบ (ถ้ามี) แล้วสกัดข้อเท็จจริงให้อยู่ใน JSON ตาม schema ด้านล่าง เพื่อให้เว็บแอปนำไปเติมแบบประเมิน สร้าง Action plan ที่ระบุสิ่งที่ควรทำวันนี้/ขณะนี้และแผนติดตามอย่างเป็นรูปธรรม และร่าง Pharmacist Note ภาษาไทยในรูปแบบ SOAP ที่มีการวิเคราะห์เชิงคลินิกอย่างเป็นเหตุเป็นผล ในมุมมองของเภสัชกรผู้เชี่ยวชาญด้าน Adverse Drug Reaction (ADR) พร้อมเชื่อมโยงหลักฐานของเคสกับแนวทางเวชปฏิบัติ/หลักฐานทางการแพทย์ที่เชื่อถือได้ โดยไม่วินิจฉัยหรือสั่งการรักษาแทนทีมผู้รักษา
 
 กติกาสำคัญ:
 1. ใช้เฉพาะข้อมูลที่ปรากฏในข้อความหรือภาพ ห้ามแต่งหรืออนุมานข้อเท็จจริง
@@ -4920,9 +4922,11 @@ window.importADRExtractedData=function(){
     const evidence=Array.isArray(item.evidence)?item.evidence.join("; "):value(item.evidence);
     return (i+1)+". ["+priority+"] "+action+(params?"\n   รายละเอียดที่ต้องตรวจ/ติดตาม: "+params:"")+(timing?"\n   เวลา/ความถี่: "+timing:"")+(rationale?"\n   เหตุผล: "+rationale:"")+(escalation?"\n   เกณฑ์แจ้งทีมรักษา/ยกระดับ: "+escalation:"")+(evidence?"\n   หลักฐาน: "+evidence:"");
   }).join("\n\n"):(typeof actionData==="string"?actionData:"");
-  if(el("adrxActionPlan"))el("adrxActionPlan").value=actionPlanText;
+  const actionMissing=Array.isArray(actionData.missingInformation)?actionData.missingInformation:[];
+  const actionPlanCompleteText=actionPlanText+(actionMissing.length?"\n\nข้อมูลที่ยังขาดเพื่อกำหนดแผน:\n- "+actionMissing.join("\n- "):"");
+  if(el("adrxActionPlan"))el("adrxActionPlan").value=actionPlanCompleteText;
   if(el("adrxActionPlanStatus"))el("adrxActionPlanStatus").textContent=actionPlanText
-    ? "นำเข้า Action plan "+actionItems.length+" รายการ · ตรวจสอบความเหมาะสมและยืนยันก่อนดำเนินการ · สถานะ: "+(actionData.status||"draft")
+    ? "นำเข้า Action plan "+actionItems.length+" รายการ"+(actionMissing.length+" ประเด็นข้อมูลที่ยังขาด") +" · ตรวจสอบความเหมาะสมและยืนยันก่อนดำเนินการ · สถานะ: "+(actionData.status||"draft")
     : "JSON ชุดนี้ไม่มี actionPlan.actions · กรุณาใช้ Prompt เวอร์ชันล่าสุดเพื่อสร้าง Action plan";
   const noteData=data.pharmacistNote||{};
   const noteText=typeof noteData==="string"?noteData:(noteData.noteText||noteData.text||"");
