@@ -1751,7 +1751,7 @@
               <details class="adr-score-details">
                 <summary>ข้อมูลสำหรับ EuroSCAR (AGEP)</summary>
                 <div class="adr-score-grid">
-                  <div class="adr-field"><label for="euroPustules">Pustules (ตุ่มหนอง)</label><select id="euroPustules"><option value="">ยังไม่ประเมิน</option><option value="2">Typical (+2)</option><option value="1">Compatible (+1)</option><option value="0">Insufficient / ประเมินไม่ได้ (0)</option></select></div>
+                  <div class="adr-field"><label for="euroPustules">Pustules (ตุ่มหนอง)</label><select id="euroPustules"><option value="">ยังไม่ประเมิน</option><option value="2">Typical (+2)</option><option value="1">Compatible (+1)</option><option value="0">Absent / insufficient / ประเมินไม่ได้ (0)</option></select></div>
                   <div class="adr-field"><label for="euroErythema">Erythema (ผื่นแดง)</label><select id="euroErythema"><option value="">ยังไม่ประเมิน</option><option value="2">Typical (+2)</option><option value="1">Compatible (+1)</option><option value="0">Insufficient / ประเมินไม่ได้ (0)</option></select></div>
                   <div class="adr-field"><label for="euroDistribution">Distribution / pattern (การกระจายของผื่น)</label><select id="euroDistribution"><option value="">ยังไม่ประเมิน</option><option value="2">Typical (+2)</option><option value="1">Compatible (+1)</option><option value="0">Insufficient / ประเมินไม่ได้ (0)</option></select></div>
                   <div class="adr-field"><label for="euroDesquamation">ผิวลอกหลังตุ่มหนองยุบ (post-pustular desquamation)</label><select id="euroDesquamation"><option value="">ยังไม่ประเมิน</option><option value="1">มี (+1)</option><option value="0">ไม่มี / ยังประเมินไม่ได้ (0)</option></select></div>
@@ -3206,7 +3206,7 @@ function updateADRInitialScoresAndTimeline(){
   const scoreBox=$('adrScorePreview');
   if(scoreBox){
     const card=rows.map(x=>'<div class="adr-score-card"><div class="adr-score-card-head">'+x.name+'</div><div class="adr-score-card-result">'+(x.answered?(x.points>0?'+':'')+x.points+' points':'—')+'</div><div><b>'+x.interpret+'</b> · ประเมินแล้ว '+x.answered+'/'+x.total+' ข้อ</div><div class="adr-score-card-detail">'+(x.detail||'ยังไม่มีข้อมูลเกณฑ์')+'</div>'+(x.extra?'<div class="adr-score-card-detail score-warning">'+x.extra+'</div>':'')+'</div>').join('');
-    scoreBox.innerHTML=card+'<div class="adr-score-footnote">คะแนนที่คำนวณจากข้อมูลที่กรอกเท่านั้น; เกณฑ์ที่ยังไม่ตอบไม่ถูกสมมติเป็นผลลบหรือผลบวก และยังไม่ควรแปลผลระดับความแน่นอนจนกว่าข้อมูลสำคัญจะครบ โดย RegiSCAR/EuroSCAR เป็นคะแนนประเมินกลุ่มอาการ ส่วน ALDEN เป็นคะแนนประเมิน drug causality</div>';
+    scoreBox.innerHTML=card+'<div class="adr-score-footnote">คะแนนที่คำนวณจากข้อมูลที่กรอกเท่านั้น; เกณฑ์ที่ยังไม่ตอบไม่ถูกสมมติเป็นผลลบหรือผลบวก และยังไม่ควรแปลผลระดับความแน่นอนจนกว่าข้อมูลสำคัญจะครบ โดย RegiSCAR/EuroSCAR เป็นคะแนนประเมินกลุ่มอาการ ส่วน ALDEN เป็นคะแนนประเมิน drug causality ไม่ใช่คะแนนความรุนแรง · อ้างอิง: Kardaun et al. (2007); Sidoroff et al. (2001); Sassolas et al. (2010)</div>';
   }
   // Build a case-specific timeline using the entered dates, with typical latency ranges as context only.
   let phenotype=v('adrTimelinePhenotype');
@@ -3231,6 +3231,11 @@ function updateADRInitialScoresAndTimeline(){
   if(latency!==null&&latency<0)timeline.push('ข้อควรตรวจสอบ: วันที่เริ่มอาการเกิดก่อนวันที่เริ่มยา อาจบันทึกวันคลาดเคลื่อนหรือมียาตัวอื่นเป็นสาเหตุ');
   if(onset)timeline.push('เริ่มอาการ/Index day: '+fmtDate(onset)+' ('+onsetDay+')');
   timeline.push('ช่วง latency ที่พบบ่อยของ '+phenotype+': '+windows[phenotype]);
+  const ranges={DRESS:[14,56],AGEP:[1,12],'SJS/TEN':[4,28],MPE:[4,14]};
+  if(start&&ranges[phenotype])timeline.push('ช่วงวันที่ที่พบ latency ดังกล่าวเมื่ออิงวันเริ่มยา: '+plus(dateValue(start),ranges[phenotype][0])+' ถึง '+plus(dateValue(start),ranges[phenotype][1])+' (เป็นช่วงอ้างอิง ไม่ใช่การทำนายรายบุคคล)');
+  const assessDate=typeof parseDateToISO==='function'&&$('adrDate')?parseDateToISO($('adrDate').value):'';
+  const daysAtAssessment=assessDate&&onset?diffDays(onset,assessDate):null;
+  if(daysAtAssessment!==null)timeline.push('วันที่ประเมิน: '+fmtDate(assessDate)+' (Day '+daysAtAssessment+' หลังเริ่มอาการ)');
   const addEvent=(day,label)=>timeline.push((onsetDate?'วันที่ '+plus(onsetDate,day)+' (Day '+day+')':'Day '+day)+': '+label);
   if(phenotype==='DRESS'){
     addEvent(0,'บันทึก extent ของผื่น/อาการระบบ, vital signs และ baseline CBC with differential, AST/ALT, bilirubin, BUN/SCr, electrolytes, UA ตามข้อบ่งชี้; ทบทวนและหยุดยาที่สงสัยร่วมกับทีมรักษา');
