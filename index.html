@@ -4496,6 +4496,10 @@ calcPara();
     $x('adrxPhenotype').value='auto';adrxSelectIds.forEach(id=>{if($x(id)){$x(id).value='u';delete $x(id).dataset.manual;}});
     if($x('adrxA_delay')){$x('adrxA_delay').value='0';delete $x('adrxA_delay').dataset.manual;}
     adrxImages.forEach(im=>URL.revokeObjectURL(im.url));adrxImages=[];renderImages();update();
+    if($x('adrxChatPromptPreview'))$x('adrxChatPromptPreview').value='';
+    if($x('adrxAiOutput'))$x('adrxAiOutput').value='';
+    if($x('adrxAiStatus'))$x('adrxAiStatus').textContent='ล้างข้อมูลเคสและผลวิเคราะห์แล้ว';
+    if($x('adrxChatDataStatus'))$x('adrxChatDataStatus').textContent='ยังไม่มีข้อมูลเคส';
   };
   window.openADRInsight=()=>{go('adrInsight');update();};
   document.addEventListener('DOMContentLoaded',()=>{
@@ -4547,10 +4551,11 @@ function updateDataStatus(){
   const raw=(el("adrxRaw")?.value||"").trim();
   const images=typeof window.getADRInsightImageFiles==="function"?window.getADRInsightImageFiles():[];
   const hasDetails=["adrxAge","adrxComorbids","adrxDrug","adrxStartDate","adrxOnsetDate"].some(id=>(el(id)?.value||"").trim());
+  const hasImages=images.length>0;
   const status=el("adrxChatDataStatus");
   if(!status)return;
-  status.textContent="ข้อมูลที่พร้อมใช้ใน Prompt: ข้อความต้นฉบับ "+raw.length.toLocaleString("th-TH")+" ตัวอักษร · ภาพแนบในหน้านี้ "+images.length+" ภาพ (ต้องแนบซ้ำใน ChatGPT) · "+(raw||hasDetails?"มีข้อมูลสำหรับสร้าง Prompt":"ยังไม่มีข้อมูลเคส");
-  status.classList.toggle("warning",!raw&&!hasDetails);
+  status.textContent="ข้อมูลที่พร้อมใช้ใน Prompt: ข้อความต้นฉบับ "+raw.length.toLocaleString("th-TH")+" ตัวอักษร · ภาพแนบในหน้านี้ "+images.length+" ภาพ (ต้องแนบซ้ำใน ChatGPT) · "+(raw||hasDetails||hasImages?"มีข้อมูลสำหรับสร้าง Prompt":"ยังไม่มีข้อมูลเคส");
+  status.classList.toggle("warning",!raw&&!hasDetails&&!hasImages);
 }
 window.copyADRChatPrompt=async function(){
   updateDataStatus();
@@ -4560,7 +4565,8 @@ window.copyADRChatPrompt=async function(){
   const context=window.getADRInsightAIContext();
   if(!context.originalClinicalText||context.originalClinicalText==="ไม่มีข้อความต้นฉบับ"){
     const populated=Object.values(context.caseInformation||{}).some(v=>v&&v!=="ไม่ระบุ"&&v!=="ให้ระบบประเมินจากข้อมูล");
-    if(!populated){setStatus("ยังไม่มีข้อมูลเคส กรุณาวางข้อมูลทางคลินิกหรือกรอกข้อมูลผู้ป่วยก่อน");return;}
+    const hasImages=(context.rashImages?.count||0)>0;
+    if(!populated&&!hasImages){setStatus("ยังไม่มีข้อมูลเคสหรือภาพ กรุณาวางข้อมูลทางคลินิก กรอกข้อมูลผู้ป่วย หรือแนบภาพก่อน");return;}
   }
   const contextText=JSON.stringify(context,null,2);
   lastGeneratedPrompt=`บทบาท:
