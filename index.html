@@ -1763,12 +1763,12 @@
         </div>
 
         <section class="adrx-panel adrx-input-panel">
-          <div class="adrx-section-title"><span class="adrx-number">0</span><div><h2>ข้อมูลผู้ป่วยที่ต้องการวิเคราะห์</h2><p>วางข้อความจากเวชระเบียน/บันทึกทางคลินิก และวางภาพถ่ายผื่นหรือผลตรวจได้ในช่องด้านล่าง</p></div></div>
-          <textarea id="adrxRaw" class="adrx-raw" rows="9" placeholder="วางข้อความได้ทันที เช่น อายุ/เพศ โรคประจำตัว ยาที่ได้รับและวันที่เริ่มยา วันที่เริ่มมีผื่น ลักษณะผื่น อาการร่วม vital signs และผลตรวจทางห้องปฏิบัติการ..."></textarea>
-          <div class="adrx-input-meta"><span>ระบบคัดกรองเบื้องต้นในเบราว์เซอร์; จะส่งข้อมูลออกเมื่อกดปุ่ม AI เท่านั้น</span><span id="adrxCharCount">0 ตัวอักษร</span></div>
+          <div class="adrx-section-title"><span class="adrx-number">0</span><div><h2>ข้อมูลต้นฉบับสำหรับอ้างอิงในหน้าเว็บ (ไม่บังคับ)</h2><p>สามารถเก็บข้อความเคสไว้ในหน้านี้เพื่อประกอบการทบทวนได้ แต่ขั้นตอนสกัดข้อมูลต้องนำ Prompt ไปวางใน ChatGPT แล้วส่งข้อมูลเคส/ภาพให้ ChatGPT แยกต่างหาก</p></div></div>
+          <textarea id="adrxRaw" class="adrx-raw" rows="9" placeholder="วางหรือเก็บข้อมูลต้นฉบับไว้ในหน้านี้ได้ (ไม่จำเป็นต่อการสร้าง Prompt) — ข้อมูลที่จะให้ ChatGPT สกัด ต้องนำไปวางในแชต ChatGPT ด้วยตนเอง"></textarea>
+          <div class="adrx-input-meta"><span>ข้อมูลในช่องนี้ไม่ถูกแนบไปกับ Prompt โดยอัตโนมัติ</span><span id="adrxCharCount">0 ตัวอักษร</span></div>
           <div class="adrx-drop" id="adrxDrop" tabindex="0" role="button" aria-label="วางหรือเพิ่มภาพประกอบ">
             <div class="adrx-drop-icon">▧</div>
-            <b>วางภาพจาก Clipboard หรือ ลากไฟล์ภาพมาวางที่นี่</b>
+            <b>ภาพประกอบในหน้าเว็บ (ต้องแนบซ้ำใน ChatGPT)</b>
             <span>รองรับ JPG, PNG, WEBP · แสดงภาพเพื่อประกอบการทบทวนเท่านั้น สามารถส่งภาพให้ AI วิเคราะห์ได้เมื่อกำหนด Worker URL และกดปุ่ม AI ด้านล่าง</span>
             <label class="btn adrx-file-btn">เลือกภาพจากอุปกรณ์<input id="adrxFiles" type="file" accept="image/*" multiple hidden></label>
           </div>
@@ -4660,6 +4660,7 @@ window.copyADRChatPrompt=async function(){
 ผู้ใช้จะวางข้อมูลเวชระเบียนและแนบภาพหลัง Prompt นี้ โปรดรอรับข้อมูลทั้งหมดก่อนสกัดข้อมูล
 `;
   const preview=el("adrxChatPromptPreview");if(preview)preview.value=lastGeneratedPrompt;
+  if(el("adrxChatDataStatus"))el("adrxChatDataStatus").textContent="Prompt นี้เป็นแม่แบบสกัดข้อมูล ยังไม่ได้แนบข้อมูลเคสหรือภาพ · ให้วางข้อมูลต้นฉบับและแนบภาพใน ChatGPT ด้วยตนเอง";
   try{const copied=await copyText(lastGeneratedPrompt);setStatus(copied?"คัดลอก Prompt แล้ว · เปิด ChatGPT วาง Prompt จากนั้นวางข้อมูลเคสและแนบภาพ":"สร้าง Prompt แล้ว แต่คัดลอกไม่สำเร็จ กรุณาคัดลอกจากช่อง Prompt");}
   catch(e){setStatus("สร้าง Prompt แล้ว แต่คัดลอกไม่สำเร็จ กรุณาคัดลอกจากช่อง Prompt");}
 };
