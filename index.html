@@ -1755,11 +1755,11 @@
         <section class="adrx-panel adrx-input-panel">
           <div class="adrx-section-title"><span class="adrx-number">0</span><div><h2>ข้อมูลผู้ป่วยที่ต้องการวิเคราะห์</h2><p>วางข้อความจากเวชระเบียน/บันทึกทางคลินิก และวางภาพถ่ายผื่นหรือผลตรวจได้ในช่องด้านล่าง</p></div></div>
           <textarea id="adrxRaw" class="adrx-raw" rows="9" placeholder="วางข้อความได้ทันที เช่น อายุ/เพศ โรคประจำตัว ยาที่ได้รับและวันที่เริ่มยา วันที่เริ่มมีผื่น ลักษณะผื่น อาการร่วม vital signs และผลตรวจทางห้องปฏิบัติการ..."></textarea>
-          <div class="adrx-input-meta"><span>ระบบประมวลผลข้อความในเบราว์เซอร์ทันที ไม่ส่งข้อมูลผู้ป่วยไปยังเซิร์ฟเวอร์</span><span id="adrxCharCount">0 ตัวอักษร</span></div>
+          <div class="adrx-input-meta"><span>ระบบคัดกรองเบื้องต้นในเบราว์เซอร์; จะส่งข้อมูลออกเมื่อกดปุ่ม AI เท่านั้น</span><span id="adrxCharCount">0 ตัวอักษร</span></div>
           <div class="adrx-drop" id="adrxDrop" tabindex="0" role="button" aria-label="วางหรือเพิ่มภาพประกอบ">
             <div class="adrx-drop-icon">▧</div>
             <b>วางภาพจาก Clipboard หรือ ลากไฟล์ภาพมาวางที่นี่</b>
-            <span>รองรับ JPG, PNG, WEBP · แสดงภาพเพื่อประกอบการทบทวนเท่านั้น ระบบยังไม่สามารถอ่านหรือตีความภาพอัตโนมัติ</span>
+            <span>รองรับ JPG, PNG, WEBP · แสดงภาพเพื่อประกอบการทบทวนเท่านั้น สามารถส่งภาพให้ AI วิเคราะห์ได้เมื่อกำหนด Worker URL และกดปุ่ม AI ด้านล่าง</span>
             <label class="btn adrx-file-btn">เลือกภาพจากอุปกรณ์<input id="adrxFiles" type="file" accept="image/*" multiple hidden></label>
           </div>
           <div id="adrxImageList" class="adrx-image-list"></div>
@@ -1768,7 +1768,7 @@
             <button class="btn" onclick="copyADRInsightReport()">คัดลอกรายงานวิเคราะห์</button>
             <button class="btn" onclick="resetADRInsight()">ล้างข้อมูล</button>
           </div>
-          <p class="adrx-privacy">ความเป็นส่วนตัว: ภาพและข้อความที่วางจะอยู่ในหน่วยความจำของหน้าเว็บนี้เท่านั้น ไม่มีการอัปโหลดไปยัง GitHub หรือระบบภายนอก และจะหายเมื่อปิด/รีเฟรชหน้าเว็บ</p>
+          <p class="adrx-privacy">ความเป็นส่วนตัว: ก่อนกด AI ข้อความและภาพอยู่ในหน่วยความจำของหน้าเว็บ เมื่อกด AI ข้อมูลที่เลือกจะถูกส่งไปยัง Worker และ OpenAI เพื่อวิเคราะห์; ข้อมูลในหน้าเว็บหายเมื่อปิด/รีเฟรช</p>
         </section>
 
         <div class="adrx-grid">
@@ -1871,6 +1871,13 @@
           <a href="https://pubmed.ncbi.nlm.nih.gov/20375998/" target="_blank" rel="noopener">ALDEN original study</a> ·
           <a href="https://www.kodarc.org/en/drugallergy/dress" target="_blank" rel="noopener">RegiSCAR / DRESS</a>
         </div>
+<section class="adrx-panel" id="adrxAiPanel">
+<div class="adrx-section-title"><span class="adrx-number">AI</span><div><h2>AI-assisted ADR Analysis</h2><p>วิเคราะห์ข้อความทางคลินิกและภาพผื่นร่วมกันด้วย AI Multimodal พร้อมแสดงเหตุผลและข้อจำกัด</p></div></div>
+<div class="adrx-field"><label for="adrxAiEndpoint">Worker API URL</label><input id="adrxAiEndpoint" type="url" placeholder="https://ชื่อ-worker.บัญชี.workers.dev/analyze" autocomplete="off"><div class="adrx-privacy">ใส่ URL ของ Cloudflare Worker ที่ตั้งค่าไว้แล้ว URL นี้จะอยู่ในหน่วยความจำของหน้านี้เท่านั้น ไม่ต้องใส่ API Key ในเว็บ</div></div>
+<div class="adrx-actions"><button class="btn" type="button" onclick="saveADRWorkerUrl()">บันทึก URL สำหรับครั้งนี้</button><button class="btn primary" id="adrxAiRun" type="button" onclick="runADRWithAI()">ส่งข้อมูลให้ AI วิเคราะห์</button><button class="btn" type="button" onclick="copyADRaiResult()">คัดลอกผล AI</button></div>
+<div id="adrxAiStatus" class="adrx-privacy" role="status" aria-live="polite">ยังไม่ได้ส่งข้อมูลให้ AI</div><div id="adrxAiOutput" class="adrx-triage" style="white-space:pre-wrap;overflow-wrap:anywhere;min-height:120px;margin-top:10px">ผลการวิเคราะห์จาก AI จะแสดงที่นี่</div>
+<p class="adrx-warning"><b>ความเป็นส่วนตัวและความปลอดภัย:</b> ข้อความและภาพจะถูกส่งออกจากอุปกรณ์ไปยัง Worker และ OpenAI เฉพาะเมื่อกดปุ่มวิเคราะห์เท่านั้น ก่อนส่งข้อมูลต้องลบชื่อ-นามสกุล HN เลขบัตรประชาชน ใบหน้า และข้อมูลระบุตัวบุคคล รวมถึงปฏิบัติตามนโยบาย/การอนุญาตของหน่วยงาน ห้ามใช้ผล AI แทนการประเมินของบุคลากรทางการแพทย์</p>
+</section>
       </section>
 
       <section id="adrAssessment" class="page">
@@ -4432,7 +4439,29 @@ calcPara();
     });
     update();
   });
+  window.getADRInsightImageFiles=()=>adrxImages.map(x=>x.file).filter(Boolean);
+
 })();
 </script>
 
+<script>
+(function(){
+let adrWorkerUrl="";
+const el=id=>document.getElementById(id);
+window.saveADRWorkerUrl=function(){const raw=(el("adrxAiEndpoint")?.value||"").trim();try{const u=new URL(raw);if(u.protocol!=="https:"||!u.pathname.endsWith("/analyze"))throw new Error();adrWorkerUrl=u.toString();el("adrxAiStatus").textContent="บันทึก Worker URL ไว้ในหน่วยความจำของหน้านี้แล้ว";}catch(e){el("adrxAiStatus").textContent="URL ไม่ถูกต้อง: กรุณาใส่ HTTPS Worker URL ที่ลงท้ายด้วย /analyze";}};
+const toData=file=>new Promise((resolve,reject)=>{const rd=new FileReader();rd.onload=()=>resolve({name:file.name||"rash-image",data:rd.result});rd.onerror=()=>reject(new Error("อ่านไฟล์ภาพไม่สำเร็จ"));rd.readAsDataURL(file);});
+window.runADRWithAI=async function(){
+if(!adrWorkerUrl)window.saveADRWorkerUrl();if(!adrWorkerUrl)return;
+const text=(el("adrxRaw")?.value||"").trim();const files=(window.getADRInsightImageFiles?.()||[]).slice(0,6);
+if(!text&&!files.length){el("adrxAiStatus").textContent="กรุณาวางข้อมูลทางคลินิกหรือแนบภาพก่อน";return;}
+if(files.some(f=>f.size>5*1024*1024)){el("adrxAiStatus").textContent="ภาพแต่ละไฟล์ต้องมีขนาดไม่เกิน 5 MB";return;}
+if(!confirm("ยืนยันส่งข้อความและภาพที่แนบไปยัง Worker และ OpenAI เพื่อวิเคราะห์? ต้องลบข้อมูลระบุตัวบุคคลก่อนส่ง"))return;
+const btn=el("adrxAiRun");btn.disabled=true;btn.textContent="กำลังวิเคราะห์...";el("adrxAiStatus").textContent="กำลังส่งข้อมูลไปยัง AI...";el("adrxAiOutput").textContent="กำลังวิเคราะห์ข้อมูลทางคลินิกและภาพผื่น โปรดรอ...";
+try{const images=await Promise.all(files.map(toData));const response=await fetch(adrWorkerUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,images})});const data=await response.json().catch(()=>({error:"Worker ส่งข้อมูลกลับมาไม่ใช่ JSON"}));if(!response.ok)throw new Error(data.error||("HTTP "+response.status));el("adrxAiOutput").textContent=data.analysis||"ไม่พบผลการวิเคราะห์";el("adrxAiStatus").textContent="วิเคราะห์เสร็จแล้ว · โมเดล: "+(data.model||"AI");}
+catch(err){el("adrxAiStatus").textContent="เกิดข้อผิดพลาด";el("adrxAiOutput").textContent="ไม่สามารถวิเคราะห์ได้: "+(err.message||err)+"\nตรวจสอบ Worker URL, OPENAI_API_KEY, ALLOWED_ORIGIN และอินเทอร์เน็ต";}
+finally{btn.disabled=false;btn.textContent="ส่งข้อมูลให้ AI วิเคราะห์";}
+};
+window.copyADRaiResult=function(){const t=el("adrxAiOutput")?.textContent||"";if(!t)return;const fallback=()=>{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();el("adrxAiStatus").textContent="คัดลอกผล AI แล้ว";};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>{el("adrxAiStatus").textContent="คัดลอกผล AI แล้ว";}).catch(fallback);else fallback();};
+})();
+</script>
 </body></html>
