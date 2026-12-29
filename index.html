@@ -112,6 +112,22 @@
   display: none !important;
 }
  
+/* ADR score and timeline UI */
+.adr-score-card{border:1px solid var(--line);border-radius:8px;padding:9px;margin:7px 0;background:#fff}
+.adr-score-card-head{font-weight:750;color:var(--navy)}
+.adr-score-card-result{font-size:20px;font-weight:850;color:var(--teal);margin:2px 0}
+.adr-score-card-detail{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.45}
+.adr-score-footnote{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.45}
+.adr-score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.adr-score-details{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:9px 0;background:#fff}
+.adr-score-details summary{font-weight:750;color:var(--navy);cursor:pointer}
+.adr-score-preview,.adr-timeline-preview{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:9px;padding:11px;background:#f8fafc;line-height:1.55;margin-top:8px;font-size:13px}
+.adr-score-preview .score-result{font-weight:800;color:var(--navy)}
+.adr-score-preview .score-warning{color:#8a5a00}
+.adr-timeline-preview{border-left:4px solid #3979a5}
+.adr-timeline-item{padding:7px 0;border-bottom:1px solid #e9eef2}
+.adr-timeline-item:last-child{border-bottom:0}
+@media(max-width:760px){.adr-score-grid{grid-template-columns:1fr}}
 /* ADR initial clinical decision support */
 .adr-init-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 14px}
 .adr-init-span{grid-column:1/-1}
@@ -1712,6 +1728,56 @@
               <div class="adr-field adr-init-span"><label for="adrInitMeds">ยาอื่นที่ใช้อยู่ / ยาที่เริ่มใหม่ในช่วง 1 เดือน</label><textarea id="adrInitMeds" rows="2" placeholder="ระบุชื่อยา ขนาดยา และวันที่เริ่ม หากทราบ"></textarea></div>
               <div class="adr-field adr-init-span"><label for="adrInitSymptoms">รายละเอียดอาการ / ผลตรวจที่พบ</label><textarea id="adrInitSymptoms" rows="2" placeholder="ระบุตำแหน่ง ลักษณะผื่น ระยะเวลาที่เกิด การลุกลาม และผลตรวจที่ผิดปกติ"></textarea></div>
             </div>
+            <div class="adr-init-group" id="adrInitialScoring">
+              <h3>คะแนนคัดกรองเบื้องต้น (Preliminary scores)</h3>
+              <p class="adr-hint">ระบบจะใช้วันที่เริ่มยา/เริ่มอาการและข้อมูลทางคลินิกที่กรอกด้านล่างคำนวณคะแนนเบื้องต้น ข้อมูลที่ยังไม่ทราบจะแสดงเป็น “ข้อมูลไม่ครบ” ไม่ถือเป็นผลวินิจฉัย</p>
+              <div id="adrScorePreview" class="adr-score-preview">กรอกข้อมูลเพิ่มในหัวข้อคะแนนด้านล่าง เพื่อคำนวณ RegiSCAR, EuroSCAR หรือ ALDEN</div>
+              <details class="adr-score-details">
+                <summary>ข้อมูลสำหรับ RegiSCAR (DRESS)</summary>
+                <div class="adr-score-grid">
+                  <div class="adr-field"><label for="regiLN">ต่อมน้ำเหลืองโต &gt;1 cm อย่างน้อย 2 ตำแหน่ง</label><select id="regiLN"><option value="">ยังไม่ประเมิน</option><option value="1">พบ</option><option value="0">ไม่พบ / ไม่ทราบ</option></select></div>
+                  <div class="adr-field"><label for="regiEos">Absolute eosinophil count (/µL)</label><input id="regiEos" type="number" min="0" step="1" placeholder="เช่น 1500"></div>
+                  <div class="adr-field"><label for="regiWBC">WBC (/µL) — ใช้ประกอบกรณี leukopenia</label><input id="regiWBC" type="number" min="0" step="1" placeholder="เช่น 3500"></div>
+                  <div class="adr-field"><label for="regiEosPct">Eosinophil (%) — ใช้เมื่อ WBC &lt;4,000/µL</label><input id="regiEosPct" type="number" min="0" max="100" step="0.1" placeholder="เช่น 20"></div>
+                  <div class="adr-field"><label for="regiAtypical">Atypical lymphocytes ใน blood smear</label><select id="regiAtypical"><option value="">ยังไม่ประเมิน</option><option value="1">พบ</option><option value="0">ไม่พบ / ไม่ทราบ</option></select></div>
+                  <div class="adr-field"><label for="regiBSA">ผื่นครอบคลุมพื้นที่ผิว &gt;50% BSA</label><select id="regiBSA"><option value="">ยังไม่ประเมิน</option><option value="1">ใช่</option><option value="0">ไม่ใช่ / ไม่ทราบ</option></select></div>
+                  <div class="adr-field"><label for="regiRash">ผื่นเข้าได้กับ DRESS (อย่างน้อย 2: facial edema, infiltration, purpura, desquamation)</label><select id="regiRash"><option value="">ยังไม่ประเมิน</option><option value="1">เข้าได้</option><option value="-1">ไม่เข้าได้</option><option value="0">ไม่ทราบ</option></select></div>
+                  <div class="adr-field"><label for="regiBiopsy">Skin biopsy</label><select id="regiBiopsy"><option value="">ยังไม่ประเมิน</option><option value="0">เข้าได้ / ยังไม่ได้ตรวจ</option><option value="-1">ไม่เข้าได้กับ DRESS</option></select></div>
+                  <div class="adr-field"><label for="regiOrgans">จำนวนอวัยวะภายในที่เกี่ยวข้อง (หลังตัดสาเหตุอื่น)</label><select id="regiOrgans"><option value="">ยังไม่ประเมิน</option><option value="0">ไม่มี / ไม่ทราบ</option><option value="1">1 อวัยวะ</option><option value="2">ตั้งแต่ 2 อวัยวะขึ้นไป</option></select></div>
+                  <div class="adr-field"><label for="regiResolution">อาการ/ผื่นคงอยู่นาน ≥15 วัน</label><select id="regiResolution"><option value="">ยังติดตาม / ยังไม่ทราบ</option><option value="-1">ไม่ถึง 15 วัน / ไม่ทราบ</option><option value="0">ใช่ (≥15 วัน)</option></select></div>
+                  <div class="adr-field"><label for="regiOtherCause">ตรวจตัดสาเหตุอื่น ≥3 รายการและผลลบทั้งหมด</label><select id="regiOtherCause"><option value="">ยังไม่ประเมิน</option><option value="1">ใช่</option><option value="0">ไม่ใช่ / ยังไม่ได้ตรวจ</option></select></div>
+                </div>
+              </details>
+              <details class="adr-score-details">
+                <summary>ข้อมูลสำหรับ EuroSCAR (AGEP)</summary>
+                <div class="adr-score-grid">
+                  <div class="adr-field"><label for="euroPustules">Pustules (ตุ่มหนอง)</label><select id="euroPustules"><option value="">ยังไม่ประเมิน</option><option value="2">Typical (+2)</option><option value="1">Compatible (+1)</option><option value="0">Insufficient / ประเมินไม่ได้ (0)</option></select></div>
+                  <div class="adr-field"><label for="euroErythema">Erythema (ผื่นแดง)</label><select id="euroErythema"><option value="">ยังไม่ประเมิน</option><option value="2">Typical (+2)</option><option value="1">Compatible (+1)</option><option value="0">Insufficient / ประเมินไม่ได้ (0)</option></select></div>
+                  <div class="adr-field"><label for="euroDistribution">Distribution / pattern (การกระจายของผื่น)</label><select id="euroDistribution"><option value="">ยังไม่ประเมิน</option><option value="2">Typical (+2)</option><option value="1">Compatible (+1)</option><option value="0">Insufficient / ประเมินไม่ได้ (0)</option></select></div>
+                  <div class="adr-field"><label for="euroDesquamation">ผิวลอกหลังตุ่มหนองยุบ (post-pustular desquamation)</label><select id="euroDesquamation"><option value="">ยังไม่ประเมิน</option><option value="1">มี (+1)</option><option value="0">ไม่มี / ยังประเมินไม่ได้ (0)</option></select></div>
+                  <div class="adr-field"><label for="euroMucosa">Mucosal involvement</label><select id="euroMucosa"><option value="">ยังไม่ประเมิน</option><option value="-2">มี (−2)</option><option value="0">ไม่มี (0)</option></select></div>
+                  <div class="adr-field"><label for="euroResolution">Resolution ของผื่น</label><select id="euroResolution"><option value="">ยังไม่ทราบ</option><option value="0">หายภายใน ≤15 วัน (0)</option><option value="-4">ไม่หายภายใน 15 วัน (−4)</option><option value="pending">ยังไม่หายและยังไม่ครบ 15 วัน (0 ชั่วคราว)</option></select></div>
+                  <div class="adr-field"><label for="adrInitANC">Absolute neutrophil count (ANC/mm³)</label><input id="adrInitANC" type="number" min="0" step="1" placeholder="เช่น 8500"></div>
+                  <div class="adr-field"><label for="euroHistology">Histopathology</label><select id="euroHistology"><option value="">ยังไม่ประเมิน</option><option value="-10">สนับสนุนโรคอื่น (−10)</option><option value="0">ไม่มีชิ้นเนื้อ / ไม่ representative (0)</option><option value="1">Neutrophil exocytosis (+1)</option><option value="2">Non-spongiform/NOS + papillary edema หรือ spongiform/NOS without edema (+2)</option><option value="3">Spongiform pustules + papillary edema (+3)</option></select></div>
+                </div>
+              </details>
+              <details class="adr-score-details">
+                <summary>ข้อมูลสำหรับ ALDEN (SJS/TEN — drug causality)</summary>
+                <div class="adr-score-grid">
+                  <div class="adr-field"><label for="aldDrugPresence">ยาคงอยู่ในร่างกายในวันเริ่มปฏิกิริยา</label><select id="aldDrugPresence"><option value="">ยังไม่ประเมิน</option><option value="0">ใช้ต่อถึงวันเกิดอาการ / หยุดภายใน ≤5 half-lives (0)</option><option value="-1">หยุดเกิน 5 half-lives แต่มี organ impairment / interaction (−1)</option><option value="-3">หยุดเกิน 5 half-lives และไม่มี organ impairment / interaction (−3)</option></select></div>
+                  <div class="adr-field"><label for="aldPrevious">ประวัติได้รับยานี้หรือยาคล้ายกันมาก่อน</label><select id="aldPrevious"><option value="">ยังไม่ประเมิน</option><option value="4">เคยเกิด SJS/TEN จากยาตัวเดิม (+4)</option><option value="2">เคยเกิด SJS/TEN จากยาคล้ายกัน หรือปฏิกิริยาอื่นจากยาตัวเดิม (+2)</option><option value="1">เคยเกิดปฏิกิริยาอื่นจากยาคล้ายกัน (+1)</option><option value="0">ไม่เคย / ไม่ทราบ (0)</option><option value="-2">เคยได้รับยาตัวนี้โดยไม่มีปฏิกิริยา (−2)</option></select></div>
+                  <div class="adr-field"><label for="aldDechallenge">หลังเริ่มอาการ ผู้ป่วยยังได้รับยาต่อโดยไม่แย่ลงหรือไม่</label><select id="aldDechallenge"><option value="">ยังไม่ประเมิน</option><option value="0">หยุดยา / ไม่ทราบ (0)</option><option value="-2">ได้รับยาต่อโดยไม่เกิดอันตรายเพิ่ม (−2)</option></select></div>
+                  <div class="adr-field"><label for="aldNotoriety">ระดับความเกี่ยวข้องของยากับ SJS/TEN (อิงรายการอ้างอิง)</label><select id="aldNotoriety"><option value="">ยังไม่ประเมิน</option><option value="3">Strongly associated (+3)</option><option value="2">Associated (+2)</option><option value="1">Suspected (+1)</option><option value="0">Unknown / ยังไม่ได้ตรวจสอบ (0)</option><option value="-1">Not suspected (−1)</option></select></div>
+                  <div class="adr-field"><label for="aldOtherCause">มียาอื่นที่มี intermediate ALDEN score &gt;3 หรือไม่</label><select id="aldOtherCause"><option value="">ยังไม่ประเมิน</option><option value="-1">มี (−1)</option><option value="0">ไม่มี (0)</option></select></div>
+                </div>
+                <p class="adr-hint">ALDEN ใช้ประเมินความเป็นไปได้ที่ยาเป็นสาเหตุของ SJS/TEN ไม่ใช่คะแนนวินิจฉัย SJS/TEN หรือคะแนนความรุนแรง การจัดระดับ notoriety ต้องตรวจสอบรายการยาอ้างอิงและประเมินยาร่วมทุกตัว</p>
+              </details>
+            </div>
+            <div class="adr-init-group" id="adrInitialTimeline">
+              <h3>Timeline การเกิด ADR และแผนติดตามเบื้องต้น</h3>
+              <div class="adr-field"><label for="adrTimelinePhenotype">รูปแบบ ADR ที่ต้องการสร้าง Timeline</label><select id="adrTimelinePhenotype"><option value="auto">ประเมินอัตโนมัติจากอาการที่เลือก</option><option value="DRESS">DRESS</option><option value="AGEP">AGEP</option><option value="SJS/TEN">SJS/TEN</option><option value="MPE">Maculopapular eruption</option><option value="Immediate">Immediate reaction / Anaphylaxis</option></select></div>
+              <div id="adrTimelinePreview" class="adr-timeline-preview">กรอกวันที่เริ่มยาและวันที่เริ่มอาการ เพื่อคำนวณ latency และสร้าง timeline</div>
+            </div>
             <div class="adr-init-group">
               <h3>สัญญาณอันตรายที่ต้องประเมินฉุกเฉิน</h3>
               <div class="adr-init-checks">
@@ -3063,6 +3129,136 @@ function buildADR(){
 }
 function openADRAssessment(){buildADR();go('adrAssessment');updateADR();}
 window.openADRAssessment=openADRAssessment;
+function updateADRInitialScoresAndTimeline(){
+  const v=id=>(($(id)&&$(id).value)||'').trim();
+  const numeric=id=>{const x=v(id);return x===''?null:Number(x);};
+  const selected=Array.from(document.querySelectorAll('#adrInitial input[name="adrInitFlag"]:checked')).map(x=>x.value);
+  const has=k=>selected.includes(k);
+  const start=v('adrInitStart'),onset=v('adrInitOnset');
+  const dateValue=x=>{if(!x)return null;const a=x.split('-').map(Number);if(a.length!==3)return null;const d=new Date(a[0],a[1]-1,a[2]);return Number.isNaN(d.getTime())?null:d;};
+  const diffDays=(a,b)=>{const x=dateValue(a),y=dateValue(b);return x&&y?Math.round((y-x)/86400000):null;};
+  const latency=diffDays(start,onset);
+  const fmtDate=x=>{const d=dateValue(x);return d?d.toLocaleDateString('th-TH',{day:'2-digit',month:'2-digit',year:'numeric'}):'ไม่ระบุ';};
+  const scoreClass=(score,complete,cat)=>complete?cat(score):'คำนวณได้บางส่วน — ยังไม่ครบเกณฑ์';
+  const rows=[];
+  const addScore=(name,points,answered,total,interpret,detail,extra='')=>{
+    rows.push({name,points,answered,total,interpret,detail,extra});
+  };
+  // RegiSCAR: diagnostic validation score for DRESS.
+  const regi=[];
+  const temp=numeric('adrInitTemp');
+  if(temp!==null)regi.push({n:'Fever ≥38.5°C',p:temp>=38.5?0:-1,d:temp>=38.5?'มีไข้ (0)':'ไม่มีไข้ (−1)'});
+  const regiMap=[
+    ['regiLN','Lymphadenopathy',1,'พบ (+1)','ไม่พบ/ไม่ทราบ (0)'],
+    ['regiAtypical','Atypical lymphocytes',1,'พบ (+1)','ไม่พบ/ไม่ทราบ (0)'],
+    ['regiBSA','Rash >50% BSA',1,'ใช่ (+1)','ไม่ใช่/ไม่ทราบ (0)'],
+    ['regiRash','Rash suggestive of DRESS',1,'เข้าได้ (+1)','ไม่เข้าได้ (−1)'],
+    ['regiBiopsy','Biopsy',0,'เข้าได้/ไม่ได้ตรวจ (0)','ไม่เข้าได้ (−1)'],
+    ['regiOrgans','Organ involvement',0,'','']
+  ];
+  regiMap.forEach(([id,n,yes,yl,nl])=>{
+    const x=v(id);if(x==='')return;
+    if(id==='regiRash'||id==='regiBiopsy'){const p=Number(x);regi.push({n,p,d:p===1?'เข้าได้ (+1)':p===-1?'ไม่เข้าได้ (−1)':'เข้าได้/ไม่ทราบ (0)'});}
+    else if(id==='regiOrgans'){const p=Number(x);regi.push({n,p,d:p===2?'≥2 อวัยวะ (+2)':p===1?'1 อวัยวะ (+1)':'ไม่มี/ไม่ทราบ (0)'});}
+    else {const p=Number(x);regi.push({n,p,d:p===1?yl.replace('พบ','พบ').replace('(0)','(+1)'):nl});}
+  });
+  const eos=numeric('regiEos'),wbc=numeric('regiWBC'),eosPct=numeric('regiEosPct');
+  let eosScore=null,eosDetail='';
+  if(wbc!==null&&wbc<4000&&eosPct!==null){eosScore=eosPct>=20?2:eosPct>=10?1:0;eosDetail='Eosinophil '+eosPct+'% (WBC <4,000): '+(eosScore===2?'≥20% (+2)':eosScore===1?'10–19.9% (+1)':'<10% (0)');}
+  else if(eos!==null){eosScore=eos>=1500?2:eos>=700?1:0;eosDetail='AEC '+eos+'/µL: '+(eosScore===2?'≥1,500 (+2)':eosScore===1?'700–1,499 (+1)':'<700 (0)');}
+  if(eosScore!==null)regi.push({n:'Eosinophilia',p:eosScore,d:eosDetail});
+  const res=v('regiResolution');if(res!=='')regi.push({n:'Resolution ≥15 days',p:Number(res),d:Number(res)===0?'อาการคงอยู่นาน ≥15 วัน (0)':'<15 วัน/ยังไม่ทราบ (−1)'});
+  const other=v('regiOtherCause');if(other!=='')regi.push({n:'Exclusion of alternative causes',p:Number(other),d:Number(other)===1?'ตัดสาเหตุอื่นได้ (+1)':'ยังตัดสาเหตุอื่นไม่ได้ (0)'});
+  const regiTotal=regi.reduce((a,x)=>a+x.p,0),regiComplete=regi.length===10;
+  addScore('RegiSCAR (DRESS)',regiTotal,regi.length,10,scoreClass(regiTotal,regiComplete,x=>x<2?'Excluded':x<=3?'Possible':x<=5?'Probable':'Definite'),regi.map(x=>x.n+': '+x.d).join('; '));
+  // EuroSCAR: AGEP validation score.
+  const euro=[];
+  const euroFields=[
+    ['euroPustules','Pustules'],['euroErythema','Erythema'],['euroDistribution','Distribution/pattern'],
+    ['euroDesquamation','Post-pustular desquamation'],['euroMucosa','Mucosal involvement'],['euroHistology','Histology']
+  ];
+  euroFields.forEach(([id,n])=>{const x=v(id);if(x!=='')euro.push({n,p:Number(x),d:n+': '+(Number(x)>0?'+'+x:x)+' points'});});
+  if(latency!==null)euro.push({n:'Acute onset ≤10 days',p:latency>=0&&latency<=10?0:-2,d:latency>=0&&latency<=10?'≤10 days (0)':'>10 days / start after onset (−2)'});
+  const euTemp=numeric('adrInitTemp');if(euTemp!==null)euro.push({n:'Fever ≥38°C',p:euTemp>=38?1:0,d:euTemp>=38?'≥38°C (+1)':'<38°C (0)'});
+  const anc=numeric('adrInitANC');if(anc!==null)euro.push({n:'ANC ≥7,000/mm³',p:anc>=7000?1:0,d:anc>=7000?'≥7,000 (+1)':'<7,000 (0)'});
+  const euRes=v('euroResolution');let euPending=false;
+  if(euRes!=='' ){if(euRes==='pending'){euro.push({n:'Resolution',p:0,d:'ยังติดตามอยู่ (0 ชั่วคราว)'});euPending=true;}else euro.push({n:'Resolution',p:Number(euRes),d:Number(euRes)===0?'หาย ≤15 วัน (0)':'ไม่หายภายใน 15 วัน (−4)'});}
+  const euroTotal=euro.reduce((a,x)=>a+x.p,0),euroComplete=euro.length===10&&!euPending;
+  addScore('EuroSCAR (AGEP)',euroTotal,euro.length,10,scoreClass(euroTotal,euroComplete,x=>x<=0?'No AGEP':x<=4?'Possible':x<=7?'Probable':'Definite'),euro.map(x=>x.d).join('; '),euPending?'Resolution ยังเป็นคะแนนชั่วคราว':'');
+  // ALDEN: calculate full causality score only when all criteria and dates are available.
+  let aldLatency=null,aldLatencyText='ยังคำนวณไม่ได้';
+  if(latency!==null){
+    const prior=v('aldPrevious');
+    if(prior==='4')aldLatency=latency>=1&&latency<=4?3:latency>=5&&latency<=56?1:latency>56?-1:latency<=0?-3:null;
+    else aldLatency=latency>=5&&latency<=28?3:latency>=29&&latency<=56?2:latency>=1&&latency<=4?1:latency>56?-1:latency<=0?-3:null;
+    aldLatencyText=aldLatency===null?'ไม่ทราบ':(latency+' วัน ('+(aldLatency>0?'+':'')+aldLatency+')');
+  }
+  const aldIds=['aldDrugPresence','aldPrevious','aldDechallenge','aldNotoriety','aldOtherCause'];
+  const aldFilled=aldIds.filter(id=>v(id)!=='').length;
+  const aldValues=aldIds.map(id=>v(id)===''?null:Number(v(id)));
+  const aldComplete=aldLatency!==null&&aldFilled===5;
+  const aldTotal=(aldLatency===null?0:aldLatency)+aldValues.reduce((a,x)=>a+(x===null?0:x),0);
+  const aldParts=['Latency: '+aldLatencyText].concat(aldIds.map((id,i)=>id+': '+(aldValues[i]===null?'ยังไม่ประเมิน':(aldValues[i]>0?'+':'')+aldValues[i])));
+  addScore('ALDEN (SJS/TEN — causality)',aldTotal,aldFilled+(aldLatency===null?0:1),6,scoreClass(aldTotal,aldComplete,x=>x<0?'Very unlikely':x<=1?'Unlikely':x<=3?'Possible':x<=5?'Probable':'Very probable'),aldParts.join('; '));
+  const scoreBox=$('adrScorePreview');
+  if(scoreBox){
+    const card=rows.map(x=>'<div class="adr-score-card"><div class="adr-score-card-head">'+x.name+'</div><div class="adr-score-card-result">'+(x.points>0?'+':'')+x.points+' points</div><div><b>'+x.interpret+'</b> · ประเมินแล้ว '+x.answered+'/'+x.total+' ข้อ</div><div class="adr-score-card-detail">'+(x.detail||'ยังไม่มีข้อมูลเกณฑ์')+'</div>'+(x.extra?'<div class="adr-score-card-detail score-warning">'+x.extra+'</div>':'')+'</div>').join('');
+    scoreBox.innerHTML=card+'<div class="adr-score-footnote">คะแนนที่คำนวณจากข้อมูลที่กรอกเท่านั้น; เกณฑ์ที่ยังไม่ตอบไม่ถูกสมมติเป็นผลลบหรือผลบวก และยังไม่ควรแปลผลระดับความแน่นอนจนกว่าข้อมูลสำคัญจะครบ โดย RegiSCAR/EuroSCAR เป็นคะแนนประเมินกลุ่มอาการ ส่วน ALDEN เป็นคะแนนประเมิน drug causality</div>';
+  }
+  // Build a case-specific timeline using the entered dates, with typical latency ranges as context only.
+  let phenotype=v('adrTimelinePhenotype');
+  if(!phenotype||phenotype==='auto'){
+    phenotype=has('airway')||has('breathing')||has('circulation')||has('multisystem')?'Immediate':
+      (has('skinPain')||has('blister')||has('mucosa'))?'SJS/TEN':
+      (has('faceNodes')||has('organ')||(has('feverRash')&&has('faceNodes')))?'DRESS':
+      has('pustuleFever')?'AGEP':'MPE';
+  }
+  const windows={
+    DRESS:'โดยทั่วไปเริ่ม 2–8 สัปดาห์หลังเริ่มยา',
+    AGEP:'โดยทั่วไป 1–12 วันหลังเริ่มยา; ยาปฏิชีวนะมัก 1–3 วัน และยาบางชนิด 7–10 วัน',
+    'SJS/TEN':'มักเริ่ม 4–28 วันหลังเริ่มยา (บางยาอาจนานกว่านี้)',
+    MPE:'มักเริ่ม 4–14 วันหลังเริ่มยา',
+    Immediate:'มักเกิดภายใน 1 ชั่วโมง (บางกรณีได้ถึง 6 ชั่วโมง)'
+  };
+  const onsetDay=latency===null?'ยังคำนวณไม่ได้':latency+' วันหลังเริ่มยา';
+  const onsetDate=dateValue(onset);
+  const plus=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);return x.toLocaleDateString('th-TH',{day:'2-digit',month:'2-digit',year:'numeric'});};
+  const timeline=[];
+  if(start)timeline.push('เริ่มยา: '+fmtDate(start));
+  if(onset)timeline.push('เริ่มอาการ/Index day: '+fmtDate(onset)+' ('+onsetDay+')');
+  timeline.push('ช่วง latency ที่พบบ่อยของ '+phenotype+': '+windows[phenotype]);
+  const addEvent=(day,label)=>timeline.push((onsetDate?'วันที่ '+plus(onsetDate,day)+' (Day '+day+')':'Day '+day)+': '+label);
+  if(phenotype==='DRESS'){
+    addEvent(0,'บันทึก extent ของผื่น/อาการระบบ, vital signs และ baseline CBC with differential, AST/ALT, bilirubin, BUN/SCr, electrolytes, UA ตามข้อบ่งชี้; ทบทวนและหยุดยาที่สงสัยร่วมกับทีมรักษา');
+    addEvent(1,'ประเมินผื่น ไข้ ต่อมน้ำเหลือง อวัยวะภายใน และแนวโน้ม CBC/LFT/renal function ซ้ำตามความรุนแรง');
+    addEvent(3,'ทบทวนผลตรวจซ้ำและคำนวณ RegiSCAR ใหม่เมื่อมีข้อมูลเพิ่มเติม');
+    addEvent(7,'ติดตามผื่น ไข้ และ organ involvement; ปรับความถี่ตรวจตามแนวโน้มและแผนรักษา');
+    addEvent(15,'ประเมิน disease duration และปรับคะแนน RegiSCAR เมื่อทราบ course');
+    timeline.push('ระยะ 2–4 สัปดาห์: นัดทบทวนอาการและผลตรวจ เนื่องจาก DRESS อาจดำเนินโรค/กำเริบต่อเนื่อง');
+    timeline.push('ระยะหลังฟื้นตัว: พิจารณาติดตาม thyroid function และ glucose ตามอาการ/แนวทาง เนื่องจากอาจมีภาวะแทรกซ้อนทาง autoimmune ภายหลัง');
+  }else if(phenotype==='AGEP'){
+    addEvent(0,'หยุดยาที่สงสัยและบันทึกลักษณะ/extent ของผื่น, pustules, เยื่อบุ, vital signs; พิจารณา CBC with differential, renal/liver function และ skin biopsy หากยังไม่ชัดเจน');
+    addEvent(1,'ประเมินไข้ ผื่นและจำนวนตุ่มหนองทุกวัน; ติดตาม CBC/neutrophil และ organ function ตามอาการ');
+    addEvent(3,'ประเมินการลดลงของตุ่มหนอง/ผื่นและผลตรวจ; ทบทวนสาเหตุอื่นและการติดเชื้อ');
+    addEvent(7,'ประเมิน post-pustular desquamation และแนวโน้มการหายของผื่น');
+    addEvent(15,'ประเมิน resolution criterion ของ EuroSCAR และคำนวณคะแนนสุดท้ายเมื่อทราบผลการหาย');
+  }else if(phenotype==='SJS/TEN'){
+    addEvent(0,'หยุดยาที่สงสัยทันทีและส่งโรงพยาบาล/ทีมผู้เชี่ยวชาญโดยเร่งด่วน; ประเมิน BSA ที่หลุดลอก เยื่อบุ ตา สัญญาณชีพ สารน้ำและปัสสาวะ');
+    addEvent(1,'ประเมิน SCORTEN วันแรก; ทบทวนยาและเริ่ม supportive care/การดูแลแผลตามทีมรักษา');
+    addEvent(2,'ติดตาม BSA, เยื่อบุ, pain, fluid balance, infection และ organ function อย่างใกล้ชิด');
+    addEvent(3,'ประเมิน SCORTEN ซ้ำตามแนวทางและติดตามการลุกลาม');
+    timeline.push('หลังจากนั้น: ประเมินการ re-epithelialization และภาวะแทรกซ้อนรายวัน; ไม่กำหนดวันหายตายตัวจากข้อมูลเบื้องต้น');
+  }else if(phenotype==='Immediate'){
+    addEvent(0,'หากมี airway/breathing/circulatory compromise ให้จัดการ anaphylaxis เป็นภาวะฉุกเฉินทันที ไม่รอคะแนนหรือ timeline; IM adrenaline เป็นยาหลักตาม protocol');
+    timeline.push('หลังอาการคงที่: สังเกตอาการตามความเสี่ยง biphasic reaction และแนวทางโรงพยาบาล; บันทึกเวลาที่ได้รับยาและเวลาเริ่มอาการให้ชัดเจน');
+  }else{
+    addEvent(0,'ประเมินลักษณะผื่นและ vital signs, ทบทวนยาที่เริ่มใหม่และสาเหตุอื่น; พิจารณาหยุด/เปลี่ยนยาตามความเสี่ยงและความจำเป็นทางคลินิก');
+    addEvent(1,'ติดตามผื่นและอาการระบบ หากมีไข้ ผื่นเจ็บ เยื่อบุพุพอง หายใจลำบาก หรือ organ involvement ให้ประเมิน SCAR/ฉุกเฉินทันที');
+    addEvent(3,'ประเมินแนวโน้มผื่นและความจำเป็นในการตรวจเพิ่มเติม/ทบทวนยา');
+  }
+  const tl=$('adrTimelinePreview');
+  if(tl)tl.textContent='Timeline โดยอิงวันที่ที่กรอก (ช่วงเวลาที่พบบ่อยเป็นข้อมูลประกอบ ไม่ใช่การทำนายผลเฉพาะบุคคล)\\n'+timeline.map((x,i)=>(i+1)+'. '+x).join('\\n');
+}
 function updateADRInitialAdvice(){
   const get=id=>(($(id)&&$(''+id).value)||'').trim();
   const age=get('adrInitAge'),sex=get('adrInitSex'),weight=get('adrInitWeight'),dose=get('adrInitDose'),route=get('adrInitRoute');
@@ -3159,6 +3355,7 @@ function updateADRInitialAdvice(){
   }
 }
 function updateADR(){
+  updateADRInitialScoresAndTimeline();
   const dt=formatBEDate($('adrDate')?$('adrDate').value:'');
   const rx=($('adrReaction')&&$('adrReaction').value.trim())||'ไม่ระบุ';
   const drug=($('adrDrug1')&&$('adrDrug1').value.trim())||'ไม่ระบุ';
