@@ -4862,7 +4862,7 @@ window.importADRExtractedData=function(){
   const noteText=typeof noteData==="string"?noteData:(noteData.noteText||noteData.text||"");
   const noteReferences=Array.isArray(noteData.references)?noteData.references:[];
   const referenceText=noteReferences.length
-    ? "\\n\\nเอกสารอ้างอิงที่ ChatGPT ใช้ประกอบการวิเคราะห์:\\n"+noteReferences.map((ref,i)=>{
+    ? "\n\nเอกสารอ้างอิงที่ ChatGPT ใช้ประกอบการวิเคราะห์:\n"+noteReferences.map((ref,i)=>{
         if(typeof ref==="string")return "["+(i+1)+"] "+ref;
         const citation=ref.citation||ref.title||"ไม่ระบุชื่อเอกสาร";
         const org=ref.organizationOrAuthors||ref.organization||ref.authors||"";
@@ -4870,10 +4870,10 @@ window.importADRExtractedData=function(){
         const doi=ref.doiOrPmid||ref.doi||ref.pmid||"";
         const url=ref.url||"";
         const supports=ref.supports||"";
-        return "["+(i+1)+"] "+citation+(org?" · "+org:"")+(year?" · "+year:"")+(doi?" · DOI/PMID: "+doi:"")+(url?"\\n    URL: "+url:"")+(supports?"\\n    ใช้สนับสนุน: "+supports:"");
-      }).join("\\n")
+        return "["+(i+1)+"] "+citation+(org?" · "+org:"")+(year?" · "+year:"")+(doi?" · DOI/PMID: "+doi:"")+(url?"\n    URL: "+url:"")+(supports?"\n    ใช้สนับสนุน: "+supports:"");
+      }).join("\n")
     : "";
-  if(el("adrxPharmacistNote"))el("adrxPharmacistNote").value=String(noteText||"")+(referenceText?"\\n"+referenceText:"");
+  if(el("adrxPharmacistNote"))el("adrxPharmacistNote").value=String(noteText||"")+(referenceText?"\n"+referenceText:"");
   if(el("adrxPharmacistNoteStatus")){
     el("adrxPharmacistNoteStatus").textContent=noteText
       ? "นำเข้าร่าง Pharmacist Note พร้อม "+noteReferences.length+" แหล่งอ้างอิงแล้ว · สถานะ: "+(noteData.status||"draft")+" · กรุณาตรวจสอบเนื้อหาและแหล่งอ้างอิงก่อนใช้งาน"
