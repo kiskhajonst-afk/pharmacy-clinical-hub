@@ -4243,11 +4243,13 @@ calcPara();
   }
   function phenotype(p){
     const t=p.low;
-    const immediate=(hasAny(t,['anaphylaxis','ลิ้นบวม','คอบวม','เสียงแหบ','หายใจลำบาก','wheezing','hypotension','ความดันต่ำ','หมดสติ'])&&hasAny(t,['ลมพิษ','urticaria','angioedema','หายใจ','breathing','ความดัน','circulation','หลายระบบ']));
+    const immediate=hasAny(t,['anaphylaxis'])||(hasAny(t,['ลิ้นบวม','คอบวม','เสียงแหบ','หายใจลำบาก','wheezing','hypotension','ความดันต่ำ','หมดสติ'])&&hasAny(t,['ลมพิษ','urticaria','angioedema','หายใจ','breathing','ความดัน','circulation','หลายระบบ']));
     if(immediate)return 'anaphylaxis';
-    const blister=hasAny(t,['epidermal detachment','skin detachment','ตุ่มน้ำพอง','ผิวหนังหลุดลอก','skin pain','ผิวหนังเจ็บ','mucosal erosion','แผลเยื่อบุ','แผลในปาก']);
+    const blister=hasAny(t,['sjs/ten','sjs','stevens-johnson','toxic epidermal necrolysis','epidermal detachment','skin detachment','ตุ่มน้ำพอง','ผิวหนังหลุดลอก','skin pain','ผิวหนังเจ็บ','mucosal erosion','แผลเยื่อบุ','แผลในปาก']);
     if(blister)return 'sjsten';
     const latency=p.start&&p.onset?dayDiff(p.start,p.onset):null;
+    if(hasAny(t,['acute generalized exanthematous pustulosis','agep']))return 'agep';
+    if(hasAny(t,['dress syndrome','drug reaction with eosinophilia and systemic symptoms']))return 'dress';
     const pustular=hasAny(t,['pustule','ตุ่มหนอง']);
     const erythema=hasAny(t,['erythema','ผื่นแดง']);
     const fever=p.temp!==null&&p.temp>=38;
