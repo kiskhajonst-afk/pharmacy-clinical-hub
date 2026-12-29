@@ -4597,7 +4597,7 @@ const buildADRChatPrompt=()=>`บทบาท:
 คุณเป็นผู้ช่วยสกัดและจัดโครงสร้างข้อมูลทางคลินิกสำหรับเภสัชกรที่ประเมิน Adverse Drug Reaction (ADR) ในโรงพยาบาลไทย
 
 วัตถุประสงค์:
-อ่านข้อความเวชระเบียน/ข้อมูลทางคลินิกและตรวจภาพที่ผู้ใช้แนบ (ถ้ามี) แล้วสกัดข้อเท็จจริงให้อยู่ใน JSON ตาม schema ด้านล่าง เพื่อให้เว็บแอปนำไปเติมแบบประเมิน และร่าง Pharmacist Note ภาษาไทยในรูปแบบ SOAP โดยไม่วินิจฉัยแทนผู้ประเมิน
+อ่านข้อความเวชระเบียน/ข้อมูลทางคลินิกและตรวจภาพที่ผู้ใช้แนบ (ถ้ามี) แล้วสกัดข้อเท็จจริงให้อยู่ใน JSON ตาม schema ด้านล่าง เพื่อให้เว็บแอปนำไปเติมแบบประเมิน และร่าง Pharmacist Note ภาษาไทยในรูปแบบ SOAP ที่มีการวิเคราะห์เชิงคลินิกอย่างเป็นเหตุเป็นผล ในมุมมองของเภสัชกรผู้เชี่ยวชาญด้าน Adverse Drug Reaction (ADR) พร้อมเชื่อมโยงหลักฐานของเคสกับแนวทางเวชปฏิบัติ/หลักฐานทางการแพทย์ที่เชื่อถือได้ โดยไม่วินิจฉัยหรือสั่งการรักษาแทนทีมผู้รักษา
 
 กติกาสำคัญ:
 1. ใช้เฉพาะข้อมูลที่ปรากฏในข้อความหรือภาพ ห้ามแต่งหรืออนุมานข้อเท็จจริง
@@ -4613,7 +4613,15 @@ const buildADRChatPrompt=()=>`บทบาท:
 11. ใช้เฉพาะข้อเท็จจริงในเคส ห้ามสมมติว่าได้หยุดยา แจ้งแพทย์ ส่งตรวจ หรือดำเนินการใดแล้ว หากไม่มีหลักฐานในข้อมูล ให้เขียนเป็นข้อเสนอแนะ ไม่ใช่การกระทำที่เกิดขึ้นแล้ว
 12. ห้ามสร้างคะแนน RegiSCAR/EuroSCAR/ALDEN ขึ้นเองใน Pharmacist Note หากไม่มีการคำนวณและยืนยันจากผู้ประเมิน ให้ระบุว่าอยู่ระหว่างประเมินหรือยังต้องทบทวน
 13. หากข้อมูลสำคัญไม่ครบ ให้ระบุข้อจำกัดใน noteText และใส่รายการใน pharmacistNote.missingInformation; อย่าเติมข้อมูลที่ไม่ทราบเป็น “ปฏิเสธ” หรือ “ไม่พบ”
-14. ตอบเป็น JSON ที่ parse ได้เท่านั้น ไม่มี Markdown fence ไม่มีคำอธิบายนอก JSON
+14. Pharmacist Note ต้องเป็นการวิเคราะห์ทางคลินิก ไม่ใช่เพียงสรุปหรือเรียบเรียงข้อมูลซ้ำ ต้องอธิบายว่า "ข้อมูลใดสนับสนุนหรือคัดค้านข้อสันนิษฐาน และเหตุใดจึงสรุปเช่นนั้น"
+15. ค้นหาและตรวจสอบแหล่งข้อมูลทางการแพทย์ที่เกี่ยวข้องกับ phenotype/ยาที่สงสัย/การจัดการผู้ป่วย หากเข้าถึงเว็บได้ ให้เปิดอ่านเอกสารต้นฉบับหรือ full text ไม่อ้างจาก search snippet เพียงอย่างเดียว
+16. ลำดับความน่าเชื่อถือของแหล่งข้อมูล: (ก) แนวทางเวชปฏิบัติหรือ consensus statement ล่าสุดจากองค์กรวิชาชีพ/หน่วยงานสาธารณสุขที่น่าเชื่อถือ (ข) systematic review/meta-analysis (ค) primary study หรือ validation study ของเกณฑ์ประเมิน (ง) official product information/หน่วยงานกำกับยา และฐานข้อมูลยาที่มีแหล่งอ้างอิงชัดเจน
+17. พิจารณาแนวทางไทย/เอกสารจากหน่วยงานไทยก่อนเมื่อมีแนวทางที่ตรงกับประเด็นและยังเป็นปัจจุบัน หากไม่มีจึงใช้แนวทางสากล เช่น WHO/UMC, WAO/EAACI, AASLD/EASL, BAD/EDF/ERN หรือองค์กรวิชาชีพที่ตรงกับโรค
+18. อ้างอิงเฉพาะแหล่งที่ตรวจสอบได้จริง ต้องระบุชื่อเอกสาร/องค์กรหรือผู้แต่ง ปี และ DOI/PMID/URL เมื่อมี ห้ามแต่งชื่อ guideline, ผู้แต่ง, ปี, DOI, PMID หรือลิงก์ หากตรวจสอบไม่ได้ให้ระบุว่าไม่สามารถยืนยันแหล่งอ้างอิง และอย่าใช้เป็นหลักฐานสนับสนุนข้อสรุป
+19. ใส่เลขอ้างอิงในเนื้อหา Pharmacist Note เช่น [1], [2] ให้ตรงกับ pharmacistNote.references และระบุให้ชัดว่าแต่ละแหล่งสนับสนุนประเด็นใด
+20. แยก "ข้อเท็จจริงจากเคส", "การตีความ/clinical reasoning" และ "ข้อเสนอแนะจากแนวทาง" ออกจากกันอย่างชัดเจน
+21. หากข้อมูลไม่พอ ให้ระบุ uncertainty และ missing data; ห้ามสร้างคะแนนหรืออ้างว่าเข้าเกณฑ์โดยไม่มีหลักฐานเพียงพอ
+22. ตอบเป็น JSON ที่ parse ได้เท่านั้น ไม่มี Markdown fence ไม่มีคำอธิบายนอก JSON
 
 รูปแบบ JSON ที่ต้องส่งกลับ:
 {
@@ -4715,6 +4723,26 @@ const buildADRChatPrompt=()=>`บทบาท:
   "pharmacistNote": {
     "status": "draft|insufficient_data",
     "noteText": null,
+    "clinicalReasoning": {
+      "suspectedDrugCausality": [],
+      "phenotypeAssessment": null,
+      "severityAndRedFlags": null,
+      "alternativeCauses": [],
+      "evidenceFor": [],
+      "evidenceAgainst": [],
+      "recommendations": [],
+      "monitoringPlan": []
+    },
+    "references": [
+      {
+        "citation": null,
+        "organizationOrAuthors": null,
+        "year": null,
+        "doiOrPmid": null,
+        "url": null,
+        "supports": null
+      }
+    ],
     "missingInformation": []
   },
   "missingInformation": [],
@@ -4729,7 +4757,37 @@ const buildADRChatPrompt=()=>`บทบาท:
 - เกณฑ์อื่นให้ยึดคำอธิบาย/ตัวเลือกในแบบประเมินของเว็บ หากไม่ตรงชัดเจนให้ "u"
 - ALDEN ให้พิจารณายาทีละรายการ และอย่าประเมิน half-life/การอยู่ในร่างกายหากไม่มีข้อมูลยาและการทำงานของไต/ตับเพียงพอ
 - "adrxR_exclude" ให้ "y" เฉพาะเมื่อมีการตรวจแยกสาเหตุอื่นอย่างเหมาะสมและไม่พบสาเหตุสนับสนุน ไม่ใช่เพียงไม่มีข้อมูล
-- Pharmacist Note ต้องเป็นร่าง SOAP ภาษาไทย ใช้ข้อมูลจริงที่มี และแยกข้อเสนอแนะออกจากการดำเนินการที่เกิดขึ้นแล้วอย่างชัดเจน
+- Pharmacist Note ต้องเขียนภาษาไทยเชิงวิชาชีพ ในมุมมองของเภสัชกรด้าน ADR และใช้รูปแบบ SOAP:
+  S: อาการที่ผู้ป่วยรายงานและประวัติที่เกี่ยวข้อง พร้อมลำดับเวลาเท่าที่มี
+  O: ข้อมูลตรวจพบจริง เช่น vital signs, ลักษณะผื่น/เยื่อบุ, laboratory, organ involvement, ยาทั้งหมด ขนาดยา route และ start/stop date; ห้ามเติมค่าที่ไม่มี
+  A: วิเคราะห์เชิงเหตุผล โดยครอบคลุม (1) phenotype ที่สงสัยและ differential diagnosis พร้อมหลักฐานสนับสนุน/คัดค้าน (2) ความสัมพันธ์ของยาแต่ละตัวแยกกัน โดยพิจารณา temporal relationship/latency, known association ของยา, prior exposure, dechallenge, rechallenge เฉพาะประวัติที่มีจริง, dose relationship, concomitant drugs, โรคเดิม และ alternative causes (3) แปลผลคะแนน RegiSCAR/EuroSCAR/ALDEN เฉพาะเมื่อข้อมูลและคำตอบได้รับการยืนยันแล้ว พร้อมข้อจำกัด (4) ความรุนแรง/อวัยวะที่เกี่ยวข้อง/red flags โดยไม่ใช้คะแนน causality แทน severity (5) ระดับความเชื่อมั่นและข้อมูลที่ยังขาด
+  P: เสนอแผนที่เชื่อมโยงกับปัญหา ได้แก่ การจัดการยาที่สงสัย/ยาที่ควรหลีกเลี่ยง, ประสานทีมรักษาหรือส่งต่อเมื่อมี red flags, การตรวจเพิ่มเติมเพื่อแยกสาเหตุ, การติดตามอาการและ laboratory ที่สัมพันธ์กับ phenotype/อวัยวะ, การบันทึกประวัติแพ้ยา และคำแนะนำผู้ป่วย โดยระบุเหตุผลและอ้างอิงเมื่อเป็นข้อแนะนำจาก guideline
+- Causality assessment ต้องใช้เหตุผลหลายด้าน ห้ามสรุปว่าเป็นแพ้ยาเพียงเพราะเกิดหลังเริ่มยา และห้ามถือว่า temporal association เพียงอย่างเดียวพิสูจน์ causality
+- หากสงสัย SCAR (DRESS, AGEP, SJS/TEN) ให้เน้น phenotype-specific criteria, latency, ลักษณะผื่น/เยื่อบุ, systemic involvement, laboratory trend, histopathology เมื่อมี และหลักฐานความสัมพันธ์ของยา ห้ามเสนอ rechallenge เมื่อไม่เหมาะสมหรือเสี่ยง
+- หากสงสัย anaphylaxis ให้ใช้ diagnostic criteria ตาม guideline และแยก anaphylaxis ออกจาก anaphylactic shock โดยประเมิน hemodynamic compromise; ห้ามใช้การได้รับ adrenaline เพียงอย่างเดียวเป็นเกณฑ์ยืนยัน shock
+- หากสงสัย DILI ให้ประเมิน hepatocellular/cholestatic/mixed pattern, severity markers, time course, dechallenge และ alternative causes ตาม guideline; ห้ามคำนวณ R ratio หากไม่มี ALT/ALP และ ULN ครบ
+- ข้อเสนอแนะต้องอยู่ในขอบเขตบทบาทเภสัชกร ไม่เขียนเป็นคำสั่งแพทย์ และให้ระบุการประสานผู้รักษาเมื่อมีการเปลี่ยนแปลงการรักษาที่สำคัญ
+- ห้ามเขียนว่าได้หยุดยา แจ้งแพทย์ ส่งตรวจ ให้ยา หรือดำเนินการใดแล้ว หากไม่มีหลักฐาน ให้ใช้ "เสนอให้พิจารณา..." หรือ "ควรประสาน..."
+- noteText ต้องเป็นร่าง Pharmacist Note ที่นำไปแก้ไขต่อได้จริง แบ่ง S / O / A / P และใส่ in-text citation [1], [2] ตรงประเด็นที่อ้างอิง
+- clinicalReasoning.suspectedDrugCausality ให้มีหนึ่งรายการต่อยาที่สงสัยและระบุหลักฐานสนับสนุน/คัดค้าน/ความไม่แน่นอน; phenotypeAssessment อธิบาย phenotype หลักและ differential; severityAndRedFlags ระบุความรุนแรงจากอาการ/อวัยวะจริง
+- alternativeCauses ต้องแยกสาเหตุที่ตรวจแล้วกับสาเหตุที่ยังไม่ได้ตรวจ; recommendations และ monitoringPlan ต้องเชื่อมโยงกับปัญหาและมีแหล่งอ้างอิงรองรับเมื่อเป็นคำแนะนำตาม guideline
+- references ต้องมีเฉพาะเอกสารที่อ้างใน noteText พร้อม citation, ปี, DOI/PMID หรือ URL และ supports ที่บอกว่าใช้รองรับประเด็นใด; หากไม่มีแหล่งที่ตรวจสอบได้ให้ใช้ [] ไม่แต่งข้อมูล
+- หากค้นเว็บหรือเปิดแหล่งต้นฉบับไม่ได้ ให้เขียนชัดว่า "ยังไม่สามารถตรวจสอบแหล่งอ้างอิงภายนอกได้" และไม่สร้าง citation ปลอม
+- Pharmacist Note เป็นร่างให้เภสัชกรตรวจทาน ไม่ใช่ autonomous diagnosis, prescription หรือแทนดุลยพินิจของทีมรักษา
+
+แหล่งข้อมูลตั้งต้นที่อาจเกี่ยวข้อง (เลือกใช้เฉพาะเมื่อเกี่ยวกับเคสและตรวจสอบต้นฉบับได้ ไม่ต้องใส่ทุกเคส):
+- WHO-UMC causality assessment: https://who-umc.org/
+- World Allergy Organization Anaphylaxis Guidance 2020: DOI 10.1016/j.waojou.2020.100472
+- International Delphi Consensus for DRESS management, JAMA Dermatology 2024: DOI 10.1001/jamadermatol.2023.4450
+- European expert consensus for AGEP diagnosis and management 2024: DOI 10.1111/jdv.20232
+- AASLD Practice Guidance on drug-induced liver injury 2023: DOI 10.1002/hep.32689
+- RegiSCAR, EuroSCAR และ ALDEN: ค้น validation/original study ของเครื่องมือที่ตรงกับ phenotype และตรวจสอบ version/criteria ก่อนอ้าง
+แหล่งข้างต้นเป็นเพียงรายการเริ่มค้น ไม่ใช่หลักฐานที่ใช้ได้กับผู้ป่วยทุกราย และห้ามนำมาอ้างหากไม่ได้ตรวจเนื้อหาและความเกี่ยวข้องจริง
+
+ข้อกำหนดข้อมูล Pharmacist Note:
+- หากข้อมูลไม่พอให้ status เป็น "insufficient_data" แต่ยังสร้าง noteText แบบร่างได้โดยระบุข้อจำกัดและข้อมูลที่ต้องติดตาม
+- ห้ามใช้ references ที่เพียงกล่าวถึงโรคกว้าง ๆ แต่ไม่สนับสนุนข้อสรุปหรือข้อเสนอแนะเฉพาะนั้น
+- เรียง references ตามลำดับการอ้างใน noteText และใช้หมายเลขเดียวกันอย่างสอดคล้อง
 
 ข้อมูลเคส:
 ผู้ใช้จะวางข้อมูลเวชระเบียนและแนบภาพหลัง Prompt นี้ โปรดรอรับข้อมูลทั้งหมดก่อนสกัดข้อมูล`;
@@ -4802,10 +4860,23 @@ window.importADRExtractedData=function(){
   else if(!current.includes("ข้อมูลที่สกัดจาก ChatGPT"))set("adrxRaw",current+"\n\n"+extractionBlock);
   const noteData=data.pharmacistNote||{};
   const noteText=typeof noteData==="string"?noteData:(noteData.noteText||noteData.text||"");
-  if(el("adrxPharmacistNote"))el("adrxPharmacistNote").value=String(noteText||"");
+  const noteReferences=Array.isArray(noteData.references)?noteData.references:[];
+  const referenceText=noteReferences.length
+    ? "\\n\\nเอกสารอ้างอิงที่ ChatGPT ใช้ประกอบการวิเคราะห์:\\n"+noteReferences.map((ref,i)=>{
+        if(typeof ref==="string")return "["+(i+1)+"] "+ref;
+        const citation=ref.citation||ref.title||"ไม่ระบุชื่อเอกสาร";
+        const org=ref.organizationOrAuthors||ref.organization||ref.authors||"";
+        const year=ref.year||"";
+        const doi=ref.doiOrPmid||ref.doi||ref.pmid||"";
+        const url=ref.url||"";
+        const supports=ref.supports||"";
+        return "["+(i+1)+"] "+citation+(org?" · "+org:"")+(year?" · "+year:"")+(doi?" · DOI/PMID: "+doi:"")+(url?"\\n    URL: "+url:"")+(supports?"\\n    ใช้สนับสนุน: "+supports:"");
+      }).join("\\n")
+    : "";
+  if(el("adrxPharmacistNote"))el("adrxPharmacistNote").value=String(noteText||"")+(referenceText?"\\n"+referenceText:"");
   if(el("adrxPharmacistNoteStatus")){
     el("adrxPharmacistNoteStatus").textContent=noteText
-      ? "นำเข้าร่าง Pharmacist Note แล้ว · สถานะ: "+(noteData.status||"draft")+" · กรุณาตรวจสอบและแก้ไขก่อนใช้งาน"
+      ? "นำเข้าร่าง Pharmacist Note พร้อม "+noteReferences.length+" แหล่งอ้างอิงแล้ว · สถานะ: "+(noteData.status||"draft")+" · กรุณาตรวจสอบเนื้อหาและแหล่งอ้างอิงก่อนใช้งาน"
       : "JSON ชุดนี้ไม่มี pharmacistNote.noteText · กรุณาใช้ Prompt เวอร์ชันล่าสุดเพื่อสร้าง Pharmacist Note";
   }
   const ai=data.assessmentInputs||{};
