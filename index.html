@@ -982,6 +982,7 @@
         <button data-page="adrInsight">✚ <span class="navtext"> วิเคราะห์ ADR เบื้องต้น</span></button>
         <button data-page="protocol">◧ <span class="navtext"> แนวทางการจัดการผู้ป่วยแพ้ยา</span></button>
         <button data-page="htimeline">▬ <span class="navtext"> Timeline</span></button>
+        <button data-page="caseAnalyzer">✦ <span class="navtext"> วิเคราะห์เคส</span></button>
       </nav>
     </div>
     <div class="sideinfo">ศูนย์รวมความรู้และเครื่องมือสนับสนุนงานเภสัชกรรม<br>โปรดตรวจสอบผลประเมินก่อนบันทึกเวชระเบียน</div>
@@ -2466,7 +2467,6 @@
               <div class="ht-actions">
                 <button type="button" class="ht-btn-primary" id="ht_dlPng">ดาวน์โหลดเป็นรูปภาพ (PNG)</button>
                 <button type="button" class="ht-btn-dark" id="ht_copyImg">Copy รูปภาพ</button>
-                <button type="button" class="ht-btn-dark" id="ht_copyImg">Copy รูปภาพ</button>
 <button type="button" class="ht-del" id="ht_clearAll" style="padding:8px 14px;border-radius:10px;">🗑 ล้างข้อมูล Timeline</button>
               </div>
               <div id="ht_captureArea" class="ht-capture">
@@ -2727,6 +2727,51 @@
           </div>
         </section>
       </section>
+      <!-- หน้า วิเคราะห์เคสอัตโนมัติ -->
+      <section id="caseAnalyzer" class="page">
+        <div class="eyebrow">CLINICAL CASE ANALYZER</div>
+        <h1 class="heading">วิเคราะห์เคสอัตโนมัติ (Case Analyzer)</h1>
+        <p class="sub">วางบันทึกเวชระเบียน ประวัติซักถาม หรือข้อความใดๆ ลงในช่องด้านล่าง ระบบจะสกัดข้อมูล ประเมินกลุ่มอาการ (AGEP / DRESS / SJS-TEN / Naranjo) เชื่อมโยงแนวทางการออกบัตร และสร้าง Timeline ให้อัตโนมัติ</p>
+
+        <div class="fz-card">
+          <div class="fz-head" style="background:#eef2ff;border-color:#c7d2fe;color:#3730a3">
+            <span>✦ วางข้อมูลเคส / บันทึกแพทย์ / ประวัติผู้ป่วย</span>
+          </div>
+          <div class="fz-body">
+            <textarea id="ca_input" rows="7" style="width:100%;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;font-size:16.5px!important;line-height:1.5" placeholder="ตัวอย่าง: ผู้ป่วยหญิง 45 ปี CC: ผื่นแดงกระจายทั่วตัวร่วมกับตุ่มหนองเล็กๆ จำนวนมากแบบเฉียบพลัน 2 วันก่อนมา รพ. ได้รับยา Amoxicillin วันที่ 10/12/2569 ผื่นขึ้นวันที่ 13/12/2569 มีไข้ 38.5 C WBC 14,500 Neutrophil 82% หยุดยาแล้วผื่นดีขึ้น แพทย์สงสัย AGEP"></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+              <button type="button" class="btn primary" onclick="analyzeCase()">✦ วิเคราะห์เคส</button>
+              <button type="button" class="btn teal" onclick="sendCaseToTimeline()" id="ca_toTimelineBtn" style="display:none">▬ ส่งข้อมูลไปหน้า Timeline</button>
+              <button type="button" class="btn" onclick="copyTextWithFeedback($('ca_hisReport').textContent,'ca_copyMsg')">คัดลอกสรุปสำหรับ HIS</button>
+              <button type="button" class="btn" onclick="$('ca_input').value='';$('ca_resultArea').style.display='none';$('ca_toTimelineBtn').style.display='none';">ล้างข้อความ</button>
+              <span id="ca_copyMsg" style="color:var(--teal);align-self:center;font-weight:700"></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="ca_resultArea" style="display:none">
+          <div class="fz-layout">
+            <div class="fz-card">
+              <div class="fz-head"><span>1. ข้อมูลที่สกัดได้จากเคส</span></div>
+              <div class="fz-body" id="ca_extracted" style="line-height:1.6"></div>
+            </div>
+            <div class="fz-card">
+              <div class="fz-head" style="background:#fef2f2;border-color:#fecaca;color:#991b1b"><span>2. การประเมินกลุ่มอาการ &amp; คะแนน</span></div>
+              <div class="fz-body" id="ca_scores" style="line-height:1.6"></div>
+            </div>
+          </div>
+
+          <div class="fz-card">
+            <div class="fz-head" style="background:#f0fdf4;border-color:#bbf7d0;color:#166534"><span>3. แผนการออกบัตรแพ้ยา &amp; การแพ้ข้ามกลุ่ม (เชื่อมกับแนวทางในระบบ)</span></div>
+            <div class="fz-body" id="ca_plan" style="line-height:1.6"></div>
+          </div>
+
+          <section class="adr-panel">
+            <h2>4. สรุป Timeline &amp; ข้อความสำหรับ HIS</h2>
+            <div id="ca_hisReport" class="adr-note-preview"></div>
+          </section>
+        </div>
+      </section>
       <div class="footer"><span>Pharmacy Clinical Hub · Integrated prototype v0.6</span><span>เพื่อการศึกษาและพัฒนาต้นแบบ</span></div>
     </div>
   </main>
@@ -2821,8 +2866,7 @@ function go(id){
   target.classList.add('active');
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
   const crumb=$('crumb');
-  if(crumb)crumb.textContent=({home:'ภาพรวม',drug:'ข้อมูลยา',assess:'แบบประเมิน',adrInsight:'วิเคราะห์ ADR เบื้องต้น',protocol:'แนวทางการออกบัตร',tool:'กำลังประเมิน',adrAssessment:'ADR assessment',malaAssessment:'MALA assessment',htimeline:'Timeline',hpvcForm:'แบบรายงาน HPVC',allergyTopicDetail:'แนวทางการแพ้ยา'})[id]||id;
-  window.scrollTo(0,0);
+if(crumb)crumb.textContent=({home:'ภาพรวม',drug:'ข้อมูลยา',assess:'แบบประเมิน',protocol:'แนวทางการออกบัตร',tool:'กำลังประเมิน',adrAssessment:'ADR assessment',malaAssessment:'MALA assessment',htimeline:'Timeline',hpvcForm:'แบบรายงาน HPVC',caseAnalyzer:'วิเคราะห์เคส',allergyTopicDetail:'แนวทางการแพ้ยา'})[id]||id;  window.scrollTo(0,0);
 }
 window.go=go;
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
@@ -4433,6 +4477,231 @@ calcPara();
     update();
   });
 })();
-</script>
+  /* ===== ระบบวิเคราะห์เคสอัตโนมัติ (Case Analyzer) ===== */
+let caParsedData = null;
 
-</body></html>
+function analyzeCase() {
+  const raw = ($('ca_input')?.value || '').trim();
+  if (!raw) { alert('กรุณาวางข้อมูลเคสก่อนกดวิเคราะห์'); return; }
+  const lower = raw.toLowerCase();
+
+  // 1) ดึงรายชื่อยาจาก commonDrugPresets ที่มีอยู่ในหน้าเว็บ
+  const presetDrugs = Array.from(document.querySelectorAll('#commonDrugPresets option')).map(o => o.value);
+  const foundDrugs = [];
+  presetDrugs.forEach(d => {
+    const clean = d.split('(')[0].trim().toLowerCase();
+    if (clean && lower.includes(clean)) foundDrugs.push(d);
+  });
+
+  // 2) ดึงวันที่ (รูปแบบ วว/ดด/ปปปป)
+  const dates = raw.match(/\d{1,2}[\/.-]\d{1,2}[\/.-]\d{4}/g) || [];
+  const ccMatch = raw.match(/(?:cc|อาการสำคัญ|มาด้วย)\s*[:\-]?\s*([^\n.;]+)/i);
+  const docMatch = raw.match(/(?:แพทย์คิดว่า|แพทย์สงสัย|imp|dx|assessment)\s*[:\-]?\s*([^\n.;]+)/i);
+  const labMatches = raw.match(/(?:wbc|neutrophil|eo(?:sinophil)?|ast|alt|alp|cr|bun|egfr|hco3|ph|lactate|plt|temp|ไข้)\s*[:=]?\s*[<>]?\s*[\d,]+(?:\.\d+)?\s*(?:%|mg\/dl|u\/l|c|°c|\/mm3)?/gi) || [];
+
+  // 3) วิเคราะห์ลักษณะผื่น & กลุ่มอาการ SCAR
+  const rashTypes = [];
+  if (/ตุ่มหนอง|pustul|agep/.test(lower)) rashTypes.push('ตุ่มหนองเล็กๆ บนผื่นแดง (สงสัย AGEP)');
+  if (/เยื่อบุ|แผลในปาก|ตาแดง|ตุ่มน้ำ|ผิวหลุด|sjs|ten|blister|mucosal/.test(lower)) rashTypes.push('ผื่นร่วมกับเยื่อบุ/ผิวหลุดลอก (สงสัย SJS/TEN)');
+  if (/หน้าบวม|ต่อมน้ำเหลือง|อวัยวะภายใน|ตับอักเสบ|dress|atypical lymph/.test(lower) || /eo\s*[:=]?\s*(?:[7-9]\d{2}|[1-9]\d{3}|\d{2}%)/.test(lower)) rashTypes.push('ผื่นร่วมกับอาการระบบ/อวัยวะภายใน (สงสัย DRESS)');
+  if (/ลมพิษ|urticaria|angioedema|บวม/.test(lower)) rashTypes.push('ลมพิษ / Angioedema (Immediate IgE-mediated)');
+  if (/mp rash|maculopapular|ผื่นแดงแบนนูน|ผื่นแดงกระจาย/.test(lower) && rashTypes.length === 0) rashTypes.push('Maculopapular rash (MP rash)');
+  if (/anaphylaxis|ความดันตก|bp drop|หายใจลำบาก|wheeze|หอบเหนื่อย/.test(lower)) rashTypes.push('Anaphylaxis (ภาวะแพ้รุนแรงเฉียบพลัน)');
+
+  const suspectSyndromes = [];
+  let primaryTool = 'naranjo';
+  if (/ตุ่มหนอง|pustul|agep/.test(lower)) { suspectSyndromes.push({ name: 'AGEP (EuroSCAR)', tool: 'euroscar' }); primaryTool = 'euroscar'; }
+  if (/หน้าบวม|ต่อมน้ำเหลือง|ตับอักเสบ|dress|eosinophil/.test(lower)) { suspectSyndromes.push({ name: 'DRESS (RegiSCAR)', tool: 'regiscar' }); primaryTool = 'regiscar'; }
+  if (/เยื่อบุ|แผลในปาก|ตาแดง|ผิวหลุด|sjs|ten/.test(lower)) { suspectSyndromes.push({ name: 'SJS/TEN (SCORTEN & ALDEN)', tool: 'sjsten' }); primaryTool = 'sjsten'; }
+
+  // 4) ประเมิน Naranjo เบื้องต้นจากข้อความ
+  let nScore = 1; // มีรายงานก่อนหน้า (+1)
+  const nReasons = ['มีรายงานก่อนหน้า (+1)'];
+  if (/หลังได้|ได้รับยา|หลังกิน|เริ่มยา/.test(lower)) { nScore += 2; nReasons.push('เกิดอาการหลังได้รับยา (+2)'); }
+  if (/หยุดยา.*ดีขึ้น|off.*ดีขึ้น|ยุบ|หาย/.test(lower)) { nScore += 1; nReasons.push('อาการดีขึ้นหลังหยุดยา (+1)'); }
+  if (/เคยแพ้|ซ้ำ|rechallenge/.test(lower)) { nScore += 2; nReasons.push('มีประวัติแพ้/เกิดซ้ำ (+2)'); }
+  if (/ติดเชื้อ|สาเหตุอื่น|ไวรัส/.test(lower)) { nScore -= 1; nReasons.push('อาจมีสาเหตุอื่นร่วม (-1)'); }
+  const nLabel = nScore >= 9 ? 'Definite' : nScore >= 5 ? 'Probable' : nScore >= 1 ? 'Possible' : 'Doubtful';
+
+  // 5) เชื่อมโยงแนวทางการจัดการผู้ป่วยแพ้ยา (Cross-allergy & Plan)
+  const drugStr = foundDrugs.join(' ').toLowerCase();
+  const plans = [];
+  if (/amoxicillin|ampicillin|penicillin|piperacillin|cef|meropenem|imipenem/.test(drugStr)) {
+    plans.push({
+      title: 'กลุ่ม Beta-lactam',
+      proto: 'beta-no-history',
+      advice: 'หากแพ้แบบรุนแรง (SJS/TEN/Anaphylaxis) ห้ามใช้ยากลุ่มนี้ · หากเป็น MP rash/ไม่รุนแรง หลีกเลี่ยงยาที่มี R-chain (R1/R2) เหมือนกัน เช่น Amoxicillin/Ampicillin/Cephalexin สามารถพิจารณาตัวที่ R-chain ต่างกันได้'
+    });
+  }
+  if (/ibuprofen|naproxen|diclofenac|mefenamic|aspirin|celecoxib|etoricoxib/.test(drugStr)) {
+    plans.push({
+      title: 'กลุ่ม NSAIDs',
+      proto: 'nsaid',
+      advice: 'แยก True allergy กับ Pseudoallergy · หากเป็น MP rash/FDE เลี่ยงเฉพาะโครงสร้างเดียวกัน · หากเป็น Urticaria/Angioedema/Asthma พิจารณาเลี่ยง COX-1 และใช้ COX-2 หรือกลุ่มอื่นแทน · หากเป็น SJS/TEN เลี่ยง NSAIDs ทั้งหมด'
+    });
+  }
+  if (/phenytoin|carbamazepine|phenobarbital|lamotrigine|valproic/.test(drugStr)) {
+    plans.push({
+      title: 'กลุ่มยากันชัก (Anticonvulsants)',
+      proto: 'anticonvulsant',
+      advice: 'กลุ่ม Aromatic ring (Phenytoin, Carbamazepine, Phenobarbital, Lamotrigine) มีโอกาสแพ้ข้ามกันสูง หากแพ้รุนแรง (SJS/TEN/DRESS) ให้เปลี่ยนไปใช้ Non-Aromatic ring เช่น Levetiracetam, Valproic acid, Gabapentin'
+    });
+  }
+  if (/sulfamethoxazole|bactrim|dapsone/.test(drugStr)) {
+    plans.push({
+      title: 'กลุ่ม Sulfonamides',
+      proto: 'sulfonamide',
+      advice: 'ห้ามใช้ Antibiotic-Sulfonamides ซ้ำหากแพ้รุนแรง (SJS/TEN/Anaphylaxis) · Non-antibiotic sulfonamides มีโอกาสแพ้ข้ามกลุ่มน้อย แต่ควรเฝ้าระวังใกล้ชิด'
+    });
+  }
+  if (/ciprofloxacin|levofloxacin|moxifloxacin|norfloxacin|ofloxacin/.test(drugStr)) {
+    plans.push({
+      title: 'กลุ่ม Fluoroquinolones',
+      proto: 'fluoroquinolones',
+      advice: 'หากแพ้แบบ Type I (IgE-mediated) ควรหลีกเลี่ยงทั้งกลุ่มเนื่องจากโครงสร้าง Quinolone ring เหมือนกัน พิจารณายากลุ่มอื่นแทน'
+    });
+  }
+
+  // เก็บข้อมูลไว้ส่งไปหน้า Timeline
+  caParsedData = {
+    drugs: foundDrugs,
+    dates: dates,
+    cc: ccMatch ? ccMatch[1].trim() : '',
+    labs: labMatches
+  };
+
+  // แสดงผลส่วนที่ 1: ข้อมูลที่สกัดได้
+  $('ca_extracted').innerHTML = `
+    <p><b>ยาที่ตรวจพบ:</b> ${foundDrugs.length ? foundDrugs.join(', ') : 'ยังไม่พบชื่อยาในรายการแนะนำ'}</p>
+    <p><b>วันที่ที่พบในข้อความ:</b> ${dates.length ? dates.join(', ') : 'ยังไม่พบวันที่'}</p>
+    <p><b>อาการสำคัญ (CC):</b> ${ccMatch ? ccMatch[1].trim() : 'ยังไม่ระบุชัดเจน'}</p>
+    <p><b>ลักษณะผื่น/อาการ:</b> ${rashTypes.length ? rashTypes.join(' · ') : 'ยังไม่ชัดเจน'}</p>
+    <p><b>ผลแล็บที่ตรวจพบ:</b> ${labMatches.length ? labMatches.join(', ') : 'ยังไม่พบผลแล็บ'}</p>
+    <p><b>การวินิจฉัย/ความเห็นแพทย์:</b> ${docMatch ? docMatch[1].trim() : '-'}</p>
+  `;
+
+  // แสดงผลส่วนที่ 2: คะแนน & กลุ่มอาการ
+  $('ca_scores').innerHTML = `
+    <p><b>Naranjo (ประเมินเบื้องต้น):</b> <span style="color:#0f766e;font-weight:800">${nScore} คะแนน (${nLabel})</span><br><small style="color:#64748b">${nReasons.join(' · ')}</small></p>
+    <p><b>กลุ่มอาการที่ควรประเมินเพิ่มเติม:</b></p>
+    ${suspectSyndromes.length
+      ? suspectSyndromes.map(s => `<button type="button" class="btn primary" style="margin:4px 6px 4px 0" onclick="openTool('${s.tool}')">เปิด ${s.name} →</button>`).join('')
+      : `<button type="button" class="btn primary" onclick="openTool('naranjo')">เปิด Naranjo Scale →</button>`
+    }
+  `;
+
+  // แสดงผลส่วนที่ 3: แผนการออกบัตรแพ้ยา
+  $('ca_plan').innerHTML = plans.length
+    ? plans.map(p => `
+        <div style="border-left:4px solid #16a34a;background:#f0fdf4;padding:10px 12px;border-radius:8px;margin-bottom:8px">
+          <b>${p.title}</b><br>${p.advice}<br>
+          <button type="button" class="link" style="padding:0;margin-top:4px" onclick="openProtocolFromAnywhere('${p.proto}')">เปิดผังแนวทาง ${p.title} →</button>
+        </div>`).join('')
+    : '<p style="color:#64748b">ไม่พบกลุ่มยาที่ตรงกับผังแพ้ยาอัตโนมัติ กรุณาตรวจสอบในเมนู "แนวทางการจัดการผู้ป่วยแพ้ยา" และตารางยาแพ้ข้ามกลุ่ม</p>';
+
+  // แสดงผลส่วนที่ 4: ข้อความสรุปสำหรับ HIS
+  const hisLines = [
+    'สรุปการวิเคราะห์เคสเบื้องต้น (Case Analyzer)',
+    `ยาที่สงสัย: ${foundDrugs.join(', ') || 'ไม่ระบุ'}`,
+    `วันที่ที่เกี่ยวข้อง: ${dates.join(', ') || 'ไม่ระบุ'}`,
+    `อาการ/ลักษณะผื่น: ${rashTypes.join(', ') || (ccMatch ? ccMatch[1].trim() : 'ไม่ระบุ')}`,
+    `ผลแล็บ: ${labMatches.join(', ') || 'ไม่ระบุ'}`,
+    `Naranjo เบื้องต้น: ${nScore} คะแนน (${nLabel})`,
+    suspectSyndromes.length ? `กลุ่มอาการที่สงสัย: ${suspectSyndromes.map(s => s.name).join(', ')}` : '',
+    plans.length ? '\nคำแนะนำการออกบัตรแพ้ยา:\n' + plans.map(p => `- ${p.title}: ${p.advice}`).join('\n') : ''
+  ].filter(Boolean);
+
+  $('ca_hisReport').textContent = hisLines.join('\n');
+  $('ca_resultArea').style.display = 'block';
+  $('ca_toTimelineBtn').style.display = 'inline-block';
+}
+window.analyzeCase = analyzeCase;
+
+function sendCaseToTimeline() {
+  if (!caParsedData) return;
+  if (caParsedData.drugs.length) {
+    htState.drugs = caParsedData.drugs.map(d => ({
+      name: d,
+      dose: '',
+      periods: [{
+        start: caParsedData.dates[0] || '',
+        stop: caParsedData.dates[2] || '',
+        ongoing: false,
+        prior: false
+      }]
+    }));
+  }
+  if (caParsedData.cc || caParsedData.dates[1]) {
+    htState.rxs = [{
+      name: caParsedData.cc || 'ADR',
+      date: caParsedData.dates[1] || caParsedData.dates[0] || ''
+    }];
+  }
+  htRenderForm();
+  htDraw();
+  go('htimeline');
+}
+window.sendCaseToTimeline = sendCaseToTimeline;
+
+/* ===== เติมฟังก์ชันคัดลอก/ล้างฟอร์มสำหรับ Fentanyl, Heparin OD, Paracetamol OD ===== */
+function copyFentanylHIS() { copyTextWithFeedback($('fentanylReport').textContent, 'fcopyMsg'); }
+function copyFentanylSummary() { copyTextWithFeedback(lastFentanylText || $('fverdict').textContent, 'fcopyMsg'); }
+function resetFentanylForm() {
+  document.querySelectorAll('#fentanylPage input[type="text"], #fentanylPage input:not([type])').forEach(el => el.value = '');
+  document.querySelectorAll('#fentanylPage input[type="checkbox"]').forEach(el => el.checked = false);
+  if ($('fposs')) $('fposs').value = '';
+  calcFentanyl();
+}
+
+function copyHeparinHIS() { copyTextWithFeedback($('heparinReport').textContent, 'hcopyMsg'); }
+function copyHeparinSummary() { copyTextWithFeedback($('heparinReport').textContent, 'hcopyMsg'); }
+function resetHeparinForm() {
+  document.querySelectorAll('#heparinODPage input').forEach(el => el.value = '');
+  calcHeparin();
+}
+
+function copyParaHIS() { copyTextWithFeedback($('paraReport').textContent, 'pcopyMsg'); }
+function copyParaSummary() { copyTextWithFeedback($('paraReport').textContent, 'pcopyMsg'); }
+function resetParaForm() {
+  document.querySelectorAll('#paraODPage input[type="text"], #paraODPage input:not([type])').forEach(el => el.value = '');
+  document.querySelectorAll('#paraODPage input[type="checkbox"]').forEach(el => el.checked = false);
+  calcPara();
+}
+
+/* อัปเดตกล่องข้อความ HIS ของ 3 หน้าคำนวณให้อัตโนมัติ */
+const _origCalcFentanyl = calcFentanyl;
+calcFentanyl = function () {
+  _origCalcFentanyl();
+  if ($('fentanylReport')) $('fentanylReport').textContent = lastFentanylText || 'กรอกข้อมูลเพื่อสร้างข้อความสรุป';
+};
+
+const _origCalcHeparin = calcHeparin;
+calcHeparin = function () {
+  _origCalcHeparin();
+  if (!$('heparinReport')) return;
+  const ufh = fNum('h_ufh') || 0, bolus = fNum('h_bolus') || 0, enox = fNum('h_enox') || 0, ehr = fNum('h_ehr') || 0;
+  const aptt = fNum('h_aptt'), plt = fNum('h_plt');
+  $('heparinReport').textContent =
+    `Heparin OD / Protamine Calculation\n` +
+    `UFH infusion: ${ufh} units/hr | UFH bolus: ${bolus} units\n` +
+    `Enoxaparin: ${enox} mg (ผ่านมา ${ehr} ชม.)\n` +
+    `aPTT: ${aptt ?? '-'} sec | Platelet: ${plt ?? '-'}\n` +
+    `หมายเหตุ: ฉีด Protamine IV ช้าไม่เกิน 5 mg/นาที และสูงสุดไม่เกิน 50 mg/ครั้ง`;
+};
+
+const _origCalcPara = calcPara;
+calcPara = function () {
+  _origCalcPara();
+  if (!$('paraReport')) return;
+  const wt = fNum('p_wt'), amt = fNum('p_amt'), hr = fNum('p_hr'), lvl = fNum('p_lvl');
+  const mgKg = (wt && amt) ? (amt / wt).toFixed(1) : '-';
+  $('paraReport').textContent =
+    `Paracetamol OD Assessment\n` +
+    `น้ำหนัก: ${wt ?? '-'} kg | ปริมาณที่กิน: ${amt ?? '-'} mg (${mgKg} mg/kg)\n` +
+    `ระดับยาที่ ${hr ?? '-'} ชม.: ${lvl ?? '-'} mcg/mL\n` +
+    `ALT: ${fNum('p_alt') ?? '-'} | INR: ${fNum('p_inr') ?? '-'} | Cr: ${fNum('p_cr') ?? '-'} | pH: ${fNum('p_ph') ?? '-'}\n` +
+    `ปรึกษาศูนย์พิษวิทยารามาธิบดี โทร 1367`;
+};
+</script>
+</body>
+</html>
