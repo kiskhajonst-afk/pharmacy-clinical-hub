@@ -1693,56 +1693,6 @@
             </div>
             <div class="adr-drugs" style="margin-top:8px"><div class="adr-field"><label for="adrDrug1">ยาที่สงสัย (ประเมินทีละ 1 รายการ)</label><input id="adrDrug1" list="commonDrugPresets" placeholder="เลือกหรือพิมพ์ชื่อยาที่ต้องการประเมิน"></div></div>
           </section>
-          <section class="adr-panel" id="adrInitial">
-            <h2>วิเคราะห์เบื้องต้นและแนวทางจัดการ ADR</h2>
-            <p class="adr-hint">กรอกข้อมูลผู้ป่วย อาการ และสัญญาณอันตราย ระบบจะจัดระดับความเร่งด่วนและเสนอแนวทางเบื้องต้นอัตโนมัติ</p>
-            <div class="adr-init-grid">
-              <div class="adr-field"><label for="adrInitAge">อายุ (ปี)</label><input id="adrInitAge" type="number" min="0" max="120" placeholder="เช่น 45"></div>
-              <div class="adr-field"><label for="adrInitSex">เพศ</label><select id="adrInitSex"><option value="">ไม่ระบุ</option><option>ชาย</option><option>หญิง</option><option>อื่น ๆ</option></select></div>
-              <div class="adr-field"><label for="adrInitWeight">น้ำหนัก (kg)</label><input id="adrInitWeight" type="number" min="0" step="0.1" placeholder="ถ้าทราบ"></div>
-              <div class="adr-field"><label for="adrInitDose">ขนาดยา / วิธีใช้</label><input id="adrInitDose" placeholder="เช่น 500 mg วันละ 2 ครั้ง"></div>
-              <div class="adr-field"><label for="adrInitRoute">วิถีทางให้ยา</label><select id="adrInitRoute"><option value="">ไม่ระบุ</option><option>รับประทาน</option><option>ฉีด IV</option><option>ฉีด IM / SC</option><option>ทาภายนอก</option><option>สูดพ่น</option><option>อื่น ๆ</option></select></div>
-              <div class="adr-field"><label for="adrInitStart">วันที่เริ่มยา</label><input id="adrInitStart" type="date"></div>
-              <div class="adr-field"><label for="adrInitOnset">วันที่เริ่มเกิดอาการ</label><input id="adrInitOnset" type="date"></div>
-              <div class="adr-field"><label for="adrInitTemp">อุณหภูมิ (°C)</label><input id="adrInitTemp" type="number" step="0.1" placeholder="เช่น 38.2"></div>
-              <div class="adr-field"><label for="adrInitBP">ความดันโลหิต (mmHg)</label><input id="adrInitBP" placeholder="เช่น 110/70"></div>
-              <div class="adr-field"><label for="adrInitHR">ชีพจร (ครั้ง/นาที)</label><input id="adrInitHR" type="number" min="0" placeholder="เช่น 90"></div>
-              <div class="adr-field"><label for="adrInitSpO2">SpO₂ (%)</label><input id="adrInitSpO2" type="number" min="0" max="100" placeholder="เช่น 98"></div>
-              <div class="adr-field adr-init-span"><label for="adrInitDx">โรคประจำตัว / การวินิจฉัยปัจจุบัน</label><textarea id="adrInitDx" rows="2" placeholder="เช่น CKD, chronic liver disease, infection"></textarea></div>
-              <div class="adr-field adr-init-span"><label for="adrInitMeds">ยาอื่นที่ใช้อยู่ / ยาที่เริ่มใหม่ในช่วง 1 เดือน</label><textarea id="adrInitMeds" rows="2" placeholder="ระบุชื่อยา ขนาดยา และวันที่เริ่ม หากทราบ"></textarea></div>
-              <div class="adr-field adr-init-span"><label for="adrInitSymptoms">รายละเอียดอาการ / ผลตรวจที่พบ</label><textarea id="adrInitSymptoms" rows="2" placeholder="ระบุตำแหน่ง ลักษณะผื่น ระยะเวลาที่เกิด การลุกลาม และผลตรวจที่ผิดปกติ"></textarea></div>
-            </div>
-            <div class="adr-init-group">
-              <h3>สัญญาณอันตรายที่ต้องประเมินฉุกเฉิน</h3>
-              <div class="adr-init-checks">
-                <label><input type="checkbox" name="adrInitFlag" value="airway"> ลิ้น / คอบวม เสียงแหบ กลืนลำบาก หรือมี stridor</label>
-                <label><input type="checkbox" name="adrInitFlag" value="breathing"> หายใจลำบาก หอบ wheezing หรือ SpO₂ ลดลง</label>
-                <label><input type="checkbox" name="adrInitFlag" value="circulation"> ความดันต่ำ เป็นลม หมดสติ หรือมีภาวะช็อก</label>
-                <label><input type="checkbox" name="adrInitFlag" value="multisystem"> อาการเกิดเร็วและมีหลายระบบร่วมกัน เช่น ลมพิษ/บวม ร่วมกับหายใจลำบากหรือระบบไหลเวียนผิดปกติ</label>
-              </div>
-            </div>
-            <div class="adr-init-group">
-              <h3>สัญญาณเตือน Severe Cutaneous Adverse Reaction (SCAR) / อวัยวะภายใน</h3>
-              <div class="adr-init-checks">
-                <label><input type="checkbox" name="adrInitFlag" value="skinPain"> ผื่นเจ็บหรือปวดผิว มีสีคล้ำ purpuric หรือ targetoid</label>
-                <label><input type="checkbox" name="adrInitFlag" value="blister"> มีตุ่มน้ำพอง ผิวหลุดลอก หรือ epidermal detachment</label>
-                <label><input type="checkbox" name="adrInitFlag" value="mucosa"> มีแผล/erosion ที่ปาก ตา หรืออวัยวะเพศ</label>
-                <label><input type="checkbox" name="adrInitFlag" value="feverRash"> มีไข้ ≥38°C ร่วมกับผื่นกระจาย</label>
-                <label><input type="checkbox" name="adrInitFlag" value="pustuleFever"> มีตุ่มหนองกระจายร่วมกับไข้</label>
-                <label><input type="checkbox" name="adrInitFlag" value="faceNodes"> ผื่นร่วมกับใบหน้าบวม หรือต่อมน้ำเหลืองโต</label>
-                <label><input type="checkbox" name="adrInitFlag" value="organ"> สงสัยอวัยวะภายในเกี่ยวข้อง เช่น ตัวเหลือง ปัสสาวะน้อย หรือผล LFT / renal function / CBC ผิดปกติ</label>
-              </div>
-            </div>
-            <div class="adr-init-group">
-              <h3>รูปแบบอาการที่ไม่มีสัญญาณอันตราย (เลือกเมื่อเข้าได้เท่านั้น)</h3>
-              <div class="adr-init-checks">
-                <label><input type="checkbox" name="adrInitFlag" value="mildSkin"> ผื่นคัน / ลมพิษเฉพาะผิวหนัง ไม่มีไข้ ไม่มีแผลเยื่อบุ และไม่มีอาการระบบอื่น</label>
-                <label><input type="checkbox" name="adrInitFlag" value="giOnly"> อาการทางทางเดินอาหารอย่างเดียว เช่น คลื่นไส้ อาเจียน หรือท้องเสีย</label>
-              </div>
-            </div>
-            <div class="adr-init-result" id="adrInitialAdvice" aria-live="polite">กรอกข้อมูลและเลือกอาการที่พบ เพื่อแสดงแนวทางจัดการเบื้องต้น</div>
-            <p class="adr-init-disclaimer">คำแนะนำนี้เป็นเครื่องมือช่วยคัดกรองและสนับสนุนการตัดสินใจ ไม่ใช่การวินิจฉัยหรือคำสั่งการรักษา ต้องตรวจผู้ป่วยจริง ประเมิน ABCDE และใช้ดุลยพินิจร่วมกับแนวทางของโรงพยาบาล หากมีอาการฉุกเฉินให้จัดการทันทีโดยไม่รอกรอกข้อมูลให้ครบ</p>
-          </section>
           <section class="adr-panel">
             <h2>1. ประเมิน Type ADR</h2>
             <div id="adrTypeQuestions" class="adr-choice-list"></div>
@@ -3002,7 +2952,7 @@ function copyToolSummary(){
 window.copyToolSummary=copyToolSummary;
 
 /* ADR Assessment */
-let adrBuilt=false,adrSummaryText='',adrInitialText='',adrInitialLevel='ยังไม่ประเมิน';
+let adrBuilt=false,adrSummaryText='';
 const adrTypeQs=[
   '1. เป็นอาการไม่พึงประสงค์ที่อธิบายได้จากฤทธิ์ทางเภสัชวิทยาของยาหรือไม่?',
   '2. เป็นอาการที่สัมพันธ์กับขนาดยา (dose-dependent) หรือไม่?',
@@ -3025,10 +2975,6 @@ function buildADR(){
   $('adrPreventQuestions').innerHTML=adrPreventQs.map((q,i)=>`<div class="adr-choice"><span style="flex:1">${q}</span><div class="adr-options"><label><input type="radio" name="adrP${i}" value="yes" onchange="updateADR()">ใช่</label><label><input type="radio" name="adrP${i}" value="no" onchange="updateADR()">ไม่ใช่</label></div></div>`).join('');
   ['adrReaction','adrDrug1','adrMedicationErrorDetail','adrRepeatDrug','adrCrossPrevious','adrCrossCurrent','adrScareDrug','adrDI'].forEach(id=>{if($(id))$(id).addEventListener('input',updateADR);});
   if($('adrDate'))$('adrDate').addEventListener('input',updateADR);
-  document.querySelectorAll('#adrInitial input,#adrInitial select,#adrInitial textarea').forEach(el=>{
-    el.addEventListener('input',updateADR);
-    el.addEventListener('change',updateADR);
-  });
   document.querySelectorAll('input[name="adrMedicationError"],input[name="adrMEType"],input[name="adrSeverity"],input[name="adrRepeatReason"]').forEach(el=>el.addEventListener('change',updateADR));
   // Radio deselection: track the selected state from the containing label,
   // then clear it after the browser's native label/input click processing.
@@ -3063,101 +3009,6 @@ function buildADR(){
 }
 function openADRAssessment(){buildADR();go('adrAssessment');updateADR();}
 window.openADRAssessment=openADRAssessment;
-function updateADRInitialAdvice(){
-  const get=id=>(($(id)&&$(''+id).value)||'').trim();
-  const age=get('adrInitAge'),sex=get('adrInitSex'),weight=get('adrInitWeight'),dose=get('adrInitDose'),route=get('adrInitRoute');
-  const start=get('adrInitStart'),onset=get('adrInitOnset'),temp=get('adrInitTemp'),bp=get('adrInitBP'),hr=get('adrInitHR'),spo2=get('adrInitSpO2');
-  const dx=get('adrInitDx'),meds=get('adrInitMeds'),symptoms=get('adrInitSymptoms');
-  const flags=Array.from(document.querySelectorAll('#adrInitial input[name="adrInitFlag"]:checked')).map(x=>x.value);
-  const has=key=>flags.includes(key);
-  const emergency=flags.some(x=>['airway','breathing','circulation','multisystem'].includes(x));
-  const scar=flags.some(x=>['skinPain','blister','mucosa','feverRash','pustuleFever','faceNodes','organ'].includes(x));
-  const pickedMild=has('mildSkin'),pickedGI=has('giOnly');
-  const patient=[age?age+' ปี':'',sex,weight?weight+' kg':''].filter(Boolean).join(' / ')||'ไม่ระบุ';
-  const medInfo=[dose,route].filter(Boolean).join(' / ')||'ไม่ระบุ';
-  const timeInfo=[start?'เริ่มยา '+start:'',onset?'เริ่มมีอาการ '+onset:''].filter(Boolean).join('; ')||'ไม่ระบุ';
-  const vitals=[temp?'T '+temp+'°C':'',bp?'BP '+bp+' mmHg':'',hr?'HR '+hr+'/min':'',spo2?'SpO₂ '+spo2+'%':''].filter(Boolean).join(', ')||'ไม่ระบุ';
-  const flagLabels={
-    airway:'ลิ้น/คอบวม เสียงแหบ กลืนลำบาก หรือ stridor',
-    breathing:'หายใจลำบาก หอบ wheezing หรือ SpO₂ ลดลง',
-    circulation:'ความดันต่ำ เป็นลม หมดสติ หรือช็อก',
-    multisystem:'อาการแพ้เกิดเร็วและมีหลายระบบร่วมกัน',
-    skinPain:'ผื่นเจ็บ/ปวดผิว หรือผื่นสีคล้ำ purpuric/targetoid',
-    blister:'ตุ่มน้ำพอง ผิวหลุดลอก หรือ epidermal detachment',
-    mucosa:'แผลหรือ erosion ที่เยื่อบุ',
-    feverRash:'ไข้ ≥38°C ร่วมกับผื่นกระจาย',
-    pustuleFever:'ตุ่มหนองกระจายร่วมกับไข้',
-    faceNodes:'ผื่นร่วมกับใบหน้าบวมหรือต่อมน้ำเหลืองโต',
-    organ:'สงสัยอวัยวะภายในเกี่ยวข้องหรือผลตรวจผิดปกติ',
-    mildSkin:'ผื่นคัน/ลมพิษเฉพาะผิวหนัง ไม่มีอาการระบบอื่น',
-    giOnly:'อาการทางเดินอาหารอย่างเดียว'
-  };
-  const selected=flags.map(x=>'• '+flagLabels[x]);
-  let level='',plan=[];
-  if(emergency){
-    level='ฉุกเฉิน — สงสัย anaphylaxis หรือภาวะคุกคามชีวิต';
-    plan=[
-      '1) หยุดยาหรือหยุด infusion ที่สงสัยทันที และเรียกทีมฉุกเฉิน/แพทย์ผู้รับผิดชอบ',
-      '2) ประเมินและดูแล ABCDE ทันที ติดตาม BP, HR, SpO₂, ECG และระดับความรู้สึกตัว จัดท่าผู้ป่วยตามอาการ',
-      '3) หากเข้าเกณฑ์ anaphylaxis ให้ IM adrenaline เป็นยาหลักตามแนวทาง/ขนาดยาของโรงพยาบาลโดยไม่รอ antihistamine หรือ corticosteroid; ให้ออกซิเจน สารน้ำ IV และการช่วยเหลืออื่นตามข้อบ่งชี้',
-      '4) หลังผู้ป่วยคงที่ ให้บันทึกเวลาที่เริ่มอาการ ยาที่ได้รับ และการรักษา; พิจารณาเก็บ serum tryptase ตามแนวทาง anaphylaxis ของโรงพยาบาล',
-      '5) ส่งต่อ/รับไว้สังเกตอาการตามความรุนแรง และบันทึกยาที่สงสัยเพื่อป้องกันการได้รับซ้ำ'
-    ];
-  }else if(scar){
-    level='เร่งด่วน — มีสัญญาณเตือน SCAR หรืออวัยวะภายในเกี่ยวข้อง';
-    plan=[
-      '1) หยุดยาที่สงสัยว่าเป็นสาเหตุโดยเร็ว และทบทวนยาที่เริ่มใหม่/ใช้ร่วมในช่วงก่อนเกิดอาการ โดยประสานแพทย์ผู้รักษา',
-      '2) ประเมิน extent ของผื่น ผิวหนังเจ็บ/พอง/หลุดลอก เยื่อบุ ตา อวัยวะเพศ ไข้ ใบหน้าบวม ต่อมน้ำเหลือง และสัญญาณชีพ',
-      '3) พิจารณารับไว้รักษาในโรงพยาบาลและปรึกษาแพทย์ผิวหนัง/อายุรแพทย์/ทีมที่เกี่ยวข้องโดยเร่งด่วน; หลีกเลี่ยงการ rechallenge ยาที่สงสัย',
-      '4) ตรวจ CBC with differential, AST/ALT, bilirubin, BUN/SCr, electrolytes และ urinalysis ตามอาการ/ดุลยพินิจ; ติดตาม organ involvement ซ้ำ',
-      '5) หากสงสัย AGEP ให้พิจารณา skin biopsy รวมตุ่มหนองและประเมิน neutrophil; หากสงสัย DRESS ให้ติดตาม eosinophil และอวัยวะภายใน; หากสงสัย SJS/TEN ให้ประเมินเยื่อบุและผิวหลุดลอกพร้อม supportive care เร่งด่วน'
-    ];
-    if(has('skinPain')||has('blister')||has('mucosa'))plan.push('สัญญาณที่พบเข้าข่ายควรสงสัย SJS/TEN; อย่ารอผลคะแนนแบบประเมินก่อนส่งประเมินโดยผู้เชี่ยวชาญ');
-    if(has('pustuleFever'))plan.push('ลักษณะตุ่มหนองกระจายร่วมกับไข้ควรพิจารณา AGEP และแยกจากการติดเชื้อ/โรคผิวหนังอื่น');
-    if(has('faceNodes')||(has('feverRash')&&has('organ')))plan.push('ผื่นร่วมกับไข้/ใบหน้าบวม/ต่อมน้ำเหลืองโตหรือ organ involvement ควรประเมิน DRESS โดยใช้ RegiSCAR ร่วมกับผลตรวจ');
-  }else if(pickedMild){
-    level='ยังไม่พบสัญญาณอันตรายจากข้อมูลที่เลือก — อาการทางผิวหนังที่อาจไม่รุนแรง';
-    plan=[
-      '1) ตรวจยืนยันว่าไม่มีไข้ เยื่อบุผิดปกติ ผิวหนังเจ็บ/พอง/หลุดลอก หายใจลำบาก ความดันต่ำ หรืออวัยวะภายในเกี่ยวข้อง',
-      '2) บันทึกลักษณะผื่น ตำแหน่ง extent/BSA ถ่ายภาพตามนโยบายโรงพยาบาล และติดตามการลุกลาม',
-      '3) ทบทวนยาที่เริ่มใหม่ทั้งหมด ความสัมพันธ์ด้านเวลา ขนาดยา ประวัติแพ้ยา และสาเหตุอื่น; พิจารณาหยุด/เปลี่ยนยาที่สงสัยร่วมกับผู้สั่งใช้ โดยชั่งประโยชน์และความเสี่ยงโดยเฉพาะยาจำเป็น',
-      '4) พิจารณาการรักษาตามอาการ เช่น antihistamine สำหรับอาการคัน/ลมพิษ เมื่อไม่มีข้อห้ามและเป็นไปตามแนวทางของโรงพยาบาล',
-      '5) นัดติดตามอาการและให้คำแนะนำกลับมาทันทีหากมีไข้ ผื่นลาม ปวดผิว ตุ่มพอง แผลเยื่อบุ หน้าบวม หรืออาการระบบอื่น'
-    ];
-  }else if(pickedGI){
-    level='อาการทางเดินอาหารอย่างเดียว — ยังไม่เพียงพอที่จะสรุปว่าเป็น drug allergy';
-    plan=[
-      '1) ประเมินความรุนแรง ภาวะขาดน้ำ เลือดออก ปวดท้องรุนแรง และสัญญาณอันตรายอื่นก่อน',
-      '2) ทบทวนขนาดยา วิธีใช้ ความสัมพันธ์กับมื้ออาหาร ยาร่วม/อันตรกิริยา และสาเหตุอื่น เช่น การติดเชื้อหรือโรคพื้นเดิม',
-      '3) พิจารณาปรับขนาดยา เปลี่ยนเวลาให้ยา หรือหยุด/เปลี่ยนยาตามความเหมาะสมร่วมกับผู้สั่งใช้; รักษาตามอาการและติดตาม hydration/electrolytes เมื่อมีข้อบ่งชี้',
-      '4) ไม่ควรบันทึกเป็น drug allergy จากอาการทาง GI เพียงอย่างเดียว หากยังไม่มีหลักฐานสนับสนุน'
-    ];
-  }else{
-    level='ข้อมูลยังไม่เพียงพอสำหรับจัดระดับความเร่งด่วน';
-    plan=[
-      '1) ตรวจ ABCDE และ vital signs ก่อน โดยเฉพาะ BP, HR, respiratory rate, SpO₂, temperature และระดับความรู้สึกตัว',
-      '2) ซักประวัติยาทั้งหมดที่เริ่ม/หยุด/ปรับขนาดในช่วงก่อนเกิดอาการ ระบุชื่อยา ขนาดยา route วันเริ่มยา วัน/เวลาที่เกิดอาการ และจำนวน dose ที่ได้รับ',
-      '3) ตรวจลักษณะผื่นและเยื่อบุ พร้อมประเมินไข้ ใบหน้าบวม ต่อมน้ำเหลือง และอาการของตับ ไต ปอด หรือระบบเลือด',
-      '4) หากพบสัญญาณอันตรายข้อใด ให้เปลี่ยนเป็นแนวทางฉุกเฉินหรือเร่งด่วนทันที ไม่ต้องรอกรอกข้อมูลครบ'
-    ];
-  }
-  const patientInfo=[
-    'ข้อมูลผู้ป่วย: '+patient,
-    'โรคประจำตัว/การวินิจฉัย: '+(dx||'ไม่ระบุ'),
-    'ยาที่สงสัย: '+(val('adrDrug1')||'ไม่ระบุ')+' ('+medInfo+')',
-    'ช่วงเวลา: '+timeInfo,
-    'ยาอื่นที่ใช้: '+(meds||'ไม่ระบุ'),
-    'สัญญาณชีพ: '+vitals,
-    'รายละเอียดอาการ/ผลตรวจ: '+(symptoms||val('adrReaction')||'ไม่ระบุ')
-  ];
-  adrInitialLevel=level;
-  adrInitialText='การวิเคราะห์เบื้องต้น ADR\n'+patientInfo.join('\n')+'\nอาการ/สัญญาณที่เลือก:\n'+(selected.join('\n')||'• ยังไม่ได้เลือก')+'\n\nระดับความเร่งด่วน: '+level+'\nแนวทางจัดการเบื้องต้น:\n'+plan.map((x,i)=>(i+1)+'. '+x.replace(/^\d+\)\s*/,'')).join('\n')+'\n\nหมายเหตุ: เป็นข้อเสนอแนะเพื่อช่วยคัดกรอง ต้องยืนยันจากการตรวจผู้ป่วยจริงและแนวทางโรงพยาบาล';
-  const box=$('adrInitialAdvice');
-  if(box){
-    box.className='adr-init-result '+(emergency?'urgent':scar?'high':(pickedMild||pickedGI)?'routine':'');
-    box.textContent='ระดับความเร่งด่วน: '+level+'\n\n'+plan.map((x,i)=>(i+1)+'. '+x.replace(/^\d+\)\s*/,'')).join('\n')+'\n\nข้อมูลที่ใช้ประเมิน: '+(selected.map(x=>x.replace('• ','')).join('; ')||'ยังไม่ได้เลือกสัญญาณอาการ');
-  }
-}
 function updateADR(){
   const dt=formatBEDate($('adrDate')?$('adrDate').value:'');
   const rx=($('adrReaction')&&$('adrReaction').value.trim())||'ไม่ระบุ';
@@ -3184,7 +3035,6 @@ function updateADR(){
   const harmMap={A:'ไม่มีอันตราย (Circumstance)',B:'ไม่ถึงผู้ป่วย',C:'ถึงผู้ป่วย ไม่มีอันตราย',D:'ต้องติดตามเพิ่มเติม',E:'อันตรายชั่วคราว ต้องรักษา',F:'นอน รพ. นานขึ้น',G:'พิการถาวร',H:'ช่วยชีวิต',I:'เสียชีวิต'};
   $('adrHarmLevel').textContent=sev?`Category ${sev} — ${harmMap[sev]||''}`:'ยังไม่ระบุ';
   $('adrSeverityStatus').textContent=sev?`Category ${sev}`:'รอเลือก Category';
-  updateADRInitialAdvice();
   const meEl=getCheckedRadio('adrMedicationError');const meTxt=meEl?meEl.value.toUpperCase():'ไม่ระบุ';
   const meTypes=Array.from(document.querySelectorAll('input[name="adrMEType"]:checked')).map(x=>x.value).join(', ');
   const answerText={yes:'ใช่',no:'ไม่ใช่',unknown:'ไม่ทราบ'};
@@ -3202,7 +3052,7 @@ ADR Type: ${typeTxt}
 `:'')+`Preventability: ${pTxt} [ตอบ ${pAns}/7 ข้อ]
 Medication Error: ${meTxt}${meTypes?' ('+meTypes+')':''}
 NCC MERP Severity: ${sevDescription}
-Initial assessment: ${adrInitialLevel}`;
+`;
   $('adrReport').textContent=`แบบประเมิน Adverse Drug Reaction (ADR)
 วันที่ประเมิน: ${dt}
 ยาที่สงสัย: ${drug}
@@ -3222,7 +3072,7 @@ ${pDetails}
 6. การแพ้ยาซ้ำ: ${val('adrRepeatDrug')||'ไม่ระบุ'}; สาเหตุ: ${repeatReason?repeatReason.value:'ไม่ระบุ'}
 7. การแพ้ยาในกลุ่มเดียวกัน: ยาเดิม ${val('adrCrossPrevious')||'ไม่ระบุ'}; ยาครั้งนี้ ${val('adrCrossCurrent')||'ไม่ระบุ'}
 8. เฝ้าระวัง SJS/TEN: ${val('adrScareDrug')||'ไม่ระบุ'}
-ADR จาก DI: ${val('adrDI')||'ไม่ระบุ'}\n\n${adrInitialText}`;
+ADR จาก DI: ${val('adrDI')||'ไม่ระบุ'}`;
 }
 function copyADRReport(){copyTextWithFeedback($('adrReport').textContent,'adrCopyStatus');}
 function copyADRSummary(){copyTextWithFeedback(adrSummaryText||'ยังไม่มีผลสรุปการประเมิน','adrCopyStatus');}
