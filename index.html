@@ -4487,7 +4487,7 @@ calcPara();
       note:'ข้อมูลคัดกรองและคะแนนที่หน้าเว็บสร้างเป็นเพียงข้อมูลเบื้องต้น ต้องตรวจสอบกับต้นฉบับและเกณฑ์มาตรฐานอีกครั้ง'
     };
   };
-  window.copyADRInsightReport=()=>{update();()=>{update();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(adrxLastReport).then(()=>alert('คัดลอกรายงานแล้ว')).catch(()=>fallbackCopy(adrxLastReport));else fallbackCopy(adrxLastReport);};
+  window.copyADRInsightReport=()=>{update();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(adrxLastReport).then(()=>alert('คัดลอกรายงานแล้ว')).catch(()=>fallbackCopy(adrxLastReport));else fallbackCopy(adrxLastReport);};
   function fallbackCopy(t){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('คัดลอกรายงานแล้ว');}catch(e){alert('ไม่สามารถคัดลอกได้ กรุณาคัดลอกข้อความด้วยตนเอง');}ta.remove();}
   window.resetADRInsight=()=>{
     if(!confirm('ล้างข้อมูลข้อความ ภาพ และผลประเมินทั้งหมดในหน้านี้หรือไม่?'))return;
@@ -4553,6 +4553,7 @@ function updateDataStatus(){
   status.classList.toggle("warning",!raw&&!hasDetails);
 }
 window.copyADRChatPrompt=async function(){
+  updateDataStatus();
   if(typeof window.getADRInsightAIContext!=="function"){
     setStatus("ไม่สามารถอ่านข้อมูล ADR Insight ได้ กรุณารีเฟรชหน้าเว็บแล้วลองใหม่");return;
   }
