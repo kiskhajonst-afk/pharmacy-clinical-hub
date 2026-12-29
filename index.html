@@ -4166,7 +4166,8 @@ calcPara();
     const stop=lineDate(t,/(?:หยุดยา|วันที่หยุด|stop(?:ped)?|discontinued)/i);
     const resolve=lineDate(t,/(?:อาการหาย|ผื่นหาย|เริ่มหาย|resolution|resolved)/i);
     const grab=(re)=>{const m=t.match(re);return m?num(m[1]):null;};
-    const temp=grab(/(?:อุณหภูมิ|temp(?:erature)?|\bT|\bBT)\s*[:=]?\s*(\d{2}(?:\.\d)?)/i);
+    // รองรับรูปแบบที่พบบ่อยในบันทึก เช่น "ไข้ 38.2°C", "BT 38.2" และ "Temperature: 38.2"
+    const temp=grab(/(?:อุณหภูมิ|temp(?:erature)?|febrile|\bBT\b|\bT\b|ไข้)\s*[:=]?\s*(\d{2}(?:\.\d)?)/i);
     const aec=grab(/(?:absolute\s+eosinophils?|AEC|eosinophil\s+count|eos\s+abs)\s*[:=]?\s*([\d,]+(?:\.\d+)?)/i);
     const eosPct=grab(/(?:eosinophils?|eos)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*%/i);
     let neut=grab(/(?:absolute\s+neutrophils?|neutrophil\s+count|ANC|neut\s+abs)\s*[:=]?\s*([\d,]+(?:\.\d+)?)/i);
