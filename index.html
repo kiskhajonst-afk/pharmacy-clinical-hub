@@ -1838,7 +1838,7 @@
               </div>
               <div class="adrx-score-editor adrx-score-editor-wide">
                 <h3>ALDEN · SJS/TEN (คะแนนความเป็นเหตุจากยา)</h3>
-                <div class="adrx-field"><label>ช่วงเวลาจากเริ่มยาถึง index day</label><select id="adrxA_delay"><option value="0">ยังไม่ทราบ / 0</option><option value="3">5–28 วัน (+3)</option><option value="2">29–56 วัน (+2)</option><option value="1">1–4 วัน (+1)</option><option value="-1">&gt;56 วัน (-1)</option><option value="-3">เริ่มยาวันเดียวกัน/หลัง index day (-3)</option></select></div>
+                <div class="adrx-field"><label>ช่วงเวลาจากเริ่มยาถึง index day</label><select id="adrxA_delay"><option value="u">ยังไม่ทราบ (0)</option><option value="3">5–28 วัน (+3)</option><option value="2">29–56 วัน (+2)</option><option value="1">1–4 วัน (+1)</option><option value="-1">&gt;56 วัน (-1)</option><option value="-3">เริ่มยาวันเดียวกัน/หลัง index day (-3)</option></select></div>
                 <div class="adrx-field"><label>การมียาอยู่ในร่างกายในวันเริ่มเกิดอาการ (index day)</label><select id="adrxA_presence"><option value="u">ยังไม่ทราบ (0)</option><option value="0">มีแน่นอน / หยุดภายใน 5 half-lives (0)</option><option value="-1">ไม่น่าอยู่ในร่างกาย (-1)</option><option value="-3">ไม่มีโอกาสอยู่ในร่างกาย (-3)</option></select></div>
                 <div class="adrx-field"><label>ประวัติได้รับยานี้/ยาคล้ายกันมาก่อน</label><select id="adrxA_history"><option value="u">ไม่ทราบ/ไม่เคยได้รับ (0)</option><option value="4">เคยเกิด SJS/TEN จากยาเดียวกัน (+4)</option><option value="2">เคยเกิด SJS/TEN จากยาคล้ายกัน (+2)</option><option value="1">เคยเกิด ADR อื่นจากยาคล้ายกัน (+1)</option><option value="-2">เคยใช้ยานี้โดยไม่เกิดปฏิกิริยา (-2)</option></select></div>
                 <div class="adrx-field"><label>การใช้ยาต่อหลัง index day</label><select id="adrxA_dechallenge"><option value="u">ไม่ทราบ/หยุดยา (0)</option><option value="0">หยุดยา หรือข้อมูลไม่ชัด (0)</option><option value="-2">ใช้ยาต่อโดยไม่เกิดผลกระทบ (-2)</option></select></div>
@@ -4081,7 +4081,7 @@ calcPara();
   let adrxImages=[];
   let adrxLastReport='';
   const adrxSelectIds=[
-    'adrxR_fever','adrxR_nodes','adrxR_eos','adrxR_atyp','adrxR_bsa','adrxR_rash','adrxR_biopsy','adrxR_organs','adrxR_duration','adrxR_exclude',
+    'adrxA_delay','adrxR_fever','adrxR_nodes','adrxR_eos','adrxR_atyp','adrxR_bsa','adrxR_rash','adrxR_biopsy','adrxR_organs','adrxR_duration','adrxR_exclude',
     'adrxE_pust','adrxE_ery','adrxE_dist','adrxE_desq','adrxE_mucosa','adrxE_onset','adrxE_resolution','adrxE_fever','adrxE_neut','adrxE_hist',
     'adrxA_delay','adrxA_delay','adrxA_presence','adrxA_history','adrxA_dechallenge','adrxA_notoriety','adrxA_alternative'
   ];
@@ -4094,7 +4094,7 @@ calcPara();
     let m=String(s).match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
     if(m){let y=+m[1];if(y>2400)y-=543;return validDate(y,+m[2],+m[3]);}
     m=String(s).match(/(\d{1,2})[\/\.\-](\d{1,2})[\/\.\-](\d{2,4})/);
-    if(m){let y=+m[3];if(y<100)y+=2000;if(y>=2400)y-=543;return validDate(y,+m[2],+m[1]);}
+    if(m){let y=+m[3];if(y<100){y=y<=30?2000+y:2500+y;}if(y>=2400)y-=543;return validDate(y,+m[2],+m[1]);}
     return null;
   }
   function validDate(y,m,d){const x=new Date(y,m-1,d);return x.getFullYear()===y&&x.getMonth()===m-1&&x.getDate()===d?x:null;}
@@ -4124,13 +4124,13 @@ calcPara();
     const temp=grab(/(?:อุณหภูมิ|temp(?:erature)?|\bT|\bBT)\s*[:=]?\s*(\d{2}(?:\.\d)?)/i);
     const aec=grab(/(?:absolute\s+eosinophils?|AEC|eosinophil\s+count|eos\s+abs)\s*[:=]?\s*([\d,]+(?:\.\d+)?)/i);
     const eosPct=grab(/(?:eosinophils?|eos)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*%/i);
-    const neut=grab(/(?:absolute\s+neutrophils?|neutrophil\s+count|ANC|neut\s+abs)\s*[:=]?\s*([\d,]+(?:\.\d+)?)/i);
+    let neut=grab(/(?:absolute\\s+neutrophils?|neutrophil\\s+count|ANC|neut\\s+abs)\\s*[:=]?\\s*([\\d,]+(?:\\.\\d+)?)/i);\n    const neutPct=grab(/(?:neutrophil|neut)\\s*[:=]?\\s*(\\d+(?:\\.\\d+)?)\\s*%/i);
     const alt=grab(/(?:ALT|SGPT)\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
     const ast=grab(/(?:AST|SGOT)\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
     const scr=grab(/(?:SCr|serum\s+creatinine|creatinine)\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
     const bsa=grab(/(?:BSA|body\s+surface\s+area|พื้นที่ผื่น)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*%/i);
     const wbc=grab(/(?:WBC|white\s+blood\s+cell)\s*[:=]?\s*([\d,]+(?:\.\d+)?)/i);
-    return {t,low,age,sex,comorb,drug,start,onset,stop,resolve,temp,aec,eosPct,neut,alt,ast,scr,bsa,wbc};
+    if(neut===null&&neutPct!==null&&wbc!==null){const wbcAbs=wbc<100?wbc*1000:wbc;neut=wbcAbs*neutPct/100;}\n    return {t,low,age,sex,comorb,drug,start,onset,stop,resolve,temp,aec,eosPct,neut,neutPct,alt,ast,scr,bsa,wbc};
   }
   function autoPrefill(p){
     if(!val('adrxAge'))$x('adrxAge').value=[p.age?p.age+' ปี':'',p.sex].filter(Boolean).join(' ');
@@ -4145,7 +4145,7 @@ calcPara();
     if(hasNodes)setAuto('adrxR_nodes','y');
     const eosAbs=p.aec;
     if(eosAbs!==null)setAuto('adrxR_eos',eosAbs>=1500?'2':eosAbs>=700?'1':'0');
-    else if(p.eosPct!==null)setAuto('adrxR_eos',p.eosPct>=20?'2':p.eosPct>=10?'1':'0');
+    else if(p.eosPct!==null&&p.wbc!==null&&(p.wbc<4||p.wbc<4000))setAuto('adrxR_eos',p.eosPct>=20?'2':p.eosPct>=10?'1':'0');
     if(hasAny(p.low,['atypical lymphocyte','atypical lymphocytes','atypical lymph','atypical lymphocyte present']))setAuto('adrxR_atyp','y');
     if(p.bsa!==null)setAuto('adrxR_bsa',p.bsa>50?'y':'n');
     const rashFeatures=['facial edema','facial oedema','ใบหน้าบวม','infiltrated','infiltration','ผื่นนูนแทรก','purpura','purpuric','desquamation','ลอกเป็นขุย'];
@@ -4224,7 +4224,7 @@ calcPara();
       let delay=d===null?0:d>=5&&d<=28?3:d>=29&&d<=56?2:d>=1&&d<=4?1:d>56?-1:-3;
       const ids=['adrxA_delay','adrxA_presence','adrxA_history','adrxA_dechallenge','adrxA_notoriety','adrxA_alternative'];
       const vals=ids.map(id=>get(id));
-      const known=vals.filter(v=>v&&v!=='u').length+(d!==null?1:0);
+      const known=vals.filter(v=>v&&v!=='u').length;
       let score=Number(get('adrxA_delay')||delay)||0;
       ['adrxA_presence','adrxA_history','adrxA_dechallenge','adrxA_notoriety'].forEach(id=>{const v=get(id);if(v&&v!=='u')score+=Number(v)||0;});
       if(get('adrxA_alternative')==='y')score-=1;
