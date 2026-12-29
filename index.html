@@ -1720,7 +1720,7 @@
               <div class="adr-field"><label for="adrInitRoute">วิถีทางให้ยา</label><select id="adrInitRoute"><option value="">ไม่ระบุ</option><option>รับประทาน</option><option>ฉีด IV</option><option>ฉีด IM / SC</option><option>ทาภายนอก</option><option>สูดพ่น</option><option>อื่น ๆ</option></select></div>
               <div class="adr-field"><label for="adrInitStart">วันที่เริ่มยา</label><input id="adrInitStart" type="date"></div>
               <div class="adr-field"><label for="adrInitOnset">วันที่เริ่มเกิดอาการ</label><input id="adrInitOnset" type="date"></div>
-              <div class="adr-field"><label for="adrInitTemp">อุณหภูมิ (°C)</label><input id="adrInitTemp" type="number" step="0.1" placeholder="เช่น 38.2"></div>
+              <div class="adr-field"><label for="adrInitTemp">อุณหภูมิสูงสุดระหว่างป่วย (°C)</label><input id="adrInitTemp" type="number" step="0.1" placeholder="เช่น 38.2"></div>
               <div class="adr-field"><label for="adrInitBP">ความดันโลหิต (mmHg)</label><input id="adrInitBP" placeholder="เช่น 110/70"></div>
               <div class="adr-field"><label for="adrInitHR">ชีพจร (ครั้ง/นาที)</label><input id="adrInitHR" type="number" min="0" placeholder="เช่น 90"></div>
               <div class="adr-field"><label for="adrInitSpO2">SpO₂ (%)</label><input id="adrInitSpO2" type="number" min="0" max="100" placeholder="เช่น 98"></div>
@@ -3068,7 +3068,7 @@ function copyToolSummary(){
 window.copyToolSummary=copyToolSummary;
 
 /* ADR Assessment */
-let adrBuilt=false,adrSummaryText='',adrInitialText='',adrInitialLevel='ยังไม่ประเมิน';
+let adrBuilt=false,adrSummaryText='',adrInitialText='',adrInitialLevel='ยังไม่ประเมิน',adrScoreText='',adrScoreSummaryText='',adrTimelineText='';
 const adrTypeQs=[
   '1. เป็นอาการไม่พึงประสงค์ที่อธิบายได้จากฤทธิ์ทางเภสัชวิทยาของยาหรือไม่?',
   '2. เป็นอาการที่สัมพันธ์กับขนาดยา (dose-dependent) หรือไม่?',
@@ -3164,12 +3164,13 @@ function updateADRInitialScoresAndTimeline(){
   });
   const eos=numeric('regiEos'),wbc=numeric('regiWBC'),eosPct=numeric('regiEosPct');
   let eosScore=null,eosDetail='';
-  if(wbc!==null&&wbc<4000&&eosPct!==null){eosScore=eosPct>=20?2:eosPct>=10?1:0;eosDetail='Eosinophil '+eosPct+'% (WBC <4,000): '+(eosScore===2?'≥20% (+2)':eosScore===1?'10–19.9% (+1)':'<10% (0)');}
+  if(wbc!==null&&wbc<4000){if(eosPct!==null){eosScore=eosPct>=20?2:eosPct>=10?1:0;eosDetail='Eosinophil '+eosPct+'% (WBC <4,000): '+(eosScore===2?'≥20% (+2)':eosScore===1?'10–19.9% (+1)':'<10% (0)');}}
   else if(eos!==null){eosScore=eos>=1500?2:eos>=700?1:0;eosDetail='AEC '+eos+'/µL: '+(eosScore===2?'≥1,500 (+2)':eosScore===1?'700–1,499 (+1)':'<700 (0)');}
   if(eosScore!==null)regi.push({n:'Eosinophilia',p:eosScore,d:eosDetail});
-  const res=v('regiResolution');if(res!=='')regi.push({n:'Resolution ≥15 days',p:Number(res),d:Number(res)===0?'อาการคงอยู่นาน ≥15 วัน (0)':'<15 วัน/ยังไม่ทราบ (−1)'});
+  const res=v('regiResolution');let regiPending=false;
+  if(res!==''){if(res==='pending'){regi.push({n:'Resolution ≥15 days',p:-1,d:'ยังติดตามไม่ครบ 15 วัน (−1 ชั่วคราว)'});regiPending=true;}else regi.push({n:'Resolution ≥15 days',p:Number(res),d:Number(res)===0?'อาการคงอยู่นาน ≥15 วัน (0)':'<15 วัน/ไม่ทราบ (−1)'});}
   const other=v('regiOtherCause');if(other!=='')regi.push({n:'Exclusion of alternative causes',p:Number(other),d:Number(other)===1?'ตัดสาเหตุอื่นได้ (+1)':'ยังตัดสาเหตุอื่นไม่ได้ (0)'});
-  const regiTotal=regi.reduce((a,x)=>a+x.p,0),regiComplete=regi.length===10;
+  const regiTotal=regi.reduce((a,x)=>a+x.p,0),regiComplete=regi.length===10&&!regiPending;
   addScore('RegiSCAR (DRESS)',regiTotal,regi.length,10,scoreClass(regiTotal,regiComplete,x=>x<2?'Excluded':x<=3?'Possible':x<=5?'Probable':'Definite'),regi.map(x=>x.n+': '+x.d).join('; '));
   // EuroSCAR: AGEP validation score.
   const euro=[];
@@ -3200,6 +3201,8 @@ function updateADRInitialScoresAndTimeline(){
   const aldTotal=(aldLatency===null?0:aldLatency)+aldValues.reduce((a,x)=>a+(x===null?0:x),0);
   const aldParts=['Latency: '+aldLatencyText].concat(aldIds.map((id,i)=>id+': '+(aldValues[i]===null?'ยังไม่ประเมิน':(aldValues[i]>0?'+':'')+aldValues[i])));
   addScore('ALDEN (SJS/TEN — causality)',aldTotal,aldFilled+(aldLatency===null?0:1),6,scoreClass(aldTotal,aldComplete,x=>x<0?'Very unlikely':x<=1?'Unlikely':x<=3?'Possible':x<=5?'Probable':'Very probable'),aldParts.join('; '));
+  adrScoreText=rows.map(x=>x.name+': '+(x.points>0?'+':'')+x.points+' points; '+x.interpret+' ('+x.answered+'/'+x.total+' criteria)\\n'+(x.detail||'ยังไม่มีข้อมูลเกณฑ์')+(x.extra?'\\n'+x.extra:'')).join('\\n\\n');
+  adrScoreSummaryText=rows.map(x=>x.name+': '+(x.points>0?'+':'')+x.points+' ('+x.interpret+')').join('\\n');
   const scoreBox=$('adrScorePreview');
   if(scoreBox){
     const card=rows.map(x=>'<div class="adr-score-card"><div class="adr-score-card-head">'+x.name+'</div><div class="adr-score-card-result">'+(x.points>0?'+':'')+x.points+' points</div><div><b>'+x.interpret+'</b> · ประเมินแล้ว '+x.answered+'/'+x.total+' ข้อ</div><div class="adr-score-card-detail">'+(x.detail||'ยังไม่มีข้อมูลเกณฑ์')+'</div>'+(x.extra?'<div class="adr-score-card-detail score-warning">'+x.extra+'</div>':'')+'</div>').join('');
@@ -3256,8 +3259,9 @@ function updateADRInitialScoresAndTimeline(){
     addEvent(1,'ติดตามผื่นและอาการระบบ หากมีไข้ ผื่นเจ็บ เยื่อบุพุพอง หายใจลำบาก หรือ organ involvement ให้ประเมิน SCAR/ฉุกเฉินทันที');
     addEvent(3,'ประเมินแนวโน้มผื่นและความจำเป็นในการตรวจเพิ่มเติม/ทบทวนยา');
   }
+  adrTimelineText=timeline.map((x,i)=>(i+1)+'. '+x).join('\\n');
   const tl=$('adrTimelinePreview');
-  if(tl)tl.textContent='Timeline โดยอิงวันที่ที่กรอก (ช่วงเวลาที่พบบ่อยเป็นข้อมูลประกอบ ไม่ใช่การทำนายผลเฉพาะบุคคล)\\n'+timeline.map((x,i)=>(i+1)+'. '+x).join('\\n');
+  if(tl)tl.textContent='Timeline โดยอิงวันที่ที่กรอก (ช่วงเวลาที่พบบ่อยเป็นข้อมูลประกอบ ไม่ใช่การทำนายผลเฉพาะบุคคล)\\n'+adrTimelineText;
 }
 function updateADRInitialAdvice(){
   const get=id=>(($(id)&&$(''+id).value)||'').trim();
@@ -3399,7 +3403,7 @@ ADR Type: ${typeTxt}
 `:'')+`Preventability: ${pTxt} [ตอบ ${pAns}/7 ข้อ]
 Medication Error: ${meTxt}${meTypes?' ('+meTypes+')':''}
 NCC MERP Severity: ${sevDescription}
-Initial assessment: ${adrInitialLevel}`;
+Initial assessment: ${adrInitialLevel}\nPreliminary scores:\n${adrScoreSummaryText||'ยังไม่มีคะแนนที่คำนวณได้'}`;
   $('adrReport').textContent=`แบบประเมิน Adverse Drug Reaction (ADR)
 วันที่ประเมิน: ${dt}
 ยาที่สงสัย: ${drug}
@@ -3419,7 +3423,7 @@ ${pDetails}
 6. การแพ้ยาซ้ำ: ${val('adrRepeatDrug')||'ไม่ระบุ'}; สาเหตุ: ${repeatReason?repeatReason.value:'ไม่ระบุ'}
 7. การแพ้ยาในกลุ่มเดียวกัน: ยาเดิม ${val('adrCrossPrevious')||'ไม่ระบุ'}; ยาครั้งนี้ ${val('adrCrossCurrent')||'ไม่ระบุ'}
 8. เฝ้าระวัง SJS/TEN: ${val('adrScareDrug')||'ไม่ระบุ'}
-ADR จาก DI: ${val('adrDI')||'ไม่ระบุ'}\n\n${adrInitialText}`;
+ADR จาก DI: ${val('adrDI')||'ไม่ระบุ'}\n\n${adrInitialText}\n\nคะแนนคัดกรองเบื้องต้น:\n${adrScoreText||'ยังไม่มีคะแนนที่คำนวณได้'}\n\nTimeline:\n${adrTimelineText||'ยังไม่ได้สร้าง Timeline'}`;
 }
 function copyADRReport(){copyTextWithFeedback($('adrReport').textContent,'adrCopyStatus');}
 function copyADRSummary(){copyTextWithFeedback(adrSummaryText||'ยังไม่มีผลสรุปการประเมิน','adrCopyStatus');}
