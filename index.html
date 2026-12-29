@@ -4545,10 +4545,16 @@ window.copyADRChatPrompt=async function(){
     setStatus("ไม่สามารถอ่านข้อมูล ADR Insight ได้ กรุณารีเฟรชหน้าเว็บแล้วลองใหม่");return;
   }
   const context=window.getADRInsightAIContext();
-  if(!context.originalClinicalText||context.originalClinicalText==="ไม่มีข้อความต้นฉบับ"){
-    const populated=Object.values(context.caseInformation||{}).some(v=>v&&v!=="ไม่ระบุ"&&v!=="ให้ระบบประเมินจากข้อมูล");
-    const hasImages=(context.rashImages?.count||0)>0;
-    if(!populated&&!hasImages){setStatus("ยังไม่มีข้อมูลเคสหรือภาพ กรุณาวางข้อมูลทางคลินิก กรอกข้อมูลผู้ป่วย หรือแนบภาพก่อน");return;}
+  const hasClinicalText=!!(context.clinicalInformationAsEntered&&context.clinicalInformationAsEntered!=="ไม่มีข้อความต้นฉบับ");
+  const enteredValues=[
+    ...Object.values(context.patientAndExposure||{}),
+    ...Object.values(context.datesEntered||{}),
+    context.additionalEventsAsEntered
+  ];
+  const populated=enteredValues.some(v=>v&&v!=="ไม่ระบุ"&&v!=="ไม่มีข้อมูลเพิ่มเติม");
+  const hasImages=(context.rashImages?.count||0)>0;
+  if(!hasClinicalText&&!populated&&!hasImages){
+    setStatus("ยังไม่มีข้อมูลเคสหรือภาพ กรุณาวางข้อมูลทางคลินิก กรอกข้อมูลผู้ป่วย หรือแนบภาพก่อน");return;
   }
   const contextText=JSON.stringify(context,null,2);
   lastGeneratedPrompt=`บทบาท:
