@@ -4283,11 +4283,12 @@ calcPara();
   }
   function renderSummary(p,ph,sc){
     const drug=val('adrxDrug')||'ไม่ระบุ';
+    const caseId=val('adrxPatient')||'ไม่ระบุ';
     const age=val('adrxAge')||'ไม่ระบุ';
     const com=val('adrxComorbids')||'ไม่ระบุ';
     const delay=p.start&&p.onset?dayDiff(p.start,p.onset)+' วัน':'ยังคำนวณไม่ได้';
     const names={anaphylaxis:'Immediate reaction / Anaphylaxis',dress:'สงสัย DRESS',agep:'สงสัย AGEP',sjsten:'สงสัย SJS/TEN',mpe:'Maculopapular eruption',other:'ยังไม่ชัดเจน'};
-    $x('adrxPatientSummary').textContent='อายุ/เพศ: '+age+'\nโรคประจำตัว/การวินิจฉัย: '+com+'\nยาที่สงสัย: '+drug+'\nรูปแบบ ADR ที่ระบบคัดกรองได้: '+names[ph]+'\nระยะเวลาจากเริ่มยาถึงเริ่มอาการ: '+delay+'\nจำนวนภาพประกอบ: '+adrxImages.length+' ภาพ\n\nข้อมูลต้นฉบับที่วาง: '+(p.t.trim()?p.t.trim().slice(0,2200):'ยังไม่มีข้อมูล');
+    $x('adrxPatientSummary').textContent='รหัสเคส: '+caseId+'\nอายุ/เพศ: '+age+'\nโรคประจำตัว/การวินิจฉัย: '+com+'\nยาที่สงสัย: '+drug+'\nรูปแบบ ADR ที่ระบบคัดกรองได้: '+names[ph]+'\nระยะเวลาจากเริ่มยาถึงเริ่มอาการ: '+delay+'\nจำนวนภาพประกอบ: '+adrxImages.length+' ภาพ\n\nข้อมูลต้นฉบับที่วาง: '+(p.t.trim()?p.t.trim().slice(0,2200):'ยังไม่มีข้อมูล');
     const symptom=[];
     if(hasAny(p.low,['คัน','pruritus','itch','urticaria','ลมพิษ']))symptom.push('คัน / ลมพิษ');
     if(hasAny(p.low,['ปวดผิว','skin pain','เจ็บผิว']))symptom.push('ปวด/เจ็บผิวหนัง');
@@ -4303,7 +4304,6 @@ calcPara();
     const oLines=[];
     if(p.temp!==null)oLines.push('• Temperature: '+p.temp+' °C');
     if(p.wbc!==null)oLines.push('• WBC: '+p.wbc);
-    if(p.temp!==null)oLines.push('• Temperature: '+p.temp+' °C');
     if(p.bsa!==null)oLines.push('• BSA ของผื่น: '+p.bsa+'%');
     if(p.aec!==null)oLines.push('• Absolute eosinophil count: '+p.aec);
     if(p.eosPct!==null)oLines.push('• Eosinophil: '+p.eosPct+'%');
@@ -4311,7 +4311,7 @@ calcPara();
     if(p.alt!==null)oLines.push('• ALT: '+p.alt+' U/L');
     if(p.ast!==null)oLines.push('• AST: '+p.ast+' U/L');
     if(p.scr!==null)oLines.push('• SCr: '+p.scr);
-    const rashLines=p.t.split(/\n/).filter(line=>/(ผื่น|rash|erythema|pustule|ตุ่มหนอง|ตุ่มน้ำ|desquamation|ลอก)/i.test(line));
+    const rashLines=p.t.split(/\n/).filter(line=>/(ผื่นแดง|ผื่นคัน|ลักษณะผื่น|rash|erythema|pustule|ตุ่มหนอง|ตุ่มน้ำ|blister|desquamation|ลอก|maculopapular|morbilliform)/i.test(line));
     if(rashLines.length)oLines.push('• ลักษณะผื่นตามบันทึก: '+rashLines.slice(0,5).join(' / '));
     if(hasAny(p.low,['ตุ่มน้ำพอง','blister','vesicle']))oLines.push('• พบการกล่าวถึงตุ่มน้ำพอง/vesicle');
     if(hasAny(p.low,['pustule','ตุ่มหนอง']))oLines.push('• พบการกล่าวถึง pustules');
@@ -4377,7 +4377,7 @@ calcPara();
     if($x('adrxCharCount'))$x('adrxCharCount').textContent=count.toLocaleString('th-TH')+' ตัวอักษร';
     adrxLastReport=
       'รายงานวิเคราะห์ ADR เบื้องต้น\n'+
-      'ผู้ป่วย: '+(val('adrxAge')||'ไม่ระบุ')+'\nโรคประจำตัว: '+(val('adrxComorbids')||'ไม่ระบุ')+'\nยาที่สงสัย: '+(val('adrxDrug')||'ไม่ระบุ')+'\n'+
+      'รหัสเคส: '+(val('adrxPatient')||'ไม่ระบุ')+'\nผู้ป่วย: '+(val('adrxAge')||'ไม่ระบุ')+'\nโรคประจำตัว: '+(val('adrxComorbids')||'ไม่ระบุ')+'\nยาที่สงสัย: '+(val('adrxDrug')||'ไม่ระบุ')+'\n'+
       '\nSUBJECTIVE DATA\n'+$x('adrxSubjective').textContent+'\n\nOBJECTIVE DATA\n'+$x('adrxObjective').textContent+
       '\n\nASSESSMENT\n'+tri.report+
       '\n\nPRELIMINARY SCORES\nRegiSCAR: '+sc.regi.score+' ('+sc.regi.label+'), known '+sc.regi.known+'/'+sc.regi.total+
