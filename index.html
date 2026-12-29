@@ -1757,47 +1757,76 @@
           <div>
             <div class="eyebrow">ADR CLINICAL WORKUP</div>
             <h1 class="heading">วิเคราะห์ ADR เบื้องต้น</h1>
-            <p class="sub">วางบันทึกผู้ป่วยหรือข้อมูลจากเวชระเบียน เพื่อจัดระเบียบข้อมูล ประเมินสัญญาณอันตราย คำนวณคะแนนคัดกรองเบื้องต้น และสร้าง Timeline</p>
+            <p class="sub">เริ่มจากสกัดข้อมูลเวชระเบียนด้วย ChatGPT แล้วนำ JSON กลับเข้าระบบ เพื่อตรวจสอบข้อมูลผู้ป่วย ประเมิน ADR และทบทวน Timeline ตามลำดับ</p>
           </div>
           <button class="btn" onclick="go('assess')">← กลับเมนูแบบประเมิน</button>
         </div>
 
-        <section class="adrx-panel adrx-input-panel">
-          <div class="adrx-section-title"><span class="adrx-number">0</span><div><h2>ข้อมูลต้นฉบับสำหรับอ้างอิงในหน้าเว็บ (ไม่บังคับ)</h2><p>สามารถเก็บข้อความเคสไว้ในหน้านี้เพื่อประกอบการทบทวนได้ แต่ขั้นตอนสกัดข้อมูลต้องนำ Prompt ไปวางใน ChatGPT แล้วส่งข้อมูลเคส/ภาพให้ ChatGPT แยกต่างหาก</p></div></div>
-          <textarea id="adrxRaw" class="adrx-raw" rows="9" placeholder="วางหรือเก็บข้อมูลต้นฉบับไว้ในหน้านี้ได้ (ไม่จำเป็นต่อการสร้าง Prompt) — ข้อมูลที่จะให้ ChatGPT สกัด ต้องนำไปวางในแชต ChatGPT ด้วยตนเอง"></textarea>
-          <div class="adrx-input-meta"><span>ข้อมูลในช่องนี้ไม่ถูกแนบไปกับ Prompt โดยอัตโนมัติ</span><span id="adrxCharCount">0 ตัวอักษร</span></div>
-          <div class="adrx-drop" id="adrxDrop" tabindex="0" role="button" aria-label="วางหรือเพิ่มภาพประกอบ">
-            <div class="adrx-drop-icon">▧</div>
-            <b>ภาพประกอบในหน้าเว็บ (ต้องแนบซ้ำใน ChatGPT)</b>
-            <span>รองรับ JPG, PNG, WEBP · แสดงภาพเพื่อประกอบการทบทวนเท่านั้น สามารถส่งภาพให้ AI วิเคราะห์ได้เมื่อกำหนด Worker URL และกดปุ่ม AI ด้านล่าง</span>
-            <label class="btn adrx-file-btn">เลือกภาพจากอุปกรณ์<input id="adrxFiles" type="file" accept="image/*" multiple hidden></label>
-          </div>
-          <div id="adrxImageList" class="adrx-image-list"></div>
-          <div class="adrx-actions">
-            <button class="btn primary" onclick="updateADRInsight()">วิเคราะห์ / อัปเดตผล</button>
-            <button class="btn" onclick="copyADRInsightReport()">คัดลอกรายงานวิเคราะห์</button>
-            <button class="btn" onclick="resetADRInsight()">ล้างข้อมูล</button>
-          </div>
-          <p class="adrx-privacy">ความเป็นส่วนตัว: ก่อนกด AI ข้อความและภาพอยู่ในหน่วยความจำของหน้าเว็บ เมื่อกด AI ข้อมูลที่เลือกจะถูกส่งไปยัง Worker และ OpenAI เพื่อวิเคราะห์; ข้อมูลในหน้าเว็บหายเมื่อปิด/รีเฟรช</p>
-        </section>
+        
+<section class="adrx-panel" id="adrxAiPanel">
+  <div class="adrx-section-title">
+    <span class="adrx-number">AI</span>
+    <div><h2>ขั้นตอนที่ 1 · สกัดข้อมูลจากเวชระเบียนด้วย ChatGPT</h2><p>คัดลอก Prompt ไปวางใน ChatGPT พร้อมข้อมูลเวชระเบียนและภาพประกอบ เพื่อให้ได้ข้อมูลรูปแบบ JSON สำหรับนำกลับมาตรวจสอบในเว็บ</p></div>
+  </div>
+  <div class="adrx-chat-steps">
+    <div class="adrx-chat-step"><b>1. คัดลอก Prompt</b><span>กดปุ่มคัดลอก Prompt แล้วเปิด ChatGPT</span></div>
+    <div class="adrx-chat-step"><b>2. ส่งข้อมูลเคสให้ ChatGPT</b><span>วาง Prompt ตามด้วยข้อมูลเวชระเบียนที่ลบข้อมูลระบุตัวบุคคลแล้ว และแนบภาพประกอบในแชตเดียวกัน</span></div>
+    <div class="adrx-chat-step"><b>3. รับผลลัพธ์ JSON</b><span>ให้ ChatGPT สกัดข้อมูลตามรูปแบบที่กำหนด แล้วคัดลอก JSON ทั้งชุดกลับมา</span></div>
+  </div>
+  <div id="adrxChatDataStatus" class="adrx-chat-data" role="status" aria-live="polite">กำลังตรวจสอบข้อมูลในหน้า ADR Insight…</div>
+  <div class="adrx-actions">
+    <button class="btn primary" id="adrxAiRun" type="button" onclick="copyADRChatPrompt()">คัดลอก Prompt สำหรับสกัดข้อมูล</button>
+    <button class="btn" type="button" onclick="openADRChatGPT()">เปิด ChatGPT ในแท็บใหม่</button>
+  </div>
+  <div id="adrxAiStatus" class="adrx-privacy" role="status" aria-live="polite">เมื่อสร้าง Prompt แล้ว จะมีข้อความให้วางใน ChatGPT</div>
+  <details class="adrx-details" open>
+    <summary>ตรวจสอบ Prompt ที่จะส่ง</summary>
+    <div class="adrx-field" style="margin-top:10px">
+      <label for="adrxChatPromptPreview">Prompt มาตรฐานสำหรับสกัดข้อมูล (นำไปวางใน ChatGPT ก่อนส่งข้อมูลเคส)</label>
+      <textarea id="adrxChatPromptPreview" rows="12" readonly placeholder="กด “คัดลอก Prompt สำหรับสกัดข้อมูล” เพื่อสร้าง Prompt มาตรฐาน"></textarea>
+    </div>
+    <div class="adrx-privacy">ตรวจทานและลบข้อมูลระบุตัวบุคคลก่อนนำ Prompt ไปวางใน ChatGPT</div>
+  </details>
+  <div class="adrx-section-title" style="margin-top:18px">
+    <span class="adrx-number">2</span>
+    <div><h2>ขั้นตอนที่ 2 · นำผลลัพธ์ JSON กลับเข้าเว็บ</h2><p>วาง JSON ที่ได้จาก ChatGPT แล้วนำเข้าเพื่อเติมข้อมูลในแบบประเมิน</p></div>
+  </div>
+  <div class="adrx-field" style="margin-top:14px">
+    <label for="adrxAiOutput">ผลลัพธ์ JSON จาก ChatGPT</label>
+    <textarea id="adrxAiOutput" rows="14" placeholder="วาง JSON ที่ ChatGPT ส่งกลับมา โดยคัดลอกตั้งแต่ { ตัวแรกจนถึง } ตัวสุดท้าย"></textarea>
+  </div>
+  <div class="adrx-actions">
+    <button class="btn primary" type="button" onclick="importADRExtractedData()">นำเข้า JSON และเติมแบบประเมิน</button>
+    <button class="btn" type="button" onclick="clearADRaiResult()">ล้างผลลัพธ์</button>
+  </div>
+  <div id="adrxImportStatus" class="adrx-chat-data" role="status" aria-live="polite">หลังนำเข้าแล้ว โปรดตรวจสอบข้อมูลและยืนยันคำตอบทุกข้อก่อนใช้คะแนน</div>
+  <p class="adrx-warning"><b>ข้อจำกัดและความปลอดภัย:</b> เว็บจะไม่ส่งข้อมูลหรือภาพไป ChatGPT เอง และไม่สามารถดึงคำตอบกลับมาอัตโนมัติได้ ต้องคัดลอกข้อมูลเคสไปวางใน ChatGPT ด้วยตนเอง และแนบภาพในแชต ChatGPT ใหม่ ให้ลบชื่อ-นามสกุล HN เลขบัตรประชาชน ใบหน้า และข้อมูลระบุตัวบุคคล รวมถึงปฏิบัติตามนโยบาย/การอนุญาตของหน่วยงาน ผลวิเคราะห์ต้องตรวจสอบกับข้อมูลผู้ป่วยจริงและแนวทางที่เกี่ยวข้องก่อนใช้ตัดสินใจทางคลินิก</p>
+  <p class="adrx-privacy">ไม่มีค่าใช้จ่าย OpenAI API เพิ่มเติม แต่การใช้งานยังอยู่ภายใต้ข้อจำกัดการใช้งานของบัญชี ChatGPT</p>
+</section>
+<div hidden aria-hidden="true">
+  <textarea id="adrxRaw" class="adrx-raw"></textarea>
+  <div id="adrxCharCount"></div>
+  <div id="adrxImageList"></div>
+  <input id="adrxFiles" type="file" accept="image/*" multiple>
+</div>
 
         <div class="adrx-grid">
           <section class="adrx-panel">
-            <div class="adrx-section-title"><span class="adrx-number">1</span><div><h2>สรุปข้อมูลผู้ป่วย</h2><p>ข้อมูลที่ระบบตรวจจับได้จากข้อความที่วาง สามารถแก้ไขรายละเอียดสำคัญได้</p></div></div>
+            <div class="adrx-section-title"><span class="adrx-number">3</span><div><h2>ขั้นตอนที่ 3 · ตรวจสอบข้อมูลผู้ป่วย</h2><p>ตรวจสอบข้อมูลที่ ChatGPT สกัดและนำเข้า โดยแก้ไขให้ตรงกับเวชระเบียนก่อนประเมิน</p></div></div>
             <div class="adrx-edit-grid">
               <div class="adrx-field"><label for="adrxPatient">รหัสเคส (ไม่ใส่ชื่อ/HN)</label><input id="adrxPatient" placeholder="ไม่จำเป็นต้องใส่ข้อมูลระบุตัวบุคคล"></div>
               <div class="adrx-field"><label for="adrxAge">อายุ / เพศ</label><input id="adrxAge" placeholder="เช่น 41 ปี หญิง"></div>
               <div class="adrx-field adrx-span"><label for="adrxComorbids">โรคประจำตัว / การวินิจฉัยปัจจุบัน</label><input id="adrxComorbids" placeholder="เช่น CKD, DM, infection"></div>
               <div class="adrx-field adrx-span"><label for="adrxDrug">ยาที่สงสัย / ยาที่เริ่มใหม่</label><input id="adrxDrug" placeholder="ชื่อยา ขนาดยา และวิธีใช้"></div>
             </div>
-            <div class="adrx-summary" id="adrxPatientSummary">รอข้อมูลผู้ป่วย — วางข้อความในช่องด้านบนเพื่อเริ่มวิเคราะห์</div>
+            <div class="adrx-summary" id="adrxPatientSummary">รอข้อมูลผู้ป่วย — ทำขั้นตอนที่ 1 และ 2 เพื่อนำเข้า JSON ก่อน</div>
           </section>
 
           <section class="adrx-panel">
-            <div class="adrx-section-title"><span class="adrx-number">2</span><div><h2>Subjective data และ Objective data</h2><p>แยกอาการที่ผู้ป่วยรายงานออกจากสิ่งตรวจพบและผลตรวจ</p></div></div>
+            <div class="adrx-section-title"><span class="adrx-number">4</span><div><h2>ขั้นตอนที่ 4 · ตรวจสอบอาการและผลตรวจ</h2><p>ทบทวน Subjective data, Objective data และรูปแบบ ADR ที่สงสัย ก่อนเลือกเกณฑ์ประเมิน</p></div></div>
             <div class="adrx-so-grid">
-              <div><h3><span class="adrx-so-dot subjective"></span>Subjective data</h3><div id="adrxSubjective" class="adrx-data-box">ยังไม่พบข้อมูลอาการจากข้อความ</div></div>
-              <div><h3><span class="adrx-so-dot objective"></span>Objective data</h3><div id="adrxObjective" class="adrx-data-box">ยังไม่พบข้อมูลตรวจร่างกายหรือผลตรวจ</div></div>
+              <div><h3><span class="adrx-so-dot subjective"></span>Subjective data</h3><div id="adrxSubjective" class="adrx-data-box">ยังไม่มีข้อมูลอาการ — กรุณานำเข้า JSON ก่อน</div></div>
+              <div><h3><span class="adrx-so-dot objective"></span>Objective data</h3><div id="adrxObjective" class="adrx-data-box">ยังไม่มีข้อมูลตรวจร่างกายหรือผลตรวจ — กรุณานำเข้า JSON ก่อน</div></div>
             </div>
             <div class="adrx-field adrx-top-gap"><label for="adrxPhenotype">รูปแบบ ADR ที่สงสัยมากที่สุด (ปรับได้)</label>
               <select id="adrxPhenotype">
@@ -1814,8 +1843,8 @@
         </div>
 
         <section class="adrx-panel">
-          <div class="adrx-section-title"><span class="adrx-number">3</span><div><h2>การวิเคราะห์และประเมิน ADR เบื้องต้น</h2><p>คัดกรองรูปแบบอาการ ระดับความเร่งด่วน และคำนวณคะแนนที่เกี่ยวข้องจากข้อมูลที่มี</p></div></div>
-          <div id="adrxTriage" class="adrx-triage">ยังไม่มีข้อมูลเพียงพอสำหรับการประเมิน — กรุณาวางข้อมูลผู้ป่วย</div>
+          <div class="adrx-section-title"><span class="adrx-number">5</span><div><h2>ขั้นตอนที่ 5 · ประเมินและยืนยันเกณฑ์คะแนน</h2><p>ตรวจสอบ phenotype และยืนยันคำตอบ RegiSCAR, EuroSCAR หรือ ALDEN จากหลักฐานจริงก่อนอ่านผลคะแนน</p></div></div>
+          <div id="adrxTriage" class="adrx-triage">ยังไม่มีข้อมูลเพียงพอสำหรับการประเมิน — กรุณานำเข้า JSON และตรวจสอบข้อมูลก่อน</div>
           <div id="adrxScoreCards" class="adrx-score-grid"></div>
           <details class="adrx-details">
             <summary>ตรวจสอบ / แก้ไขเกณฑ์คะแนนด้วยตนเอง (กรณีข้อมูลจากข้อความไม่ครบ)</summary>
@@ -1863,7 +1892,7 @@
         </section>
 
         <section class="adrx-panel">
-          <div class="adrx-section-title"><span class="adrx-number">4</span><div><h2>Timeline การได้รับยาและการเกิด ADR</h2><p>สร้างเส้นเวลาจากวันที่ที่ระบบจับได้และข้อมูลที่แก้ไขเพิ่มเติม</p></div></div>
+          <div class="adrx-section-title"><span class="adrx-number">6</span><div><h2>ขั้นตอนที่ 6 · ตรวจสอบ Timeline</h2><p>ตรวจสอบวันที่เริ่มยา วันที่เริ่มอาการ วันที่หยุดยา และการเปลี่ยนแปลงของอาการ</p></div></div>
           <div class="adrx-timeline-controls">
             <div class="adrx-field"><label for="adrxStartDate">วันที่เริ่มยา</label><input id="adrxStartDate" type="date"></div>
             <div class="adrx-field"><label for="adrxOnsetDate">วันที่เริ่มมีอาการ (Index day)</label><input id="adrxOnsetDate" type="date"></div>
@@ -1881,42 +1910,7 @@
           <a href="https://pubmed.ncbi.nlm.nih.gov/20375998/" target="_blank" rel="noopener">ALDEN original study</a> ·
           <a href="https://www.kodarc.org/en/drugallergy/dress" target="_blank" rel="noopener">RegiSCAR / DRESS</a>
         </div>
-<section class="adrx-panel" id="adrxAiPanel">
-  <div class="adrx-section-title">
-    <span class="adrx-number">AI</span>
-    <div><h2>ขั้นตอนที่ 1 · สกัดข้อมูลเคสด้วย ChatGPT</h2><p>ให้ ChatGPT แปลงข้อมูลเวชระเบียนเป็นชุดข้อมูลมาตรฐาน ก่อนนำกลับมาให้เว็บประเมิน</p></div>
-  </div>
-  <div class="adrx-chat-steps">
-    <div class="adrx-chat-step"><b>1. ส่งข้อมูลเคสให้ ChatGPT</b><span>คัดลอก Prompt ด้านล่าง แล้วเปิด ChatGPT วาง Prompt ตามด้วยข้อมูลเวชระเบียนและแนบภาพที่เกี่ยวข้อง</span></div>
-    <div class="adrx-chat-step"><b>2. สกัดข้อมูลเป็น JSON</b><span>ChatGPT จะจัดข้อมูลให้อยู่ในรูปแบบมาตรฐานตามโครงสร้างที่เว็บกำหนด โดยแยกข้อมูลที่พบ ไม่พบ และไม่ทราบ</span></div>
-    <div class="adrx-chat-step"><b>3. นำข้อมูลกลับเข้าเว็บ</b><span>คัดลอก JSON ทั้งชุดมาวาง กดนำเข้าข้อมูล แล้วตรวจสอบ/แก้ไขทุกข้อก่อนคำนวณคะแนน</span></div>
-  </div>
-  <div id="adrxChatDataStatus" class="adrx-chat-data" role="status" aria-live="polite">กำลังตรวจสอบข้อมูลในหน้า ADR Insight…</div>
-  <div class="adrx-actions">
-    <button class="btn primary" id="adrxAiRun" type="button" onclick="copyADRChatPrompt()">คัดลอก Prompt สำหรับสกัดข้อมูล</button>
-    <button class="btn" type="button" onclick="openADRChatGPT()">เปิด ChatGPT ในแท็บใหม่</button>
-  </div>
-  <div id="adrxAiStatus" class="adrx-privacy" role="status" aria-live="polite">เมื่อสร้าง Prompt แล้ว จะมีข้อความให้วางใน ChatGPT</div>
-  <details class="adrx-details" open>
-    <summary>ตรวจสอบ Prompt ที่จะส่ง</summary>
-    <div class="adrx-field" style="margin-top:10px">
-      <label for="adrxChatPromptPreview">Prompt มาตรฐานสำหรับสกัดข้อมูล (นำไปวางใน ChatGPT ก่อนส่งข้อมูลเคส)</label>
-      <textarea id="adrxChatPromptPreview" rows="12" readonly placeholder="กด “คัดลอก Prompt สำหรับสกัดข้อมูล” เพื่อสร้าง Prompt มาตรฐาน"></textarea>
-    </div>
-    <div class="adrx-privacy">ตรวจทานและลบข้อมูลระบุตัวบุคคลก่อนนำ Prompt ไปวางใน ChatGPT</div>
-  </details>
-  <div class="adrx-field" style="margin-top:14px">
-    <label for="adrxAiOutput">ผลลัพธ์ JSON จาก ChatGPT</label>
-    <textarea id="adrxAiOutput" rows="14" placeholder="วาง JSON ที่ ChatGPT ส่งกลับมา โดยคัดลอกตั้งแต่ { ตัวแรกจนถึง } ตัวสุดท้าย"></textarea>
-  </div>
-  <div class="adrx-actions">
-    <button class="btn primary" type="button" onclick="importADRExtractedData()">นำเข้าข้อมูลและเติมแบบประเมิน</button>
-    <button class="btn" type="button" onclick="clearADRaiResult()">ล้างผลลัพธ์</button>
-  </div>
-  <div id="adrxImportStatus" class="adrx-chat-data" role="status" aria-live="polite">หลังนำเข้าแล้ว โปรดตรวจสอบข้อมูลและยืนยันคำตอบทุกข้อก่อนใช้คะแนน</div>
-  <p class="adrx-warning"><b>ข้อจำกัดและความปลอดภัย:</b> เว็บจะไม่ส่งข้อมูลหรือภาพไป ChatGPT เอง และไม่สามารถดึงคำตอบกลับมาอัตโนมัติได้ ต้องคัดลอกข้อมูลเคสไปวางใน ChatGPT ด้วยตนเอง และแนบภาพในแชต ChatGPT ใหม่ ให้ลบชื่อ-นามสกุล HN เลขบัตรประชาชน ใบหน้า และข้อมูลระบุตัวบุคคล รวมถึงปฏิบัติตามนโยบาย/การอนุญาตของหน่วยงาน ผลวิเคราะห์ต้องตรวจสอบกับข้อมูลผู้ป่วยจริงและแนวทางที่เกี่ยวข้องก่อนใช้ตัดสินใจทางคลินิก</p>
-  <p class="adrx-privacy">ไม่มีค่าใช้จ่าย OpenAI API เพิ่มเติม แต่การใช้งานยังอยู่ภายใต้ข้อจำกัดการใช้งานของบัญชี ChatGPT</p>
-</section>
+
       </section>
 
       <section id="adrAssessment" class="page">
@@ -4524,11 +4518,7 @@ const copyText=async text=>{
   box.style.position="fixed";box.style.opacity="0";document.body.appendChild(box);box.select();
   let ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}box.remove();return ok;
 };
-window.copyADRChatPrompt=async function(){
-  const source=(el("adrxRaw")?.value||"").trim();
-  const images=typeof window.getADRInsightImageFiles==="function"?window.getADRInsightImageFiles().length:0;
-  if(!source){setStatus("กรุณาเตรียมข้อมูลเคสไว้ในช่องข้อมูลทางคลินิกก่อน หรือคัดลอก Prompt ไปใช้กับข้อมูลจากแหล่งอื่น");}
-  lastGeneratedPrompt=`บทบาท:
+const buildADRChatPrompt=()=>`บทบาท:
 คุณเป็นผู้ช่วยสกัดและจัดโครงสร้างข้อมูลทางคลินิกสำหรับเภสัชกรที่ประเมิน Adverse Drug Reaction (ADR) ในโรงพยาบาลไทย
 
 วัตถุประสงค์:
@@ -4657,13 +4647,21 @@ window.copyADRChatPrompt=async function(){
 - "adrxR_exclude" ให้ "y" เฉพาะเมื่อมีการตรวจแยกสาเหตุอื่นอย่างเหมาะสมและไม่พบสาเหตุสนับสนุน ไม่ใช่เพียงไม่มีข้อมูล
 
 ข้อมูลเคส:
-ผู้ใช้จะวางข้อมูลเวชระเบียนและแนบภาพหลัง Prompt นี้ โปรดรอรับข้อมูลทั้งหมดก่อนสกัดข้อมูล
-`;
-  const preview=el("adrxChatPromptPreview");if(preview)preview.value=lastGeneratedPrompt;
-  if(el("adrxChatDataStatus"))el("adrxChatDataStatus").textContent="Prompt นี้เป็นแม่แบบสกัดข้อมูล ยังไม่ได้แนบข้อมูลเคสหรือภาพ · ให้วางข้อมูลต้นฉบับและแนบภาพใน ChatGPT ด้วยตนเอง";
-  try{const copied=await copyText(lastGeneratedPrompt);setStatus(copied?"คัดลอก Prompt แล้ว · เปิด ChatGPT วาง Prompt จากนั้นวางข้อมูลเคสและแนบภาพ":"สร้าง Prompt แล้ว แต่คัดลอกไม่สำเร็จ กรุณาคัดลอกจากช่อง Prompt");}
+ผู้ใช้จะวางข้อมูลเวชระเบียนและแนบภาพหลัง Prompt นี้ โปรดรอรับข้อมูลทั้งหมดก่อนสกัดข้อมูล`;
+const prepareADRChatPrompt=()=>{
+  lastGeneratedPrompt=buildADRChatPrompt();
+  const preview=el("adrxChatPromptPreview");
+  if(preview)preview.value=lastGeneratedPrompt;
+  return lastGeneratedPrompt;
+};
+window.copyADRChatPrompt=async function(){
+  const prompt=prepareADRChatPrompt();
+  if(el("adrxChatDataStatus"))el("adrxChatDataStatus").textContent="Prompt เป็นแม่แบบสำหรับสกัดข้อมูล · ต้องวางข้อมูลเวชระเบียนและแนบภาพใน ChatGPT ด้วยตนเอง";
+  try{const copied=await copyText(prompt);setStatus(copied?"คัดลอก Prompt แล้ว · เปิด ChatGPT วาง Prompt ตามด้วยข้อมูลเคสและแนบภาพ":"สร้าง Prompt แล้ว แต่คัดลอกไม่สำเร็จ กรุณาคัดลอกจากช่อง Prompt");}
   catch(e){setStatus("สร้าง Prompt แล้ว แต่คัดลอกไม่สำเร็จ กรุณาคัดลอกจากช่อง Prompt");}
 };
+document.addEventListener("DOMContentLoaded",()=>{prepareADRChatPrompt();});
+
 window.openADRChatGPT=function(){
   const w=window.open("https://chatgpt.com/","_blank","noopener,noreferrer");
   if(!w)setStatus("เปิด ChatGPT ไม่สำเร็จ กรุณาเปิด https://chatgpt.com/ ด้วยตนเอง");
