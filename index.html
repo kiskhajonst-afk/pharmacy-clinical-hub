@@ -171,6 +171,14 @@
 .adrx-score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:11px}
 .adrx-score-card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfdff;min-width:0}
 .adrx-score-card h3{font-size:12px;color:var(--navy);margin:0 0 5px}.adrx-score-value{font-size:23px;font-weight:800;color:var(--navy)}.adrx-score-label{font-size:11px;font-weight:750;color:var(--teal);margin:3px 0}.adrx-score-foot{font-size:10px;line-height:1.45;color:var(--muted);margin-top:6px}
+.adrx-score-interpretation{font-size:10px;font-weight:750;color:var(--navy);margin-top:9px;padding:7px 8px;border-radius:7px;background:#f1f6f9}
+.adrx-score-band-title{font-size:10px;font-weight:750;color:var(--muted);margin:9px 0 4px}
+.adrx-score-bands{display:grid;gap:3px}
+.adrx-score-band{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:4px 6px;border-radius:5px;font-size:10px;line-height:1.4;color:var(--muted)}
+.adrx-score-band span:first-child{font-weight:750;color:var(--ink);white-space:nowrap}
+.adrx-score-band.active{background:#e8f1f6;color:var(--navy);font-weight:750;outline:1px solid #c9dce7}
+.adrx-score-band.active span:first-child{color:var(--navy)}
+
 .adrx-details{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafcfd}
 .adrx-details summary{font-size:12px;font-weight:750;color:var(--navy);cursor:pointer}
 .adrx-score-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px}
@@ -185,6 +193,9 @@
 .adrx-timeline-item:before{content:"";position:absolute;left:-19px;top:4px;width:11px;height:11px;border-radius:50%;background:#3979a5;border:2px solid #e6f0f6;box-shadow:0 0 0 1px #9ab8ca}
 .adrx-timeline-item.start:before{background:#258477}.adrx-timeline-item.onset:before{background:#d97706}.adrx-timeline-item.stop:before{background:#dc2626}.adrx-timeline-item.assessment:before{background:#64748b}
 .adrx-timeline-date{font-size:11px;font-weight:800;color:var(--navy)}.adrx-timeline-label{font-size:12px;color:var(--ink);margin-top:2px;line-height:1.5}.adrx-timeline-source{font-size:10px;color:var(--muted)}
+.adrx-timeline-events{display:grid;gap:5px}
+.adrx-timeline-event+.adrx-timeline-event{border-top:1px solid #e7edf2;padding-top:5px}
+
 .adrx-empty{font-size:12px;color:var(--muted);padding:12px;background:#f8fafc;border-radius:8px}
 .adrx-reference{font-size:11px;line-height:1.6;color:var(--muted);margin:12px 2px}.adrx-reference a{color:var(--blue);font-weight:650}
 @media(max-width:850px){.adrx-grid{grid-template-columns:1fr}.adrx-score-grid{grid-template-columns:1fr}.adrx-timeline-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -4381,12 +4392,44 @@ calcPara();
     $x('adrxObjective').textContent=oLines.join('\n');
   }
   function renderScores(sc){
-    const card=(title,v,label,known,total,foot)=>'<div class="adrx-score-card"><h3>'+title+'</h3><div class="adrx-score-value">'+v+'</div><div class="adrx-score-label">'+label+'</div><div class="adrx-score-foot">มีข้อมูล '+known+'/'+total+' เกณฑ์ · '+foot+'</div></div>';
+    const bandHtml=(bands,score,ready)=>bands.map(b=>{
+      const active=ready&&score>=b.min&&score<=b.max;
+      return '<div class="adrx-score-band'+(active?' active':'')+'"><span>'+b.range+'</span><span>'+b.label+'</span></div>';
+    }).join('');
+    const card=(title,result,ready,bands,foot)=>{
+      const interpretation=ready
+        ? 'แปลผลคะแนนปัจจุบัน: '+result.label
+        : 'ข้อมูลยังไม่ครบ จึงยังไม่ควรสรุประดับความเป็นไปได้';
+      return '<div class="adrx-score-card"><h3>'+title+'</h3>'+
+        '<div class="adrx-score-value">'+result.score+'</div>'+
+        '<div class="adrx-score-label">'+result.label+'</div>'+
+        '<div class="adrx-score-foot">มีข้อมูล '+result.known+'/'+result.total+' เกณฑ์ · '+foot+'</div>'+
+        '<div class="adrx-score-interpretation">'+interpretation+'</div>'+
+        '<div class="adrx-score-band-title">เกณฑ์แปลผลคะแนน</div>'+
+        '<div class="adrx-score-bands">'+bandHtml(bands,result.score,ready)+'</div></div>';
+    };
     $x('adrxScoreCards').innerHTML=
-      card('RegiSCAR · DRESS',sc.regi.score,sc.regi.label,sc.regi.known,sc.regi.total,'ใช้ช่วยประเมิน DRESS ไม่ใช่คำวินิจฉัย')+
-      card('EuroSCAR · AGEP',sc.euro.score,sc.euro.label,sc.euro.known,sc.euro.total,'คะแนนเต็มต้องพิจารณาภาพทางคลินิกและ histology')+
-      card('ALDEN · SJS/TEN',sc.alden.score,sc.alden.label,sc.alden.known,sc.alden.total,'ต้องประเมินยาแต่ละรายการและ pharmacokinetics');
+      card('RegiSCAR · DRESS',sc.regi,sc.regi.known>=6,[
+        {range:'<2',label:'ไม่เข้าเกณฑ์ DRESS',min:-Infinity,max:1},
+        {range:'2–3',label:'Possible · เป็นไปได้',min:2,max:3},
+        {range:'4–5',label:'Probable · น่าจะใช่',min:4,max:5},
+        {range:'≥6',label:'Definite · เข้าเกณฑ์แน่นอน',min:6,max:Infinity}
+      ],'ใช้ช่วยจำแนกความเป็นไปได้ของ DRESS ไม่ใช่คำวินิจฉัย')+
+      card('EuroSCAR · AGEP',sc.euro,sc.euro.known>=6,[
+        {range:'≤0',label:'ไม่เข้าเกณฑ์ AGEP',min:-Infinity,max:0},
+        {range:'1–4',label:'Possible · เป็นไปได้',min:1,max:4},
+        {range:'5–7',label:'Probable · น่าจะใช่',min:5,max:7},
+        {range:'8–12',label:'Definite · เข้าเกณฑ์แน่นอน',min:8,max:12}
+      ],'คะแนนต้องพิจารณาร่วมกับภาพทางคลินิกและ histology')+
+      card('ALDEN · SJS/TEN',sc.alden,sc.alden.known>=5,[
+        {range:'<0',label:'Very unlikely · ไม่น่าใช่มาก',min:-Infinity,max:-1},
+        {range:'0–1',label:'Unlikely · ไม่น่าใช่',min:0,max:1},
+        {range:'2–3',label:'Possible · เป็นไปได้',min:2,max:3},
+        {range:'4–5',label:'Probable · น่าจะใช่',min:4,max:5},
+        {range:'≥6',label:'Very probable · มีความเป็นไปได้สูงมาก',min:6,max:Infinity}
+      ],'ประเมินความเป็นเหตุจากยาแต่ละรายการแยกกัน');
   }
+
   function renderTriage(p,ph,sc){
     const selected=val('adrxPhenotype');
     if(selected!=='auto')ph=selected;
@@ -4400,7 +4443,7 @@ calcPara();
     const start=parseDate(val('adrxStartDate')),onset=parseDate(val('adrxOnsetDate')),stop=parseDate(val('adrxStopDate')),resolve=parseDate(val('adrxResolutionDate'));
     const delay=start&&onset?dayDiff(start,onset):null;
     $x('adrxLatency').textContent='ระยะเวลาเริ่มยา → เริ่มอาการ: '+(delay===null?'ยังไม่มีวันที่เพียงพอ':delay+' วัน')+(delay!==null?' · ใช้วันที่เริ่มอาการเป็น Index day':'');
-    let events=[];
+    const events=[];
     if(start)events.push({date:start,kind:'start',title:'เริ่มได้รับยา',detail:val('adrxDrug')||'ยาที่สงสัย'});
     if(onset)events.push({date:onset,kind:'onset',title:'เริ่มเกิดอาการ / Index day',detail:'เริ่มอาการไม่พึงประสงค์ที่กำลังประเมิน'});
     if(stop)events.push({date:stop,kind:'stop',title:'หยุดยา',detail:val('adrxDrug')||'ยาที่สงสัย'});
@@ -4418,7 +4461,21 @@ calcPara();
     const today=new Date();today.setHours(0,0,0,0);
     events.push({date:today,kind:'assessment',title:'วันที่ประเมิน',detail:'ประเมินข้อมูลเบื้องต้นในระบบ'});
     events.sort((a,b)=>a.date-b.date);
-    $x('adrxTimeline').innerHTML=events.length?events.map(ev=>'<div class="adrx-timeline-item '+ev.kind+'"><div class="adrx-timeline-date">'+displayDate(ev.date)+'</div><div class="adrx-timeline-label"><b>'+escapeHtml(ev.title)+'</b> — '+escapeHtml(ev.detail)+'</div><div class="adrx-timeline-source">'+(ev.kind==='assessment'?'Assessment date':ev.kind==='start'?'Drug exposure':ev.kind==='onset'?'Index day':ev.kind==='stop'?'Dechallenge':'Clinical event')+'</div></div>').join(''):'<div class="adrx-empty">ยังไม่พบวันที่สำหรับสร้าง Timeline กรุณาระบุวันที่เริ่มยาและวันที่เริ่มอาการ หรือเพิ่มเหตุการณ์พร้อมวันที่</div>';
+
+    // รวมเหตุการณ์ที่มีวันที่ปฏิทินเดียวกันเป็นจุด Timeline เดียว
+    const groupedByDate=new Map();
+    events.forEach(ev=>{
+      const key=iso(ev.date);
+      if(!groupedByDate.has(key))groupedByDate.set(key,{date:ev.date,events:[]});
+      groupedByDate.get(key).events.push(ev);
+    });
+    const groups=Array.from(groupedByDate.values()).sort((a,b)=>a.date-b.date);
+    const sourceLabel=kind=>kind==='assessment'?'Assessment date':kind==='start'?'Drug exposure':kind==='onset'?'Index day':kind==='stop'?'Dechallenge':'Clinical event';
+    $x('adrxTimeline').innerHTML=groups.length?groups.map(group=>{
+      const kinds=[...new Set(group.events.map(ev=>ev.kind).filter(Boolean))].join(' ');
+      const rows=group.events.map(ev=>'<div class="adrx-timeline-event"><div class="adrx-timeline-label"><b>'+escapeHtml(ev.title)+'</b> — '+escapeHtml(ev.detail)+'</div><div class="adrx-timeline-source">'+sourceLabel(ev.kind)+'</div></div>').join('');
+      return '<div class="adrx-timeline-item '+kinds+'"><div class="adrx-timeline-date">'+displayDate(group.date)+'</div><div class="adrx-timeline-events">'+rows+'</div></div>';
+    }).join(''):'<div class="adrx-empty">ยังไม่พบวันที่สำหรับสร้าง Timeline กรุณาระบุวันที่เริ่มยาและวันที่เริ่มอาการ หรือเพิ่มเหตุการณ์พร้อมวันที่</div>';
   }
   function update(){
     const p=parseRaw();
