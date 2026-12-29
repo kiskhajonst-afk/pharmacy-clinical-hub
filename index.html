@@ -1775,7 +1775,7 @@
           <section class="adrx-panel">
             <div class="adrx-section-title"><span class="adrx-number">1</span><div><h2>สรุปข้อมูลผู้ป่วย</h2><p>ข้อมูลที่ระบบตรวจจับได้จากข้อความที่วาง สามารถแก้ไขรายละเอียดสำคัญได้</p></div></div>
             <div class="adrx-edit-grid">
-              <div class="adrx-field"><label for="adrxPatient">ชื่อ/รหัสผู้ป่วย (ไม่บังคับ)</label><input id="adrxPatient" placeholder="ไม่จำเป็นต้องใส่ข้อมูลระบุตัวบุคคล"></div>
+              <div class="adrx-field"><label for="adrxPatient">รหัสเคส (ไม่ใส่ชื่อ/HN)</label><input id="adrxPatient" placeholder="ไม่จำเป็นต้องใส่ข้อมูลระบุตัวบุคคล"></div>
               <div class="adrx-field"><label for="adrxAge">อายุ / เพศ</label><input id="adrxAge" placeholder="เช่น 41 ปี หญิง"></div>
               <div class="adrx-field adrx-span"><label for="adrxComorbids">โรคประจำตัว / การวินิจฉัยปัจจุบัน</label><input id="adrxComorbids" placeholder="เช่น CKD, DM, infection"></div>
               <div class="adrx-field adrx-span"><label for="adrxDrug">ยาที่สงสัย / ยาที่เริ่มใหม่</label><input id="adrxDrug" placeholder="ชื่อยา ขนาดยา และวิธีใช้"></div>
@@ -4155,7 +4155,12 @@ calcPara();
     if(rashHits>=2)setAuto('adrxR_rash','y');
     if(hasAny(p.low,['biopsy compatible with dress','biopsy suggestive of dress','เข้าได้กับ dress จากชิ้นเนื้อ']))setAuto('adrxR_biopsy','y');
     if(hasAny(p.low,['biopsy not suggestive of dress','biopsy incompatible with dress']))setAuto('adrxR_biopsy','n');
-    const organHits=[p.alt!==null&&p.alt>=80,p.ast!==null&&p.ast>=80,hasAny(p.low,['hepatitis','ตับอักเสบ','liver involvement']),hasAny(p.low,['aki','acute kidney injury','ไตวายเฉียบพลัน']),p.scr!==null&&p.scr>=2,hasAny(p.low,['pneumonitis','interstitial lung','myocarditis','pancreatitis'])].filter(Boolean).length;
+    const liver=(p.alt!==null&&p.alt>=80)||(p.ast!==null&&p.ast>=80)||hasAny(p.low,['hepatitis','ตับอักเสบ','liver involvement']);
+    const kidney=hasAny(p.low,['aki','acute kidney injury','ไตวายเฉียบพลัน'])||(p.scr!==null&&p.scr>=2);
+    const lung=hasAny(p.low,['pneumonitis','interstitial lung','lung involvement']);
+    const heart=hasAny(p.low,['myocarditis','cardiac involvement']);
+    const pancreas=hasAny(p.low,['pancreatitis','pancreatic involvement']);
+    const organHits=[liver,kidney,lung,heart,pancreas].filter(Boolean).length;
     if(organHits>=2)setAuto('adrxR_organs','2');else if(organHits===1)setAuto('adrxR_organs','1');
     if(hasAny(p.low,['alternative causes excluded','exclude alternative causes','ตัดสาเหตุอื่นแล้ว','viral studies negative']))setAuto('adrxR_exclude','y');
     if(p.temp!==null)setAuto('adrxE_fever',p.temp>=38?'y':'n');
@@ -4242,10 +4247,23 @@ calcPara();
     if(immediate)return 'anaphylaxis';
     const blister=hasAny(t,['epidermal detachment','skin detachment','ตุ่มน้ำพอง','ผิวหนังหลุดลอก','skin pain','ผิวหนังเจ็บ','mucosal erosion','แผลเยื่อบุ','แผลในปาก']);
     if(blister)return 'sjsten';
-    const dress=hasAny(t,['facial edema','face swelling','ใบหน้าบวม','eosinophil','eosinophilia','lymphadenopathy','ต่อมน้ำเหลืองโต','hepatitis','ตับอักเสบ','organ involvement','อวัยวะภายใน']);
-    if(dress&&((p.start&&p.onset&&dayDiff(p.start,p.onset)>=14)||p.temp>=38))return 'dress';
-    const agep=hasAny(t,['pustule','ตุ่มหนอง'])&&hasAny(t,['neutrophil','นิวโทรฟิล','fever','ไข้','erythema','ผื่นแดง']);
-    if(agep)return 'agep';
+    const latency=p.start&&p.onset?dayDiff(p.start,p.onset):null;
+    const pustular=hasAny(t,['pustule','ตุ่มหนอง']);
+    const erythema=hasAny(t,['erythema','ผื่นแดง']);
+    const fever=p.temp!==null&&p.temp>=38;
+    const neutrophilia=p.neut!==null&&p.neut>=7000;
+    // Short latency + pustules/erythema favors an AGEP pattern for preliminary triage.
+    if(pustular&&(fever||neutrophilia||erythema)&&(latency===null||latency<=10))return 'agep';
+    const dressClues=[
+      hasAny(t,['facial edema','face swelling','ใบหน้าบวม']),
+      hasAny(t,['lymphadenopathy','ต่อมน้ำเหลืองโต']),
+      (p.aec!==null&&p.aec>=700)||(p.eosPct!==null&&p.eosPct>=10),
+      hasAny(t,['atypical lymphocyte','atypical lymphocytes']),
+      (p.alt!==null&&p.alt>=80)||(p.ast!==null&&p.ast>=80)||hasAny(t,['hepatitis','ตับอักเสบ','organ involvement','อวัยวะภายใน','acute kidney injury','aki']),
+      fever
+    ].filter(Boolean).length;
+    if(dressClues>=3&&(latency===null||latency>=14||((p.alt!==null&&p.alt>=80)||(p.ast!==null&&p.ast>=80))))return 'dress';
+    if(pustular&&(fever||neutrophilia||erythema))return 'agep';
     if(hasAny(t,['maculopapular','mp rash','morbilliform','ผื่น maculopapular','ผื่นแดงคัน']))return 'mpe';
     return 'other';
   }
@@ -4284,6 +4302,8 @@ calcPara();
     if(!sLines.length)sLines.push('• ยังไม่พบ Subjective data ชัดเจนในข้อความที่วาง');
     const oLines=[];
     if(p.temp!==null)oLines.push('• Temperature: '+p.temp+' °C');
+    if(p.wbc!==null)oLines.push('• WBC: '+p.wbc);
+    if(p.temp!==null)oLines.push('• Temperature: '+p.temp+' °C');
     if(p.bsa!==null)oLines.push('• BSA ของผื่น: '+p.bsa+'%');
     if(p.aec!==null)oLines.push('• Absolute eosinophil count: '+p.aec);
     if(p.eosPct!==null)oLines.push('• Eosinophil: '+p.eosPct+'%');
@@ -4291,6 +4311,8 @@ calcPara();
     if(p.alt!==null)oLines.push('• ALT: '+p.alt+' U/L');
     if(p.ast!==null)oLines.push('• AST: '+p.ast+' U/L');
     if(p.scr!==null)oLines.push('• SCr: '+p.scr);
+    const rashLines=p.t.split(/\n/).filter(line=>/(ผื่น|rash|erythema|pustule|ตุ่มหนอง|ตุ่มน้ำ|desquamation|ลอก)/i.test(line));
+    if(rashLines.length)oLines.push('• ลักษณะผื่นตามบันทึก: '+rashLines.slice(0,5).join(' / '));
     if(hasAny(p.low,['ตุ่มน้ำพอง','blister','vesicle']))oLines.push('• พบการกล่าวถึงตุ่มน้ำพอง/vesicle');
     if(hasAny(p.low,['pustule','ตุ่มหนอง']))oLines.push('• พบการกล่าวถึง pustules');
     if(hasAny(p.low,['mucosal erosion','แผลเยื่อบุ','แผลในปาก']))oLines.push('• พบการกล่าวถึง mucosal involvement');
@@ -4342,6 +4364,9 @@ calcPara();
   function update(){
     const p=parseRaw();autoPrefill(p);
     // Keep manually selected phenotype; auto mode is recomputed from text.
+    const delayEl=$x('adrxA_delay');
+    const dateStart=parseDate(val('adrxStartDate')),dateOnset=parseDate(val('adrxOnsetDate'));
+    if(delayEl&&!delayEl.dataset.manual&&dateStart&&dateOnset){const d=dayDiff(dateStart,dateOnset);delayEl.value=String(d>=5&&d<=28?3:d>=29&&d<=56?2:d>=1&&d<=4?1:d>56?-1:-3);}
     const autoPh=phenotype(p);
     const ph=val('adrxPhenotype')==='auto'?autoPh:val('adrxPhenotype');
     const sc=getChecks();
