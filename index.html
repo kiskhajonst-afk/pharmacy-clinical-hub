@@ -1850,7 +1850,7 @@
                 <option value="agep">AGEP</option>
                 <option value="sjsten">SJS/TEN</option>
                 <option value="mpe">Maculopapular eruption</option>
-                <option value="other">อื่น ๆ / ยังไม่ชัดเจน</option>
+                <option value="other" selected>อื่น ๆ / ข้อมูลไม่เพียงพอหรือยังไม่ชัดเจน</option>
               </select>
             </div>
           <div id="adrxTriage" class="adrx-triage">ยังไม่มีข้อมูลเพียงพอสำหรับการประเมิน — กรุณานำเข้า JSON และตรวจสอบข้อมูลก่อน</div>
@@ -4753,6 +4753,7 @@ const buildADRChatPrompt=()=>`บทบาท:
 
 คำแนะนำการกำหนด assessmentInputs:
 - เลือกค่าเฉพาะเมื่อมีหลักฐานตรงตามเกณฑ์ หากข้อมูลไม่ครบให้ "u"
+- assessmentInputs.adrxPhenotype ให้เลือก "other" (อื่น ๆ / ข้อมูลไม่เพียงพอหรือยังไม่ชัดเจน) เป็นค่าเริ่มต้น หากไม่มีข้อมูลลักษณะอาการ/ผื่นเพียงพอที่จะจำแนก phenotype; ห้ามเดาจากชื่อยาหรือข้อมูลที่ไม่จำเพาะ และเลือก phenotype เฉพาะเมื่อมีหลักฐานทางคลินิกสนับสนุนชัดเจน
 - RegiSCAR fever: "y" เมื่อมีอุณหภูมิ ≥38.5°C, "n" เมื่อมีหลักฐานชัดว่าไม่ถึงเกณฑ์; อย่าใช้เพียงคำว่าไข้โดยไม่มีอุณหภูมิ
 - EuroSCAR fever: "y" เมื่อมีอุณหภูมิ ≥38°C, "n" เมื่อมีหลักฐานชัดว่าไม่ถึงเกณฑ์
 - เกณฑ์อื่นให้ยึดคำอธิบาย/ตัวเลือกในแบบประเมินของเว็บ หากไม่ตรงชัดเจนให้ "u"
