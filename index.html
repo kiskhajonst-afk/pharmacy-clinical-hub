@@ -4458,8 +4458,7 @@ calcPara();
       const d=m?parseDate(m[0]):null;
       if(d)events.push({date:d,kind:'',title:'เหตุการณ์เพิ่มเติม',detail:line.replace(m[0],'').replace(/^\s*[:：-]?\s*/, '')||'เหตุการณ์ที่บันทึกเพิ่ม'});
     });
-    const today=new Date();today.setHours(0,0,0,0);
-    events.push({date:today,kind:'assessment',title:'วันที่ประเมิน',detail:'ประเมินข้อมูลเบื้องต้นในระบบ'});
+    // แสดงเฉพาะเหตุการณ์ที่มีวันที่จากข้อมูลเคส ไม่เพิ่มวันที่ประเมินปัจจุบัน
     events.sort((a,b)=>a.date-b.date);
 
     // รวมเหตุการณ์ที่มีวันที่ปฏิทินเดียวกันเป็นจุด Timeline เดียว
@@ -4470,7 +4469,7 @@ calcPara();
       groupedByDate.get(key).events.push(ev);
     });
     const groups=Array.from(groupedByDate.values()).sort((a,b)=>a.date-b.date);
-    const sourceLabel=kind=>kind==='assessment'?'Assessment date':kind==='start'?'Drug exposure':kind==='onset'?'Index day':kind==='stop'?'Dechallenge':'Clinical event';
+    const sourceLabel=kind=>kind==='start'?'Drug exposure':kind==='onset'?'Index day':kind==='stop'?'Dechallenge':'Clinical event';
     $x('adrxTimeline').innerHTML=groups.length?groups.map(group=>{
       const kinds=[...new Set(group.events.map(ev=>ev.kind).filter(Boolean))].join(' ');
       const rows=group.events.map(ev=>'<div class="adrx-timeline-event"><div class="adrx-timeline-label"><b>'+escapeHtml(ev.title)+'</b> — '+escapeHtml(ev.detail)+'</div><div class="adrx-timeline-source">'+sourceLabel(ev.kind)+'</div></div>').join('');
@@ -4757,18 +4756,19 @@ const buildADRChatPrompt=()=>`บทบาท:
 - เกณฑ์อื่นให้ยึดคำอธิบาย/ตัวเลือกในแบบประเมินของเว็บ หากไม่ตรงชัดเจนให้ "u"
 - ALDEN ให้พิจารณายาทีละรายการ และอย่าประเมิน half-life/การอยู่ในร่างกายหากไม่มีข้อมูลยาและการทำงานของไต/ตับเพียงพอ
 - "adrxR_exclude" ให้ "y" เฉพาะเมื่อมีการตรวจแยกสาเหตุอื่นอย่างเหมาะสมและไม่พบสาเหตุสนับสนุน ไม่ใช่เพียงไม่มีข้อมูล
-- Pharmacist Note ต้องเขียนภาษาไทยเชิงวิชาชีพ ในมุมมองของเภสัชกรด้าน ADR และใช้รูปแบบ SOAP:
-  S: อาการที่ผู้ป่วยรายงานและประวัติที่เกี่ยวข้อง พร้อมลำดับเวลาเท่าที่มี
-  O: ข้อมูลตรวจพบจริง เช่น vital signs, ลักษณะผื่น/เยื่อบุ, laboratory, organ involvement, ยาทั้งหมด ขนาดยา route และ start/stop date; ห้ามเติมค่าที่ไม่มี
-  A: วิเคราะห์เชิงเหตุผล โดยครอบคลุม (1) phenotype ที่สงสัยและ differential diagnosis พร้อมหลักฐานสนับสนุน/คัดค้าน (2) ความสัมพันธ์ของยาแต่ละตัวแยกกัน โดยพิจารณา temporal relationship/latency, known association ของยา, prior exposure, dechallenge, rechallenge เฉพาะประวัติที่มีจริง, dose relationship, concomitant drugs, โรคเดิม และ alternative causes (3) แปลผลคะแนน RegiSCAR/EuroSCAR/ALDEN เฉพาะเมื่อข้อมูลและคำตอบได้รับการยืนยันแล้ว พร้อมข้อจำกัด (4) ความรุนแรง/อวัยวะที่เกี่ยวข้อง/red flags โดยไม่ใช้คะแนน causality แทน severity (5) ระดับความเชื่อมั่นและข้อมูลที่ยังขาด
-  P: เสนอแผนที่เชื่อมโยงกับปัญหา ได้แก่ การจัดการยาที่สงสัย/ยาที่ควรหลีกเลี่ยง, ประสานทีมรักษาหรือส่งต่อเมื่อมี red flags, การตรวจเพิ่มเติมเพื่อแยกสาเหตุ, การติดตามอาการและ laboratory ที่สัมพันธ์กับ phenotype/อวัยวะ, การบันทึกประวัติแพ้ยา และคำแนะนำผู้ป่วย โดยระบุเหตุผลและอ้างอิงเมื่อเป็นข้อแนะนำจาก guideline
+- Pharmacist Note ให้เขียนภาษาไทยเชิงวิชาชีพ รูปแบบ SOAP แบบกระชับ โดยรวมเฉพาะข้อมูลที่มีผลต่อการตัดสินใจ:
+  S: อาการสำคัญและลำดับเวลาที่เกี่ยวข้อง
+  O: เฉพาะผลตรวจ ลักษณะผื่น/เยื่อบุ vital signs ยาที่สงสัย และ laboratory/organ involvement ที่สำคัญ ห้ามเติมข้อมูลที่ไม่มี
+  A: สรุป phenotype และ differential ที่สำคัญ พร้อมเหตุผลสนับสนุน/คัดค้าน; วิเคราะห์ causality ของยาแต่ละตัวโดยย่อ (latency, known association, dechallenge/rechallenge หากมี, ยาร่วม และสาเหตุอื่น); ระบุคะแนน RegiSCAR/EuroSCAR/ALDEN เฉพาะเมื่อข้อมูลยืนยันเพียงพอ; แยกความรุนแรงและ red flags ออกจากคะแนน causality
+  P: ข้อเสนอแนะที่ทำได้จริงและตรงกับปัญหา ได้แก่ การจัดการยาที่สงสัย การประสานทีมรักษา การตรวจ/ติดตามที่จำเป็น และการบันทึก/ให้คำแนะนำผู้ป่วย
+  จำกัดความยาวโดยทั่วไปประมาณ 150–250 คำ (ภาษาไทย) ไม่เขียนซ้ำข้อมูลเดียวกันหลายส่วน และไม่ใส่รายละเอียดที่ไม่เปลี่ยนการประเมินหรือแผน
 - Causality assessment ต้องใช้เหตุผลหลายด้าน ห้ามสรุปว่าเป็นแพ้ยาเพียงเพราะเกิดหลังเริ่มยา และห้ามถือว่า temporal association เพียงอย่างเดียวพิสูจน์ causality
 - หากสงสัย SCAR (DRESS, AGEP, SJS/TEN) ให้เน้น phenotype-specific criteria, latency, ลักษณะผื่น/เยื่อบุ, systemic involvement, laboratory trend, histopathology เมื่อมี และหลักฐานความสัมพันธ์ของยา ห้ามเสนอ rechallenge เมื่อไม่เหมาะสมหรือเสี่ยง
 - หากสงสัย anaphylaxis ให้ใช้ diagnostic criteria ตาม guideline และแยก anaphylaxis ออกจาก anaphylactic shock โดยประเมิน hemodynamic compromise; ห้ามใช้การได้รับ adrenaline เพียงอย่างเดียวเป็นเกณฑ์ยืนยัน shock
 - หากสงสัย DILI ให้ประเมิน hepatocellular/cholestatic/mixed pattern, severity markers, time course, dechallenge และ alternative causes ตาม guideline; ห้ามคำนวณ R ratio หากไม่มี ALT/ALP และ ULN ครบ
 - ข้อเสนอแนะต้องอยู่ในขอบเขตบทบาทเภสัชกร ไม่เขียนเป็นคำสั่งแพทย์ และให้ระบุการประสานผู้รักษาเมื่อมีการเปลี่ยนแปลงการรักษาที่สำคัญ
 - ห้ามเขียนว่าได้หยุดยา แจ้งแพทย์ ส่งตรวจ ให้ยา หรือดำเนินการใดแล้ว หากไม่มีหลักฐาน ให้ใช้ "เสนอให้พิจารณา..." หรือ "ควรประสาน..."
-- noteText ต้องเป็นร่าง Pharmacist Note ที่นำไปแก้ไขต่อได้จริง แบ่ง S / O / A / P และใส่ in-text citation [1], [2] ตรงประเด็นที่อ้างอิง
+- noteText ต้องเป็นร่าง Pharmacist Note แบบกระชับ (โดยทั่วไป 150–250 คำภาษาไทย) แบ่ง S / O / A / P ไม่ซ้ำข้อมูล และใส่ in-text citation [1], [2] เฉพาะจุดที่อ้างอิง
 - clinicalReasoning.suspectedDrugCausality ให้มีหนึ่งรายการต่อยาที่สงสัยและระบุหลักฐานสนับสนุน/คัดค้าน/ความไม่แน่นอน; phenotypeAssessment อธิบาย phenotype หลักและ differential; severityAndRedFlags ระบุความรุนแรงจากอาการ/อวัยวะจริง
 - alternativeCauses ต้องแยกสาเหตุที่ตรวจแล้วกับสาเหตุที่ยังไม่ได้ตรวจ; recommendations และ monitoringPlan ต้องเชื่อมโยงกับปัญหาและมีแหล่งอ้างอิงรองรับเมื่อเป็นคำแนะนำตาม guideline
 - references ต้องมีเฉพาะเอกสารที่อ้างใน noteText พร้อม citation, ปี, DOI/PMID หรือ URL และ supports ที่บอกว่าใช้รองรับประเด็นใด; หากไม่มีแหล่งที่ตรวจสอบได้ให้ใช้ [] ไม่แต่งข้อมูล
