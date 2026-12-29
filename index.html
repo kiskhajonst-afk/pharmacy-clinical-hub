@@ -4444,50 +4444,32 @@ calcPara();
   }
   window.updateADRInsight=update;
   window.getADRInsightAIContext=()=>{
-    update();
+    // ส่งเฉพาะข้อมูลต้นทาง/ช่องข้อมูลที่ผู้ใช้กรอก ไม่เรียก update()
+    // และไม่อ่านผลคัดกรอง คะแนน หรือข้อสรุปที่ระบบประเมินไว้
     const read=id=>$x(id)?String($x(id).value||'').trim():'';
-    const selectedLabel=id=>{
-      const e=$x(id);
-      if(!e)return 'ไม่มีข้อมูล';
-      return e.selectedOptions&&e.selectedOptions[0]?e.selectedOptions[0].textContent.trim():read(id)||'ไม่มีข้อมูล';
-    };
-    const criteria=adrxSelectIds.map(id=>{
-      const e=$x(id);if(!e)return null;
-      const label=e.closest('.adrx-field')?.querySelector('label')?.innerText?.trim()||id;
-      return {criterion:label,selected: selectedLabel(id)};
-    }).filter(Boolean);
     return {
-      caseInformation:{
+      source:'ข้อมูลต้นทางที่ผู้ใช้กรอกใน ADR Insight เท่านั้น',
+      patientAndExposure:{
         caseCode:read('adrxPatient')||'ไม่ระบุ',
         ageAndSex:read('adrxAge')||'ไม่ระบุ',
-        comorbidities:read('adrxComorbids')||'ไม่ระบุ',
-        suspectedDrug:read('adrxDrug')||'ไม่ระบุ',
-        suspectedPhenotype:selectedLabel('adrxPhenotype'),
+        comorbiditiesAndCurrentDiagnosis:read('adrxComorbids')||'ไม่ระบุ',
+        suspectedDrugAndRegimen:read('adrxDrug')||'ไม่ระบุ'
+      },
+      clinicalInformationAsEntered:read('adrxRaw')||'ไม่มีข้อความต้นฉบับ',
+      datesEntered:{
         drugStartDate:read('adrxStartDate')||'ไม่ระบุ',
-        symptomOnsetIndexDate:read('adrxOnsetDate')||'ไม่ระบุ',
+        symptomOnsetDate:read('adrxOnsetDate')||'ไม่ระบุ',
         drugStopDate:read('adrxStopDate')||'ไม่ระบุ',
         symptomResolutionDate:read('adrxResolutionDate')||'ไม่ระบุ'
       },
-      originalClinicalText:read('adrxRaw')||'ไม่มีข้อความต้นฉบับ',
-      subjectiveData:$x('adrxSubjective')?.innerText||'ไม่มีข้อมูล',
-      objectiveData:$x('adrxObjective')?.innerText||'ไม่มีข้อมูล',
-      localScreeningTriage:$x('adrxTriage')?.innerText||'ยังไม่มีผลคัดกรอง',
-      localPreliminaryScoreCards:$x('adrxScoreCards')?.innerText||'ยังไม่มีคะแนนคัดกรอง',
-      manuallyReviewedScoreCriteria:criteria,
-      timeline:{
-        latency:$x('adrxLatency')?.innerText||'ไม่มีข้อมูล',
-        events:$x('adrxTimeline')?.innerText||'ไม่มีข้อมูล',
-        additionalEvents:read('adrxExtraEvents')||'ไม่มีข้อมูล'
-      },
+      additionalEventsAsEntered:read('adrxExtraEvents')||'ไม่มีข้อมูลเพิ่มเติม',
       rashImages:{
         count:adrxImages.length,
-        fileNames:adrxImages.map(x=>x.file?.name||'rash-image'),
-        reminder:'ไฟล์ภาพไม่ได้ถูกรวมใน Prompt ต้องแนบภาพเหล่านี้ใหม่ในแชต ChatGPT ด้วยตนเอง'
-      },
-      note:'ข้อมูลคัดกรองและคะแนนที่หน้าเว็บสร้างเป็นเพียงข้อมูลเบื้องต้น ต้องตรวจสอบกับต้นฉบับและเกณฑ์มาตรฐานอีกครั้ง'
+        reminder:'ภาพไม่ได้ถูกแนบไปกับ Prompt ต้องแนบไฟล์ภาพจากอุปกรณ์ในแชต ChatGPT ด้วยตนเอง'
+      }
     };
   };
-  window.copyADRInsightReport=()=>{update();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(adrxLastReport).then(()=>alert('คัดลอกรายงานแล้ว')).catch(()=>fallbackCopy(adrxLastReport));else fallbackCopy(adrxLastReport);};
+    window.copyADRInsightReport=()=>{update();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(adrxLastReport).then(()=>alert('คัดลอกรายงานแล้ว')).catch(()=>fallbackCopy(adrxLastReport));else fallbackCopy(adrxLastReport);};
   function fallbackCopy(t){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('คัดลอกรายงานแล้ว');}catch(e){alert('ไม่สามารถคัดลอกได้ กรุณาคัดลอกข้อความด้วยตนเอง');}ta.remove();}
   window.resetADRInsight=()=>{
     if(!confirm('ล้างข้อมูลข้อความ ภาพ และผลประเมินทั้งหมดในหน้านี้หรือไม่?'))return;
@@ -4598,7 +4580,9 @@ window.copyADRChatPrompt=async function(){
    - SJS/TEN: ประเมิน ALDEN เพื่อประเมินความเป็นเหตุจากยา โดยระบุ index day และข้อมูล pharmacokinetics ที่จำเป็น
    - Anaphylaxis: ประเมินตาม clinical diagnostic criteria ที่เหมาะสม ไม่ใช้ RegiSCAR/EuroSCAR/ALDEN แทน
    - แสดงเกณฑ์, ข้อมูลสนับสนุน, คะแนน, ข้อมูลที่ขาด และผลรวมเมื่อคำนวณได้จริงเท่านั้น
-   - คะแนนที่ระบบในเว็บคัดกรองไว้เป็นเพียง preliminary screening ห้ามคัดลอกมาเป็นคะแนนยืนยันโดยไม่ตรวจทีละข้อ และห้ามนับ "ไม่ทราบ" เป็น "ไม่พบ" เอง
+   - ให้เริ่มวิเคราะห์ใหม่จากข้อมูลต้นทางที่ผู้ใช้กรอกเท่านั้น ห้ามอ้างอิงหรือสมมติว่ามีผลประเมินจากหน้าเว็บ
+- ห้ามใช้ phenotype, triage, คะแนน, subjective/objective summary, timeline ที่ระบบคำนวณ หรือข้อสรุปใด ๆ ที่หน้าเว็บสร้างไว้ เพราะข้อมูลเหล่านี้ไม่ได้ถูกส่งมาให้ใช้เป็นหลักฐาน
+- ประเมินเกณฑ์และคะแนนด้วยตนเองจากข้อมูลต้นฉบับที่แนบมาเท่านั้น หากไม่ครบให้ระบุข้อมูลที่ขาด และห้ามนับ "ไม่ทราบ" เป็น "ไม่พบ"
 
 6. แนวทางจัดการและ Monitoring
    - แยกสิ่งที่ต้องดำเนินการเร่งด่วนกับแผนติดตาม
@@ -4616,13 +4600,13 @@ window.copyADRChatPrompt=async function(){
 - ใช้เฉพาะข้อมูลที่อยู่ในเคส ห้ามแต่งประวัติ อาการ ผลตรวจ หรือวันเวลา
 - ถ้าข้อมูลไม่ครบ ให้ระบุ "ยังประเมินไม่ได้/ข้อมูลไม่เพียงพอ" และบอกข้อมูลที่จำเป็น ห้ามเดา
 - หากข้อมูลไม่ตรงกัน ให้แสดงข้อขัดแย้งและขอให้ยืนยัน ไม่เลือกข้อมูลเอง
-- แยกข้อมูลจากระบบคัดกรองในเว็บออกจากการประเมินทางคลินิกของคุณอย่างชัดเจน
+- ห้ามนำผลการคัดกรองหรือการประเมินที่หน้าเว็บสร้างขึ้นมาใช้เป็นข้อมูลตั้งต้น ให้ประเมินใหม่จากข้อมูลต้นทางด้านบนเท่านั้น
 - อย่าใช้คะแนนแทน clinical judgement และอย่าใช้ phenotype หนึ่งไปคำนวณเกณฑ์ของอีก phenotype
 - หากมีภาพ ให้บรรยายเฉพาะสิ่งที่มองเห็นได้ เช่น morphology, distribution, mucosal involvement ที่สังเกตได้ และระบุข้อจำกัดของภาพ
 - เมื่อกล่าวถึง guideline หรือ reference ให้ใช้แหล่งที่ตรวจสอบได้ ระบุชื่อ/ปี/ลิงก์เมื่อทราบ ห้ามสร้างชื่อเอกสาร ผู้แต่ง DOI หรือผลการศึกษา
 - หากจำเป็นต้องอาศัยข้อมูลปัจจุบัน ให้ค้นจากแหล่งปฐมภูมิ/แนวทางวิชาชีพที่เชื่อถือได้ และระบุวันที่เข้าถึงหรือปีของเอกสาร
 
-ข้อมูลเคสจาก Pharmacy Clinical Hub (JSON):
+ข้อมูลต้นทางที่ผู้ใช้กรอกใน Pharmacy Clinical Hub (JSON) — ใช้เป็นแหล่งข้อมูลเพียงแหล่งเดียว:
 ${contextText}
 
 รูปแบบคำตอบ:
