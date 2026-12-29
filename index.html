@@ -4213,7 +4213,7 @@ calcPara();
       ];
       let score=0,known=0;
       vals.forEach(([id,fn])=>{const v=get(id);if(v&&v!=='u'){known++;score+=fn(v);}});
-      return {score,known,total:vals.length,label:score<2?'ไม่เข้าเกณฑ์ (<2)':score<=3?'Possible':score<=5?'Probable':'Definite'};
+      return {score,known,total:vals.length,label:known<6?'ข้อมูลไม่ครบ (คะแนนชั่วคราว)':score<2?'ไม่เข้าเกณฑ์ (<2)':score<=3?'Possible':score<=5?'Probable':'Definite'};
     };
     const scoreEuro=()=>{
       const vals=[
@@ -4223,7 +4223,7 @@ calcPara();
       ];
       let score=0,known=0;
       vals.forEach(([id,fn])=>{const v=get(id);if(v&&v!=='u'){known++;score+=fn(v);}});
-      return {score,known,total:vals.length,label:score<=0?'ไม่เข้าเกณฑ์ (≤0)':score<=4?'Possible':score<=7?'Probable':'Definite'};
+      return {score,known,total:vals.length,label:known<6?'ข้อมูลไม่ครบ (คะแนนชั่วคราว)':score<=0?'ไม่เข้าเกณฑ์ (≤0)':score<=4?'Possible':score<=7?'Probable':'Definite'};
     };
     const scoreAlden=()=>{
       const start=parseDate(val('adrxStartDate')),onset=parseDate(val('adrxOnsetDate'));
@@ -4236,7 +4236,7 @@ calcPara();
       let score=delayValue==='u'?delay:(Number(delayValue)||0);
       ['adrxA_presence','adrxA_history','adrxA_dechallenge','adrxA_notoriety'].forEach(id=>{const v=get(id);if(v&&v!=='u')score+=Number(v)||0;});
       if(get('adrxA_alternative')==='y')score-=1;
-      const label=score<0?'Very unlikely':score<=1?'Unlikely':score<=3?'Possible':score<=5?'Probable':'Very probable';
+      const label=known<5?'ข้อมูลไม่ครบ (คะแนนชั่วคราว)':score<0?'Very unlikely':score<=1?'Unlikely':score<=3?'Possible':score<=5?'Probable':'Very probable';
       return {score,known,total:6,label,delay};
     };
     return {regi:scoreRegi(),euro:scoreEuro(),alden:scoreAlden()};
