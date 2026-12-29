@@ -4631,8 +4631,8 @@ const buildADRChatPrompt=()=>`บทบาท:
 7. ให้เสนอค่า scoring criteria เป็นเพียง "ข้อเสนอจากข้อมูล" ไม่ใช่คะแนนยืนยัน โดยใช้ค่าตาม options ด้านล่างเท่านั้น และอธิบาย evidence ของทุกข้อ
 8. ถ้าไม่สามารถตัดสินได้ ให้ใช้ "u" ห้ามเดา
 9. phenotype เป็นเพียง differential/รูปแบบที่ควรพิจารณา ไม่ใช่ final diagnosis
-- สร้าง actionPlan แยกจาก pharmacistNote เพื่อใช้เป็นขั้นตอนที่ 6 โดยระบุสิ่งที่ควรทำขณะนี้/วันนี้ การตรวจที่ควรพิจารณา และรายการติดตาม แยก priority เป็น now, today, monitoring, follow_up; แต่ละรายการต้องระบุ action, specificParameters, rationale, timing, escalationCriteria และ evidence เท่าที่มี
-10. สร้าง pharmacistNote.noteText เป็นร่าง Pharmacist Note ภาษาไทยแบบกระชับ เป็นทางการ ในรูปแบบ S (ข้อมูลที่ผู้ป่วยรายงาน), O (ข้อมูลตรวจพบ/ผลตรวจ/ยาและ timeline), A (การประเมิน ADR เบื้องต้นพร้อมข้อจำกัดและข้อมูลที่ยังไม่แน่ชัด), P (ข้อเสนอแนะ การติดตาม และแผนที่ควรพิจารณา)
+- สร้าง actionPlan แยกจาก pharmacistNote เพื่อใช้เป็นขั้นตอนที่ 6 โดยระบุสิ่งที่ควรทำขณะนี้/วันนี้ การตรวจที่ควรพิจารณา และรายการติดตาม แยก priority เป็น now, today, monitoring, follow_up; แต่ละรายการต้องระบุ action, specificParameters, rationale, timing, escalationCriteria และ evidence เท่าที่มี โดย evidence ให้ใส่ citation [1], [2] ที่ตรงกับ pharmacistNote.references เมื่อมีแหล่งที่ตรวจสอบได้
+10. สร้าง pharmacistNote.noteText เป็นร่าง Pharmacist Note ภาษาไทยแบบกระชับ เป็นทางการ ในรูปแบบ S (ข้อมูลที่ผู้ป่วยรายงาน), O (ข้อมูลตรวจพบ/ผลตรวจ/ยาและ timeline), A (การประเมิน ADR เบื้องต้นพร้อมข้อจำกัดและข้อมูลที่ยังไม่แน่ชัด), P (สรุปข้อเสนอแนะหลักโดยอ้างอิง Action plan ไม่คัดลอกรายการตรวจ/monitoring ทั้งหมดซ้ำ)
 11. ใช้เฉพาะข้อเท็จจริงในเคส ห้ามสมมติว่าได้หยุดยา แจ้งแพทย์ ส่งตรวจ หรือดำเนินการใดแล้ว หากไม่มีหลักฐานในข้อมูล ให้เขียนเป็นข้อเสนอแนะ ไม่ใช่การกระทำที่เกิดขึ้นแล้ว
 12. ห้ามสร้างคะแนน RegiSCAR/EuroSCAR/ALDEN ขึ้นเองใน Pharmacist Note หากไม่มีการคำนวณและยืนยันจากผู้ประเมิน ให้ระบุว่าอยู่ระหว่างประเมินหรือยังต้องทบทวน
 13. หากข้อมูลสำคัญไม่ครบ ให้ระบุข้อจำกัดใน noteText และใส่รายการใน pharmacistNote.missingInformation; อย่าเติมข้อมูลที่ไม่ทราบเป็น “ปฏิเสธ” หรือ “ไม่พบ”
@@ -4926,7 +4926,7 @@ window.importADRExtractedData=function(){
   const actionPlanCompleteText=actionPlanText+(actionMissing.length?"\n\nข้อมูลที่ยังขาดเพื่อกำหนดแผน:\n- "+actionMissing.join("\n- "):"");
   if(el("adrxActionPlan"))el("adrxActionPlan").value=actionPlanCompleteText;
   if(el("adrxActionPlanStatus"))el("adrxActionPlanStatus").textContent=actionPlanText
-    ? "นำเข้า Action plan "+actionItems.length+" รายการ"+(actionMissing.length+" ประเด็นข้อมูลที่ยังขาด") +" · ตรวจสอบความเหมาะสมและยืนยันก่อนดำเนินการ · สถานะ: "+(actionData.status||"draft")
+    ? "นำเข้า Action plan "+actionItems.length+" รายการ"+(actionMissing.length?" · ข้อมูลที่ยังขาด "+actionMissing.length+" ประเด็น":"") +" · ตรวจสอบความเหมาะสมและยืนยันก่อนดำเนินการ · สถานะ: "+(actionData.status||"draft")
     : "JSON ชุดนี้ไม่มี actionPlan.actions · กรุณาใช้ Prompt เวอร์ชันล่าสุดเพื่อสร้าง Action plan";
   const noteData=data.pharmacistNote||{};
   const noteText=typeof noteData==="string"?noteData:(noteData.noteText||noteData.text||"");
