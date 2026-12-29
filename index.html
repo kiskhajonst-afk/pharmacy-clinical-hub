@@ -1872,11 +1872,13 @@
           <a href="https://www.kodarc.org/en/drugallergy/dress" target="_blank" rel="noopener">RegiSCAR / DRESS</a>
         </div>
 <section class="adrx-panel" id="adrxAiPanel">
-<div class="adrx-section-title"><span class="adrx-number">AI</span><div><h2>AI-assisted ADR Analysis</h2><p>วิเคราะห์ข้อความทางคลินิกและภาพผื่นร่วมกันด้วย AI Multimodal พร้อมแสดงเหตุผลและข้อจำกัด</p></div></div>
-<div class="adrx-field"><label for="adrxAiEndpoint">Worker API URL</label><input id="adrxAiEndpoint" type="url" placeholder="https://ชื่อ-worker.บัญชี.workers.dev/analyze" autocomplete="off"><div class="adrx-privacy">ใส่ URL ของ Cloudflare Worker ที่ตั้งค่าไว้แล้ว URL นี้จะอยู่ในหน่วยความจำของหน้านี้เท่านั้น ไม่ต้องใส่ API Key ในเว็บ</div></div>
-<div class="adrx-actions"><button class="btn" type="button" onclick="saveADRWorkerUrl()">บันทึก URL สำหรับครั้งนี้</button><button class="btn primary" id="adrxAiRun" type="button" onclick="runADRWithAI()">ส่งข้อมูลให้ AI วิเคราะห์</button><button class="btn" type="button" onclick="copyADRaiResult()">คัดลอกผล AI</button></div>
-<div id="adrxAiStatus" class="adrx-privacy" role="status" aria-live="polite">ยังไม่ได้ส่งข้อมูลให้ AI</div><div id="adrxAiOutput" class="adrx-triage" style="white-space:pre-wrap;overflow-wrap:anywhere;min-height:120px;margin-top:10px">ผลการวิเคราะห์จาก AI จะแสดงที่นี่</div>
-<p class="adrx-warning"><b>ความเป็นส่วนตัวและความปลอดภัย:</b> ข้อความและภาพจะถูกส่งออกจากอุปกรณ์ไปยัง Worker และ OpenAI เฉพาะเมื่อกดปุ่มวิเคราะห์เท่านั้น ก่อนส่งข้อมูลต้องลบชื่อ-นามสกุล HN เลขบัตรประชาชน ใบหน้า และข้อมูลระบุตัวบุคคล รวมถึงปฏิบัติตามนโยบาย/การอนุญาตของหน่วยงาน ห้ามใช้ผล AI แทนการประเมินของบุคลากรทางการแพทย์</p>
+<div class="adrx-section-title"><span class="adrx-number">AI</span><div><h2>ChatGPT-assisted ADR Analysis</h2><p>สร้าง Prompt จากข้อมูลในหน้านี้ แล้วนำไปวิเคราะห์ใน ChatGPT โดยไม่ต้องใช้ OpenAI API</p></div></div>
+<p class="adrx-privacy">ขั้นตอน: 1) กดสร้าง Prompt 2) เปิด ChatGPT แล้ววาง Prompt 3) หากมีภาพผื่น ให้แนบภาพในแชตด้วยตนเอง 4) คัดลอกผลจาก ChatGPT กลับมาวางในช่องด้านล่าง</p>
+<div class="adrx-actions"><button class="btn primary" id="adrxAiRun" type="button" onclick="copyADRChatPrompt()">สร้างและคัดลอก Prompt</button><button class="btn" type="button" onclick="openADRChatGPT()">เปิด ChatGPT</button></div>
+<div id="adrxAiStatus" class="adrx-privacy" role="status" aria-live="polite">พร้อมสร้าง Prompt จากข้อมูลปัจจุบัน</div>
+<div class="adrx-field" style="margin-top:12px"><label for="adrxAiOutput">ผลวิเคราะห์จาก ChatGPT (วางคำตอบกลับมาที่นี่)</label><textarea id="adrxAiOutput" rows="12" placeholder="คัดลอกคำตอบจาก ChatGPT แล้ววางที่นี่..."></textarea></div>
+<div class="adrx-actions"><button class="btn" type="button" onclick="copyADRaiResult()">คัดลอกผลวิเคราะห์</button><button class="btn" type="button" onclick="clearADRaiResult()">ล้างผลวิเคราะห์</button></div>
+<p class="adrx-warning"><b>ความเป็นส่วนตัวและความปลอดภัย:</b> ไม่มีการส่งข้อมูลออกจากเว็บโดยอัตโนมัติ คุณเป็นผู้คัดลอก Prompt และเลือกข้อมูล/ภาพที่จะส่งใน ChatGPT เอง ก่อนส่งต้องลบชื่อ-นามสกุล HN เลขบัตรประชาชน ใบหน้า และข้อมูลระบุตัวบุคคล รวมถึงปฏิบัติตามนโยบายและการอนุญาตของหน่วยงาน ห้ามใช้ผล AI แทนการประเมินของบุคลากรทางการแพทย์</p>
 </section>
       </section>
 
@@ -4446,22 +4448,51 @@ calcPara();
 
 <script>
 (function(){
-let adrWorkerUrl="";
 const el=id=>document.getElementById(id);
-window.saveADRWorkerUrl=function(){const raw=(el("adrxAiEndpoint")?.value||"").trim();try{const u=new URL(raw);if(u.protocol!=="https:"||!u.pathname.endsWith("/analyze"))throw new Error();adrWorkerUrl=u.toString();el("adrxAiStatus").textContent="บันทึก Worker URL ไว้ในหน่วยความจำของหน้านี้แล้ว";}catch(e){el("adrxAiStatus").textContent="URL ไม่ถูกต้อง: กรุณาใส่ HTTPS Worker URL ที่ลงท้ายด้วย /analyze";}};
-const toData=file=>new Promise((resolve,reject)=>{const rd=new FileReader();rd.onload=()=>resolve({name:file.name||"rash-image",data:rd.result});rd.onerror=()=>reject(new Error("อ่านไฟล์ภาพไม่สำเร็จ"));rd.readAsDataURL(file);});
-window.runADRWithAI=async function(){
-if(!adrWorkerUrl)window.saveADRWorkerUrl();if(!adrWorkerUrl)return;
-const text=(el("adrxRaw")?.value||"").trim();const files=(window.getADRInsightImageFiles?.()||[]).slice(0,6);
-if(!text&&!files.length){el("adrxAiStatus").textContent="กรุณาวางข้อมูลทางคลินิกหรือแนบภาพก่อน";return;}
-if(files.some(f=>f.size>5*1024*1024)){el("adrxAiStatus").textContent="ภาพแต่ละไฟล์ต้องมีขนาดไม่เกิน 5 MB";return;}
-if(!confirm("ยืนยันส่งข้อความและภาพที่แนบไปยัง Worker และ OpenAI เพื่อวิเคราะห์? ต้องลบข้อมูลระบุตัวบุคคลก่อนส่ง"))return;
-const btn=el("adrxAiRun");btn.disabled=true;btn.textContent="กำลังวิเคราะห์...";el("adrxAiStatus").textContent="กำลังส่งข้อมูลไปยัง AI...";el("adrxAiOutput").textContent="กำลังวิเคราะห์ข้อมูลทางคลินิกและภาพผื่น โปรดรอ...";
-try{const images=await Promise.all(files.map(toData));const response=await fetch(adrWorkerUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,images})});const data=await response.json().catch(()=>({error:"Worker ส่งข้อมูลกลับมาไม่ใช่ JSON"}));if(!response.ok)throw new Error(data.error||("HTTP "+response.status));el("adrxAiOutput").textContent=data.analysis||"ไม่พบผลการวิเคราะห์";el("adrxAiStatus").textContent="วิเคราะห์เสร็จแล้ว · โมเดล: "+(data.model||"AI");}
-catch(err){el("adrxAiStatus").textContent="เกิดข้อผิดพลาด";el("adrxAiOutput").textContent="ไม่สามารถวิเคราะห์ได้: "+(err.message||err)+"\nตรวจสอบ Worker URL, OPENAI_API_KEY, ALLOWED_ORIGIN และอินเทอร์เน็ต";}
-finally{btn.disabled=false;btn.textContent="ส่งข้อมูลให้ AI วิเคราะห์";}
+window.copyADRChatPrompt=function(){
+  if(typeof window.updateADRInsight==="function")window.updateADRInsight();
+  const report=typeof adrxLastReport!=="undefined"?adrxLastReport:"";
+  const raw=(el("adrxRaw")?.value||"").trim();
+  const prompt=`คุณเป็นผู้ช่วยวิเคราะห์ข้อมูลทางคลินิกด้านเภสัชกรรม โดยเน้นการประเมิน Adverse Drug Reaction (ADR) ในบริบทโรงพยาบาลประเทศไทย
+
+โปรดวิเคราะห์ข้อมูลที่ให้มาอย่างเป็นระบบ ใช้หลักฐานทางคลินิกและเกณฑ์มาตรฐานที่เกี่ยวข้อง โดยแยก "ข้อมูลที่พบ", "การตีความ", "ข้อมูลที่ยังขาด" และ "ข้อเสนอแนะ" อย่างชัดเจน
+
+ประเด็นที่ต้องวิเคราะห์:
+1. สรุป clinical case และลำดับเหตุการณ์ (drug exposure, onset, dechallenge/rechallenge)
+2. ประเมิน phenotype ที่เป็นไปได้ เช่น anaphylaxis, DRESS, AGEP, SJS/TEN, maculopapular eruption หรือชนิดอื่น พร้อม differential diagnosis
+3. ประเมินความสัมพันธ์กับยาแต่ละรายการ โดยพิจารณา latency, known reaction, alternative causes, dechallenge/rechallenge และปัจจัยผู้ป่วย
+4. หากเข้าได้กับ DRESS ให้ประเมิน RegiSCAR ทีละข้อ; AGEP ให้ประเมิน EuroSCAR ทีละข้อ; SJS/TEN ให้ประเมิน ALDEN เมื่อมีข้อมูลเพียงพอเท่านั้น
+5. ระบุ red flags / ความรุนแรง / อวัยวะภายในที่ควรติดตาม และการตรวจทางห้องปฏิบัติการที่จำเป็น
+6. เสนอแนวทางจัดการยาและการติดตาม โดยแยกสิ่งที่ควรทำเร่งด่วนกับสิ่งที่พิจารณาต่อ
+7. ร่าง Pharmacist Note ภาษาไทย กระชับ เป็นทางการ และพร้อมปรับใช้ในเวชระเบียน
+
+ข้อกำหนดสำคัญ:
+- ห้ามแต่งข้อมูลหรือสมมติผลตรวจที่ไม่มีในเคส
+- ห้ามคำนวณหรือสรุปคะแนนหากข้อมูลไม่ครบ ให้ระบุ "ประเมินไม่ได้/ข้อมูลไม่เพียงพอ" พร้อมบอกข้อมูลที่ขาด
+- แสดงเหตุผลของแต่ละข้อคะแนน และแยกคะแนนที่คำนวณจากข้อมูลจริงออกจากคะแนนคัดกรองที่ระบบสร้างไว้
+- อย่าฟันธงการวินิจฉัยหรือความเป็นเหตุเป็นผลจากยาเกินกว่าหลักฐาน
+- หากข้อมูลขัดแย้งกัน ให้ชี้จุดที่ขัดแย้งและไม่เลือกข้อมูลเอง
+- ระบุแหล่งอ้างอิง/แนวทางที่ใช้ พร้อมปีหรือเวอร์ชันเมื่อทราบ และห้ามสร้างเอกสารอ้างอิงขึ้นเอง
+- หากมีภาพผื่นแนบในแชต ให้บรรยายเฉพาะลักษณะที่สังเกตได้ ไม่ใช้ภาพเพียงอย่างเดียวเพื่อยืนยันการวินิจฉัย
+
+ข้อมูลจาก Pharmacy Clinical Hub:
+${report}
+
+ข้อมูลต้นฉบับทางคลินิก:
+${raw}
+
+โปรดจัดรูปแบบคำตอบเป็นหัวข้อ 1–7 ตามประเด็นข้างต้น และลงท้ายด้วยข้อจำกัดของการประเมิน/ข้อมูลที่ต้องยืนยันเพิ่มเติม.`;
+  const fallback=()=>{const ta=document.createElement("textarea");ta.value=prompt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");el("adrxAiStatus").textContent="คัดลอก Prompt แล้ว กรุณาเปิด ChatGPT และวางข้อความ";}catch(e){el("adrxAiStatus").textContent="คัดลอกอัตโนมัติไม่สำเร็จ กรุณาลองอีกครั้ง";}ta.remove();};
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(prompt).then(()=>{el("adrxAiStatus").textContent="คัดลอก Prompt แล้ว กรุณาเปิด ChatGPT และวางข้อความ";}).catch(fallback);else fallback();
 };
-window.copyADRaiResult=function(){const t=el("adrxAiOutput")?.textContent||"";if(!t)return;const fallback=()=>{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();el("adrxAiStatus").textContent="คัดลอกผล AI แล้ว";};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>{el("adrxAiStatus").textContent="คัดลอกผล AI แล้ว";}).catch(fallback);else fallback();};
+window.openADRChatGPT=function(){window.open("https://chatgpt.com/","_blank","noopener");};
+window.copyADRaiResult=function(){
+  const t=el("adrxAiOutput")?.value||"";
+  if(!t.trim()){el("adrxAiStatus").textContent="ยังไม่มีผลวิเคราะห์ให้คัดลอก";return;}
+  const fallback=()=>{const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");el("adrxAiStatus").textContent="คัดลอกผลวิเคราะห์แล้ว";}catch(e){el("adrxAiStatus").textContent="ไม่สามารถคัดลอกได้";}ta.remove();};
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>{el("adrxAiStatus").textContent="คัดลอกผลวิเคราะห์แล้ว";}).catch(fallback);else fallback();
+};
+window.clearADRaiResult=function(){if(el("adrxAiOutput"))el("adrxAiOutput").value="";el("adrxAiStatus").textContent="ล้างผลวิเคราะห์แล้ว";};
 })();
 </script>
 </body></html>
