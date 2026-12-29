@@ -4691,15 +4691,31 @@ window.importADRExtractedData=function(){
   set("adrxExtraEvents",extra);
   const clinical=data.clinical||{}, lab=data.laboratory||{};
   const value=(v)=>v===null||v===undefined?"":Array.isArray(v)?v.join("; "):String(v);
-  const rawSummary=[
-    "Clinical findings: "+JSON.stringify(clinical),
-    "Laboratory: "+JSON.stringify(lab),
-    "Investigations: "+JSON.stringify(data.investigations||{}),
-    "Missing information: "+JSON.stringify(data.missingInformation||[]),
-    "Conflicts: "+JSON.stringify(data.conflicts||[])
-  ].join("\n");
+  const rawLines=[
+    "ข้อมูลที่สกัดจาก ChatGPT (ต้องตรวจสอบกับต้นฉบับ):",
+    clinical.symptomsReported?.length?"อาการที่ผู้ป่วยรายงาน: "+clinical.symptomsReported.join("; "):"",
+    clinical.skinMorphology?.length?"ลักษณะผื่น: "+clinical.skinMorphology.join("; "):"",
+    clinical.distribution?.length?"การกระจายของผื่น: "+clinical.distribution.join("; "):"",
+    clinical.mucosalInvolvement!=="u"?"Mucosal involvement: "+clinical.mucosalInvolvement:"",
+    clinical.skinPain!=="u"?"Skin pain: "+clinical.skinPain:"",
+    clinical.feverStatus!=="u"?"Fever: "+clinical.feverStatus:"",
+    clinical.temperatureC!=null?"อุณหภูมิ: "+clinical.temperatureC:"",
+    clinical.bsaPercent!=null?"BSA: "+clinical.bsaPercent+"%":"",
+    lab.wbc!=null?"WBC: "+value(lab.wbc):"",
+    lab.neutrophilsAbsolute!=null?"Neutrophil count: "+value(lab.neutrophilsAbsolute):"",
+    lab.eosinophilsAbsolute!=null?"Absolute eosinophils: "+value(lab.eosinophilsAbsolute):"",
+    lab.eosinophilsPercent!=null?"Eosinophils: "+value(lab.eosinophilsPercent)+"%":"",
+    lab.alt!=null?"ALT: "+value(lab.alt):"",
+    lab.ast!=null?"AST: "+value(lab.ast):"",
+    lab.creatinine!=null?"SCr: "+value(lab.creatinine):"",
+    clinical.organInvolvement?.length?"Organ involvement: "+clinical.organInvolvement.join("; "):"",
+    data.missingInformation?.length?"ข้อมูลที่ยังขาด: "+data.missingInformation.join("; "):"",
+    data.conflicts?.length?"ข้อมูลขัดแย้งที่ต้องยืนยัน: "+data.conflicts.join("; "):""
+  ].filter(Boolean);
   const current=(el("adrxRaw")?.value||"").trim();
-  if(!current)set("adrxRaw",rawSummary);
+  const extractionBlock=rawLines.join("\n");
+  if(!current)set("adrxRaw",extractionBlock);
+  else if(!current.includes("ข้อมูลที่สกัดจาก ChatGPT"))set("adrxRaw",current+"\n\n"+extractionBlock);
   const ai=data.assessmentInputs||{};
   Object.entries(ai).forEach(([id,v])=>{
     if(id==="adrxPhenotype"){if(["auto","anaphylaxis","dress","agep","sjsten","mpe","other"].includes(v))set(id,v);return;}
