@@ -3201,11 +3201,11 @@ function updateADRInitialScoresAndTimeline(){
   const aldTotal=(aldLatency===null?0:aldLatency)+aldValues.reduce((a,x)=>a+(x===null?0:x),0);
   const aldParts=['Latency: '+aldLatencyText].concat(aldIds.map((id,i)=>id+': '+(aldValues[i]===null?'ยังไม่ประเมิน':(aldValues[i]>0?'+':'')+aldValues[i])));
   addScore('ALDEN (SJS/TEN — causality)',aldTotal,aldFilled+(aldLatency===null?0:1),6,scoreClass(aldTotal,aldComplete,x=>x<0?'Very unlikely':x<=1?'Unlikely':x<=3?'Possible':x<=5?'Probable':'Very probable'),aldParts.join('; '));
-  adrScoreText=rows.map(x=>x.name+': '+(x.points>0?'+':'')+x.points+' points; '+x.interpret+' ('+x.answered+'/'+x.total+' criteria)\\n'+(x.detail||'ยังไม่มีข้อมูลเกณฑ์')+(x.extra?'\\n'+x.extra:'')).join('\\n\\n');
-  adrScoreSummaryText=rows.map(x=>x.name+': '+(x.points>0?'+':'')+x.points+' ('+x.interpret+')').join('\\n');
+  adrScoreText=rows.map(x=>x.name+': '+(x.points>0?'+':'')+x.points+' points; '+x.interpret+' ('+x.answered+'/'+x.total+' criteria)\n'+(x.detail||'ยังไม่มีข้อมูลเกณฑ์')+(x.extra?'\n'+x.extra:'')).join('\n\n');
+  adrScoreSummaryText=rows.map(x=>x.name+': '+(x.points>0?'+':'')+x.points+' ('+x.interpret+')').join('\n');
   const scoreBox=$('adrScorePreview');
   if(scoreBox){
-    const card=rows.map(x=>'<div class="adr-score-card"><div class="adr-score-card-head">'+x.name+'</div><div class="adr-score-card-result">'+(x.points>0?'+':'')+x.points+' points</div><div><b>'+x.interpret+'</b> · ประเมินแล้ว '+x.answered+'/'+x.total+' ข้อ</div><div class="adr-score-card-detail">'+(x.detail||'ยังไม่มีข้อมูลเกณฑ์')+'</div>'+(x.extra?'<div class="adr-score-card-detail score-warning">'+x.extra+'</div>':'')+'</div>').join('');
+    const card=rows.map(x=>'<div class="adr-score-card"><div class="adr-score-card-head">'+x.name+'</div><div class="adr-score-card-result">'+(x.answered?(x.points>0?'+':'')+x.points+' points':'—')+'</div><div><b>'+x.interpret+'</b> · ประเมินแล้ว '+x.answered+'/'+x.total+' ข้อ</div><div class="adr-score-card-detail">'+(x.detail||'ยังไม่มีข้อมูลเกณฑ์')+'</div>'+(x.extra?'<div class="adr-score-card-detail score-warning">'+x.extra+'</div>':'')+'</div>').join('');
     scoreBox.innerHTML=card+'<div class="adr-score-footnote">คะแนนที่คำนวณจากข้อมูลที่กรอกเท่านั้น; เกณฑ์ที่ยังไม่ตอบไม่ถูกสมมติเป็นผลลบหรือผลบวก และยังไม่ควรแปลผลระดับความแน่นอนจนกว่าข้อมูลสำคัญจะครบ โดย RegiSCAR/EuroSCAR เป็นคะแนนประเมินกลุ่มอาการ ส่วน ALDEN เป็นคะแนนประเมิน drug causality</div>';
   }
   // Build a case-specific timeline using the entered dates, with typical latency ranges as context only.
@@ -3223,11 +3223,12 @@ function updateADRInitialScoresAndTimeline(){
     MPE:'มักเริ่ม 4–14 วันหลังเริ่มยา',
     Immediate:'มักเกิดภายใน 1 ชั่วโมง (บางกรณีได้ถึง 6 ชั่วโมง)'
   };
-  const onsetDay=latency===null?'ยังคำนวณไม่ได้':latency+' วันหลังเริ่มยา';
+  const onsetDay=latency===null?'ยังคำนวณไม่ได้':latency<0?'เกิดอาการก่อนวันที่เริ่มยาที่บันทึก (ตรวจสอบวันที่)':latency+' วันหลังเริ่มยา';
   const onsetDate=dateValue(onset);
   const plus=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);return x.toLocaleDateString('th-TH',{day:'2-digit',month:'2-digit',year:'numeric'});};
   const timeline=[];
   if(start)timeline.push('เริ่มยา: '+fmtDate(start));
+  if(latency!==null&&latency<0)timeline.push('ข้อควรตรวจสอบ: วันที่เริ่มอาการเกิดก่อนวันที่เริ่มยา อาจบันทึกวันคลาดเคลื่อนหรือมียาตัวอื่นเป็นสาเหตุ');
   if(onset)timeline.push('เริ่มอาการ/Index day: '+fmtDate(onset)+' ('+onsetDay+')');
   timeline.push('ช่วง latency ที่พบบ่อยของ '+phenotype+': '+windows[phenotype]);
   const addEvent=(day,label)=>timeline.push((onsetDate?'วันที่ '+plus(onsetDate,day)+' (Day '+day+')':'Day '+day)+': '+label);
@@ -3259,9 +3260,9 @@ function updateADRInitialScoresAndTimeline(){
     addEvent(1,'ติดตามผื่นและอาการระบบ หากมีไข้ ผื่นเจ็บ เยื่อบุพุพอง หายใจลำบาก หรือ organ involvement ให้ประเมิน SCAR/ฉุกเฉินทันที');
     addEvent(3,'ประเมินแนวโน้มผื่นและความจำเป็นในการตรวจเพิ่มเติม/ทบทวนยา');
   }
-  adrTimelineText=timeline.map((x,i)=>(i+1)+'. '+x).join('\\n');
+  adrTimelineText=timeline.map((x,i)=>(i+1)+'. '+x).join('\n');
   const tl=$('adrTimelinePreview');
-  if(tl)tl.textContent='Timeline โดยอิงวันที่ที่กรอก (ช่วงเวลาที่พบบ่อยเป็นข้อมูลประกอบ ไม่ใช่การทำนายผลเฉพาะบุคคล)\\n'+adrTimelineText;
+  if(tl)tl.textContent='Timeline โดยอิงวันที่ที่กรอก (ช่วงเวลาที่พบบ่อยเป็นข้อมูลประกอบ ไม่ใช่การทำนายผลเฉพาะบุคคล)\n'+adrTimelineText;
 }
 function updateADRInitialAdvice(){
   const get=id=>(($(id)&&$(''+id).value)||'').trim();
