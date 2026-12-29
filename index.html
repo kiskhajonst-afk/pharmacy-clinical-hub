@@ -155,6 +155,8 @@
 .adrx-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .adrx-privacy,.adrx-score-note,.adrx-warning{font-size:11px;line-height:1.55;color:var(--muted);margin:9px 0 0}
 .adrx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+/* Step 3 มีแผงเดียว จึงให้ขยายเต็มความกว้าง ไม่เหลือพื้นที่ว่างครึ่งหน้าจอ */
+.adrx-grid > .adrx-panel{grid-column:1/-1}
 .adrx-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .adrx-field{min-width:0;margin:0 0 9px}
 .adrx-field label{display:block;font-size:11px;font-weight:700;color:#425466;margin-bottom:4px}
