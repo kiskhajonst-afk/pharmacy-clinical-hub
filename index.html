@@ -3002,7 +3002,7 @@ function copyToolSummary(){
 window.copyToolSummary=copyToolSummary;
 
 /* ADR Assessment */
-let adrBuilt=false,adrSummaryText='',adrInitialText='';
+let adrBuilt=false,adrSummaryText='',adrInitialText='',adrInitialLevel='ยังไม่ประเมิน';
 const adrTypeQs=[
   '1. เป็นอาการไม่พึงประสงค์ที่อธิบายได้จากฤทธิ์ทางเภสัชวิทยาของยาหรือไม่?',
   '2. เป็นอาการที่สัมพันธ์กับขนาดยา (dose-dependent) หรือไม่?',
@@ -3112,7 +3112,7 @@ function updateADRInitialAdvice(){
       '4) ตรวจ CBC with differential, AST/ALT, bilirubin, BUN/SCr, electrolytes และ urinalysis ตามอาการ/ดุลยพินิจ; ติดตาม organ involvement ซ้ำ',
       '5) หากสงสัย AGEP ให้พิจารณา skin biopsy รวมตุ่มหนองและประเมิน neutrophil; หากสงสัย DRESS ให้ติดตาม eosinophil และอวัยวะภายใน; หากสงสัย SJS/TEN ให้ประเมินเยื่อบุและผิวหลุดลอกพร้อม supportive care เร่งด่วน'
     ];
-    if(has('skinPain')||has('blister')||has('mucosa'))plan.push('สัญญาณที่พบเข้าข่ายต้อง排除 SJS/TEN; อย่ารอผลคะแนนแบบประเมินก่อนส่งประเมินโดยผู้เชี่ยวชาญ');
+    if(has('skinPain')||has('blister')||has('mucosa'))plan.push('สัญญาณที่พบเข้าข่ายควรสงสัย SJS/TEN; อย่ารอผลคะแนนแบบประเมินก่อนส่งประเมินโดยผู้เชี่ยวชาญ');
     if(has('pustuleFever'))plan.push('ลักษณะตุ่มหนองกระจายร่วมกับไข้ควรพิจารณา AGEP และแยกจากการติดเชื้อ/โรคผิวหนังอื่น');
     if(has('faceNodes')||(has('feverRash')&&has('organ')))plan.push('ผื่นร่วมกับไข้/ใบหน้าบวม/ต่อมน้ำเหลืองโตหรือ organ involvement ควรประเมิน DRESS โดยใช้ RegiSCAR ร่วมกับผลตรวจ');
   }else if(pickedMild){
@@ -3150,6 +3150,7 @@ function updateADRInitialAdvice(){
     'สัญญาณชีพ: '+vitals,
     'รายละเอียดอาการ/ผลตรวจ: '+(symptoms||val('adrReaction')||'ไม่ระบุ')
   ];
+  adrInitialLevel=level;
   adrInitialText='การวิเคราะห์เบื้องต้น ADR\n'+patientInfo.join('\n')+'\nอาการ/สัญญาณที่เลือก:\n'+(selected.join('\n')||'• ยังไม่ได้เลือก')+'\n\nระดับความเร่งด่วน: '+level+'\nแนวทางจัดการเบื้องต้น:\n'+plan.map((x,i)=>(i+1)+'. '+x.replace(/^\d+\)\s*/,'')).join('\n')+'\n\nหมายเหตุ: เป็นข้อเสนอแนะเพื่อช่วยคัดกรอง ต้องยืนยันจากการตรวจผู้ป่วยจริงและแนวทางโรงพยาบาล';
   const box=$('adrInitialAdvice');
   if(box){
@@ -3183,7 +3184,8 @@ function updateADR(){
   const harmMap={A:'ไม่มีอันตราย (Circumstance)',B:'ไม่ถึงผู้ป่วย',C:'ถึงผู้ป่วย ไม่มีอันตราย',D:'ต้องติดตามเพิ่มเติม',E:'อันตรายชั่วคราว ต้องรักษา',F:'นอน รพ. นานขึ้น',G:'พิการถาวร',H:'ช่วยชีวิต',I:'เสียชีวิต'};
   $('adrHarmLevel').textContent=sev?`Category ${sev} — ${harmMap[sev]||''}`:'ยังไม่ระบุ';
   $('adrSeverityStatus').textContent=sev?`Category ${sev}`:'รอเลือก Category';
-  updateADRInitialAdvice();\n  const meEl=getCheckedRadio('adrMedicationError');const meTxt=meEl?meEl.value.toUpperCase():'ไม่ระบุ';
+  updateADRInitialAdvice();
+  const meEl=getCheckedRadio('adrMedicationError');const meTxt=meEl?meEl.value.toUpperCase():'ไม่ระบุ';
   const meTypes=Array.from(document.querySelectorAll('input[name="adrMEType"]:checked')).map(x=>x.value).join(', ');
   const answerText={yes:'ใช่',no:'ไม่ใช่',unknown:'ไม่ทราบ'};
   const typeDetails=adrTypeQs.map((q,i)=>{const el=getCheckedRadio('adrT'+i);return `   ${q} ${el?answerText[el.value]:'ยังไม่ตอบ'}`;}).join('\n');
@@ -3199,7 +3201,8 @@ ADR Type: ${typeTxt}
 `+(isB?`Naranjo: ${nAns?nScore+' คะแนน ('+nLabel+')':'ยังไม่ประเมิน'} [ตอบ ${nAns}/10 ข้อ]
 `:'')+`Preventability: ${pTxt} [ตอบ ${pAns}/7 ข้อ]
 Medication Error: ${meTxt}${meTypes?' ('+meTypes+')':''}
-NCC MERP Severity: ${sevDescription}\nInitial assessment: ${$('adrInitialAdvice')?$('adrInitialAdvice').textContent.split('\\n')[0].replace('ระดับความเร่งด่วน: ',''):'ยังไม่ประเมิน'}`;
+NCC MERP Severity: ${sevDescription}
+Initial assessment: ${adrInitialLevel}`;
   $('adrReport').textContent=`แบบประเมิน Adverse Drug Reaction (ADR)
 วันที่ประเมิน: ${dt}
 ยาที่สงสัย: ${drug}
