@@ -4083,7 +4083,7 @@ calcPara();
   const adrxSelectIds=[
     'adrxA_delay','adrxR_fever','adrxR_nodes','adrxR_eos','adrxR_atyp','adrxR_bsa','adrxR_rash','adrxR_biopsy','adrxR_organs','adrxR_duration','adrxR_exclude',
     'adrxE_pust','adrxE_ery','adrxE_dist','adrxE_desq','adrxE_mucosa','adrxE_onset','adrxE_resolution','adrxE_fever','adrxE_neut','adrxE_hist',
-    'adrxA_delay','adrxA_delay','adrxA_presence','adrxA_history','adrxA_dechallenge','adrxA_notoriety','adrxA_alternative'
+    'adrxA_presence','adrxA_history','adrxA_dechallenge','adrxA_notoriety','adrxA_alternative'
   ];
   const val=id=>$x(id)?String($x(id).value||'').trim():'';
   const setAuto=(id,v)=>{const el=$x(id);if(el&&!el.dataset.manual&&v!==undefined&&v!==null)el.value=String(v);};
@@ -4226,8 +4226,9 @@ calcPara();
       let delay=d===null?0:d>=5&&d<=28?3:d>=29&&d<=56?2:d>=1&&d<=4?1:d>56?-1:-3;
       const ids=['adrxA_delay','adrxA_presence','adrxA_history','adrxA_dechallenge','adrxA_notoriety','adrxA_alternative'];
       const vals=ids.map(id=>get(id));
-      const known=vals.filter(v=>v&&v!=='u').length;
-      let score=Number(get('adrxA_delay')||delay)||0;
+      const known=vals.filter(v=>v&&v!=='u').length+((d!==null&&get('adrxA_delay')==='u')?1:0);
+      const delayValue=get('adrxA_delay');
+      let score=delayValue==='u'?delay:(Number(delayValue)||0);
       ['adrxA_presence','adrxA_history','adrxA_dechallenge','adrxA_notoriety'].forEach(id=>{const v=get(id);if(v&&v!=='u')score+=Number(v)||0;});
       if(get('adrxA_alternative')==='y')score-=1;
       const label=score<0?'Very unlikely':score<=1?'Unlikely':score<=3?'Possible':score<=5?'Probable':'Very probable';
