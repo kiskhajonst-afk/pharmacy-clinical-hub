@@ -1757,7 +1757,7 @@
           <div>
             <div class="eyebrow">ADR CLINICAL WORKUP</div>
             <h1 class="heading">วิเคราะห์ ADR เบื้องต้น</h1>
-            <p class="sub">เริ่มจากสกัดข้อมูลเวชระเบียนด้วย ChatGPT แล้วนำ JSON กลับเข้าระบบ เพื่อตรวจสอบข้อมูลผู้ป่วย ประเมิน ADR และทบทวน Timeline ตามลำดับ</p>
+            <p class="sub">สกัดข้อมูลเวชระเบียนด้วย ChatGPT นำ JSON กลับมาตรวจสอบ ประเมินเกณฑ์ ADR ทบทวน Timeline และจัดทำ Pharmacist Note</p>
           </div>
           <button class="btn" onclick="go('assess')">← กลับเมนูแบบประเมิน</button>
         </div>
@@ -1807,6 +1807,8 @@
   <textarea id="adrxRaw" class="adrx-raw"></textarea>
   <div id="adrxCharCount"></div>
   <div id="adrxImageList"></div>
+  <div id="adrxSubjective"></div>
+  <div id="adrxObjective"></div>
   <input id="adrxFiles" type="file" accept="image/*" multiple>
 </div>
 
@@ -1822,13 +1824,12 @@
             <div class="adrx-summary" id="adrxPatientSummary">รอข้อมูลผู้ป่วย — ทำขั้นตอนที่ 1 และ 2 เพื่อนำเข้า JSON ก่อน</div>
           </section>
 
-          <section class="adrx-panel">
-            <div class="adrx-section-title"><span class="adrx-number">4</span><div><h2>ขั้นตอนที่ 4 · ตรวจสอบอาการและผลตรวจ</h2><p>ทบทวน Subjective data, Objective data และรูปแบบ ADR ที่สงสัย ก่อนเลือกเกณฑ์ประเมิน</p></div></div>
-            <div class="adrx-so-grid">
-              <div><h3><span class="adrx-so-dot subjective"></span>Subjective data</h3><div id="adrxSubjective" class="adrx-data-box">ยังไม่มีข้อมูลอาการ — กรุณานำเข้า JSON ก่อน</div></div>
-              <div><h3><span class="adrx-so-dot objective"></span>Objective data</h3><div id="adrxObjective" class="adrx-data-box">ยังไม่มีข้อมูลตรวจร่างกายหรือผลตรวจ — กรุณานำเข้า JSON ก่อน</div></div>
-            </div>
-            <div class="adrx-field adrx-top-gap"><label for="adrxPhenotype">รูปแบบ ADR ที่สงสัยมากที่สุด (ปรับได้)</label>
+          
+        </div>
+
+        <section class="adrx-panel">
+          <div class="adrx-section-title"><span class="adrx-number">4</span><div><h2>ขั้นตอนที่ 4 · ประเมินและยืนยันเกณฑ์คะแนน</h2><p>ตรวจสอบ phenotype และยืนยันคำตอบ RegiSCAR, EuroSCAR หรือ ALDEN จากหลักฐานจริงก่อนอ่านผลคะแนน</p></div></div>
+          <div class="adrx-field adrx-top-gap"><label for="adrxPhenotype">รูปแบบ ADR ที่สงสัยมากที่สุด (ปรับได้)</label>
               <select id="adrxPhenotype">
                 
                 <option value="anaphylaxis">Immediate reaction / Anaphylaxis</option>
@@ -1839,11 +1840,6 @@
                 <option value="other">อื่น ๆ / ยังไม่ชัดเจน</option>
               </select>
             </div>
-          </section>
-        </div>
-
-        <section class="adrx-panel">
-          <div class="adrx-section-title"><span class="adrx-number">5</span><div><h2>ขั้นตอนที่ 5 · ประเมินและยืนยันเกณฑ์คะแนน</h2><p>ตรวจสอบ phenotype และยืนยันคำตอบ RegiSCAR, EuroSCAR หรือ ALDEN จากหลักฐานจริงก่อนอ่านผลคะแนน</p></div></div>
           <div id="adrxTriage" class="adrx-triage">ยังไม่มีข้อมูลเพียงพอสำหรับการประเมิน — กรุณานำเข้า JSON และตรวจสอบข้อมูลก่อน</div>
           <div id="adrxScoreCards" class="adrx-score-grid"></div>
           <details class="adrx-details">
@@ -1892,7 +1888,7 @@
         </section>
 
         <section class="adrx-panel">
-          <div class="adrx-section-title"><span class="adrx-number">6</span><div><h2>ขั้นตอนที่ 6 · ตรวจสอบ Timeline</h2><p>ตรวจสอบวันที่เริ่มยา วันที่เริ่มอาการ วันที่หยุดยา และการเปลี่ยนแปลงของอาการ</p></div></div>
+          <div class="adrx-section-title"><span class="adrx-number">5</span><div><h2>ขั้นตอนที่ 5 · ตรวจสอบ Timeline</h2><p>ตรวจสอบวันที่เริ่มยา วันที่เริ่มอาการ วันที่หยุดยา และการเปลี่ยนแปลงของอาการ</p></div></div>
           <div class="adrx-timeline-controls">
             <div class="adrx-field"><label for="adrxStartDate">วันที่เริ่มยา</label><input id="adrxStartDate" type="date"></div>
             <div class="adrx-field"><label for="adrxOnsetDate">วันที่เริ่มมีอาการ (Index day)</label><input id="adrxOnsetDate" type="date"></div>
@@ -1903,6 +1899,26 @@
           <div class="adrx-timeline" id="adrxTimeline"><div class="adrx-empty">เมื่อมีวันที่เริ่มยาและวันที่เกิดอาการ ระบบจะแสดง Timeline ที่นี่</div></div>
           <div class="adrx-field adrx-top-gap"><label for="adrxExtraEvents">เหตุการณ์เพิ่มเติม (หนึ่งบรรทัดต่อเหตุการณ์ เช่น 12/12/2569: เริ่มมีไข้และผื่นลุกลาม)</label><textarea id="adrxExtraEvents" rows="3" placeholder="วางเหตุการณ์เพิ่มเติมพร้อมวันที่ได้"></textarea></div>
         </section>
+
+        <section class="adrx-panel" id="adrxPharmacistNotePanel">
+          <div class="adrx-section-title">
+            <span class="adrx-number">6</span>
+            <div>
+              <h2>ขั้นตอนที่ 6 · Pharmacist Note</h2>
+              <p>ทบทวนร่างบันทึกทางเภสัชกรรมที่ ChatGPT สร้างจากข้อมูลเคส แล้วแก้ไขให้ตรงกับข้อเท็จจริงและผลประเมินก่อนนำไปใช้</p>
+            </div>
+          </div>
+          <div class="adrx-field">
+            <label for="adrxPharmacistNote">ร่าง Pharmacist Note (SOAP)</label>
+            <textarea id="adrxPharmacistNote" class="adrx-raw" rows="10" placeholder="นำเข้า JSON จาก ChatGPT เพื่อแสดงร่าง Pharmacist Note ที่สร้างจากข้อมูลเคส"></textarea>
+          </div>
+          <div class="adrx-actions">
+            <button class="btn primary" type="button" onclick="copyADRPharmacistNote()">คัดลอก Pharmacist Note</button>
+          </div>
+          <div id="adrxPharmacistNoteStatus" class="adrx-privacy" role="status" aria-live="polite">รอข้อมูล Pharmacist Note จาก JSON · ตรวจสอบและแก้ไขก่อนคัดลอกไปใช้ในเวชระเบียน</div>
+          <p class="adrx-warning">ข้อความนี้เป็นร่างที่ AI สร้างเพื่อช่วยจัดทำบันทึก ไม่ใช่คำสั่งการรักษาหรือข้อเท็จจริงที่ยืนยันแล้ว ผู้ประเมินต้องตรวจสอบ S/O/A/P และปรับแผนให้สอดคล้องกับข้อมูลจริงก่อนบันทึก</p>
+        </section>
+
 
         <div class="adrx-reference">
           <b>แหล่งอ้างอิงเกณฑ์คะแนน:</b>
@@ -4475,6 +4491,8 @@ calcPara();
     adrxImages.forEach(im=>URL.revokeObjectURL(im.url));adrxImages=[];renderImages();update();
     if($x('adrxChatPromptPreview'))$x('adrxChatPromptPreview').value='';
     if($x('adrxAiOutput'))$x('adrxAiOutput').value='';
+    if($x('adrxPharmacistNote'))$x('adrxPharmacistNote').value='';
+    if($x('adrxPharmacistNoteStatus'))$x('adrxPharmacistNoteStatus').textContent='ล้างร่าง Pharmacist Note แล้ว';
     if($x('adrxAiStatus'))$x('adrxAiStatus').textContent='ล้างข้อมูลเคสและผลวิเคราะห์แล้ว';
     if($x('adrxChatDataStatus'))$x('adrxChatDataStatus').textContent='ยังไม่มีข้อมูลเคส';
   };
@@ -4522,7 +4540,7 @@ const buildADRChatPrompt=()=>`บทบาท:
 คุณเป็นผู้ช่วยสกัดและจัดโครงสร้างข้อมูลทางคลินิกสำหรับเภสัชกรที่ประเมิน Adverse Drug Reaction (ADR) ในโรงพยาบาลไทย
 
 วัตถุประสงค์:
-อ่านข้อความเวชระเบียน/ข้อมูลทางคลินิกและตรวจภาพที่ผู้ใช้แนบ (ถ้ามี) แล้วสกัดข้อเท็จจริงให้อยู่ใน JSON ตาม schema ด้านล่าง เพื่อให้เว็บแอปนำไปเติมแบบประเมินต่อ ไม่ใช่ให้วินิจฉัยแทนผู้ประเมิน
+อ่านข้อความเวชระเบียน/ข้อมูลทางคลินิกและตรวจภาพที่ผู้ใช้แนบ (ถ้ามี) แล้วสกัดข้อเท็จจริงให้อยู่ใน JSON ตาม schema ด้านล่าง เพื่อให้เว็บแอปนำไปเติมแบบประเมิน และร่าง Pharmacist Note ภาษาไทยในรูปแบบ SOAP โดยไม่วินิจฉัยแทนผู้ประเมิน
 
 กติกาสำคัญ:
 1. ใช้เฉพาะข้อมูลที่ปรากฏในข้อความหรือภาพ ห้ามแต่งหรืออนุมานข้อเท็จจริง
@@ -4534,7 +4552,11 @@ const buildADRChatPrompt=()=>`บทบาท:
 7. ให้เสนอค่า scoring criteria เป็นเพียง "ข้อเสนอจากข้อมูล" ไม่ใช่คะแนนยืนยัน โดยใช้ค่าตาม options ด้านล่างเท่านั้น และอธิบาย evidence ของทุกข้อ
 8. ถ้าไม่สามารถตัดสินได้ ให้ใช้ "u" ห้ามเดา
 9. phenotype เป็นเพียง differential/รูปแบบที่ควรพิจารณา ไม่ใช่ final diagnosis
-10. ตอบเป็น JSON ที่ parse ได้เท่านั้น ไม่มี Markdown fence ไม่มีคำอธิบายนอก JSON
+10. สร้าง pharmacistNote.noteText เป็นร่าง Pharmacist Note ภาษาไทยแบบกระชับ เป็นทางการ ในรูปแบบ S (ข้อมูลที่ผู้ป่วยรายงาน), O (ข้อมูลตรวจพบ/ผลตรวจ/ยาและ timeline), A (การประเมิน ADR เบื้องต้นพร้อมข้อจำกัดและข้อมูลที่ยังไม่แน่ชัด), P (ข้อเสนอแนะ การติดตาม และแผนที่ควรพิจารณา)
+11. ใช้เฉพาะข้อเท็จจริงในเคส ห้ามสมมติว่าได้หยุดยา แจ้งแพทย์ ส่งตรวจ หรือดำเนินการใดแล้ว หากไม่มีหลักฐานในข้อมูล ให้เขียนเป็นข้อเสนอแนะ ไม่ใช่การกระทำที่เกิดขึ้นแล้ว
+12. ห้ามสร้างคะแนน RegiSCAR/EuroSCAR/ALDEN ขึ้นเองใน Pharmacist Note หากไม่มีการคำนวณและยืนยันจากผู้ประเมิน ให้ระบุว่าอยู่ระหว่างประเมินหรือยังต้องทบทวน
+13. หากข้อมูลสำคัญไม่ครบ ให้ระบุข้อจำกัดใน noteText และใส่รายการใน pharmacistNote.missingInformation; อย่าเติมข้อมูลที่ไม่ทราบเป็น “ปฏิเสธ” หรือ “ไม่พบ”
+14. ตอบเป็น JSON ที่ parse ได้เท่านั้น ไม่มี Markdown fence ไม่มีคำอธิบายนอก JSON
 
 รูปแบบ JSON ที่ต้องส่งกลับ:
 {
@@ -4633,6 +4655,11 @@ const buildADRChatPrompt=()=>`บทบาท:
     "adrxA_notoriety": "u|3|2|1|0|-1",
     "adrxA_alternative": "u|y|n"
   },
+  "pharmacistNote": {
+    "status": "draft|insufficient_data",
+    "noteText": null,
+    "missingInformation": []
+  },
   "missingInformation": [],
   "conflicts": [],
   "sourceNotes": []
@@ -4645,6 +4672,7 @@ const buildADRChatPrompt=()=>`บทบาท:
 - เกณฑ์อื่นให้ยึดคำอธิบาย/ตัวเลือกในแบบประเมินของเว็บ หากไม่ตรงชัดเจนให้ "u"
 - ALDEN ให้พิจารณายาทีละรายการ และอย่าประเมิน half-life/การอยู่ในร่างกายหากไม่มีข้อมูลยาและการทำงานของไต/ตับเพียงพอ
 - "adrxR_exclude" ให้ "y" เฉพาะเมื่อมีการตรวจแยกสาเหตุอื่นอย่างเหมาะสมและไม่พบสาเหตุสนับสนุน ไม่ใช่เพียงไม่มีข้อมูล
+- Pharmacist Note ต้องเป็นร่าง SOAP ภาษาไทย ใช้ข้อมูลจริงที่มี และแยกข้อเสนอแนะออกจากการดำเนินการที่เกิดขึ้นแล้วอย่างชัดเจน
 
 ข้อมูลเคส:
 ผู้ใช้จะวางข้อมูลเวชระเบียนและแนบภาพหลัง Prompt นี้ โปรดรอรับข้อมูลทั้งหมดก่อนสกัดข้อมูล`;
@@ -4715,6 +4743,14 @@ window.importADRExtractedData=function(){
   const extractionBlock=rawLines.join("\n");
   if(!current)set("adrxRaw",extractionBlock);
   else if(!current.includes("ข้อมูลที่สกัดจาก ChatGPT"))set("adrxRaw",current+"\n\n"+extractionBlock);
+  const noteData=data.pharmacistNote||{};
+  const noteText=typeof noteData==="string"?noteData:(noteData.noteText||noteData.text||"");
+  if(el("adrxPharmacistNote"))el("adrxPharmacistNote").value=String(noteText||"");
+  if(el("adrxPharmacistNoteStatus")){
+    el("adrxPharmacistNoteStatus").textContent=noteText
+      ? "นำเข้าร่าง Pharmacist Note แล้ว · สถานะ: "+(noteData.status||"draft")+" · กรุณาตรวจสอบและแก้ไขก่อนใช้งาน"
+      : "JSON ชุดนี้ไม่มี pharmacistNote.noteText · กรุณาใช้ Prompt เวอร์ชันล่าสุดเพื่อสร้าง Pharmacist Note";
+  }
   const ai=data.assessmentInputs||{};
   Object.entries(ai).forEach(([id,v])=>{
     if(id==="adrxPhenotype"){if(["anaphylaxis","dress","agep","sjsten","mpe","other"].includes(v))set(id,v);return;}
@@ -4723,8 +4759,17 @@ window.importADRExtractedData=function(){
   if(typeof window.updateADRInsight==="function")window.updateADRInsight();
   fail("นำเข้าข้อมูลแล้ว โปรดตรวจสอบข้อมูลผู้ป่วย ยา วันที่ และคำตอบทุกข้อ โดยเฉพาะค่าที่ ChatGPT เสนอเป็น assessmentInputs ก่อนใช้คะแนน");
 };
+window.copyADRPharmacistNote=async function(){
+  const note=el("adrxPharmacistNote")?.value||"";
+  const status=el("adrxPharmacistNoteStatus");
+  if(!note.trim()){if(status)status.textContent="ยังไม่มี Pharmacist Note ให้คัดลอก";return;}
+  try{
+    const copied=await copyText(note);
+    if(status)status.textContent=copied?"คัดลอก Pharmacist Note แล้ว · กรุณาทบทวนก่อนบันทึกใน HIS":"คัดลอกไม่สำเร็จ กรุณาเลือกข้อความแล้วคัดลอกด้วยตนเอง";
+  }catch(e){if(status)status.textContent="คัดลอกไม่สำเร็จ กรุณาเลือกข้อความแล้วคัดลอกด้วยตนเอง";}
+};
 window.copyADRaiResult=async function(){const t=el("adrxAiOutput")?.value||"";if(!t.trim()){setStatus("ยังไม่มี JSON ให้คัดลอก");return;}try{setStatus(await copyText(t)?"คัดลอก JSON แล้ว":"คัดลอกไม่สำเร็จ");}catch(e){setStatus("คัดลอกไม่สำเร็จ");}};
-window.clearADRaiResult=function(){if(el("adrxAiOutput"))el("adrxAiOutput").value="";if(el("adrxImportStatus"))el("adrxImportStatus").textContent="ล้างผลลัพธ์แล้ว";setStatus("ล้างผลลัพธ์แล้ว");};
+window.clearADRaiResult=function(){if(el("adrxAiOutput"))el("adrxAiOutput").value="";if(el("adrxPharmacistNote"))el("adrxPharmacistNote").value="";if(el("adrxPharmacistNoteStatus"))el("adrxPharmacistNoteStatus").textContent="ล้างร่าง Pharmacist Note แล้ว";if(el("adrxImportStatus"))el("adrxImportStatus").textContent="ล้างผลลัพธ์แล้ว";setStatus("ล้างผลลัพธ์แล้ว");};
 })();
 </script>
 </body></html>
