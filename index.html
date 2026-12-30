@@ -155,6 +155,8 @@
 .adrx-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .adrx-privacy,.adrx-score-note,.adrx-warning{font-size:11px;line-height:1.55;color:var(--muted);margin:9px 0 0}
 .adrx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+/* Step 3 มีแผงเดียว จึงให้ขยายเต็มความกว้าง ไม่เหลือพื้นที่ว่างครึ่งหน้าจอ */
+.adrx-grid > .adrx-panel{grid-column:1/-1}
 .adrx-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .adrx-field{min-width:0;margin:0 0 9px}
 .adrx-field label{display:block;font-size:11px;font-weight:700;color:#425466;margin-bottom:4px}
@@ -171,6 +173,14 @@
 .adrx-score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:11px}
 .adrx-score-card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfdff;min-width:0}
 .adrx-score-card h3{font-size:12px;color:var(--navy);margin:0 0 5px}.adrx-score-value{font-size:23px;font-weight:800;color:var(--navy)}.adrx-score-label{font-size:11px;font-weight:750;color:var(--teal);margin:3px 0}.adrx-score-foot{font-size:10px;line-height:1.45;color:var(--muted);margin-top:6px}
+.adrx-score-interpretation{font-size:10px;font-weight:750;color:var(--navy);margin-top:9px;padding:7px 8px;border-radius:7px;background:#f1f6f9}
+.adrx-score-band-title{font-size:10px;font-weight:750;color:var(--muted);margin:9px 0 4px}
+.adrx-score-bands{display:grid;gap:3px}
+.adrx-score-band{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:4px 6px;border-radius:5px;font-size:10px;line-height:1.4;color:var(--muted)}
+.adrx-score-band span:first-child{font-weight:750;color:var(--ink);white-space:nowrap}
+.adrx-score-band.active{background:#e8f1f6;color:var(--navy);font-weight:750;outline:1px solid #c9dce7}
+.adrx-score-band.active span:first-child{color:var(--navy)}
+
 .adrx-details{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafcfd}
 .adrx-details summary{font-size:12px;font-weight:750;color:var(--navy);cursor:pointer}
 .adrx-score-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:12px}
@@ -185,11 +195,24 @@
 .adrx-timeline-item:before{content:"";position:absolute;left:-19px;top:4px;width:11px;height:11px;border-radius:50%;background:#3979a5;border:2px solid #e6f0f6;box-shadow:0 0 0 1px #9ab8ca}
 .adrx-timeline-item.start:before{background:#258477}.adrx-timeline-item.onset:before{background:#d97706}.adrx-timeline-item.stop:before{background:#dc2626}.adrx-timeline-item.assessment:before{background:#64748b}
 .adrx-timeline-date{font-size:11px;font-weight:800;color:var(--navy)}.adrx-timeline-label{font-size:12px;color:var(--ink);margin-top:2px;line-height:1.5}.adrx-timeline-source{font-size:10px;color:var(--muted)}
+.adrx-timeline-events{display:grid;gap:5px}
+.adrx-timeline-event+.adrx-timeline-event{border-top:1px solid #e7edf2;padding-top:5px}
+
 .adrx-empty{font-size:12px;color:var(--muted);padding:12px;background:#f8fafc;border-radius:8px}
 .adrx-reference{font-size:11px;line-height:1.6;color:var(--muted);margin:12px 2px}.adrx-reference a{color:var(--blue);font-weight:650}
 @media(max-width:850px){.adrx-grid{grid-template-columns:1fr}.adrx-score-grid{grid-template-columns:1fr}.adrx-timeline-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.adrx-panel{padding:13px}.adrx-edit-grid,.adrx-so-grid,.adrx-score-edit-grid,.adrx-score-editor-wide{grid-template-columns:1fr}.adrx-span,.adrx-score-editor-wide h3{grid-column:1}.adrx-timeline-controls{grid-template-columns:1fr 1fr}.adrx-actions .btn{flex:1 1 100%}.adrx-input-meta{font-size:9px;flex-direction:column;gap:2px}}
 
+
+.adrx-chat-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+.adrx-chat-step{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:9px;background:#f8fafc;padding:11px;font-size:12px;line-height:1.55}
+.adrx-chat-step b{color:var(--navy);font-size:13px}
+.adrx-chat-step span{color:var(--muted)}
+.adrx-chat-data{margin:10px 0;padding:10px 12px;border:1px solid #dbe5ec;border-radius:9px;background:#f5f9fc;color:#425466;font-size:12px;line-height:1.55}
+.adrx-chat-data.warning{border-color:#f1d7aa;background:#fff9ed;color:#805f1f}
+#adrxChatPromptPreview{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;line-height:1.5;min-height:170px}
+#adrxAiOutput{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:12px;line-height:1.6;resize:vertical}
+@media(max-width:760px){.adrx-chat-steps{grid-template-columns:1fr}.adrx-chat-step{padding:10px}}
 </style>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/munichPMN/ThaiNationalFonts@main/css/thai-government-fonts.min.css">
@@ -1748,65 +1771,90 @@
           <div>
             <div class="eyebrow">ADR CLINICAL WORKUP</div>
             <h1 class="heading">วิเคราะห์ ADR เบื้องต้น</h1>
-            <p class="sub">วางบันทึกผู้ป่วยหรือข้อมูลจากเวชระเบียน เพื่อจัดระเบียบข้อมูล ประเมินสัญญาณอันตราย คำนวณคะแนนคัดกรองเบื้องต้น และสร้าง Timeline</p>
+            <p class="sub">สกัดข้อมูลเวชระเบียนด้วย ChatGPT นำ JSON กลับมาตรวจสอบ ประเมินเกณฑ์ ADR ทบทวน Timeline วาง Action plan และจัดทำ Pharmacist Note</p>
           </div>
           <button class="btn" onclick="go('assess')">← กลับเมนูแบบประเมิน</button>
         </div>
 
-        <section class="adrx-panel adrx-input-panel">
-          <div class="adrx-section-title"><span class="adrx-number">0</span><div><h2>ข้อมูลผู้ป่วยที่ต้องการวิเคราะห์</h2><p>วางข้อความจากเวชระเบียน/บันทึกทางคลินิก และวางภาพถ่ายผื่นหรือผลตรวจได้ในช่องด้านล่าง</p></div></div>
-          <textarea id="adrxRaw" class="adrx-raw" rows="9" placeholder="วางข้อความได้ทันที เช่น อายุ/เพศ โรคประจำตัว ยาที่ได้รับและวันที่เริ่มยา วันที่เริ่มมีผื่น ลักษณะผื่น อาการร่วม vital signs และผลตรวจทางห้องปฏิบัติการ..."></textarea>
-          <div class="adrx-input-meta"><span>ระบบประมวลผลข้อความในเบราว์เซอร์ทันที ไม่ส่งข้อมูลผู้ป่วยไปยังเซิร์ฟเวอร์</span><span id="adrxCharCount">0 ตัวอักษร</span></div>
-          <div class="adrx-drop" id="adrxDrop" tabindex="0" role="button" aria-label="วางหรือเพิ่มภาพประกอบ">
-            <div class="adrx-drop-icon">▧</div>
-            <b>วางภาพจาก Clipboard หรือ ลากไฟล์ภาพมาวางที่นี่</b>
-            <span>รองรับ JPG, PNG, WEBP · แสดงภาพเพื่อประกอบการทบทวนเท่านั้น ระบบยังไม่สามารถอ่านหรือตีความภาพอัตโนมัติ</span>
-            <label class="btn adrx-file-btn">เลือกภาพจากอุปกรณ์<input id="adrxFiles" type="file" accept="image/*" multiple hidden></label>
-          </div>
-          <div id="adrxImageList" class="adrx-image-list"></div>
-          <div class="adrx-actions">
-            <button class="btn primary" onclick="updateADRInsight()">วิเคราะห์ / อัปเดตผล</button>
-            <button class="btn" onclick="copyADRInsightReport()">คัดลอกรายงานวิเคราะห์</button>
-            <button class="btn" onclick="resetADRInsight()">ล้างข้อมูล</button>
-          </div>
-          <p class="adrx-privacy">ความเป็นส่วนตัว: ภาพและข้อความที่วางจะอยู่ในหน่วยความจำของหน้าเว็บนี้เท่านั้น ไม่มีการอัปโหลดไปยัง GitHub หรือระบบภายนอก และจะหายเมื่อปิด/รีเฟรชหน้าเว็บ</p>
-        </section>
+        
+<section class="adrx-panel" id="adrxAiPanel">
+  <div class="adrx-section-title">
+    <span class="adrx-number">AI</span>
+    <div><h2>ขั้นตอนที่ 1 · สกัดข้อมูลจากเวชระเบียนด้วย ChatGPT</h2><p>คัดลอก Prompt ไปวางใน ChatGPT พร้อมข้อมูลเวชระเบียนและภาพประกอบ เพื่อให้ได้ข้อมูลรูปแบบ JSON สำหรับนำกลับมาตรวจสอบในเว็บ</p></div>
+  </div>
+  <div class="adrx-chat-steps">
+    <div class="adrx-chat-step"><b>1. คัดลอก Prompt</b><span>กดปุ่มคัดลอก Prompt แล้วเปิด ChatGPT</span></div>
+    <div class="adrx-chat-step"><b>2. ส่งข้อมูลเคสให้ ChatGPT</b><span>วาง Prompt ตามด้วยข้อมูลเวชระเบียนที่ลบข้อมูลระบุตัวบุคคลแล้ว และแนบภาพประกอบในแชตเดียวกัน</span></div>
+    <div class="adrx-chat-step"><b>3. รับผลลัพธ์ JSON</b><span>ให้ ChatGPT สกัดข้อมูลตามรูปแบบที่กำหนด แล้วคัดลอก JSON ทั้งชุดกลับมา</span></div>
+  </div>
+  <div id="adrxChatDataStatus" class="adrx-chat-data" role="status" aria-live="polite">กำลังตรวจสอบข้อมูลในหน้า ADR Insight…</div>
+  <div class="adrx-actions">
+    <button class="btn primary" id="adrxAiRun" type="button" onclick="copyADRChatPrompt()">คัดลอก Prompt สำหรับสกัดข้อมูล</button>
+    <button class="btn" type="button" onclick="openADRChatGPT()">เปิด ChatGPT ในแท็บใหม่</button>
+  </div>
+  <div id="adrxAiStatus" class="adrx-privacy" role="status" aria-live="polite">เมื่อสร้าง Prompt แล้ว จะมีข้อความให้วางใน ChatGPT</div>
+  <details class="adrx-details" open>
+    <summary>ตรวจสอบ Prompt ที่จะส่ง</summary>
+    <div class="adrx-field" style="margin-top:10px">
+      <label for="adrxChatPromptPreview">Prompt มาตรฐานสำหรับสกัดข้อมูล (นำไปวางใน ChatGPT ก่อนส่งข้อมูลเคส)</label>
+      <textarea id="adrxChatPromptPreview" rows="12" readonly placeholder="กด “คัดลอก Prompt สำหรับสกัดข้อมูล” เพื่อสร้าง Prompt มาตรฐาน"></textarea>
+    </div>
+    <div class="adrx-privacy">ตรวจทานและลบข้อมูลระบุตัวบุคคลก่อนนำ Prompt ไปวางใน ChatGPT</div>
+  </details>
+  <div class="adrx-section-title" style="margin-top:18px">
+    <span class="adrx-number">2</span>
+    <div><h2>ขั้นตอนที่ 2 · นำผลลัพธ์ JSON กลับเข้าเว็บ</h2><p>วาง JSON ที่ได้จาก ChatGPT แล้วนำเข้าเพื่อเติมข้อมูลในแบบประเมิน</p></div>
+  </div>
+  <div class="adrx-field" style="margin-top:14px">
+    <label for="adrxAiOutput">ผลลัพธ์ JSON จาก ChatGPT</label>
+    <textarea id="adrxAiOutput" rows="14" placeholder="วาง JSON ที่ ChatGPT ส่งกลับมา โดยคัดลอกตั้งแต่ { ตัวแรกจนถึง } ตัวสุดท้าย"></textarea>
+  </div>
+  <div class="adrx-actions">
+    <button class="btn primary" type="button" onclick="importADRExtractedData()">นำเข้า JSON และเติมแบบประเมิน</button>
+    <button class="btn" type="button" onclick="clearADRaiResult()">ล้างผลลัพธ์</button>
+  </div>
+  <div id="adrxImportStatus" class="adrx-chat-data" role="status" aria-live="polite">หลังนำเข้าแล้ว โปรดตรวจสอบข้อมูลและยืนยันคำตอบทุกข้อก่อนใช้คะแนน</div>
+  <p class="adrx-warning"><b>ข้อจำกัดและความปลอดภัย:</b> เว็บจะไม่ส่งข้อมูลหรือภาพไป ChatGPT เอง และไม่สามารถดึงคำตอบกลับมาอัตโนมัติได้ ต้องคัดลอกข้อมูลเคสไปวางใน ChatGPT ด้วยตนเอง และแนบภาพในแชต ChatGPT ใหม่ ให้ลบชื่อ-นามสกุล HN เลขบัตรประชาชน ใบหน้า และข้อมูลระบุตัวบุคคล รวมถึงปฏิบัติตามนโยบาย/การอนุญาตของหน่วยงาน ผลวิเคราะห์ต้องตรวจสอบกับข้อมูลผู้ป่วยจริงและแนวทางที่เกี่ยวข้องก่อนใช้ตัดสินใจทางคลินิก</p>
+  <p class="adrx-privacy">ไม่มีค่าใช้จ่าย OpenAI API เพิ่มเติม แต่การใช้งานยังอยู่ภายใต้ข้อจำกัดการใช้งานของบัญชี ChatGPT</p>
+</section>
+<div hidden aria-hidden="true">
+  <textarea id="adrxRaw" class="adrx-raw"></textarea>
+  <div id="adrxCharCount"></div>
+  <div id="adrxImageList"></div>
+  <div id="adrxSubjective"></div>
+  <div id="adrxObjective"></div>
+  <input id="adrxFiles" type="file" accept="image/*" multiple>
+</div>
 
         <div class="adrx-grid">
           <section class="adrx-panel">
-            <div class="adrx-section-title"><span class="adrx-number">1</span><div><h2>สรุปข้อมูลผู้ป่วย</h2><p>ข้อมูลที่ระบบตรวจจับได้จากข้อความที่วาง สามารถแก้ไขรายละเอียดสำคัญได้</p></div></div>
+            <div class="adrx-section-title"><span class="adrx-number">3</span><div><h2>ขั้นตอนที่ 3 · ตรวจสอบข้อมูลผู้ป่วย</h2><p>ตรวจสอบข้อมูลที่ ChatGPT สกัดและนำเข้า โดยแก้ไขให้ตรงกับเวชระเบียนก่อนประเมิน</p></div></div>
             <div class="adrx-edit-grid">
               <div class="adrx-field"><label for="adrxPatient">รหัสเคส (ไม่ใส่ชื่อ/HN)</label><input id="adrxPatient" placeholder="ไม่จำเป็นต้องใส่ข้อมูลระบุตัวบุคคล"></div>
               <div class="adrx-field"><label for="adrxAge">อายุ / เพศ</label><input id="adrxAge" placeholder="เช่น 41 ปี หญิง"></div>
               <div class="adrx-field adrx-span"><label for="adrxComorbids">โรคประจำตัว / การวินิจฉัยปัจจุบัน</label><input id="adrxComorbids" placeholder="เช่น CKD, DM, infection"></div>
               <div class="adrx-field adrx-span"><label for="adrxDrug">ยาที่สงสัย / ยาที่เริ่มใหม่</label><input id="adrxDrug" placeholder="ชื่อยา ขนาดยา และวิธีใช้"></div>
             </div>
-            <div class="adrx-summary" id="adrxPatientSummary">รอข้อมูลผู้ป่วย — วางข้อความในช่องด้านบนเพื่อเริ่มวิเคราะห์</div>
+            <div class="adrx-summary" id="adrxPatientSummary">รอข้อมูลผู้ป่วย — ทำขั้นตอนที่ 1 และ 2 เพื่อนำเข้า JSON ก่อน</div>
           </section>
 
-          <section class="adrx-panel">
-            <div class="adrx-section-title"><span class="adrx-number">2</span><div><h2>Subjective data และ Objective data</h2><p>แยกอาการที่ผู้ป่วยรายงานออกจากสิ่งตรวจพบและผลตรวจ</p></div></div>
-            <div class="adrx-so-grid">
-              <div><h3><span class="adrx-so-dot subjective"></span>Subjective data</h3><div id="adrxSubjective" class="adrx-data-box">ยังไม่พบข้อมูลอาการจากข้อความ</div></div>
-              <div><h3><span class="adrx-so-dot objective"></span>Objective data</h3><div id="adrxObjective" class="adrx-data-box">ยังไม่พบข้อมูลตรวจร่างกายหรือผลตรวจ</div></div>
-            </div>
-            <div class="adrx-field adrx-top-gap"><label for="adrxPhenotype">รูปแบบ ADR ที่สงสัยมากที่สุด (ปรับได้)</label>
+          
+        </div>
+
+        <section class="adrx-panel">
+          <div class="adrx-section-title"><span class="adrx-number">4</span><div><h2>ขั้นตอนที่ 4 · ประเมินและยืนยันเกณฑ์คะแนน</h2><p>ตรวจสอบ phenotype และยืนยันคำตอบ RegiSCAR, EuroSCAR หรือ ALDEN จากหลักฐานจริงก่อนอ่านผลคะแนน</p></div></div>
+          <div class="adrx-field adrx-top-gap"><label for="adrxPhenotype">รูปแบบ ADR ที่สงสัยมากที่สุด (ปรับได้)</label>
               <select id="adrxPhenotype">
-                <option value="auto">ให้ระบบประเมินจากข้อมูล</option>
+                
                 <option value="anaphylaxis">Immediate reaction / Anaphylaxis</option>
                 <option value="dress">DRESS</option>
                 <option value="agep">AGEP</option>
                 <option value="sjsten">SJS/TEN</option>
                 <option value="mpe">Maculopapular eruption</option>
-                <option value="other">อื่น ๆ / ยังไม่ชัดเจน</option>
+                <option value="other" selected>อื่น ๆ / ข้อมูลไม่เพียงพอหรือยังไม่ชัดเจน</option>
               </select>
             </div>
-          </section>
-        </div>
-
-        <section class="adrx-panel">
-          <div class="adrx-section-title"><span class="adrx-number">3</span><div><h2>การวิเคราะห์และประเมิน ADR เบื้องต้น</h2><p>คัดกรองรูปแบบอาการ ระดับความเร่งด่วน และคำนวณคะแนนที่เกี่ยวข้องจากข้อมูลที่มี</p></div></div>
-          <div id="adrxTriage" class="adrx-triage">ยังไม่มีข้อมูลเพียงพอสำหรับการประเมิน — กรุณาวางข้อมูลผู้ป่วย</div>
+          <div id="adrxTriage" class="adrx-triage">ยังไม่มีข้อมูลเพียงพอสำหรับการประเมิน — กรุณานำเข้า JSON และตรวจสอบข้อมูลก่อน</div>
           <div id="adrxScoreCards" class="adrx-score-grid"></div>
           <details class="adrx-details">
             <summary>ตรวจสอบ / แก้ไขเกณฑ์คะแนนด้วยตนเอง (กรณีข้อมูลจากข้อความไม่ครบ)</summary>
@@ -1854,7 +1902,7 @@
         </section>
 
         <section class="adrx-panel">
-          <div class="adrx-section-title"><span class="adrx-number">4</span><div><h2>Timeline การได้รับยาและการเกิด ADR</h2><p>สร้างเส้นเวลาจากวันที่ที่ระบบจับได้และข้อมูลที่แก้ไขเพิ่มเติม</p></div></div>
+          <div class="adrx-section-title"><span class="adrx-number">5</span><div><h2>ขั้นตอนที่ 5 · ตรวจสอบ Timeline</h2><p>ตรวจสอบวันที่เริ่มยา วันที่เริ่มอาการ วันที่หยุดยา และการเปลี่ยนแปลงของอาการ</p></div></div>
           <div class="adrx-timeline-controls">
             <div class="adrx-field"><label for="adrxStartDate">วันที่เริ่มยา</label><input id="adrxStartDate" type="date"></div>
             <div class="adrx-field"><label for="adrxOnsetDate">วันที่เริ่มมีอาการ (Index day)</label><input id="adrxOnsetDate" type="date"></div>
@@ -1866,12 +1914,52 @@
           <div class="adrx-field adrx-top-gap"><label for="adrxExtraEvents">เหตุการณ์เพิ่มเติม (หนึ่งบรรทัดต่อเหตุการณ์ เช่น 12/12/2569: เริ่มมีไข้และผื่นลุกลาม)</label><textarea id="adrxExtraEvents" rows="3" placeholder="วางเหตุการณ์เพิ่มเติมพร้อมวันที่ได้"></textarea></div>
         </section>
 
+        <section class="adrx-panel" id="adrxActionPlanPanel">
+          <div class="adrx-section-title">
+            <span class="adrx-number">6</span>
+            <div>
+              <h2>ขั้นตอนที่ 6 · Action plan</h2>
+              <p>รายการสิ่งที่ควรดำเนินการวันนี้/ขณะนี้ การตรวจเพิ่มเติม และการติดตามเฉพาะประเด็นตามความเสี่ยงของผู้ป่วย</p>
+            </div>
+          </div>
+          <div class="adrx-field">
+            <label for="adrxActionPlan">แผนปฏิบัติการและการติดตาม</label>
+            <textarea id="adrxActionPlan" class="adrx-raw" rows="12" placeholder="นำเข้า JSON จาก ChatGPT เพื่อแสดง Action plan ที่ระบุสิ่งที่ต้องตรวจ/ทำ ช่วงเวลา และเหตุผลอย่างชัดเจน"></textarea>
+          </div>
+          <div class="adrx-actions">
+            <button class="btn primary" type="button" onclick="copyADRActionPlan()">คัดลอก Action plan</button>
+          </div>
+          <div id="adrxActionPlanStatus" class="adrx-privacy" role="status" aria-live="polite">รอข้อมูล Action plan จาก JSON · ตรวจสอบความเหมาะสมกับอาการ ความรุนแรง และบริบทของผู้ป่วยก่อนดำเนินการ</div>
+          <p class="adrx-warning">Action plan เป็นข้อเสนอสำหรับผู้ประเมิน ไม่ใช่คำสั่งรักษาอัตโนมัติ ให้ประสานทีมผู้รักษาก่อนดำเนินการตามความเหมาะสม โดยเฉพาะการหยุด/เปลี่ยนยาและการส่งตรวจ</p>
+        </section>
+
+        <section class="adrx-panel" id="adrxPharmacistNotePanel">
+          <div class="adrx-section-title">
+            <span class="adrx-number">7</span>
+            <div>
+              <h2>ขั้นตอนที่ 7 · Pharmacist Note</h2>
+              <p>ทบทวนและแก้ไขร่างบันทึกทางเภสัชกรรมรูปแบบ SOAP ให้ตรงกับข้อเท็จจริง การประเมิน และแผนที่เสนอ ก่อนนำไปใช้</p>
+            </div>
+          </div>
+          <div class="adrx-field">
+            <label for="adrxPharmacistNote">ร่าง Pharmacist Note (SOAP)</label>
+            <textarea id="adrxPharmacistNote" class="adrx-raw" rows="10" placeholder="นำเข้า JSON จาก ChatGPT เพื่อแสดงร่าง Pharmacist Note ที่สร้างจากข้อมูลเคส"></textarea>
+          </div>
+          <div class="adrx-actions">
+            <button class="btn primary" type="button" onclick="copyADRPharmacistNote()">คัดลอก Pharmacist Note</button>
+          </div>
+          <div id="adrxPharmacistNoteStatus" class="adrx-privacy" role="status" aria-live="polite">รอข้อมูล Pharmacist Note จาก JSON · ตรวจสอบและแก้ไขก่อนคัดลอกไปใช้ในเวชระเบียน</div>
+          <p class="adrx-warning">ข้อความนี้เป็นร่างที่ AI สร้างเพื่อช่วยจัดทำบันทึก ไม่ใช่คำสั่งการรักษาหรือข้อเท็จจริงที่ยืนยันแล้ว ผู้ประเมินต้องตรวจสอบ S/O/A/P และปรับแผนให้สอดคล้องกับข้อมูลจริงก่อนบันทึก</p>
+        </section>
+
+
         <div class="adrx-reference">
           <b>แหล่งอ้างอิงเกณฑ์คะแนน:</b>
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK592407/" target="_blank" rel="noopener">EuroSCAR / AGEP</a> ·
           <a href="https://pubmed.ncbi.nlm.nih.gov/20375998/" target="_blank" rel="noopener">ALDEN original study</a> ·
           <a href="https://www.kodarc.org/en/drugallergy/dress" target="_blank" rel="noopener">RegiSCAR / DRESS</a>
         </div>
+
       </section>
 
       <section id="adrAssessment" class="page">
@@ -4165,7 +4253,8 @@ calcPara();
     const stop=lineDate(t,/(?:หยุดยา|วันที่หยุด|stop(?:ped)?|discontinued)/i);
     const resolve=lineDate(t,/(?:อาการหาย|ผื่นหาย|เริ่มหาย|resolution|resolved)/i);
     const grab=(re)=>{const m=t.match(re);return m?num(m[1]):null;};
-    const temp=grab(/(?:อุณหภูมิ|temp(?:erature)?|\bT|\bBT)\s*[:=]?\s*(\d{2}(?:\.\d)?)/i);
+    // รองรับรูปแบบที่พบบ่อยในบันทึก เช่น "ไข้ 38.2°C", "BT 38.2" และ "Temperature: 38.2"
+    const temp=grab(/(?:อุณหภูมิ|temp(?:erature)?|febrile|\bBT\b|\bT\b|ไข้)\s*[:=]?\s*(\d{2}(?:\.\d)?)/i);
     const aec=grab(/(?:absolute\s+eosinophils?|AEC|eosinophil\s+count|eos\s+abs)\s*[:=]?\s*([\d,]+(?:\.\d+)?)/i);
     const eosPct=grab(/(?:eosinophils?|eos)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*%/i);
     let neut=grab(/(?:absolute\s+neutrophils?|neutrophil\s+count|ANC|neut\s+abs)\s*[:=]?\s*([\d,]+(?:\.\d+)?)/i);
@@ -4368,12 +4457,44 @@ calcPara();
     $x('adrxObjective').textContent=oLines.join('\n');
   }
   function renderScores(sc){
-    const card=(title,v,label,known,total,foot)=>'<div class="adrx-score-card"><h3>'+title+'</h3><div class="adrx-score-value">'+v+'</div><div class="adrx-score-label">'+label+'</div><div class="adrx-score-foot">มีข้อมูล '+known+'/'+total+' เกณฑ์ · '+foot+'</div></div>';
+    const bandHtml=(bands,score,ready)=>bands.map(b=>{
+      const active=ready&&score>=b.min&&score<=b.max;
+      return '<div class="adrx-score-band'+(active?' active':'')+'"><span>'+b.range+'</span><span>'+b.label+'</span></div>';
+    }).join('');
+    const card=(title,result,ready,bands,foot)=>{
+      const interpretation=ready
+        ? 'แปลผลคะแนนปัจจุบัน: '+result.label
+        : 'ข้อมูลยังไม่ครบ จึงยังไม่ควรสรุประดับความเป็นไปได้';
+      return '<div class="adrx-score-card"><h3>'+title+'</h3>'+
+        '<div class="adrx-score-value">'+result.score+'</div>'+
+        '<div class="adrx-score-label">'+result.label+'</div>'+
+        '<div class="adrx-score-foot">มีข้อมูล '+result.known+'/'+result.total+' เกณฑ์ · '+foot+'</div>'+
+        '<div class="adrx-score-interpretation">'+interpretation+'</div>'+
+        '<div class="adrx-score-band-title">เกณฑ์แปลผลคะแนน</div>'+
+        '<div class="adrx-score-bands">'+bandHtml(bands,result.score,ready)+'</div></div>';
+    };
     $x('adrxScoreCards').innerHTML=
-      card('RegiSCAR · DRESS',sc.regi.score,sc.regi.label,sc.regi.known,sc.regi.total,'ใช้ช่วยประเมิน DRESS ไม่ใช่คำวินิจฉัย')+
-      card('EuroSCAR · AGEP',sc.euro.score,sc.euro.label,sc.euro.known,sc.euro.total,'คะแนนเต็มต้องพิจารณาภาพทางคลินิกและ histology')+
-      card('ALDEN · SJS/TEN',sc.alden.score,sc.alden.label,sc.alden.known,sc.alden.total,'ต้องประเมินยาแต่ละรายการและ pharmacokinetics');
+      card('RegiSCAR · DRESS',sc.regi,sc.regi.known>=6,[
+        {range:'<2',label:'ไม่เข้าเกณฑ์ DRESS',min:-Infinity,max:1},
+        {range:'2–3',label:'Possible · เป็นไปได้',min:2,max:3},
+        {range:'4–5',label:'Probable · น่าจะใช่',min:4,max:5},
+        {range:'≥6',label:'Definite · เข้าเกณฑ์แน่นอน',min:6,max:Infinity}
+      ],'ใช้ช่วยจำแนกความเป็นไปได้ของ DRESS ไม่ใช่คำวินิจฉัย')+
+      card('EuroSCAR · AGEP',sc.euro,sc.euro.known>=6,[
+        {range:'≤0',label:'ไม่เข้าเกณฑ์ AGEP',min:-Infinity,max:0},
+        {range:'1–4',label:'Possible · เป็นไปได้',min:1,max:4},
+        {range:'5–7',label:'Probable · น่าจะใช่',min:5,max:7},
+        {range:'8–12',label:'Definite · เข้าเกณฑ์แน่นอน',min:8,max:12}
+      ],'คะแนนต้องพิจารณาร่วมกับภาพทางคลินิกและ histology')+
+      card('ALDEN · SJS/TEN',sc.alden,sc.alden.known>=5,[
+        {range:'<0',label:'Very unlikely · ไม่น่าใช่มาก',min:-Infinity,max:-1},
+        {range:'0–1',label:'Unlikely · ไม่น่าใช่',min:0,max:1},
+        {range:'2–3',label:'Possible · เป็นไปได้',min:2,max:3},
+        {range:'4–5',label:'Probable · น่าจะใช่',min:4,max:5},
+        {range:'≥6',label:'Very probable · มีความเป็นไปได้สูงมาก',min:6,max:Infinity}
+      ],'ประเมินความเป็นเหตุจากยาแต่ละรายการแยกกัน');
   }
+
   function renderTriage(p,ph,sc){
     const selected=val('adrxPhenotype');
     if(selected!=='auto')ph=selected;
@@ -4387,7 +4508,7 @@ calcPara();
     const start=parseDate(val('adrxStartDate')),onset=parseDate(val('adrxOnsetDate')),stop=parseDate(val('adrxStopDate')),resolve=parseDate(val('adrxResolutionDate'));
     const delay=start&&onset?dayDiff(start,onset):null;
     $x('adrxLatency').textContent='ระยะเวลาเริ่มยา → เริ่มอาการ: '+(delay===null?'ยังไม่มีวันที่เพียงพอ':delay+' วัน')+(delay!==null?' · ใช้วันที่เริ่มอาการเป็น Index day':'');
-    let events=[];
+    const events=[];
     if(start)events.push({date:start,kind:'start',title:'เริ่มได้รับยา',detail:val('adrxDrug')||'ยาที่สงสัย'});
     if(onset)events.push({date:onset,kind:'onset',title:'เริ่มเกิดอาการ / Index day',detail:'เริ่มอาการไม่พึงประสงค์ที่กำลังประเมิน'});
     if(stop)events.push({date:stop,kind:'stop',title:'หยุดยา',detail:val('adrxDrug')||'ยาที่สงสัย'});
@@ -4402,28 +4523,40 @@ calcPara();
       const d=m?parseDate(m[0]):null;
       if(d)events.push({date:d,kind:'',title:'เหตุการณ์เพิ่มเติม',detail:line.replace(m[0],'').replace(/^\s*[:：-]?\s*/, '')||'เหตุการณ์ที่บันทึกเพิ่ม'});
     });
-    const today=new Date();today.setHours(0,0,0,0);
-    events.push({date:today,kind:'assessment',title:'วันที่ประเมิน',detail:'ประเมินข้อมูลเบื้องต้นในระบบ'});
+    // แสดงเฉพาะเหตุการณ์ที่มีวันที่จากข้อมูลเคส ไม่เพิ่มวันที่ประเมินปัจจุบัน
     events.sort((a,b)=>a.date-b.date);
-    $x('adrxTimeline').innerHTML=events.length?events.map(ev=>'<div class="adrx-timeline-item '+ev.kind+'"><div class="adrx-timeline-date">'+displayDate(ev.date)+'</div><div class="adrx-timeline-label"><b>'+escapeHtml(ev.title)+'</b> — '+escapeHtml(ev.detail)+'</div><div class="adrx-timeline-source">'+(ev.kind==='assessment'?'Assessment date':ev.kind==='start'?'Drug exposure':ev.kind==='onset'?'Index day':ev.kind==='stop'?'Dechallenge':'Clinical event')+'</div></div>').join(''):'<div class="adrx-empty">ยังไม่พบวันที่สำหรับสร้าง Timeline กรุณาระบุวันที่เริ่มยาและวันที่เริ่มอาการ หรือเพิ่มเหตุการณ์พร้อมวันที่</div>';
+
+    // รวมเหตุการณ์ที่มีวันที่ปฏิทินเดียวกันเป็นจุด Timeline เดียว
+    const groupedByDate=new Map();
+    events.forEach(ev=>{
+      const key=iso(ev.date);
+      if(!groupedByDate.has(key))groupedByDate.set(key,{date:ev.date,events:[]});
+      groupedByDate.get(key).events.push(ev);
+    });
+    const groups=Array.from(groupedByDate.values()).sort((a,b)=>a.date-b.date);
+    const sourceLabel=kind=>kind==='start'?'Drug exposure':kind==='onset'?'Index day':kind==='stop'?'Dechallenge':'Clinical event';
+    $x('adrxTimeline').innerHTML=groups.length?groups.map(group=>{
+      const kinds=[...new Set(group.events.map(ev=>ev.kind).filter(Boolean))].join(' ');
+      const rows=group.events.map(ev=>'<div class="adrx-timeline-event"><div class="adrx-timeline-label"><b>'+escapeHtml(ev.title)+'</b> — '+escapeHtml(ev.detail)+'</div><div class="adrx-timeline-source">'+sourceLabel(ev.kind)+'</div></div>').join('');
+      return '<div class="adrx-timeline-item '+kinds+'"><div class="adrx-timeline-date">'+displayDate(group.date)+'</div><div class="adrx-timeline-events">'+rows+'</div></div>';
+    }).join(''):'<div class="adrx-empty">ยังไม่พบวันที่สำหรับสร้าง Timeline กรุณาระบุวันที่เริ่มยาและวันที่เริ่มอาการ หรือเพิ่มเหตุการณ์พร้อมวันที่</div>';
   }
   function update(){
-    const p=parseRaw();autoPrefill(p);
+    const p=parseRaw();
     // Keep manually selected phenotype; auto mode is recomputed from text.
     const delayEl=$x('adrxA_delay');
     const dateStart=parseDate(val('adrxStartDate')),dateOnset=parseDate(val('adrxOnsetDate')),dateResolution=parseDate(val('adrxResolutionDate'));
     if(dateStart&&dateOnset){
       const d=dayDiff(dateStart,dateOnset);
-      if(delayEl&&!delayEl.dataset.manual)delayEl.value=String(d>=5&&d<=28?3:d>=29&&d<=56?2:d>=1&&d<=4?1:d>56?-1:-3);
-      setAuto('adrxE_onset',d>10?'y':'n');
+      // ไม่เติมคะแนน ALDEN จากวันที่อัตโนมัติ ผู้ประเมินต้องยืนยันข้อมูลยาและ index day
+      // ไม่เติมคำตอบ scoring จากวันที่โดยอัตโนมัติ ผู้ประเมินต้องตรวจสอบและยืนยัน
     }
     if(dateOnset&&dateResolution){
       const duration=dayDiff(dateOnset,dateResolution);
-      setAuto('adrxE_resolution',duration>15?'y':'n');
-      setAuto('adrxR_duration',duration>=15?'y':'n');
+      // แสดงระยะเวลาเท่านั้น ไม่แปลงเป็นคำตอบ scoring อัตโนมัติ
     }
     const autoPh=phenotype(p);
-    const ph=val('adrxPhenotype')==='auto'?autoPh:val('adrxPhenotype');
+    const ph=val('adrxPhenotype')||'other';
     const sc=getChecks();
     renderSummary(p,ph,sc);renderScores(sc);
     const tri=renderTriage(p,ph,sc);
@@ -4442,15 +4575,49 @@ calcPara();
       '\n\nหมายเหตุ: คะแนนและข้อเสนอแนะเป็นการคัดกรองเบื้องต้นจากข้อความ ไม่ใช่การวินิจฉัยและต้องตรวจสอบกับเกณฑ์ฉบับเต็ม';
   }
   window.updateADRInsight=update;
-  window.copyADRInsightReport=()=>{update();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(adrxLastReport).then(()=>alert('คัดลอกรายงานแล้ว')).catch(()=>fallbackCopy(adrxLastReport));else fallbackCopy(adrxLastReport);};
+  window.getADRInsightAIContext=()=>{
+    // ส่งเฉพาะข้อมูลต้นทาง/ช่องข้อมูลที่ผู้ใช้กรอก ไม่เรียก update()
+    // และไม่อ่านผลคัดกรอง คะแนน หรือข้อสรุปที่ระบบประเมินไว้
+    const read=id=>$x(id)?String($x(id).value||'').trim():'';
+    return {
+      source:'ข้อมูลต้นทางที่ผู้ใช้กรอกใน ADR Insight เท่านั้น',
+      patientAndExposure:{
+        caseCode:read('adrxPatient')||'ไม่ระบุ',
+        ageAndSex:read('adrxAge')||'ไม่ระบุ',
+        comorbiditiesAndCurrentDiagnosis:read('adrxComorbids')||'ไม่ระบุ',
+        suspectedDrugAndRegimen:read('adrxDrug')||'ไม่ระบุ'
+      },
+      clinicalInformationAsEntered:read('adrxRaw')||'ไม่มีข้อความต้นฉบับ',
+      datesEntered:{
+        drugStartDate:read('adrxStartDate')||'ไม่ระบุ',
+        symptomOnsetDate:read('adrxOnsetDate')||'ไม่ระบุ',
+        drugStopDate:read('adrxStopDate')||'ไม่ระบุ',
+        symptomResolutionDate:read('adrxResolutionDate')||'ไม่ระบุ'
+      },
+      additionalEventsAsEntered:read('adrxExtraEvents')||'ไม่มีข้อมูลเพิ่มเติม',
+      rashImages:{
+        count:adrxImages.length,
+        reminder:'ภาพไม่ได้ถูกแนบไปกับ Prompt ต้องแนบไฟล์ภาพจากอุปกรณ์ในแชต ChatGPT ด้วยตนเอง'
+      }
+    };
+  };
+    window.copyADRInsightReport=()=>{update();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(adrxLastReport).then(()=>alert('คัดลอกรายงานแล้ว')).catch(()=>fallbackCopy(adrxLastReport));else fallbackCopy(adrxLastReport);};
   function fallbackCopy(t){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');alert('คัดลอกรายงานแล้ว');}catch(e){alert('ไม่สามารถคัดลอกได้ กรุณาคัดลอกข้อความด้วยตนเอง');}ta.remove();}
   window.resetADRInsight=()=>{
     if(!confirm('ล้างข้อมูลข้อความ ภาพ และผลประเมินทั้งหมดในหน้านี้หรือไม่?'))return;
     $x('adrxRaw').value='';
     ['adrxPatient','adrxAge','adrxComorbids','adrxDrug','adrxStartDate','adrxOnsetDate','adrxStopDate','adrxResolutionDate','adrxExtraEvents'].forEach(id=>{if($x(id))$x(id).value='';});
-    $x('adrxPhenotype').value='auto';adrxSelectIds.forEach(id=>{if($x(id)){$x(id).value='u';delete $x(id).dataset.manual;}});
+    $x('adrxPhenotype').value='other';adrxSelectIds.forEach(id=>{if($x(id)){$x(id).value='u';delete $x(id).dataset.manual;}});
     if($x('adrxA_delay')){$x('adrxA_delay').value='0';delete $x('adrxA_delay').dataset.manual;}
     adrxImages.forEach(im=>URL.revokeObjectURL(im.url));adrxImages=[];renderImages();update();
+    if($x('adrxChatPromptPreview'))$x('adrxChatPromptPreview').value='';
+    if($x('adrxAiOutput'))$x('adrxAiOutput').value='';
+    if($x('adrxActionPlan'))$x('adrxActionPlan').value='';
+    if($x('adrxActionPlanStatus'))$x('adrxActionPlanStatus').textContent='ล้าง Action plan แล้ว';
+    if($x('adrxPharmacistNote'))$x('adrxPharmacistNote').value='';
+    if($x('adrxPharmacistNoteStatus'))$x('adrxPharmacistNoteStatus').textContent='ล้างร่าง Pharmacist Note แล้ว';
+    if($x('adrxAiStatus'))$x('adrxAiStatus').textContent='ล้างข้อมูลเคสและผลวิเคราะห์แล้ว';
+    if($x('adrxChatDataStatus'))$x('adrxChatDataStatus').textContent='ยังไม่มีข้อมูลเคส';
   };
   window.openADRInsight=()=>{go('adrInsight');update();};
   document.addEventListener('DOMContentLoaded',()=>{
@@ -4476,6 +4643,8 @@ calcPara();
     });
     update();
   });
+  window.getADRInsightImageFiles=()=>adrxImages.map(x=>x.file).filter(Boolean);
+
 })();
   /* ===== ระบบวิเคราะห์เคสอัตโนมัติ (Case Analyzer) ===== */
 let caParsedData = null;
