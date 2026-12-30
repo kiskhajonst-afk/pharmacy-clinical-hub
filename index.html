@@ -1005,6 +1005,7 @@
         <button data-page="adrInsight">✚ <span class="navtext"> วิเคราะห์ ADR เบื้องต้น</span></button>
         <button data-page="protocol">◧ <span class="navtext"> แนวทางการจัดการผู้ป่วยแพ้ยา</span></button>
         <button data-page="htimeline">▬ <span class="navtext"> Timeline</span></button>
+        <button data-page="caseAnalyzer">✦ <span class="navtext"> วิเคราะห์เคส</span></button>
       </nav>
     </div>
     <div class="sideinfo">ศูนย์รวมความรู้และเครื่องมือสนับสนุนงานเภสัชกรรม<br>โปรดตรวจสอบผลประเมินก่อนบันทึกเวชระเบียน</div>
@@ -2554,7 +2555,6 @@
               <div class="ht-actions">
                 <button type="button" class="ht-btn-primary" id="ht_dlPng">ดาวน์โหลดเป็นรูปภาพ (PNG)</button>
                 <button type="button" class="ht-btn-dark" id="ht_copyImg">Copy รูปภาพ</button>
-                <button type="button" class="ht-btn-dark" id="ht_copyImg">Copy รูปภาพ</button>
 <button type="button" class="ht-del" id="ht_clearAll" style="padding:8px 14px;border-radius:10px;">🗑 ล้างข้อมูล Timeline</button>
               </div>
               <div id="ht_captureArea" class="ht-capture">
@@ -2815,6 +2815,51 @@
           </div>
         </section>
       </section>
+      <!-- หน้า วิเคราะห์เคสอัตโนมัติ -->
+      <section id="caseAnalyzer" class="page">
+        <div class="eyebrow">CLINICAL CASE ANALYZER</div>
+        <h1 class="heading">วิเคราะห์เคสอัตโนมัติ (Case Analyzer)</h1>
+        <p class="sub">วางบันทึกเวชระเบียน ประวัติซักถาม หรือข้อความใดๆ ลงในช่องด้านล่าง ระบบจะสกัดข้อมูล ประเมินกลุ่มอาการ (AGEP / DRESS / SJS-TEN / Naranjo) เชื่อมโยงแนวทางการออกบัตร และสร้าง Timeline ให้อัตโนมัติ</p>
+
+        <div class="fz-card">
+          <div class="fz-head" style="background:#eef2ff;border-color:#c7d2fe;color:#3730a3">
+            <span>✦ วางข้อมูลเคส / บันทึกแพทย์ / ประวัติผู้ป่วย</span>
+          </div>
+          <div class="fz-body">
+            <textarea id="ca_input" rows="7" style="width:100%;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;font-size:16.5px!important;line-height:1.5" placeholder="ตัวอย่าง: ผู้ป่วยหญิง 45 ปี CC: ผื่นแดงกระจายทั่วตัวร่วมกับตุ่มหนองเล็กๆ จำนวนมากแบบเฉียบพลัน 2 วันก่อนมา รพ. ได้รับยา Amoxicillin วันที่ 10/12/2569 ผื่นขึ้นวันที่ 13/12/2569 มีไข้ 38.5 C WBC 14,500 Neutrophil 82% หยุดยาแล้วผื่นดีขึ้น แพทย์สงสัย AGEP"></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+              <button type="button" class="btn primary" onclick="analyzeCase()">✦ วิเคราะห์เคส</button>
+              <button type="button" class="btn teal" onclick="sendCaseToTimeline()" id="ca_toTimelineBtn" style="display:none">▬ ส่งข้อมูลไปหน้า Timeline</button>
+              <button type="button" class="btn" onclick="copyTextWithFeedback($('ca_hisReport').textContent,'ca_copyMsg')">คัดลอกสรุปสำหรับ HIS</button>
+              <button type="button" class="btn" onclick="$('ca_input').value='';$('ca_resultArea').style.display='none';$('ca_toTimelineBtn').style.display='none';">ล้างข้อความ</button>
+              <span id="ca_copyMsg" style="color:var(--teal);align-self:center;font-weight:700"></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="ca_resultArea" style="display:none">
+          <div class="fz-layout">
+            <div class="fz-card">
+              <div class="fz-head"><span>1. ข้อมูลที่สกัดได้จากเคส</span></div>
+              <div class="fz-body" id="ca_extracted" style="line-height:1.6"></div>
+            </div>
+            <div class="fz-card">
+              <div class="fz-head" style="background:#fef2f2;border-color:#fecaca;color:#991b1b"><span>2. การประเมินกลุ่มอาการ &amp; คะแนน</span></div>
+              <div class="fz-body" id="ca_scores" style="line-height:1.6"></div>
+            </div>
+          </div>
+
+          <div class="fz-card">
+            <div class="fz-head" style="background:#f0fdf4;border-color:#bbf7d0;color:#166534"><span>3. แผนการออกบัตรแพ้ยา &amp; การแพ้ข้ามกลุ่ม (เชื่อมกับแนวทางในระบบ)</span></div>
+            <div class="fz-body" id="ca_plan" style="line-height:1.6"></div>
+          </div>
+
+          <section class="adr-panel">
+            <h2>4. สรุป Timeline &amp; ข้อความสำหรับ HIS</h2>
+            <div id="ca_hisReport" class="adr-note-preview"></div>
+          </section>
+        </div>
+      </section>
       <div class="footer"><span>Pharmacy Clinical Hub · Integrated prototype v0.6</span><span>เพื่อการศึกษาและพัฒนาต้นแบบ</span></div>
     </div>
   </main>
@@ -2909,8 +2954,7 @@ function go(id){
   target.classList.add('active');
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
   const crumb=$('crumb');
-  if(crumb)crumb.textContent=({home:'ภาพรวม',drug:'ข้อมูลยา',assess:'แบบประเมิน',adrInsight:'วิเคราะห์ ADR เบื้องต้น',protocol:'แนวทางการออกบัตร',tool:'กำลังประเมิน',adrAssessment:'ADR assessment',malaAssessment:'MALA assessment',htimeline:'Timeline',hpvcForm:'แบบรายงาน HPVC',allergyTopicDetail:'แนวทางการแพ้ยา'})[id]||id;
-  window.scrollTo(0,0);
+if(crumb)crumb.textContent=({home:'ภาพรวม',drug:'ข้อมูลยา',assess:'แบบประเมิน',protocol:'แนวทางการออกบัตร',tool:'กำลังประเมิน',adrAssessment:'ADR assessment',malaAssessment:'MALA assessment',htimeline:'Timeline',hpvcForm:'แบบรายงาน HPVC',caseAnalyzer:'วิเคราะห์เคส',allergyTopicDetail:'แนวทางการแพ้ยา'})[id]||id;  window.scrollTo(0,0);
 }
 window.go=go;
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
@@ -4602,381 +4646,231 @@ calcPara();
   window.getADRInsightImageFiles=()=>adrxImages.map(x=>x.file).filter(Boolean);
 
 })();
-</script>
+  /* ===== ระบบวิเคราะห์เคสอัตโนมัติ (Case Analyzer) ===== */
+let caParsedData = null;
 
-<script>
-(function(){
-const el=id=>document.getElementById(id);
-let lastGeneratedPrompt="";
-const setStatus=message=>{if(el("adrxAiStatus"))el("adrxAiStatus").textContent=message;};
-const copyText=async text=>{
-  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);return true;}
-  const box=document.createElement("textarea");box.value=text;box.setAttribute("readonly","");
-  box.style.position="fixed";box.style.opacity="0";document.body.appendChild(box);box.select();
-  let ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}box.remove();return ok;
-};
-const buildADRChatPrompt=()=>`บทบาท:
-คุณเป็นผู้ช่วยสกัดและจัดโครงสร้างข้อมูลทางคลินิกสำหรับเภสัชกรที่ประเมิน Adverse Drug Reaction (ADR) ในโรงพยาบาลไทย
+function analyzeCase() {
+  const raw = ($('ca_input')?.value || '').trim();
+  if (!raw) { alert('กรุณาวางข้อมูลเคสก่อนกดวิเคราะห์'); return; }
+  const lower = raw.toLowerCase();
 
-วัตถุประสงค์:
-อ่านข้อความเวชระเบียน/ข้อมูลทางคลินิกและตรวจภาพที่ผู้ใช้แนบ (ถ้ามี) แล้วสกัดข้อเท็จจริงให้อยู่ใน JSON ตาม schema ด้านล่าง เพื่อให้เว็บแอปนำไปเติมแบบประเมิน สร้าง Action plan ที่ระบุสิ่งที่ควรทำวันนี้/ขณะนี้และแผนติดตามอย่างเป็นรูปธรรม และร่าง Pharmacist Note ภาษาไทยในรูปแบบ SOAP ที่มีการวิเคราะห์เชิงคลินิกอย่างเป็นเหตุเป็นผล ในมุมมองของเภสัชกรผู้เชี่ยวชาญด้าน Adverse Drug Reaction (ADR) พร้อมเชื่อมโยงหลักฐานของเคสกับแนวทางเวชปฏิบัติ/หลักฐานทางการแพทย์ที่เชื่อถือได้ โดยไม่วินิจฉัยหรือสั่งการรักษาแทนทีมผู้รักษา
+  // 1) ดึงรายชื่อยาจาก commonDrugPresets ที่มีอยู่ในหน้าเว็บ
+  const presetDrugs = Array.from(document.querySelectorAll('#commonDrugPresets option')).map(o => o.value);
+  const foundDrugs = [];
+  presetDrugs.forEach(d => {
+    const clean = d.split('(')[0].trim().toLowerCase();
+    if (clean && lower.includes(clean)) foundDrugs.push(d);
+  });
 
-กติกาสำคัญ:
-1. ใช้เฉพาะข้อมูลที่ปรากฏในข้อความหรือภาพ ห้ามแต่งหรืออนุมานข้อเท็จจริง
-2. แยก "พบ", "ไม่พบ", "ไม่ทราบ/ไม่มีข้อมูล" อย่างเคร่งครัด ห้ามแปลงข้อมูลที่ไม่ได้กล่าวถึงเป็น "ไม่พบ"
-3. หากข้อมูลขัดแย้งกัน ให้ใส่ใน conflicts และตั้งค่าที่เกี่ยวข้องเป็น "u" (unknown)
-4. วันที่ให้แปลงเป็น YYYY-MM-DD เฉพาะเมื่อระบุได้ชัดเจน หากไม่แน่ใจให้ null พร้อมบันทึกเหตุผล
-5. ค่าตัวเลขต้องใส่หน่วยและค่าตามต้นฉบับ ห้ามคำนวณค่าทดแทนเอง ยกเว้นการแปลงหน่วยที่ระบุวิธีและค่าต้นทาง
-6. ไข้: ระบุอุณหภูมิจริงเป็น °C และแยกจากคำบอกเล่าว่ามีไข้ หากไม่มีตัวเลขให้ temperatureC=null และ feverStatus เป็น "yes", "no" หรือ "u" ตามหลักฐาน ห้ามใช้เกณฑ์ 38 หรือ 38.5 องศาแทนกัน
-7. ให้เสนอค่า scoring criteria เป็นเพียง "ข้อเสนอจากข้อมูล" ไม่ใช่คะแนนยืนยัน โดยใช้ค่าตาม options ด้านล่างเท่านั้น และอธิบาย evidence ของทุกข้อ
-8. ถ้าไม่สามารถตัดสินได้ ให้ใช้ "u" ห้ามเดา
-9. phenotype เป็นเพียง differential/รูปแบบที่ควรพิจารณา ไม่ใช่ final diagnosis
-- สร้าง actionPlan แยกจาก pharmacistNote เพื่อใช้เป็นขั้นตอนที่ 6 โดยระบุสิ่งที่ควรทำขณะนี้/วันนี้ การตรวจที่ควรพิจารณา และรายการติดตาม แยก priority เป็น now, today, monitoring, follow_up; แต่ละรายการต้องระบุ action, specificParameters, rationale, timing, escalationCriteria และ evidence เท่าที่มี โดย evidence ให้ใส่ citation [1], [2] ที่ตรงกับ pharmacistNote.references เมื่อมีแหล่งที่ตรวจสอบได้
-10. สร้าง pharmacistNote.noteText เป็นร่าง Pharmacist Note ภาษาไทยแบบกระชับ เป็นทางการ ในรูปแบบ S (ข้อมูลที่ผู้ป่วยรายงาน), O (ข้อมูลตรวจพบ/ผลตรวจ/ยาและ timeline), A (การประเมิน ADR เบื้องต้นพร้อมข้อจำกัดและข้อมูลที่ยังไม่แน่ชัด), P (สรุปข้อเสนอแนะหลักโดยอ้างอิง Action plan ไม่คัดลอกรายการตรวจ/monitoring ทั้งหมดซ้ำ)
-11. ใช้เฉพาะข้อเท็จจริงในเคส ห้ามสมมติว่าได้หยุดยา แจ้งแพทย์ ส่งตรวจ หรือดำเนินการใดแล้ว หากไม่มีหลักฐานในข้อมูล ให้เขียนเป็นข้อเสนอแนะ ไม่ใช่การกระทำที่เกิดขึ้นแล้ว
-12. ห้ามสร้างคะแนน RegiSCAR/EuroSCAR/ALDEN ขึ้นเองใน Pharmacist Note หากไม่มีการคำนวณและยืนยันจากผู้ประเมิน ให้ระบุว่าอยู่ระหว่างประเมินหรือยังต้องทบทวน
-13. หากข้อมูลสำคัญไม่ครบ ให้ระบุข้อจำกัดใน noteText และใส่รายการใน pharmacistNote.missingInformation; อย่าเติมข้อมูลที่ไม่ทราบเป็น “ปฏิเสธ” หรือ “ไม่พบ”
-14. Pharmacist Note ต้องเป็นการวิเคราะห์ทางคลินิก ไม่ใช่เพียงสรุปหรือเรียบเรียงข้อมูลซ้ำ ต้องอธิบายว่า "ข้อมูลใดสนับสนุนหรือคัดค้านข้อสันนิษฐาน และเหตุใดจึงสรุปเช่นนั้น"
-15. ค้นหาและตรวจสอบแหล่งข้อมูลทางการแพทย์ที่เกี่ยวข้องกับ phenotype/ยาที่สงสัย/การจัดการผู้ป่วย หากเข้าถึงเว็บได้ ให้เปิดอ่านเอกสารต้นฉบับหรือ full text ไม่อ้างจาก search snippet เพียงอย่างเดียว
-16. ลำดับความน่าเชื่อถือของแหล่งข้อมูล: (ก) แนวทางเวชปฏิบัติหรือ consensus statement ล่าสุดจากองค์กรวิชาชีพ/หน่วยงานสาธารณสุขที่น่าเชื่อถือ (ข) systematic review/meta-analysis (ค) primary study หรือ validation study ของเกณฑ์ประเมิน (ง) official product information/หน่วยงานกำกับยา และฐานข้อมูลยาที่มีแหล่งอ้างอิงชัดเจน
-17. พิจารณาแนวทางไทย/เอกสารจากหน่วยงานไทยก่อนเมื่อมีแนวทางที่ตรงกับประเด็นและยังเป็นปัจจุบัน หากไม่มีจึงใช้แนวทางสากล เช่น WHO/UMC, WAO/EAACI, AASLD/EASL, BAD/EDF/ERN หรือองค์กรวิชาชีพที่ตรงกับโรค
-18. อ้างอิงเฉพาะแหล่งที่ตรวจสอบได้จริง ต้องระบุชื่อเอกสาร/องค์กรหรือผู้แต่ง ปี และ DOI/PMID/URL เมื่อมี ห้ามแต่งชื่อ guideline, ผู้แต่ง, ปี, DOI, PMID หรือลิงก์ หากตรวจสอบไม่ได้ให้ระบุว่าไม่สามารถยืนยันแหล่งอ้างอิง และอย่าใช้เป็นหลักฐานสนับสนุนข้อสรุป
-19. ใส่เลขอ้างอิงในเนื้อหา Pharmacist Note เช่น [1], [2] ให้ตรงกับ pharmacistNote.references และระบุให้ชัดว่าแต่ละแหล่งสนับสนุนประเด็นใด
-20. แยก "ข้อเท็จจริงจากเคส", "การตีความ/clinical reasoning" และ "ข้อเสนอแนะจากแนวทาง" ออกจากกันอย่างชัดเจน
-21. หากข้อมูลไม่พอ ให้ระบุ uncertainty และ missing data; ห้ามสร้างคะแนนหรืออ้างว่าเข้าเกณฑ์โดยไม่มีหลักฐานเพียงพอ
-22. ตอบเป็น JSON ที่ parse ได้เท่านั้น ไม่มี Markdown fence ไม่มีคำอธิบายนอก JSON
+  // 2) ดึงวันที่ (รูปแบบ วว/ดด/ปปปป)
+  const dates = raw.match(/\d{1,2}[\/.-]\d{1,2}[\/.-]\d{4}/g) || [];
+  const ccMatch = raw.match(/(?:cc|อาการสำคัญ|มาด้วย)\s*[:\-]?\s*([^\n.;]+)/i);
+  const docMatch = raw.match(/(?:แพทย์คิดว่า|แพทย์สงสัย|imp|dx|assessment)\s*[:\-]?\s*([^\n.;]+)/i);
+  const labMatches = raw.match(/(?:wbc|neutrophil|eo(?:sinophil)?|ast|alt|alp|cr|bun|egfr|hco3|ph|lactate|plt|temp|ไข้)\s*[:=]?\s*[<>]?\s*[\d,]+(?:\.\d+)?\s*(?:%|mg\/dl|u\/l|c|°c|\/mm3)?/gi) || [];
 
-รูปแบบ JSON ที่ต้องส่งกลับ:
-{
-  "case": {
-    "caseCode": null,
-    "ageYears": null,
-    "sex": "male|female|other|u",
-    "comorbidities": [],
-    "currentDiagnoses": [],
-    "allergyHistory": null
-  },
-  "drugs": [
-    {
-      "name": null,
-      "dose": null,
-      "route": null,
-      "frequency": null,
-      "startDate": null,
-      "stopDate": null,
-      "suspected": "u",
-      "priorExposure": "u",
-      "continuedAfterOnset": "u",
-      "halfLifeHours": null,
-      "notes": null
+  // 3) วิเคราะห์ลักษณะผื่น & กลุ่มอาการ SCAR
+  const rashTypes = [];
+  if (/ตุ่มหนอง|pustul|agep/.test(lower)) rashTypes.push('ตุ่มหนองเล็กๆ บนผื่นแดง (สงสัย AGEP)');
+  if (/เยื่อบุ|แผลในปาก|ตาแดง|ตุ่มน้ำ|ผิวหลุด|sjs|ten|blister|mucosal/.test(lower)) rashTypes.push('ผื่นร่วมกับเยื่อบุ/ผิวหลุดลอก (สงสัย SJS/TEN)');
+  if (/หน้าบวม|ต่อมน้ำเหลือง|อวัยวะภายใน|ตับอักเสบ|dress|atypical lymph/.test(lower) || /eo\s*[:=]?\s*(?:[7-9]\d{2}|[1-9]\d{3}|\d{2}%)/.test(lower)) rashTypes.push('ผื่นร่วมกับอาการระบบ/อวัยวะภายใน (สงสัย DRESS)');
+  if (/ลมพิษ|urticaria|angioedema|บวม/.test(lower)) rashTypes.push('ลมพิษ / Angioedema (Immediate IgE-mediated)');
+  if (/mp rash|maculopapular|ผื่นแดงแบนนูน|ผื่นแดงกระจาย/.test(lower) && rashTypes.length === 0) rashTypes.push('Maculopapular rash (MP rash)');
+  if (/anaphylaxis|ความดันตก|bp drop|หายใจลำบาก|wheeze|หอบเหนื่อย/.test(lower)) rashTypes.push('Anaphylaxis (ภาวะแพ้รุนแรงเฉียบพลัน)');
+
+  const suspectSyndromes = [];
+  let primaryTool = 'naranjo';
+  if (/ตุ่มหนอง|pustul|agep/.test(lower)) { suspectSyndromes.push({ name: 'AGEP (EuroSCAR)', tool: 'euroscar' }); primaryTool = 'euroscar'; }
+  if (/หน้าบวม|ต่อมน้ำเหลือง|ตับอักเสบ|dress|eosinophil/.test(lower)) { suspectSyndromes.push({ name: 'DRESS (RegiSCAR)', tool: 'regiscar' }); primaryTool = 'regiscar'; }
+  if (/เยื่อบุ|แผลในปาก|ตาแดง|ผิวหลุด|sjs|ten/.test(lower)) { suspectSyndromes.push({ name: 'SJS/TEN (SCORTEN & ALDEN)', tool: 'sjsten' }); primaryTool = 'sjsten'; }
+
+  // 4) ประเมิน Naranjo เบื้องต้นจากข้อความ
+  let nScore = 1; // มีรายงานก่อนหน้า (+1)
+  const nReasons = ['มีรายงานก่อนหน้า (+1)'];
+  if (/หลังได้|ได้รับยา|หลังกิน|เริ่มยา/.test(lower)) { nScore += 2; nReasons.push('เกิดอาการหลังได้รับยา (+2)'); }
+  if (/หยุดยา.*ดีขึ้น|off.*ดีขึ้น|ยุบ|หาย/.test(lower)) { nScore += 1; nReasons.push('อาการดีขึ้นหลังหยุดยา (+1)'); }
+  if (/เคยแพ้|ซ้ำ|rechallenge/.test(lower)) { nScore += 2; nReasons.push('มีประวัติแพ้/เกิดซ้ำ (+2)'); }
+  if (/ติดเชื้อ|สาเหตุอื่น|ไวรัส/.test(lower)) { nScore -= 1; nReasons.push('อาจมีสาเหตุอื่นร่วม (-1)'); }
+  const nLabel = nScore >= 9 ? 'Definite' : nScore >= 5 ? 'Probable' : nScore >= 1 ? 'Possible' : 'Doubtful';
+
+  // 5) เชื่อมโยงแนวทางการจัดการผู้ป่วยแพ้ยา (Cross-allergy & Plan)
+  const drugStr = foundDrugs.join(' ').toLowerCase();
+  const plans = [];
+  if (/amoxicillin|ampicillin|penicillin|piperacillin|cef|meropenem|imipenem/.test(drugStr)) {
+    plans.push({
+      title: 'กลุ่ม Beta-lactam',
+      proto: 'beta-no-history',
+      advice: 'หากแพ้แบบรุนแรง (SJS/TEN/Anaphylaxis) ห้ามใช้ยากลุ่มนี้ · หากเป็น MP rash/ไม่รุนแรง หลีกเลี่ยงยาที่มี R-chain (R1/R2) เหมือนกัน เช่น Amoxicillin/Ampicillin/Cephalexin สามารถพิจารณาตัวที่ R-chain ต่างกันได้'
+    });
+  }
+  if (/ibuprofen|naproxen|diclofenac|mefenamic|aspirin|celecoxib|etoricoxib/.test(drugStr)) {
+    plans.push({
+      title: 'กลุ่ม NSAIDs',
+      proto: 'nsaid',
+      advice: 'แยก True allergy กับ Pseudoallergy · หากเป็น MP rash/FDE เลี่ยงเฉพาะโครงสร้างเดียวกัน · หากเป็น Urticaria/Angioedema/Asthma พิจารณาเลี่ยง COX-1 และใช้ COX-2 หรือกลุ่มอื่นแทน · หากเป็น SJS/TEN เลี่ยง NSAIDs ทั้งหมด'
+    });
+  }
+  if (/phenytoin|carbamazepine|phenobarbital|lamotrigine|valproic/.test(drugStr)) {
+    plans.push({
+      title: 'กลุ่มยากันชัก (Anticonvulsants)',
+      proto: 'anticonvulsant',
+      advice: 'กลุ่ม Aromatic ring (Phenytoin, Carbamazepine, Phenobarbital, Lamotrigine) มีโอกาสแพ้ข้ามกันสูง หากแพ้รุนแรง (SJS/TEN/DRESS) ให้เปลี่ยนไปใช้ Non-Aromatic ring เช่น Levetiracetam, Valproic acid, Gabapentin'
+    });
+  }
+  if (/sulfamethoxazole|bactrim|dapsone/.test(drugStr)) {
+    plans.push({
+      title: 'กลุ่ม Sulfonamides',
+      proto: 'sulfonamide',
+      advice: 'ห้ามใช้ Antibiotic-Sulfonamides ซ้ำหากแพ้รุนแรง (SJS/TEN/Anaphylaxis) · Non-antibiotic sulfonamides มีโอกาสแพ้ข้ามกลุ่มน้อย แต่ควรเฝ้าระวังใกล้ชิด'
+    });
+  }
+  if (/ciprofloxacin|levofloxacin|moxifloxacin|norfloxacin|ofloxacin/.test(drugStr)) {
+    plans.push({
+      title: 'กลุ่ม Fluoroquinolones',
+      proto: 'fluoroquinolones',
+      advice: 'หากแพ้แบบ Type I (IgE-mediated) ควรหลีกเลี่ยงทั้งกลุ่มเนื่องจากโครงสร้าง Quinolone ring เหมือนกัน พิจารณายากลุ่มอื่นแทน'
+    });
+  }
+
+  // เก็บข้อมูลไว้ส่งไปหน้า Timeline
+  caParsedData = {
+    drugs: foundDrugs,
+    dates: dates,
+    cc: ccMatch ? ccMatch[1].trim() : '',
+    labs: labMatches
+  };
+
+  // แสดงผลส่วนที่ 1: ข้อมูลที่สกัดได้
+  $('ca_extracted').innerHTML = `
+    <p><b>ยาที่ตรวจพบ:</b> ${foundDrugs.length ? foundDrugs.join(', ') : 'ยังไม่พบชื่อยาในรายการแนะนำ'}</p>
+    <p><b>วันที่ที่พบในข้อความ:</b> ${dates.length ? dates.join(', ') : 'ยังไม่พบวันที่'}</p>
+    <p><b>อาการสำคัญ (CC):</b> ${ccMatch ? ccMatch[1].trim() : 'ยังไม่ระบุชัดเจน'}</p>
+    <p><b>ลักษณะผื่น/อาการ:</b> ${rashTypes.length ? rashTypes.join(' · ') : 'ยังไม่ชัดเจน'}</p>
+    <p><b>ผลแล็บที่ตรวจพบ:</b> ${labMatches.length ? labMatches.join(', ') : 'ยังไม่พบผลแล็บ'}</p>
+    <p><b>การวินิจฉัย/ความเห็นแพทย์:</b> ${docMatch ? docMatch[1].trim() : '-'}</p>
+  `;
+
+  // แสดงผลส่วนที่ 2: คะแนน & กลุ่มอาการ
+  $('ca_scores').innerHTML = `
+    <p><b>Naranjo (ประเมินเบื้องต้น):</b> <span style="color:#0f766e;font-weight:800">${nScore} คะแนน (${nLabel})</span><br><small style="color:#64748b">${nReasons.join(' · ')}</small></p>
+    <p><b>กลุ่มอาการที่ควรประเมินเพิ่มเติม:</b></p>
+    ${suspectSyndromes.length
+      ? suspectSyndromes.map(s => `<button type="button" class="btn primary" style="margin:4px 6px 4px 0" onclick="openTool('${s.tool}')">เปิด ${s.name} →</button>`).join('')
+      : `<button type="button" class="btn primary" onclick="openTool('naranjo')">เปิด Naranjo Scale →</button>`
     }
-  ],
-  "timeline": {
-    "symptomOnsetDate": null,
-    "resolutionDate": null,
-    "indexDay": null,
-    "events": []
-  },
-  "clinical": {
-    "symptomsReported": [],
-    "skinMorphology": [],
-    "distribution": [],
-    "mucosalInvolvement": "u",
-    "skinPain": "u",
-    "blisteringOrDetachment": "u",
-    "facialEdema": "u",
-    "lymphadenopathy": "u",
-    "feverStatus": "u",
-    "temperatureC": null,
-    "bsaPercent": null,
-    "hemodynamicInstability": "u",
-    "respiratoryCompromise": "u",
-    "organInvolvement": [],
-    "otherFindings": []
-  },
-  "laboratory": {
-    "wbc": null,
-    "neutrophilsAbsolute": null,
-    "eosinophilsAbsolute": null,
-    "eosinophilsPercent": null,
-    "atypicalLymphocytes": "u",
-    "alt": null,
-    "ast": null,
-    "bilirubin": null,
-    "creatinine": null,
-    "otherResults": []
-  },
-  "investigations": {
-    "skinBiopsy": null,
-    "microbiology": [],
-    "other": []
-  },
-  "phenotypeSuggestions": [
-    {"phenotype":"anaphylaxis|dress|agep|sjsten|mpe|other","evidence":[],"against":[],"certainty":"low|moderate|high"}
-  ],
-  "assessmentInputs": {
-    "adrxPhenotype": "anaphylaxis|dress|agep|sjsten|mpe|other",
-    "adrxR_fever": "u|y|n",
-    "adrxR_nodes": "u|y|n",
-    "adrxR_eos": "u|0|1|2",
-    "adrxR_atyp": "u|y|n",
-    "adrxR_bsa": "u|y|n",
-    "adrxR_rash": "u|y|n",
-    "adrxR_biopsy": "u|y|n",
-    "adrxR_organs": "u|0|1|2",
-    "adrxR_duration": "u|y|n",
-    "adrxR_exclude": "u|y|n",
-    "adrxE_pust": "u|0|1|2",
-    "adrxE_ery": "u|1|2",
-    "adrxE_dist": "u|1|2",
-    "adrxE_desq": "u|y",
-    "adrxE_mucosa": "u|y|n",
-    "adrxE_onset": "u|y|n",
-    "adrxE_resolution": "u|y|n",
-    "adrxE_fever": "u|y|n",
-    "adrxE_neut": "u|y|n",
-    "adrxE_hist": "u|-10|1|2|3",
-    "adrxA_delay": "u|3|2|1|-1|-3",
-    "adrxA_presence": "u|0|-1|-3",
-    "adrxA_history": "u|4|2|1|-2",
-    "adrxA_dechallenge": "u|0|-2",
-    "adrxA_notoriety": "u|3|2|1|0|-1",
-    "adrxA_alternative": "u|y|n"
-  },
-  "actionPlan": {
-    "status": "draft|insufficient_data",
-    "actions": [
-      {
-        "priority": "now|today|monitoring|follow_up",
-        "action": null,
-        "specificParameters": [],
-        "rationale": null,
-        "timing": null,
-        "escalationCriteria": null,
-        "evidence": []
-      }
-    ],
-    "missingInformation": []
-  },
-  "pharmacistNote": {
-    "status": "draft|insufficient_data",
-    "noteText": null,
-    "clinicalReasoning": {
-      "suspectedDrugCausality": [],
-      "phenotypeAssessment": null,
-      "severityAndRedFlags": null,
-      "alternativeCauses": [],
-      "evidenceFor": [],
-      "evidenceAgainst": [],
-      "recommendations": [],
-      "monitoringPlan": []
-    },
-    "references": [
-      {
-        "citation": null,
-        "organizationOrAuthors": null,
-        "year": null,
-        "doiOrPmid": null,
-        "url": null,
-        "supports": null
-      }
-    ],
-    "missingInformation": []
-  },
-  "missingInformation": [],
-  "conflicts": [],
-  "sourceNotes": []
+  `;
+
+  // แสดงผลส่วนที่ 3: แผนการออกบัตรแพ้ยา
+  $('ca_plan').innerHTML = plans.length
+    ? plans.map(p => `
+        <div style="border-left:4px solid #16a34a;background:#f0fdf4;padding:10px 12px;border-radius:8px;margin-bottom:8px">
+          <b>${p.title}</b><br>${p.advice}<br>
+          <button type="button" class="link" style="padding:0;margin-top:4px" onclick="openProtocolFromAnywhere('${p.proto}')">เปิดผังแนวทาง ${p.title} →</button>
+        </div>`).join('')
+    : '<p style="color:#64748b">ไม่พบกลุ่มยาที่ตรงกับผังแพ้ยาอัตโนมัติ กรุณาตรวจสอบในเมนู "แนวทางการจัดการผู้ป่วยแพ้ยา" และตารางยาแพ้ข้ามกลุ่ม</p>';
+
+  // แสดงผลส่วนที่ 4: ข้อความสรุปสำหรับ HIS
+  const hisLines = [
+    'สรุปการวิเคราะห์เคสเบื้องต้น (Case Analyzer)',
+    `ยาที่สงสัย: ${foundDrugs.join(', ') || 'ไม่ระบุ'}`,
+    `วันที่ที่เกี่ยวข้อง: ${dates.join(', ') || 'ไม่ระบุ'}`,
+    `อาการ/ลักษณะผื่น: ${rashTypes.join(', ') || (ccMatch ? ccMatch[1].trim() : 'ไม่ระบุ')}`,
+    `ผลแล็บ: ${labMatches.join(', ') || 'ไม่ระบุ'}`,
+    `Naranjo เบื้องต้น: ${nScore} คะแนน (${nLabel})`,
+    suspectSyndromes.length ? `กลุ่มอาการที่สงสัย: ${suspectSyndromes.map(s => s.name).join(', ')}` : '',
+    plans.length ? '\nคำแนะนำการออกบัตรแพ้ยา:\n' + plans.map(p => `- ${p.title}: ${p.advice}`).join('\n') : ''
+  ].filter(Boolean);
+
+  $('ca_hisReport').textContent = hisLines.join('\n');
+  $('ca_resultArea').style.display = 'block';
+  $('ca_toTimelineBtn').style.display = 'inline-block';
+}
+window.analyzeCase = analyzeCase;
+
+function sendCaseToTimeline() {
+  if (!caParsedData) return;
+  if (caParsedData.drugs.length) {
+    htState.drugs = caParsedData.drugs.map(d => ({
+      name: d,
+      dose: '',
+      periods: [{
+        start: caParsedData.dates[0] || '',
+        stop: caParsedData.dates[2] || '',
+        ongoing: false,
+        prior: false
+      }]
+    }));
+  }
+  if (caParsedData.cc || caParsedData.dates[1]) {
+    htState.rxs = [{
+      name: caParsedData.cc || 'ADR',
+      date: caParsedData.dates[1] || caParsedData.dates[0] || ''
+    }];
+  }
+  htRenderForm();
+  htDraw();
+  go('htimeline');
+}
+window.sendCaseToTimeline = sendCaseToTimeline;
+
+/* ===== เติมฟังก์ชันคัดลอก/ล้างฟอร์มสำหรับ Fentanyl, Heparin OD, Paracetamol OD ===== */
+function copyFentanylHIS() { copyTextWithFeedback($('fentanylReport').textContent, 'fcopyMsg'); }
+function copyFentanylSummary() { copyTextWithFeedback(lastFentanylText || $('fverdict').textContent, 'fcopyMsg'); }
+function resetFentanylForm() {
+  document.querySelectorAll('#fentanylPage input[type="text"], #fentanylPage input:not([type])').forEach(el => el.value = '');
+  document.querySelectorAll('#fentanylPage input[type="checkbox"]').forEach(el => el.checked = false);
+  if ($('fposs')) $('fposs').value = '';
+  calcFentanyl();
 }
 
-คำแนะนำการกำหนด assessmentInputs:
-- เลือกค่าเฉพาะเมื่อมีหลักฐานตรงตามเกณฑ์ หากข้อมูลไม่ครบให้ "u"
-- assessmentInputs.adrxPhenotype ให้เลือก "other" (อื่น ๆ / ข้อมูลไม่เพียงพอหรือยังไม่ชัดเจน) เป็นค่าเริ่มต้น หากไม่มีข้อมูลลักษณะอาการ/ผื่นเพียงพอที่จะจำแนก phenotype; ห้ามเดาจากชื่อยาหรือข้อมูลที่ไม่จำเพาะ และเลือก phenotype เฉพาะเมื่อมีหลักฐานทางคลินิกสนับสนุนชัดเจน
-- RegiSCAR fever: "y" เมื่อมีอุณหภูมิ ≥38.5°C, "n" เมื่อมีหลักฐานชัดว่าไม่ถึงเกณฑ์; อย่าใช้เพียงคำว่าไข้โดยไม่มีอุณหภูมิ
-- EuroSCAR fever: "y" เมื่อมีอุณหภูมิ ≥38°C, "n" เมื่อมีหลักฐานชัดว่าไม่ถึงเกณฑ์
-- เกณฑ์อื่นให้ยึดคำอธิบาย/ตัวเลือกในแบบประเมินของเว็บ หากไม่ตรงชัดเจนให้ "u"
-- ALDEN ให้พิจารณายาทีละรายการ และอย่าประเมิน half-life/การอยู่ในร่างกายหากไม่มีข้อมูลยาและการทำงานของไต/ตับเพียงพอ
-- "adrxR_exclude" ให้ "y" เฉพาะเมื่อมีการตรวจแยกสาเหตุอื่นอย่างเหมาะสมและไม่พบสาเหตุสนับสนุน ไม่ใช่เพียงไม่มีข้อมูล
-- Pharmacist Note ให้เขียนภาษาไทยเชิงวิชาชีพ รูปแบบ SOAP แบบกระชับ โดยรวมเฉพาะข้อมูลที่มีผลต่อการตัดสินใจ:
-  S: อาการสำคัญและลำดับเวลาที่เกี่ยวข้อง
-  O: เฉพาะผลตรวจ ลักษณะผื่น/เยื่อบุ vital signs ยาที่สงสัย และ laboratory/organ involvement ที่สำคัญ ห้ามเติมข้อมูลที่ไม่มี
-  A: สรุป phenotype และ differential ที่สำคัญ พร้อมเหตุผลสนับสนุน/คัดค้าน; วิเคราะห์ causality ของยาแต่ละตัวโดยย่อ (latency, known association, dechallenge/rechallenge หากมี, ยาร่วม และสาเหตุอื่น); ระบุคะแนน RegiSCAR/EuroSCAR/ALDEN เฉพาะเมื่อข้อมูลยืนยันเพียงพอ; แยกความรุนแรงและ red flags ออกจากคะแนน causality
-  P: ข้อเสนอแนะที่ทำได้จริงและตรงกับปัญหา ได้แก่ การจัดการยาที่สงสัย การประสานทีมรักษา การตรวจ/ติดตามที่จำเป็น และการบันทึก/ให้คำแนะนำผู้ป่วย
-  จำกัดความยาวโดยทั่วไปประมาณ 150–250 คำ (ภาษาไทย) ไม่เขียนซ้ำข้อมูลเดียวกันหลายส่วน และไม่ใส่รายละเอียดที่ไม่เปลี่ยนการประเมินหรือแผน
-- กติกา Action plan: ต้องแยกสิ่งที่ควรทำทันที/วันนี้ ออกจากการติดตามต่อเนื่องและ follow-up; แต่ละข้อให้เขียนเป็นงานที่ทำได้จริง ไม่ใช้คำกว้าง ๆ เช่น "ติดตาม LFT" หรือ "monitor ผื่น" โดยไม่บอกว่าจะดูอะไร
-- การประเมินผื่น: เมื่อมีผื่นให้ระบุการตรวจ morphology (เช่น macules/papules, pustules, targetoid lesions, purpura, vesicles/bullae), ตำแหน่งและการกระจาย, การลุกลาม/พื้นที่ BSA, skin pain/tenderness, blistering/epidermal detachment, mucosal involvement (oral, ocular, genital), facial edema และอุณหภูมิ/อาการระบบ; เปรียบเทียบกับ baseline หรือภาพ/บันทึกก่อนหน้าเมื่อมีข้อมูล และระบุ red flags ที่ต้องรีบประเมิน
-- การตรวจ CBC เมื่อสงสัย SCAR/DRESS หรือมี systemic features: ระบุ CBC with differential โดยเฉพาะ WBC, neutrophil/ANC, absolute eosinophil count และ atypical lymphocytes (ถ้ามีรายงาน) พร้อมวันตรวจและแนวโน้ม ไม่เขียนเพียง "CBC"
-- การติดตามตับ/LFT เมื่อมี DILI, DRESS หรือสงสัย hepatic involvement: ระบุ AST, ALT, ALP, total bilirubin และ direct bilirubin; พิจารณา albumin และ PT/INR เพื่อประเมิน hepatic synthetic function/severity เมื่อมีข้อบ่งชี้; พิจารณา GGT เมื่อ ALP สูงหรือจำเป็นต้องยืนยันแหล่งกำเนิดจากตับ/ทางเดินน้ำดี; บันทึกค่าพร้อมหน่วย, ULN, วันตรวจ และแนวโน้ม ห้ามเขียนเพียง "monitor LFT"
-- การติดตามไตเมื่อสงสัย renal involvement: ระบุ BUN, serum creatinine/eGFR, electrolytes และ urinalysis ตามบริบท/อาการ พร้อมแนวโน้ม ไม่สั่งตรวจทุกคนโดยไม่มีข้อบ่งชี้
-- การประเมินความคงที่: ระบุ vital signs ที่ต้องติดตามตามความเสี่ยง ได้แก่ temperature, BP, HR, RR และ SpO2 รวมถึงอาการทางเดินหายใจ/ระบบไหลเวียนเมื่อเกี่ยวข้อง
-- การตรวจอื่นให้เลือกตาม phenotype และ organ involvement จริง เช่น ECG/troponin เมื่อมีข้อสงสัย cardiac involvement; ห้ามสั่ง panel เหมารวมโดยไม่มีข้อบ่งชี้
-- ทุก monitoring item ต้องระบุ "ติดตามอะไร", "เมื่อใด/ความถี่ตามแผนทีมรักษาหรือแนวทาง", "เหตุผล" และ "ค่า/อาการใดต้อง escalate"; หากหลักฐานไม่รองรับช่วงเวลาที่แน่นอน ห้ามแต่งความถี่ ให้ระบุว่ากำหนดตามความรุนแรง แนวโน้มผลตรวจ และทีมผู้รักษา
-- หากเป็น uncomplicated MPE และไม่มี systemic features/organ involvement อย่าเสนอชุดตรวจ SCAR/DILI โดยอัตโนมัติ; เน้นการประเมินผื่น การลุกลาม เยื่อบุ และ red flags ตามความเหมาะสม
-- ห้ามอ้างว่าตรวจหรือประเมินแล้ว หากไม่มีข้อมูล ให้ใช้เป็นรายการที่เสนอให้ทำ และแยกจากผลตรวจที่มีอยู่แล้ว
-- Causality assessment ต้องใช้เหตุผลหลายด้าน ห้ามสรุปว่าเป็นแพ้ยาเพียงเพราะเกิดหลังเริ่มยา และห้ามถือว่า temporal association เพียงอย่างเดียวพิสูจน์ causality
-- หากสงสัย SCAR (DRESS, AGEP, SJS/TEN) ให้เน้น phenotype-specific criteria, latency, ลักษณะผื่น/เยื่อบุ, systemic involvement, laboratory trend, histopathology เมื่อมี และหลักฐานความสัมพันธ์ของยา ห้ามเสนอ rechallenge เมื่อไม่เหมาะสมหรือเสี่ยง
-- หากสงสัย anaphylaxis ให้ใช้ diagnostic criteria ตาม guideline และแยก anaphylaxis ออกจาก anaphylactic shock โดยประเมิน hemodynamic compromise; ห้ามใช้การได้รับ adrenaline เพียงอย่างเดียวเป็นเกณฑ์ยืนยัน shock
-- หากสงสัย DILI ให้ประเมิน hepatocellular/cholestatic/mixed pattern, severity markers, time course, dechallenge และ alternative causes ตาม guideline; ห้ามคำนวณ R ratio หากไม่มี ALT/ALP และ ULN ครบ
-- ข้อเสนอแนะต้องอยู่ในขอบเขตบทบาทเภสัชกร ไม่เขียนเป็นคำสั่งแพทย์ และให้ระบุการประสานผู้รักษาเมื่อมีการเปลี่ยนแปลงการรักษาที่สำคัญ
-- ห้ามเขียนว่าได้หยุดยา แจ้งแพทย์ ส่งตรวจ ให้ยา หรือดำเนินการใดแล้ว หากไม่มีหลักฐาน ให้ใช้ "เสนอให้พิจารณา..." หรือ "ควรประสาน..."
-- noteText ต้องเป็นร่าง Pharmacist Note แบบกระชับ (โดยทั่วไป 150–250 คำภาษาไทย) แบ่ง S / O / A / P ไม่ซ้ำข้อมูล และใส่ in-text citation [1], [2] เฉพาะจุดที่อ้างอิง
-- clinicalReasoning.suspectedDrugCausality ให้มีหนึ่งรายการต่อยาที่สงสัยและระบุหลักฐานสนับสนุน/คัดค้าน/ความไม่แน่นอน; phenotypeAssessment อธิบาย phenotype หลักและ differential; severityAndRedFlags ระบุความรุนแรงจากอาการ/อวัยวะจริง
-- alternativeCauses ต้องแยกสาเหตุที่ตรวจแล้วกับสาเหตุที่ยังไม่ได้ตรวจ; recommendations และ monitoringPlan ต้องเชื่อมโยงกับปัญหาและมีแหล่งอ้างอิงรองรับเมื่อเป็นคำแนะนำตาม guideline
-- references ต้องมีเฉพาะเอกสารที่อ้างใน noteText พร้อม citation, ปี, DOI/PMID หรือ URL และ supports ที่บอกว่าใช้รองรับประเด็นใด; หากไม่มีแหล่งที่ตรวจสอบได้ให้ใช้ [] ไม่แต่งข้อมูล
-- หากค้นเว็บหรือเปิดแหล่งต้นฉบับไม่ได้ ให้เขียนชัดว่า "ยังไม่สามารถตรวจสอบแหล่งอ้างอิงภายนอกได้" และไม่สร้าง citation ปลอม
-- Pharmacist Note เป็นร่างให้เภสัชกรตรวจทาน ไม่ใช่ autonomous diagnosis, prescription หรือแทนดุลยพินิจของทีมรักษา
+function copyHeparinHIS() { copyTextWithFeedback($('heparinReport').textContent, 'hcopyMsg'); }
+function copyHeparinSummary() { copyTextWithFeedback($('heparinReport').textContent, 'hcopyMsg'); }
+function resetHeparinForm() {
+  document.querySelectorAll('#heparinODPage input').forEach(el => el.value = '');
+  calcHeparin();
+}
 
-แหล่งข้อมูลตั้งต้นที่อาจเกี่ยวข้อง (เลือกใช้เฉพาะเมื่อเกี่ยวกับเคสและตรวจสอบต้นฉบับได้ ไม่ต้องใส่ทุกเคส):
-- WHO-UMC causality assessment: https://who-umc.org/
-- World Allergy Organization Anaphylaxis Guidance 2020: DOI 10.1016/j.waojou.2020.100472
-- International Delphi Consensus for DRESS management, JAMA Dermatology 2024: DOI 10.1001/jamadermatol.2023.4450
-- European expert consensus for AGEP diagnosis and management 2024: DOI 10.1111/jdv.20232
-- AASLD Practice Guidance on drug-induced liver injury 2023: DOI 10.1002/hep.32689
-- RegiSCAR, EuroSCAR และ ALDEN: ค้น validation/original study ของเครื่องมือที่ตรงกับ phenotype และตรวจสอบ version/criteria ก่อนอ้าง
-แหล่งข้างต้นเป็นเพียงรายการเริ่มค้น ไม่ใช่หลักฐานที่ใช้ได้กับผู้ป่วยทุกราย และห้ามนำมาอ้างหากไม่ได้ตรวจเนื้อหาและความเกี่ยวข้องจริง
+function copyParaHIS() { copyTextWithFeedback($('paraReport').textContent, 'pcopyMsg'); }
+function copyParaSummary() { copyTextWithFeedback($('paraReport').textContent, 'pcopyMsg'); }
+function resetParaForm() {
+  document.querySelectorAll('#paraODPage input[type="text"], #paraODPage input:not([type])').forEach(el => el.value = '');
+  document.querySelectorAll('#paraODPage input[type="checkbox"]').forEach(el => el.checked = false);
+  calcPara();
+}
 
-ข้อกำหนดข้อมูล Pharmacist Note:
-- หากข้อมูลไม่พอให้ status เป็น "insufficient_data" แต่ยังสร้าง noteText แบบร่างได้โดยระบุข้อจำกัดและข้อมูลที่ต้องติดตาม
-- ห้ามใช้ references ที่เพียงกล่าวถึงโรคกว้าง ๆ แต่ไม่สนับสนุนข้อสรุปหรือข้อเสนอแนะเฉพาะนั้น
-- เรียง references ตามลำดับการอ้างใน noteText และใช้หมายเลขเดียวกันอย่างสอดคล้อง
+/* อัปเดตกล่องข้อความ HIS ของ 3 หน้าคำนวณให้อัตโนมัติ */
+const _origCalcFentanyl = calcFentanyl;
+calcFentanyl = function () {
+  _origCalcFentanyl();
+  if ($('fentanylReport')) $('fentanylReport').textContent = lastFentanylText || 'กรอกข้อมูลเพื่อสร้างข้อความสรุป';
+};
 
-ข้อมูลเคส:
-ผู้ใช้จะวางข้อมูลเวชระเบียนและแนบภาพหลัง Prompt นี้ โปรดรอรับข้อมูลทั้งหมดก่อนสกัดข้อมูล`;
-const prepareADRChatPrompt=()=>{
-  lastGeneratedPrompt=buildADRChatPrompt();
-  const preview=el("adrxChatPromptPreview");
-  if(preview)preview.value=lastGeneratedPrompt;
-  return lastGeneratedPrompt;
+const _origCalcHeparin = calcHeparin;
+calcHeparin = function () {
+  _origCalcHeparin();
+  if (!$('heparinReport')) return;
+  const ufh = fNum('h_ufh') || 0, bolus = fNum('h_bolus') || 0, enox = fNum('h_enox') || 0, ehr = fNum('h_ehr') || 0;
+  const aptt = fNum('h_aptt'), plt = fNum('h_plt');
+  $('heparinReport').textContent =
+    `Heparin OD / Protamine Calculation\n` +
+    `UFH infusion: ${ufh} units/hr | UFH bolus: ${bolus} units\n` +
+    `Enoxaparin: ${enox} mg (ผ่านมา ${ehr} ชม.)\n` +
+    `aPTT: ${aptt ?? '-'} sec | Platelet: ${plt ?? '-'}\n` +
+    `หมายเหตุ: ฉีด Protamine IV ช้าไม่เกิน 5 mg/นาที และสูงสุดไม่เกิน 50 mg/ครั้ง`;
 };
-window.copyADRChatPrompt=async function(){
-  const prompt=prepareADRChatPrompt();
-  if(el("adrxChatDataStatus"))el("adrxChatDataStatus").textContent="Prompt เป็นแม่แบบสำหรับสกัดข้อมูล · ต้องวางข้อมูลเวชระเบียนและแนบภาพใน ChatGPT ด้วยตนเอง";
-  try{const copied=await copyText(prompt);setStatus(copied?"คัดลอก Prompt แล้ว · เปิด ChatGPT วาง Prompt ตามด้วยข้อมูลเคสและแนบภาพ":"สร้าง Prompt แล้ว แต่คัดลอกไม่สำเร็จ กรุณาคัดลอกจากช่อง Prompt");}
-  catch(e){setStatus("สร้าง Prompt แล้ว แต่คัดลอกไม่สำเร็จ กรุณาคัดลอกจากช่อง Prompt");}
-};
-document.addEventListener("DOMContentLoaded",()=>{prepareADRChatPrompt();});
 
-window.openADRChatGPT=function(){
-  const w=window.open("https://chatgpt.com/","_blank","noopener,noreferrer");
-  if(!w)setStatus("เปิด ChatGPT ไม่สำเร็จ กรุณาเปิด https://chatgpt.com/ ด้วยตนเอง");
-  else setStatus("เปิด ChatGPT แล้ว ให้วาง Prompt ตามด้วยข้อมูลเคสและแนบภาพ");
+const _origCalcPara = calcPara;
+calcPara = function () {
+  _origCalcPara();
+  if (!$('paraReport')) return;
+  const wt = fNum('p_wt'), amt = fNum('p_amt'), hr = fNum('p_hr'), lvl = fNum('p_lvl');
+  const mgKg = (wt && amt) ? (amt / wt).toFixed(1) : '-';
+  $('paraReport').textContent =
+    `Paracetamol OD Assessment\n` +
+    `น้ำหนัก: ${wt ?? '-'} kg | ปริมาณที่กิน: ${amt ?? '-'} mg (${mgKg} mg/kg)\n` +
+    `ระดับยาที่ ${hr ?? '-'} ชม.: ${lvl ?? '-'} mcg/mL\n` +
+    `ALT: ${fNum('p_alt') ?? '-'} | INR: ${fNum('p_inr') ?? '-'} | Cr: ${fNum('p_cr') ?? '-'} | pH: ${fNum('p_ph') ?? '-'}\n` +
+    `ปรึกษาศูนย์พิษวิทยารามาธิบดี โทร 1367`;
 };
-window.importADRExtractedData=function(){
-  const box=el("adrxAiOutput"),status=el("adrxImportStatus");
-  const fail=m=>{if(status)status.textContent=m;};
-  let data;
-  try{
-    let raw=(box?.value||"").trim().replace(/^\`\`\`(?:json)?\s*/i,"").replace(/\s*\`\`\`$/,"");
-    const first=raw.indexOf("{"),last=raw.lastIndexOf("}");
-    if(first<0||last<first)throw new Error("ไม่พบ JSON object");
-    data=JSON.parse(raw.slice(first,last+1));
-  }catch(e){fail("อ่าน JSON ไม่สำเร็จ: "+e.message+" · กรุณาคัดลอก JSON ทั้งชุดจาก ChatGPT");return;}
-  const set=(id,v)=>{const node=el(id);if(node&&v!==undefined&&v!==null)node.value=String(v);};
-  const c=data.case||{}, drugs=Array.isArray(data.drugs)?data.drugs:[];
-  const suspect=drugs.find(d=>d.suspected==="y")||drugs[0]||{};
-  set("adrxPatient",c.caseCode||"");
-  set("adrxAge",[c.ageYears!=null?c.ageYears+" ปี":"",c.sex==="male"?"ชาย":c.sex==="female"?"หญิง":""].filter(Boolean).join(" "));
-  set("adrxComorbids",[...(c.comorbidities||[]),...(c.currentDiagnoses||[])].join("; "));
-  set("adrxDrug",[suspect.name,suspect.dose,suspect.route,suspect.frequency].filter(Boolean).join(" · "));
-  const dateMap={adrxStartDate:suspect.startDate,adrxStopDate:suspect.stopDate,adrxOnsetDate:data.timeline?.symptomOnsetDate,adrxResolutionDate:data.timeline?.resolutionDate};
-  Object.entries(dateMap).forEach(([id,v])=>{if(v)set(id,v);});
-  const extra=(data.timeline?.events||[]).map(e=>[e.date,e.event||e.description].filter(Boolean).join(": ")).join("\n");
-  set("adrxExtraEvents",extra);
-  const clinical=data.clinical||{}, lab=data.laboratory||{};
-  const value=(v)=>v===null||v===undefined?"":Array.isArray(v)?v.join("; "):String(v);
-  const rawLines=[
-    "ข้อมูลที่สกัดจาก ChatGPT (ต้องตรวจสอบกับต้นฉบับ):",
-    clinical.symptomsReported?.length?"อาการที่ผู้ป่วยรายงาน: "+clinical.symptomsReported.join("; "):"",
-    clinical.skinMorphology?.length?"ลักษณะผื่น: "+clinical.skinMorphology.join("; "):"",
-    clinical.distribution?.length?"การกระจายของผื่น: "+clinical.distribution.join("; "):"",
-    clinical.mucosalInvolvement!=="u"?"Mucosal involvement: "+clinical.mucosalInvolvement:"",
-    clinical.skinPain!=="u"?"Skin pain: "+clinical.skinPain:"",
-    clinical.feverStatus!=="u"?"Fever: "+clinical.feverStatus:"",
-    clinical.temperatureC!=null?"อุณหภูมิ: "+clinical.temperatureC:"",
-    clinical.bsaPercent!=null?"BSA: "+clinical.bsaPercent+"%":"",
-    lab.wbc!=null?"WBC: "+value(lab.wbc):"",
-    lab.neutrophilsAbsolute!=null?"Neutrophil count: "+value(lab.neutrophilsAbsolute):"",
-    lab.eosinophilsAbsolute!=null?"Absolute eosinophils: "+value(lab.eosinophilsAbsolute):"",
-    lab.eosinophilsPercent!=null?"Eosinophils: "+value(lab.eosinophilsPercent)+"%":"",
-    lab.alt!=null?"ALT: "+value(lab.alt):"",
-    lab.ast!=null?"AST: "+value(lab.ast):"",
-    lab.creatinine!=null?"SCr: "+value(lab.creatinine):"",
-    clinical.organInvolvement?.length?"Organ involvement: "+clinical.organInvolvement.join("; "):"",
-    data.missingInformation?.length?"ข้อมูลที่ยังขาด: "+data.missingInformation.join("; "):"",
-    data.conflicts?.length?"ข้อมูลขัดแย้งที่ต้องยืนยัน: "+data.conflicts.join("; "):""
-  ].filter(Boolean);
-  const current=(el("adrxRaw")?.value||"").trim();
-  const extractionBlock=rawLines.join("\n");
-  if(!current)set("adrxRaw",extractionBlock);
-  else if(!current.includes("ข้อมูลที่สกัดจาก ChatGPT"))set("adrxRaw",current+"\n\n"+extractionBlock);
-  const actionData=data.actionPlan||{};
-  const actionItems=Array.isArray(actionData.actions)?actionData.actions:[];
-  const priorityLabels={now:"ทำทันที",today:"ทำภายในวันนี้",monitoring:"ติดตามต่อเนื่อง",follow_up:"ติดตาม/นัดหมาย"};
-  const actionPlanText=actionItems.length?actionItems.map((item,i)=>{
-    if(typeof item==="string")return (i+1)+". "+item;
-    const priority=priorityLabels[item.priority]||"แผนดำเนินการ";
-    const action=item.action||item.task||item.title||"ไม่ระบุรายการ";
-    const params=Array.isArray(item.specificParameters)?item.specificParameters.join("; "):value(item.specificParameters);
-    const rationale=item.rationale||"";
-    const timing=item.timing||"";
-    const escalation=item.escalationCriteria||"";
-    const evidence=Array.isArray(item.evidence)?item.evidence.join("; "):value(item.evidence);
-    return (i+1)+". ["+priority+"] "+action+(params?"\n   รายละเอียดที่ต้องตรวจ/ติดตาม: "+params:"")+(timing?"\n   เวลา/ความถี่: "+timing:"")+(rationale?"\n   เหตุผล: "+rationale:"")+(escalation?"\n   เกณฑ์แจ้งทีมรักษา/ยกระดับ: "+escalation:"")+(evidence?"\n   หลักฐาน: "+evidence:"");
-  }).join("\n\n"):(typeof actionData==="string"?actionData:"");
-  const actionMissing=Array.isArray(actionData.missingInformation)?actionData.missingInformation:[];
-  const actionPlanCompleteText=actionPlanText+(actionMissing.length?"\n\nข้อมูลที่ยังขาดเพื่อกำหนดแผน:\n- "+actionMissing.join("\n- "):"");
-  if(el("adrxActionPlan"))el("adrxActionPlan").value=actionPlanCompleteText;
-  if(el("adrxActionPlanStatus"))el("adrxActionPlanStatus").textContent=actionPlanText
-    ? "นำเข้า Action plan "+actionItems.length+" รายการ"+(actionMissing.length?" · ข้อมูลที่ยังขาด "+actionMissing.length+" ประเด็น":"") +" · ตรวจสอบความเหมาะสมและยืนยันก่อนดำเนินการ · สถานะ: "+(actionData.status||"draft")
-    : "JSON ชุดนี้ไม่มี actionPlan.actions · กรุณาใช้ Prompt เวอร์ชันล่าสุดเพื่อสร้าง Action plan";
-  const noteData=data.pharmacistNote||{};
-  const noteText=typeof noteData==="string"?noteData:(noteData.noteText||noteData.text||"");
-  const noteReferences=Array.isArray(noteData.references)?noteData.references:[];
-  const referenceText=noteReferences.length
-    ? "\n\nเอกสารอ้างอิงที่ ChatGPT ใช้ประกอบการวิเคราะห์:\n"+noteReferences.map((ref,i)=>{
-        if(typeof ref==="string")return "["+(i+1)+"] "+ref;
-        const citation=ref.citation||ref.title||"ไม่ระบุชื่อเอกสาร";
-        const org=ref.organizationOrAuthors||ref.organization||ref.authors||"";
-        const year=ref.year||"";
-        const doi=ref.doiOrPmid||ref.doi||ref.pmid||"";
-        const url=ref.url||"";
-        const supports=ref.supports||"";
-        return "["+(i+1)+"] "+citation+(org?" · "+org:"")+(year?" · "+year:"")+(doi?" · DOI/PMID: "+doi:"")+(url?"\n    URL: "+url:"")+(supports?"\n    ใช้สนับสนุน: "+supports:"");
-      }).join("\n")
-    : "";
-  if(el("adrxPharmacistNote"))el("adrxPharmacistNote").value=String(noteText||"")+(referenceText?"\n"+referenceText:"");
-  if(el("adrxPharmacistNoteStatus")){
-    el("adrxPharmacistNoteStatus").textContent=noteText
-      ? "นำเข้าร่าง Pharmacist Note พร้อม "+noteReferences.length+" แหล่งอ้างอิงแล้ว · สถานะ: "+(noteData.status||"draft")+" · กรุณาตรวจสอบเนื้อหาและแหล่งอ้างอิงก่อนใช้งาน"
-      : "JSON ชุดนี้ไม่มี pharmacistNote.noteText · กรุณาใช้ Prompt เวอร์ชันล่าสุดเพื่อสร้าง Pharmacist Note";
-  }
-  const ai=data.assessmentInputs||{};
-  Object.entries(ai).forEach(([id,v])=>{
-    if(id==="adrxPhenotype"){if(["anaphylaxis","dress","agep","sjsten","mpe","other"].includes(v))set(id,v);return;}
-    const node=el(id);if(node&&Array.from(node.options).some(o=>o.value===String(v))){node.value=String(v);node.dataset.manual="1";}
-  });
-  if(typeof window.updateADRInsight==="function")window.updateADRInsight();
-  fail("นำเข้าข้อมูลแล้ว โปรดตรวจสอบข้อมูลผู้ป่วย ยา วันที่ และคำตอบทุกข้อ โดยเฉพาะค่าที่ ChatGPT เสนอเป็น assessmentInputs ก่อนใช้คะแนน");
-};
-window.copyADRActionPlan=async function(){
-  const plan=el("adrxActionPlan")?.value||"";
-  const status=el("adrxActionPlanStatus");
-  if(!plan.trim()){if(status)status.textContent="ยังไม่มี Action plan ให้คัดลอก";return;}
-  try{
-    const copied=await copyText(plan);
-    if(status)status.textContent=copied?"คัดลอก Action plan แล้ว · กรุณาตรวจสอบกับทีมรักษาก่อนดำเนินการ":"คัดลอกไม่สำเร็จ กรุณาเลือกข้อความแล้วคัดลอกด้วยตนเอง";
-  }catch(e){if(status)status.textContent="คัดลอกไม่สำเร็จ กรุณาเลือกข้อความแล้วคัดลอกด้วยตนเอง";}
-};
-window.copyADRPharmacistNote=async function(){
-  const note=el("adrxPharmacistNote")?.value||"";
-  const status=el("adrxPharmacistNoteStatus");
-  if(!note.trim()){if(status)status.textContent="ยังไม่มี Pharmacist Note ให้คัดลอก";return;}
-  try{
-    const copied=await copyText(note);
-    if(status)status.textContent=copied?"คัดลอก Pharmacist Note แล้ว · กรุณาทบทวนก่อนบันทึกใน HIS":"คัดลอกไม่สำเร็จ กรุณาเลือกข้อความแล้วคัดลอกด้วยตนเอง";
-  }catch(e){if(status)status.textContent="คัดลอกไม่สำเร็จ กรุณาเลือกข้อความแล้วคัดลอกด้วยตนเอง";}
-};
-window.copyADRaiResult=async function(){const t=el("adrxAiOutput")?.value||"";if(!t.trim()){setStatus("ยังไม่มี JSON ให้คัดลอก");return;}try{setStatus(await copyText(t)?"คัดลอก JSON แล้ว":"คัดลอกไม่สำเร็จ");}catch(e){setStatus("คัดลอกไม่สำเร็จ");}};
-window.clearADRaiResult=function(){if(el("adrxAiOutput"))el("adrxAiOutput").value="";if(el("adrxActionPlan"))el("adrxActionPlan").value="";if(el("adrxActionPlanStatus"))el("adrxActionPlanStatus").textContent="ล้าง Action plan แล้ว";if(el("adrxPharmacistNote"))el("adrxPharmacistNote").value="";if(el("adrxPharmacistNoteStatus"))el("adrxPharmacistNoteStatus").textContent="ล้างร่าง Pharmacist Note แล้ว";if(el("adrxImportStatus"))el("adrxImportStatus").textContent="ล้างผลลัพธ์แล้ว";setStatus("ล้างผลลัพธ์แล้ว");};
-})();
 </script>
-</body></html>
+</body>
+</html>
